@@ -1,0 +1,4373 @@
+{
+  "environment": {
+    "browser": "147.0.7727.101",
+    "node": "v26.4.0",
+    "cpu": "Apple M3 Pro",
+    "ram": 19327352832,
+    "os": "23.6.0",
+    "origin": "http://127.0.0.1:58174",
+    "rounds": 3,
+    "counts": [
+      100,
+      199,
+      200,
+      201,
+      500,
+      2000,
+      5000
+    ],
+    "rates": [
+      1,
+      4
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "bundle": {
+      "path": "/assets/index-BSZcPm0r.js",
+      "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+    }
+  },
+  "runs": [
+    {
+      "count": 100,
+      "rate": 1,
+      "typing": [
+        {
+          "elapsedMs": 1790.9599999785423,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8,
+            "p95": 9.4200000166893,
+            "max": 10.464999973773956,
+            "total": 188.2899997830391
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 5200,
+          "rowReadMs": 6.639999747276306,
+          "layoutMs": 38.66700000000001,
+          "layouts": 49,
+          "scriptMs": 112.08699999999999
+        },
+        {
+          "elapsedMs": 1806.3100000023842,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.719999969005585,
+            "p95": 10.675000011920929,
+            "max": 11.125,
+            "total": 208.200000166893
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 5400,
+          "rowReadMs": 7.3949995040893555,
+          "layoutMs": 53.38199999999999,
+          "layouts": 50,
+          "scriptMs": 116.64500000000002
+        },
+        {
+          "elapsedMs": 1774.7649999856949,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.180000007152557,
+            "p95": 10.590000033378601,
+            "max": 10.694999992847443,
+            "total": 183.90499997138977
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 5000,
+          "rowReadMs": 6.179999768733978,
+          "layoutMs": 44.21900000000001,
+          "layouts": 48,
+          "scriptMs": 97.23099999999995
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 497.0349999666214,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 17.649999976158142,
+            "p95": 22.405000030994415,
+            "max": 22.405000030994415,
+            "total": 69.03500002622604
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1000,
+          "rowReadMs": 1.1750003099441528,
+          "layoutMs": 11.944999999999983,
+          "layouts": 10,
+          "scriptMs": 43.65200000000002
+        },
+        {
+          "elapsedMs": 484.7800000309944,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 19.019999980926514,
+            "p95": 24.5,
+            "max": 24.5,
+            "total": 56.844999969005585
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 800,
+          "rowReadMs": 0.7150000333786011,
+          "layoutMs": 11.205999999999994,
+          "layouts": 9,
+          "scriptMs": 28.301999999999992
+        },
+        {
+          "elapsedMs": 507.9549999833107,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 19.994999945163727,
+            "p95": 24.10499995946884,
+            "max": 24.10499995946884,
+            "total": 77.07999986410141
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 800,
+          "rowReadMs": 0.9500000476837158,
+          "layoutMs": 16.431,
+          "layouts": 9,
+          "scriptMs": 42.41499999999998
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5122.485000014305,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 4000,
+          "rowReadMs": 4.519999027252197,
+          "layoutMs": 35.856,
+          "layouts": 637,
+          "scriptMs": 75.129
+        },
+        {
+          "elapsedMs": 5128,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 4000,
+          "rowReadMs": 4.304999649524689,
+          "layoutMs": 33.649999999999984,
+          "layouts": 641,
+          "scriptMs": 70.33999999999996
+        },
+        {
+          "elapsedMs": 5123.800000011921,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 4000,
+          "rowReadMs": 4.58500063419342,
+          "layoutMs": 35.31200000000001,
+          "layouts": 636,
+          "scriptMs": 71.51200000000001
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1145.6650000214577,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 6000,
+          "rowReadMs": 14.885000348091125,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 60.06300000000009
+        },
+        {
+          "elapsedMs": 1148.7099999785423,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 6000,
+          "rowReadMs": 16.92499989271164,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 65.81300000000002
+        },
+        {
+          "elapsedMs": 1148.25,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 6000,
+          "rowReadMs": 17.965000808238983,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 68.48100000000001
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 199,
+      "rate": 1,
+      "typing": [
+        {
+          "elapsedMs": 1806.7950000166893,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.444999992847443,
+            "p95": 10.399999976158142,
+            "max": 10.825000047683716,
+            "total": 223.09000009298325
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10348,
+          "rowReadMs": 12.925000429153442,
+          "layoutMs": 46.79600000000001,
+          "layouts": 49,
+          "scriptMs": 128.73299999999998
+        },
+        {
+          "elapsedMs": 1786.199999988079,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.990000009536743,
+            "p95": 10.074999988079071,
+            "max": 10.134999990463257,
+            "total": 204.59999984502792
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10746,
+          "rowReadMs": 11.754999339580536,
+          "layoutMs": 40.561,
+          "layouts": 50,
+          "scriptMs": 118.76999999999998
+        },
+        {
+          "elapsedMs": 1809.0950000286102,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.425000011920929,
+            "p95": 10.120000004768372,
+            "max": 11.269999980926514,
+            "total": 220.98500007390976
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 9950,
+          "rowReadMs": 11.874999523162842,
+          "layoutMs": 50.261,
+          "layouts": 48,
+          "scriptMs": 123.98200000000004
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 506.97500002384186,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 21.680000007152557,
+            "p95": 26.115000009536743,
+            "max": 26.115000009536743,
+            "total": 80.79000002145767
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1990,
+          "rowReadMs": 1.785000205039978,
+          "layoutMs": 15.730999999999995,
+          "layouts": 10,
+          "scriptMs": 49.535
+        },
+        {
+          "elapsedMs": 516.410000026226,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 20.60499995946884,
+            "p95": 32.075000047683716,
+            "max": 32.075000047683716,
+            "total": 89.43999999761581
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1592,
+          "rowReadMs": 1.5500003695487976,
+          "layoutMs": 17.154000000000003,
+          "layouts": 9,
+          "scriptMs": 51.812999999999995
+        },
+        {
+          "elapsedMs": 520.7999999523163,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 22.7849999666214,
+            "p95": 30.27999997138977,
+            "max": 30.27999997138977,
+            "total": 93.04999989271164
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1592,
+          "rowReadMs": 1.7300000190734863,
+          "layoutMs": 18.58499999999999,
+          "layouts": 9,
+          "scriptMs": 52.84199999999994
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5116.324999988079,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 7960,
+          "rowReadMs": 7.5200000405311584,
+          "layoutMs": 31.068000000000012,
+          "layouts": 638,
+          "scriptMs": 80.67899999999995
+        },
+        {
+          "elapsedMs": 5131.435000002384,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 7960,
+          "rowReadMs": 7.624999463558197,
+          "layoutMs": 33.165,
+          "layouts": 639,
+          "scriptMs": 80.22200000000001
+        },
+        {
+          "elapsedMs": 5129.965000033379,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 7960,
+          "rowReadMs": 7.65999972820282,
+          "layoutMs": 30.196999999999974,
+          "layouts": 637,
+          "scriptMs": 78.20799999999994
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1143.964999973774,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 11940,
+          "rowReadMs": 33.20999962091446,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 95.59499999999998
+        },
+        {
+          "elapsedMs": 1144.1650000214577,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 11940,
+          "rowReadMs": 32.50999975204468,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 96.46500000000002
+        },
+        {
+          "elapsedMs": 1144.585000038147,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 11940,
+          "rowReadMs": 35.870000183582306,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 101.10900000000012
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 200,
+      "rate": 1,
+      "typing": [
+        {
+          "elapsedMs": 1810.1200000047684,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.27999997138977,
+            "p95": 11.7049999833107,
+            "max": 12.939999997615814,
+            "total": 226.21000003814697
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10400,
+          "rowReadMs": 12.634999513626099,
+          "layoutMs": 49.062999999999995,
+          "layouts": 49,
+          "scriptMs": 124.682
+        },
+        {
+          "elapsedMs": 1789.5999999642372,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.840000033378601,
+            "p95": 13.925000011920929,
+            "max": 15.120000004768372,
+            "total": 239.10000002384186
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10800,
+          "rowReadMs": 12.279999852180481,
+          "layoutMs": 43.288000000000004,
+          "layouts": 50,
+          "scriptMs": 123.30800000000004
+        },
+        {
+          "elapsedMs": 1809.6499999761581,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.490000009536743,
+            "p95": 13.150000035762787,
+            "max": 13.590000033378601,
+            "total": 237.58999997377396
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10000,
+          "rowReadMs": 12.69999897480011,
+          "layoutMs": 49.28,
+          "layouts": 48,
+          "scriptMs": 123.73599999999996
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 515.8500000238419,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 23.2849999666214,
+            "p95": 29.089999973773956,
+            "max": 29.089999973773956,
+            "total": 88.3999999165535
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2000,
+          "rowReadMs": 1.8950002789497375,
+          "layoutMs": 16.646999999999995,
+          "layouts": 10,
+          "scriptMs": 54.784
+        },
+        {
+          "elapsedMs": 521.535000026226,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 20.8400000333786,
+            "p95": 33.08499997854233,
+            "max": 33.08499997854233,
+            "total": 91.72999995946884
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1600,
+          "rowReadMs": 1.5549998879432678,
+          "layoutMs": 17.839999999999996,
+          "layouts": 9,
+          "scriptMs": 54.06600000000006
+        },
+        {
+          "elapsedMs": 526.2599999904633,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 22.59500002861023,
+            "p95": 32.91500002145767,
+            "max": 32.91500002145767,
+            "total": 97.28000003099442
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1600,
+          "rowReadMs": 1.5449997186660767,
+          "layoutMs": 19.364999999999995,
+          "layouts": 9,
+          "scriptMs": 55.38200000000004
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5117.649999976158,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 8000,
+          "rowReadMs": 7.9149996638298035,
+          "layoutMs": 31.815999999999985,
+          "layouts": 640,
+          "scriptMs": 83.129
+        },
+        {
+          "elapsedMs": 5133.449999988079,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 8000,
+          "rowReadMs": 8.115000188350677,
+          "layoutMs": 31.89900000000001,
+          "layouts": 641,
+          "scriptMs": 79.55599999999995
+        },
+        {
+          "elapsedMs": 5131.959999978542,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 8000,
+          "rowReadMs": 8.075000405311584,
+          "layoutMs": 29.834000000000028,
+          "layouts": 640,
+          "scriptMs": 77.52800000000005
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1143.8149999976158,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 12000,
+          "rowReadMs": 34.1850004196167,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 97.17900000000002
+        },
+        {
+          "elapsedMs": 1148.4799999594688,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 12000,
+          "rowReadMs": 34.124999046325684,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 99.49799999999998
+        },
+        {
+          "elapsedMs": 1144.5299999713898,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 12000,
+          "rowReadMs": 32.70499962568283,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 93.75099999999992
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 201,
+      "rate": 1,
+      "typing": [
+        {
+          "elapsedMs": 1834.0200000405312,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.289999961853027,
+            "p95": 10.9549999833107,
+            "max": 11.789999961853027,
+            "total": 208.4099999666214
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.9099994897842407,
+          "layoutMs": 45.471000000000004,
+          "layouts": 49,
+          "scriptMs": 145.68599999999998
+        },
+        {
+          "elapsedMs": 1828.6400000452995,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.639999985694885,
+            "p95": 10.589999973773956,
+            "max": 12.035000026226044,
+            "total": 217.36500000953674
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1570,
+          "rowReadMs": 3.3649995923042297,
+          "layoutMs": 47.135999999999996,
+          "layouts": 50,
+          "scriptMs": 142.449
+        },
+        {
+          "elapsedMs": 1832.0600000023842,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.645000040531158,
+            "p95": 10.464999973773956,
+            "max": 12.014999985694885,
+            "total": 227.66499984264374
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 3.480000376701355,
+          "layoutMs": 50.614000000000004,
+          "layouts": 48,
+          "scriptMs": 137.484
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 476.30500000715256,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 11.915000021457672,
+            "p95": 13.784999966621399,
+            "max": 13.784999966621399,
+            "total": 47.285000026226044
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.40999990701675415,
+          "layoutMs": 8.469000000000005,
+          "layouts": 10,
+          "scriptMs": 27.805999999999997
+        },
+        {
+          "elapsedMs": 474.11500000953674,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 10.5,
+            "p95": 13.245000004768372,
+            "max": 13.245000004768372,
+            "total": 43.56500005722046
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.44999992847442627,
+          "layoutMs": 8.777999999999981,
+          "layouts": 9,
+          "scriptMs": 19.81299999999997
+        },
+        {
+          "elapsedMs": 474.7049999833107,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 10.294999957084656,
+            "p95": 10.655000030994415,
+            "max": 10.655000030994415,
+            "total": 40.93999993801117
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.45499998331069946,
+          "layoutMs": 8.589000000000013,
+          "layouts": 9,
+          "scriptMs": 19.55399999999996
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5121.469999969006,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.185000240802765,
+          "layoutMs": 60.30199999999999,
+          "layouts": 641,
+          "scriptMs": 91.414
+        },
+        {
+          "elapsedMs": 5125.615000009537,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.3049997091293335,
+          "layoutMs": 64.72,
+          "layouts": 637,
+          "scriptMs": 91.45400000000004
+        },
+        {
+          "elapsedMs": 5128.460000038147,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.3000001907348633,
+          "layoutMs": 63.885000000000026,
+          "layouts": 638,
+          "scriptMs": 89.03099999999998
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1144.4550000429153,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 5.800000190734863,
+          "layoutMs": 21.372000000000003,
+          "layouts": 20,
+          "scriptMs": 84.279
+        },
+        {
+          "elapsedMs": 1144.5699999928474,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 6.050000965595245,
+          "layoutMs": 22.714999999999986,
+          "layouts": 20,
+          "scriptMs": 81.05499999999999
+        },
+        {
+          "elapsedMs": 1147.9200000166893,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 5.524999499320984,
+          "layoutMs": 21.849000000000007,
+          "layouts": 20,
+          "scriptMs": 74.00099999999998
+        }
+      ],
+      "threshold": [
+        {
+          "deletion": {
+            "elapsedMs": 149.65500003099442,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 1201,
+            "rowReadMs": 0.9549996852874756,
+            "layoutMs": 8.107000000000031,
+            "layouts": 2,
+            "scriptMs": 20.13799999999999
+          },
+          "undo": {
+            "elapsedMs": 120.52999997138977,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.14999991655349731,
+            "layoutMs": 1.4279999999999848,
+            "layouts": 2,
+            "scriptMs": 7.987999999999884
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 21,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        },
+        {
+          "deletion": {
+            "elapsedMs": 141.81999999284744,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 1201,
+            "rowReadMs": 0.89000004529953,
+            "layoutMs": 6.973999999999981,
+            "layouts": 2,
+            "scriptMs": 17.46599999999998
+          },
+          "undo": {
+            "elapsedMs": 117.93500000238419,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.1700001358985901,
+            "layoutMs": 1.3360000000000039,
+            "layouts": 2,
+            "scriptMs": 6.336999999999815
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 21,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        },
+        {
+          "deletion": {
+            "elapsedMs": 137.99500000476837,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 1201,
+            "rowReadMs": 0.7799999117851257,
+            "layoutMs": 6.875999999999993,
+            "layouts": 2,
+            "scriptMs": 14.674999999999994
+          },
+          "undo": {
+            "elapsedMs": 119.47499996423721,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.1499999761581421,
+            "layoutMs": 1.3360000000000039,
+            "layouts": 2,
+            "scriptMs": 7.164999999999866
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 21,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        }
+      ]
+    },
+    {
+      "count": 500,
+      "rate": 1,
+      "typing": [
+        {
+          "elapsedMs": 1849.2749999761581,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.789999961853027,
+            "p95": 10.360000014305115,
+            "max": 10.480000019073486,
+            "total": 211.52000015974045
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 3.130000412464142,
+          "layoutMs": 47.051,
+          "layouts": 49,
+          "scriptMs": 154.935
+        },
+        {
+          "elapsedMs": 1837.914999961853,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.745000004768372,
+            "p95": 10.959999978542328,
+            "max": 11.2950000166893,
+            "total": 222.45500004291534
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1570,
+          "rowReadMs": 3.1650002002716064,
+          "layoutMs": 47.671,
+          "layouts": 50,
+          "scriptMs": 151.809
+        },
+        {
+          "elapsedMs": 1831.4950000047684,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.540000021457672,
+            "p95": 10.699999988079071,
+            "max": 11.6700000166893,
+            "total": 206.6700000166893
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.879999816417694,
+          "layoutMs": 46.205,
+          "layouts": 48,
+          "scriptMs": 141.73399999999998
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 480.47999995946884,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 11.410000026226044,
+            "p95": 16.100000023841858,
+            "max": 16.100000023841858,
+            "total": 47.170000076293945
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.4350000023841858,
+          "layoutMs": 7.635000000000003,
+          "layouts": 10,
+          "scriptMs": 32.02199999999999
+        },
+        {
+          "elapsedMs": 476.7549999952316,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 11.15499997138977,
+            "p95": 14.239999949932098,
+            "max": 14.239999949932098,
+            "total": 44.799999952316284
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.3900001049041748,
+          "layoutMs": 7.968000000000003,
+          "layouts": 9,
+          "scriptMs": 22.504999999999995
+        },
+        {
+          "elapsedMs": 472.6399999856949,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 9.59500002861023,
+            "p95": 13.494999945163727,
+            "max": 13.494999945163727,
+            "total": 40.74000000953674
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.3350001573562622,
+          "layoutMs": 7.471000000000005,
+          "layouts": 9,
+          "scriptMs": 21.343
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5120.610000014305,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.2150004506111145,
+          "layoutMs": 60.168,
+          "layouts": 638,
+          "scriptMs": 93.99999999999997
+        },
+        {
+          "elapsedMs": 5128.715000033379,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.3000001907348633,
+          "layoutMs": 62.59400000000004,
+          "layouts": 638,
+          "scriptMs": 90.843
+        },
+        {
+          "elapsedMs": 5128.59500002861,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.425000011920929,
+          "layoutMs": 65.72,
+          "layouts": 637,
+          "scriptMs": 91.69000000000005
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1148.7649999856949,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 6.009999692440033,
+          "layoutMs": 21.495999999999988,
+          "layouts": 20,
+          "scriptMs": 85.84199999999997
+        },
+        {
+          "elapsedMs": 1146.375,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 5.660000562667847,
+          "layoutMs": 21.87,
+          "layouts": 20,
+          "scriptMs": 81.499
+        },
+        {
+          "elapsedMs": 1144.4200000166893,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 5.559999644756317,
+          "layoutMs": 21.06399999999997,
+          "layouts": 20,
+          "scriptMs": 74.9439999999999
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 2000,
+      "rate": 1,
+      "typing": [
+        {
+          "elapsedMs": 1856.7599999904633,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.730000019073486,
+            "p95": 9.780000030994415,
+            "max": 11.769999980926514,
+            "total": 212.85500013828278
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.1400001645088196,
+          "layoutMs": 40.632000000000005,
+          "layouts": 49,
+          "scriptMs": 186.071
+        },
+        {
+          "elapsedMs": 1855.4350000023842,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.510000050067902,
+            "p95": 11.680000007152557,
+            "max": 11.949999988079071,
+            "total": 225.1599999666214
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1570,
+          "rowReadMs": 2.6749998331069946,
+          "layoutMs": 43.602000000000004,
+          "layouts": 50,
+          "scriptMs": 179.767
+        },
+        {
+          "elapsedMs": 1841.0149999856949,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.745000004768372,
+            "p95": 11.034999966621399,
+            "max": 15.774999976158142,
+            "total": 215.6350000500679
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.3700000047683716,
+          "layoutMs": 42.081999999999994,
+          "layouts": 48,
+          "scriptMs": 166.87199999999996
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 488.2450000047684,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 15.300000011920929,
+            "p95": 18.35999995470047,
+            "max": 18.35999995470047,
+            "total": 56.20999991893768
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.39000004529953003,
+          "layoutMs": 6.530000000000008,
+          "layouts": 10,
+          "scriptMs": 50.746999999999986
+        },
+        {
+          "elapsedMs": 490.16000002622604,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 14.870000004768372,
+            "p95": 16.044999957084656,
+            "max": 16.044999957084656,
+            "total": 57.05500000715256
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.3100000023841858,
+          "layoutMs": 6.835999999999981,
+          "layouts": 9,
+          "scriptMs": 40.580999999999975
+        },
+        {
+          "elapsedMs": 490.63499999046326,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 14.305000007152557,
+            "p95": 14.7049999833107,
+            "max": 14.7049999833107,
+            "total": 55.639999985694885
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.32499998807907104,
+          "layoutMs": 7.450000000000012,
+          "layouts": 9,
+          "scriptMs": 38.12800000000005
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5118.110000014305,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.149999737739563,
+          "layoutMs": 63.07499999999999,
+          "layouts": 637,
+          "scriptMs": 101.67700000000002
+        },
+        {
+          "elapsedMs": 5128.764999985695,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.34499990940094,
+          "layoutMs": 60.95999999999999,
+          "layouts": 640,
+          "scriptMs": 93.80400000000012
+        },
+        {
+          "elapsedMs": 5124.47000002861,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.2400000095367432,
+          "layoutMs": 64.249,
+          "layouts": 643,
+          "scriptMs": 100.18400000000005
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1146.7699999809265,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 5.270000338554382,
+          "layoutMs": 18.296000000000006,
+          "layouts": 20,
+          "scriptMs": 95.64499999999998
+        },
+        {
+          "elapsedMs": 1142.5049999952316,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 5.475000023841858,
+          "layoutMs": 20.828000000000014,
+          "layouts": 20,
+          "scriptMs": 87.75
+        },
+        {
+          "elapsedMs": 1139.8199999928474,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 3.7800002098083496,
+          "layoutMs": 15.82699999999998,
+          "layouts": 20,
+          "scriptMs": 73.37499999999997
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 5000,
+      "rate": 1,
+      "typing": [
+        {
+          "elapsedMs": 1787.0849999785423,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.27999997138977,
+            "p95": 10.255000054836273,
+            "max": 10.410000026226044,
+            "total": 194.73000013828278
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 1.6299998760223389,
+          "layoutMs": 21.449,
+          "layouts": 49,
+          "scriptMs": 175.874
+        },
+        {
+          "elapsedMs": 1777.8449999690056,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 8.115000009536743,
+            "p95": 9.270000040531158,
+            "max": 17.769999980926514,
+            "total": 197.68999993801117
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1570,
+          "rowReadMs": 1.5899999737739563,
+          "layoutMs": 20.635,
+          "layouts": 50,
+          "scriptMs": 176.821
+        },
+        {
+          "elapsedMs": 1738.4750000238419,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 6.535000026226044,
+            "p95": 8.780000030994415,
+            "max": 15.910000026226044,
+            "total": 164.82000017166138
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 1.2150000929832458,
+          "layoutMs": 15.879000000000005,
+          "layouts": 48,
+          "scriptMs": 127.72200000000001
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 488.88499999046326,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 13.805000007152557,
+            "p95": 22.964999973773956,
+            "max": 22.964999973773956,
+            "total": 60.230000019073486
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.2549999952316284,
+          "layoutMs": 4.205,
+          "layouts": 10,
+          "scriptMs": 58.51399999999995
+        },
+        {
+          "elapsedMs": 491.164999961853,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 19.2950000166893,
+            "p95": 21.07499998807907,
+            "max": 21.07499998807907,
+            "total": 58.25500005483627
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.16999995708465576,
+          "layoutMs": 4.484999999999989,
+          "layouts": 9,
+          "scriptMs": 48.346999999999916
+        },
+        {
+          "elapsedMs": 463.5,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 8.519999980926514,
+            "p95": 10.164999961853027,
+            "max": 10.164999961853027,
+            "total": 33.96499991416931
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.12499988079071045,
+          "layoutMs": 2.9640000000000084,
+          "layouts": 9,
+          "scriptMs": 25.322000000000067
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5117.47000002861,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 0.8249998688697815,
+          "layoutMs": 50.00599999999999,
+          "layouts": 639,
+          "scriptMs": 81.88099999999999
+        },
+        {
+          "elapsedMs": 5119.959999978542,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.1749998331069946,
+          "layoutMs": 55.10500000000002,
+          "layouts": 640,
+          "scriptMs": 95.17600000000004
+        },
+        {
+          "elapsedMs": 5122.100000023842,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.0349999070167542,
+          "layoutMs": 53.302000000000014,
+          "layouts": 638,
+          "scriptMs": 88.54999999999991
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1139.4399999976158,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 2.244999349117279,
+          "layoutMs": 6.795999999999997,
+          "layouts": 20,
+          "scriptMs": 57.097999999999985
+        },
+        {
+          "elapsedMs": 1146.7250000238419,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 5.174999713897705,
+          "layoutMs": 20.015000000000004,
+          "layouts": 20,
+          "scriptMs": 109.47799999999997
+        },
+        {
+          "elapsedMs": 1136.1599999666214,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 3.150000035762787,
+          "layoutMs": 9.731999999999964,
+          "layouts": 20,
+          "scriptMs": 70.44700000000014
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 100,
+      "rate": 4,
+      "typing": [
+        {
+          "elapsedMs": 1793.3550000190735,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 11.860000014305115,
+            "p95": 14.634999990463257,
+            "max": 21.52000004053116,
+            "total": 290.19999998807907
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 5200,
+          "rowReadMs": 7.074999928474426,
+          "layoutMs": 47.03300000000001,
+          "layouts": 49,
+          "scriptMs": 147.66800000000003
+        },
+        {
+          "elapsedMs": 1778.949999988079,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 11.7049999833107,
+            "p95": 13.550000011920929,
+            "max": 15.435000002384186,
+            "total": 285.38999992609024
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 5400,
+          "rowReadMs": 10.165000021457672,
+          "layoutMs": 47.148999999999994,
+          "layouts": 50,
+          "scriptMs": 140.70300000000003
+        },
+        {
+          "elapsedMs": 1769.5949999690056,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 11.25,
+            "p95": 12.714999973773956,
+            "max": 12.805000007152557,
+            "total": 270.7099999189377
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 5000,
+          "rowReadMs": 7.659999787807465,
+          "layoutMs": 41.629,
+          "layouts": 48,
+          "scriptMs": 130.255
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 503.1899999976158,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 20.894999980926514,
+            "p95": 31.3400000333786,
+            "max": 31.3400000333786,
+            "total": 91.98500001430511
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1000,
+          "rowReadMs": 1.6249998211860657,
+          "layoutMs": 17.426000000000023,
+          "layouts": 10,
+          "scriptMs": 49.00000000000004
+        },
+        {
+          "elapsedMs": 498.43000000715256,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 20.030000030994415,
+            "p95": 28.49500000476837,
+            "max": 28.49500000476837,
+            "total": 86.7950000166893
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 800,
+          "rowReadMs": 1.5050000548362732,
+          "layoutMs": 16.292999999999974,
+          "layouts": 9,
+          "scriptMs": 39.79900000000003
+        },
+        {
+          "elapsedMs": 494.6200000047684,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 22.50499999523163,
+            "p95": 26.274999976158142,
+            "max": 26.274999976158142,
+            "total": 88.30999994277954
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 800,
+          "rowReadMs": 1.115000069141388,
+          "layoutMs": 18.07599999999998,
+          "layouts": 9,
+          "scriptMs": 35.64599999999996
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5165.099999964237,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 4200,
+          "rowReadMs": 7.069999992847443,
+          "layoutMs": 78.26099999999997,
+          "layouts": 651,
+          "scriptMs": 148.48499999999999
+        },
+        {
+          "elapsedMs": 5133.430000007153,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 4000,
+          "rowReadMs": 10.289999961853027,
+          "layoutMs": 106.06100000000002,
+          "layouts": 634,
+          "scriptMs": 195.15400000000005
+        },
+        {
+          "elapsedMs": 5131.509999990463,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 4000,
+          "rowReadMs": 8.10500019788742,
+          "layoutMs": 76.01200000000003,
+          "layouts": 639,
+          "scriptMs": 130.44999999999996
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1119.0999999642372,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 6000,
+          "rowReadMs": 12.779999673366547,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 70.47700000000012
+        },
+        {
+          "elapsedMs": 1117.6400000452995,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 6000,
+          "rowReadMs": 8.870000302791595,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 61.29699999999993
+        },
+        {
+          "elapsedMs": 1118.3450000286102,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 6000,
+          "rowReadMs": 10.964999914169312,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 46.54099999999994
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 199,
+      "rate": 4,
+      "typing": [
+        {
+          "elapsedMs": 1887.7150000333786,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 17.64500004053116,
+            "p95": 21.480000019073486,
+            "max": 31.775000035762787,
+            "total": 435.7500002384186
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10348,
+          "rowReadMs": 19.800000071525574,
+          "layoutMs": 73.84,
+          "layouts": 49,
+          "scriptMs": 213.26099999999997
+        },
+        {
+          "elapsedMs": 1892.25,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 15.725000023841858,
+            "p95": 22.25499999523163,
+            "max": 30.149999976158142,
+            "total": 402.5050000548363
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10746,
+          "rowReadMs": 19.294999718666077,
+          "layoutMs": 71.357,
+          "layouts": 50,
+          "scriptMs": 196.04100000000003
+        },
+        {
+          "elapsedMs": 1828.324999988079,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 15.0450000166893,
+            "p95": 17.64000004529953,
+            "max": 21.02999997138977,
+            "total": 366.7099999785423
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 9950,
+          "rowReadMs": 19.829999804496765,
+          "layoutMs": 67.43499999999997,
+          "layouts": 48,
+          "scriptMs": 166.736
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 564.4150000214577,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 40.5100000500679,
+            "p95": 47.14999997615814,
+            "max": 47.14999997615814,
+            "total": 160.63000005483627
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1990,
+          "rowReadMs": 4.4250001311302185,
+          "layoutMs": 33.501999999999974,
+          "layouts": 10,
+          "scriptMs": 85.79399999999993
+        },
+        {
+          "elapsedMs": 566.9800000190735,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 44.72500002384186,
+            "p95": 47.51500004529953,
+            "max": 47.51500004529953,
+            "total": 166.49500006437302
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1592,
+          "rowReadMs": 4.145000100135803,
+          "layoutMs": 35.53800000000001,
+          "layouts": 9,
+          "scriptMs": 79.09699999999998
+        },
+        {
+          "elapsedMs": 583.8650000095367,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 42.46000003814697,
+            "p95": 64.54499995708466,
+            "max": 64.54499995708466,
+            "total": 189.74499994516373
+          },
+          "longTasks": {
+            "n": 1,
+            "p50": 51,
+            "p95": 51,
+            "max": 51,
+            "total": 51
+          },
+          "rowReads": 1592,
+          "rowReadMs": 3.7950000762939453,
+          "layoutMs": 42.60599999999998,
+          "layouts": 9,
+          "scriptMs": 84.02100000000013
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5166.379999995232,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 8358,
+          "rowReadMs": 17.319999873638153,
+          "layoutMs": 89.17399999999998,
+          "layouts": 628,
+          "scriptMs": 184.2759999999999
+        },
+        {
+          "elapsedMs": 5184.820000052452,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 8358,
+          "rowReadMs": 18.659999787807465,
+          "layoutMs": 95.453,
+          "layouts": 651,
+          "scriptMs": 192.7920000000001
+        },
+        {
+          "elapsedMs": 5139.7699999809265,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 7960,
+          "rowReadMs": 18.204999804496765,
+          "layoutMs": 73.31299999999996,
+          "layouts": 649,
+          "scriptMs": 167.24800000000008
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1114.4200000166893,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 11940,
+          "rowReadMs": 22.340000092983246,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 63.89100000000014
+        },
+        {
+          "elapsedMs": 1123.0849999785423,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 11940,
+          "rowReadMs": 30.550000071525574,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 101.24699999999987
+        },
+        {
+          "elapsedMs": 1115.4050000309944,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 11940,
+          "rowReadMs": 25.104999840259552,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 92.99799999999992
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 200,
+      "rate": 4,
+      "typing": [
+        {
+          "elapsedMs": 1878.5049999952316,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 17.155000030994415,
+            "p95": 21.00499999523163,
+            "max": 24.224999964237213,
+            "total": 425.085000038147
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10400,
+          "rowReadMs": 24.26499903202057,
+          "layoutMs": 72.70899999999999,
+          "layouts": 49,
+          "scriptMs": 202.94699999999995
+        },
+        {
+          "elapsedMs": 1858.9000000357628,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 16.69999998807907,
+            "p95": 19.185000002384186,
+            "max": 20.65499997138977,
+            "total": 403.4350001215935
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10800,
+          "rowReadMs": 20.680000364780426,
+          "layoutMs": 73.635,
+          "layouts": 50,
+          "scriptMs": 191.42700000000002
+        },
+        {
+          "elapsedMs": 1888.4200000166893,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 18.524999976158142,
+            "p95": 23.899999976158142,
+            "max": 25.24500000476837,
+            "total": 454.30999994277954
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 10000,
+          "rowReadMs": 19.1700000166893,
+          "layoutMs": 79.33800000000002,
+          "layouts": 48,
+          "scriptMs": 196.57100000000005
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 563.414999961853,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 35.939999997615814,
+            "p95": 50.860000014305115,
+            "max": 50.860000014305115,
+            "total": 157.5999999642372
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2000,
+          "rowReadMs": 3.7149999141693115,
+          "layoutMs": 33.704000000000015,
+          "layouts": 10,
+          "scriptMs": 81.91999999999989
+        },
+        {
+          "elapsedMs": 560.1399999856949,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 37.64000004529953,
+            "p95": 47.17500001192093,
+            "max": 47.17500001192093,
+            "total": 155.9450000524521
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1600,
+          "rowReadMs": 3.2749997973442078,
+          "layoutMs": 32.237999999999985,
+          "layouts": 9,
+          "scriptMs": 75.85599999999992
+        },
+        {
+          "elapsedMs": 557.7699999809265,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 36.485000014305115,
+            "p95": 46.87000000476837,
+            "max": 46.87000000476837,
+            "total": 154.5649999976158
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1600,
+          "rowReadMs": 3.6450001001358032,
+          "layoutMs": 34.81099999999998,
+          "layouts": 9,
+          "scriptMs": 70.40700000000011
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5199.810000002384,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 8400,
+          "rowReadMs": 21.73499971628189,
+          "layoutMs": 90.37100000000004,
+          "layouts": 641,
+          "scriptMs": 196.13900000000007
+        },
+        {
+          "elapsedMs": 5137.680000007153,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 8000,
+          "rowReadMs": 18.019999980926514,
+          "layoutMs": 69.18599999999996,
+          "layouts": 652,
+          "scriptMs": 160.76099999999994
+        },
+        {
+          "elapsedMs": 5184.110000014305,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 8400,
+          "rowReadMs": 15.999999761581421,
+          "layoutMs": 94.93600000000002,
+          "layouts": 646,
+          "scriptMs": 181.30399999999992
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1116.9950000047684,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 12000,
+          "rowReadMs": 28.874999165534973,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 110.17300000000007
+        },
+        {
+          "elapsedMs": 1114.9950000047684,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 12000,
+          "rowReadMs": 25.30999994277954,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 107.16400000000004
+        },
+        {
+          "elapsedMs": 1115.9650000333786,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 12000,
+          "rowReadMs": 25.26499968767166,
+          "layoutMs": 0,
+          "layouts": 0,
+          "scriptMs": 83.15699999999993
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 201,
+      "rate": 4,
+      "typing": [
+        {
+          "elapsedMs": 1817.0799999833107,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 11.189999997615814,
+            "p95": 13.524999976158142,
+            "max": 16.584999978542328,
+            "total": 269.8949999809265
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 3.2599995732307434,
+          "layoutMs": 47.843999999999994,
+          "layouts": 49,
+          "scriptMs": 167.62300000000002
+        },
+        {
+          "elapsedMs": 1776.9549999833107,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.25,
+            "p95": 10.285000026226044,
+            "max": 10.409999966621399,
+            "total": 223.1900001168251
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.6749995350837708,
+          "layoutMs": 40.99700000000001,
+          "layouts": 48,
+          "scriptMs": 137.47499999999997
+        },
+        {
+          "elapsedMs": 1782.3949999809265,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.644999980926514,
+            "p95": 10.0799999833107,
+            "max": 10.09500002861023,
+            "total": 226.21000003814697
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 3.590000033378601,
+          "layoutMs": 44.33399999999998,
+          "layouts": 48,
+          "scriptMs": 135.88400000000001
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 464.0149999856949,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 10.080000042915344,
+            "p95": 14.974999964237213,
+            "max": 14.974999964237213,
+            "total": 42.610000014305115
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.09499990940093994,
+          "layoutMs": 7.77,
+          "layouts": 10,
+          "scriptMs": 25.98299999999998
+        },
+        {
+          "elapsedMs": 455.7950000166893,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 8.665000021457672,
+            "p95": 10.495000004768372,
+            "max": 10.495000004768372,
+            "total": 35.189999997615814
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.0849999189376831,
+          "layoutMs": 5.933999999999995,
+          "layouts": 9,
+          "scriptMs": 16.167000000000044
+        },
+        {
+          "elapsedMs": 456.14999997615814,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 8.689999997615814,
+            "p95": 10.350000023841858,
+            "max": 10.350000023841858,
+            "total": 35.48500007390976
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.9699999690055847,
+          "layoutMs": 5.95900000000002,
+          "layouts": 9,
+          "scriptMs": 17.03599999999994
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5120.839999973774,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 0.7999999523162842,
+          "layoutMs": 69.77900000000004,
+          "layouts": 637,
+          "scriptMs": 115.87999999999998
+        },
+        {
+          "elapsedMs": 5122.865000009537,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.4250001311302185,
+          "layoutMs": 51.387000000000015,
+          "layouts": 635,
+          "scriptMs": 89.91400000000004
+        },
+        {
+          "elapsedMs": 5122.199999988079,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 2.830000162124634,
+          "layoutMs": 51.27599999999999,
+          "layouts": 643,
+          "scriptMs": 103.36699999999999
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1114.464999973774,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 7.449999749660492,
+          "layoutMs": 22.212999999999983,
+          "layouts": 20,
+          "scriptMs": 94.92
+        },
+        {
+          "elapsedMs": 1116.7549999952316,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 4.824999690055847,
+          "layoutMs": 16.28999999999997,
+          "layouts": 20,
+          "scriptMs": 77.80999999999993
+        },
+        {
+          "elapsedMs": 1114.285000026226,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 7.190000057220459,
+          "layoutMs": 19.84400000000003,
+          "layouts": 20,
+          "scriptMs": 76.92699999999996
+        }
+      ],
+      "threshold": [
+        {
+          "deletion": {
+            "elapsedMs": 187.00999999046326,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 1,
+              "p50": 58,
+              "p95": 58,
+              "max": 58,
+              "total": 58
+            },
+            "rowReads": 1201,
+            "rowReadMs": 2.2600001096725464,
+            "layoutMs": 18.791999999999977,
+            "layouts": 2,
+            "scriptMs": 37.43399999999997
+          },
+          "undo": {
+            "elapsedMs": 135.46000003814697,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 1.3549998998641968,
+            "layoutMs": 2.071000000000045,
+            "layouts": 2,
+            "scriptMs": 17.593999999999888
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 21,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        },
+        {
+          "deletion": {
+            "elapsedMs": 194.3400000333786,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 1,
+              "p50": 58,
+              "p95": 58,
+              "max": 58,
+              "total": 58
+            },
+            "rowReads": 1601,
+            "rowReadMs": 3.294999837875366,
+            "layoutMs": 17.407000000000007,
+            "layouts": 2,
+            "scriptMs": 37.28200000000004
+          },
+          "undo": {
+            "elapsedMs": 133.85499995946884,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.06999999284744263,
+            "layoutMs": 2.6359999999999717,
+            "layouts": 2,
+            "scriptMs": 17.02099999999995
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 21,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        },
+        {
+          "deletion": {
+            "elapsedMs": 181.2950000166893,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 1,
+              "p50": 53,
+              "p95": 53,
+              "max": 53,
+              "total": 53
+            },
+            "rowReads": 1201,
+            "rowReadMs": 2.4400001764297485,
+            "layoutMs": 16.450999999999993,
+            "layouts": 2,
+            "scriptMs": 34.21499999999988
+          },
+          "undo": {
+            "elapsedMs": 137.1899999976158,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.434999942779541,
+            "layoutMs": 3.258000000000094,
+            "layouts": 2,
+            "scriptMs": 15.865000000000018
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 21,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        }
+      ]
+    },
+    {
+      "count": 500,
+      "rate": 4,
+      "typing": [
+        {
+          "elapsedMs": 1808.8999999761581,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 10.15499997138977,
+            "p95": 14.125,
+            "max": 17.99500000476837,
+            "total": 257.05500024557114
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 4.330000042915344,
+          "layoutMs": 38.047,
+          "layouts": 49,
+          "scriptMs": 174.56
+        },
+        {
+          "elapsedMs": 1796.3050000071526,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.969999969005585,
+            "p95": 11.15499997138977,
+            "max": 11.600000023841858,
+            "total": 241.6399998664856
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1570,
+          "rowReadMs": 3.7600002884864807,
+          "layoutMs": 41.14500000000002,
+          "layouts": 50,
+          "scriptMs": 160.43999999999997
+        },
+        {
+          "elapsedMs": 1771.7950000166893,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.254999995231628,
+            "p95": 10.839999973773956,
+            "max": 10.990000009536743,
+            "total": 219.29499995708466
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 1.6699998378753662,
+          "layoutMs": 39.662999999999975,
+          "layouts": 48,
+          "scriptMs": 144.96300000000005
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 465.94999998807907,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 9.659999966621399,
+            "p95": 15.0450000166893,
+            "max": 15.0450000166893,
+            "total": 42.964999973773956
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.36500000953674316,
+          "layoutMs": 6.129999999999996,
+          "layouts": 10,
+          "scriptMs": 28.788000000000036
+        },
+        {
+          "elapsedMs": 461.14999997615814,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 9.464999973773956,
+            "p95": 12.485000014305115,
+            "max": 12.485000014305115,
+            "total": 40.25
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.05500000715255737,
+          "layoutMs": 6.498000000000004,
+          "layouts": 9,
+          "scriptMs": 19.631999999999984
+        },
+        {
+          "elapsedMs": 460.1899999976158,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 10.4200000166893,
+            "p95": 12.189999997615814,
+            "max": 12.189999997615814,
+            "total": 39.27499997615814
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.5400000810623169,
+          "layoutMs": 6.14300000000001,
+          "layouts": 9,
+          "scriptMs": 18.764000000000003
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5122.419999957085,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 0.6600000262260437,
+          "layoutMs": 63.160999999999994,
+          "layouts": 639,
+          "scriptMs": 114.568
+        },
+        {
+          "elapsedMs": 5124.055000007153,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 3.200000047683716,
+          "layoutMs": 49.10699999999996,
+          "layouts": 646,
+          "scriptMs": 94.001
+        },
+        {
+          "elapsedMs": 5121.485000014305,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 0.8350000977516174,
+          "layoutMs": 46.44399999999999,
+          "layouts": 637,
+          "scriptMs": 104.6990000000001
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1114.214999973774,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 5.7799999713897705,
+          "layoutMs": 19.508000000000024,
+          "layouts": 20,
+          "scriptMs": 97.59000000000006
+        },
+        {
+          "elapsedMs": 1114.3500000238419,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 3.1099995374679565,
+          "layoutMs": 16.281000000000045,
+          "layouts": 20,
+          "scriptMs": 71.19299999999984
+        },
+        {
+          "elapsedMs": 1111.9749999642372,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 7.210000574588776,
+          "layoutMs": 19.874000000000002,
+          "layouts": 20,
+          "scriptMs": 75.02300000000007
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 2000,
+      "rate": 4,
+      "typing": [
+        {
+          "elapsedMs": 1872.5849999785423,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 13.664999961853027,
+            "p95": 16.12000000476837,
+            "max": 20.790000021457672,
+            "total": 324.4949998855591
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 4.319999694824219,
+          "layoutMs": 40.809,
+          "layouts": 49,
+          "scriptMs": 248.514
+        },
+        {
+          "elapsedMs": 1840.550000011921,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 11.769999980926514,
+            "p95": 14.849999964237213,
+            "max": 14.9200000166893,
+            "total": 288.23500007390976
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1570,
+          "rowReadMs": 4.285000145435333,
+          "layoutMs": 42.243,
+          "layouts": 50,
+          "scriptMs": 220.73600000000005
+        },
+        {
+          "elapsedMs": 1859.5049999952316,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 13.134999990463257,
+            "p95": 14.935000002384186,
+            "max": 16.555000007152557,
+            "total": 308.32499980926514
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 3.5350000262260437,
+          "layoutMs": 41.795,
+          "layouts": 48,
+          "scriptMs": 225.1629999999999
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 494.3700000047684,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 16.444999992847443,
+            "p95": 24.42500001192093,
+            "max": 24.42500001192093,
+            "total": 72.08000004291534
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.6950000524520874,
+          "layoutMs": 7.949000000000011,
+          "layouts": 10,
+          "scriptMs": 57.23400000000001
+        },
+        {
+          "elapsedMs": 478.9950000047684,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 13.219999969005585,
+            "p95": 15.125,
+            "max": 15.125,
+            "total": 53.77999997138977
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.0750001072883606,
+          "layoutMs": 6.152999999999992,
+          "layouts": 9,
+          "scriptMs": 36.10100000000016
+        },
+        {
+          "elapsedMs": 473.75999999046326,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 14.679999947547913,
+            "p95": 15.094999969005585,
+            "max": 15.094999969005585,
+            "total": 54.26499992609024
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.06999993324279785,
+          "layoutMs": 5.961999999999995,
+          "layouts": 9,
+          "scriptMs": 33.824999999999996
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5129.240000009537,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 2.3100001215934753,
+          "layoutMs": 46.964000000000034,
+          "layouts": 649,
+          "scriptMs": 119.07200000000006
+        },
+        {
+          "elapsedMs": 5127.975000023842,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 6.34499990940094,
+          "layoutMs": 97.39199999999998,
+          "layouts": 639,
+          "scriptMs": 150.80899999999997
+        },
+        {
+          "elapsedMs": 5138.884999990463,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 2.224999964237213,
+          "layoutMs": 71.99699999999997,
+          "layouts": 636,
+          "scriptMs": 133.92000000000004
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1115.6949999928474,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 6.42000025510788,
+          "layoutMs": 20.94299999999999,
+          "layouts": 20,
+          "scriptMs": 115.96300000000004
+        },
+        {
+          "elapsedMs": 1116.9850000143051,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 6.654999732971191,
+          "layoutMs": 23.513000000000005,
+          "layouts": 20,
+          "scriptMs": 120.3240000000001
+        },
+        {
+          "elapsedMs": 1115.664999961853,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 3.4750006198883057,
+          "layoutMs": 20.15100000000003,
+          "layouts": 20,
+          "scriptMs": 102.40399999999994
+        }
+      ],
+      "threshold": []
+    },
+    {
+      "count": 5000,
+      "rate": 4,
+      "typing": [
+        {
+          "elapsedMs": 2003.960000038147,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 18.514999985694885,
+            "p95": 22.089999973773956,
+            "max": 29.969999969005585,
+            "total": 455.35000002384186
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.739999830722809,
+          "layoutMs": 42.26100000000001,
+          "layouts": 49,
+          "scriptMs": 393.345
+        },
+        {
+          "elapsedMs": 2044.210000038147,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 18.09500002861023,
+            "p95": 24.25499999523163,
+            "max": 27.980000019073486,
+            "total": 461.8750001192093
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 4.694999992847443,
+          "layoutMs": 47.27100000000001,
+          "layouts": 49,
+          "scriptMs": 401.775
+        },
+        {
+          "elapsedMs": 1930.9350000023842,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 15.930000007152557,
+            "p95": 17.789999961853027,
+            "max": 22.655000030994415,
+            "total": 388.87499994039536
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.965000033378601,
+          "layoutMs": 36.36199999999998,
+          "layouts": 48,
+          "scriptMs": 332.9150000000001
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 522.6050000190735,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 27.305000007152557,
+            "p95": 29.975000023841858,
+            "max": 29.975000023841858,
+            "total": 98.15000003576279
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.9249998927116394,
+          "layoutMs": 6.527999999999978,
+          "layouts": 9,
+          "scriptMs": 76.0829999999999
+        },
+        {
+          "elapsedMs": 504.2049999833107,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 21.00499999523163,
+            "p95": 22.37000000476837,
+            "max": 22.37000000476837,
+            "total": 83.80000001192093
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.060000061988830566,
+          "layoutMs": 6.633,
+          "layouts": 9,
+          "scriptMs": 62.754999999999896
+        },
+        {
+          "elapsedMs": 503.2150000333786,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 20.705000042915344,
+            "p95": 21.910000026226044,
+            "max": 21.910000026226044,
+            "total": 81.04500007629395
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.18000000715255737,
+          "layoutMs": 7.401999999999992,
+          "layouts": 9,
+          "scriptMs": 59.660999999999966
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5131.264999985695,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.9100003242492676,
+          "layoutMs": 48.20100000000002,
+          "layouts": 636,
+          "scriptMs": 131.96399999999997
+        },
+        {
+          "elapsedMs": 5128.389999985695,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.8500001430511475,
+          "layoutMs": 54.444999999999965,
+          "layouts": 637,
+          "scriptMs": 133.75499999999985
+        },
+        {
+          "elapsedMs": 5126.325000047684,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 2.3699998259544373,
+          "layoutMs": 59.01099999999998,
+          "layouts": 638,
+          "scriptMs": 134.11799999999997
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1115.4150000214577,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 7.675000011920929,
+          "layoutMs": 20.457000000000004,
+          "layouts": 20,
+          "scriptMs": 176.80800000000008
+        },
+        {
+          "elapsedMs": 1113.5849999785423,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 7.904999673366547,
+          "layoutMs": 17.53100000000002,
+          "layouts": 20,
+          "scriptMs": 124.97900000000017
+        },
+        {
+          "elapsedMs": 1113.6099999547005,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 7.379999876022339,
+          "layoutMs": 20.27699999999999,
+          "layouts": 20,
+          "scriptMs": 144.31800000000015
+        }
+      ],
+      "threshold": []
+    }
+  ],
+  "errors": [],
+  "readingFailures": []
+}

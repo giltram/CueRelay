@@ -1,0 +1,53 @@
+{
+  "unit": {
+    "command": "npm --prefix frontend test -- --run src build",
+    "exitCode": 0,
+    "files": 71,
+    "tests": 596,
+    "log": "unit-final.log"
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "log": "typecheck-final.log"
+  },
+  "build": {
+    "exitCode": 0,
+    "log": "build-final.log"
+  },
+  "batchBrowser": {
+    "exitCode": 0,
+    "log": "batch-browser.log"
+  },
+  "diagnosticsBrowser": {
+    "exitCode": 0,
+    "log": "diagnostics-browser.log"
+  },
+  "searchBrowser": {
+    "exitCode": 0,
+    "log": "search-browser.log"
+  },
+  "sensitiveBrowser": {
+    "exitCode": 0,
+    "results": "sensitive.json"
+  },
+  "storageBrowser": {
+    "exitCode": 0,
+    "results": "storage-final.json",
+    "log": "storage-frozen.log"
+  },
+  "historyBrowser": {
+    "exitCode": 1,
+    "log": "history-browser.log",
+    "reason": "known workspace-history-projects.mjs:82 hidden-workspace wait timeout; prior clean-baseline evidence retained"
+  },
+  "diffCheck": {
+    "exitCode": 0
+  },
+  "productionClean": {
+    "exitCode": 0,
+    "runs": 10,
+    "roundsPerVariant": 5,
+    "result": "production-clean-summary.json",
+    "errors": []
+  }
+}

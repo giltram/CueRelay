@@ -1,6 +1,19 @@
+import type { BatchChange, BatchOperation } from '../contracts/batch-edit';
 import type { EditState } from './edit-history';
 import { diagnostics } from '../diagnostics';
+import { safeBatch } from '../diagnostics/safety';
+import { diagnosticId } from '../diagnostics/identifier';
 import type { Context, EventData, Outcome } from '../diagnostics/schema';
+
+/** Bound retained history metadata before attaching it to the immutable step. */
+export function prepareBatchOperation(input: BatchChange): BatchOperation | undefined {
+  try {
+    const safe = safeBatch({ ...input, direction: 'apply', sampledCueCount: input.samples.length, omittedCueCount: input.affectedCueCount - input.samples.length });
+    if (!safe) return;
+    const { direction: _direction, sampledCueCount: _sampled, omittedCueCount: _omitted, safetyTruncated, sampleBudgetReduced: _budget, ...change } = safe;
+    return { operationId: diagnosticId(), change, ...(safetyTruncated ? { safetyTruncated } : {}) };
+  } catch { return; } // Diagnostics cannot prevent an accepted edit.
+}
 
 type Emit = (action: string, outcome: Outcome, data: EventData, scope: number, context: Context) => void;
 /** Read-only references to existing immutable states, never a second writable subtitle store. */
@@ -8,9 +21,16 @@ export class EditDiagnostics {
   private pending?: { before: EditState; after: EditState; group: string | null; action: string; scope: number; context: Context };
   private timer?: ReturnType<typeof setTimeout>;
   constructor(private emit: Emit = (action, outcome, data, scope, context) => diagnostics.record('editor', action, outcome, data, scope, context), private owner?: number) {}
-  observe(before: EditState, after: EditState, group: string | null, action = 'edit') {
+  observe(before: EditState, after: EditState, group: string | null, action = 'edit', batch?: BatchOperation) {
     try {
       if (this.owner !== undefined && !diagnostics.isOwner(this.owner)) return;
+      if (batch && before !== after) {
+        this.flush();
+        this.emit(action === 'edit' ? 'batch_edit' : action, 'changed', {
+          operationId: batch.operationId, batch: { ...batch.change, ...(batch.safetyTruncated ? { safetyTruncated: true } : {}), sampledCueCount: batch.change.samples.length, omittedCueCount: batch.change.affectedCueCount - batch.change.samples.length, direction: action === 'undo' ? 'undo' : action === 'redo' ? 'redo' : 'apply' },
+        }, diagnostics.scope(), diagnostics.contextSnapshot());
+        return;
+      }
       if (this.pending && (group === null || group !== this.pending.group)) this.flush();
       if (this.pending) this.pending.after = after;
       else this.pending = { before, after, group, action, scope: diagnostics.scope(), context: diagnostics.contextSnapshot() };

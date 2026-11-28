@@ -19,7 +19,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     'diagnostics.middleware.RequestDiagnosticsMiddleware',
-    'django.middleware.security.SecurityMiddleware', 'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.security.SecurityMiddleware', 'http_api.session_middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware', 'http_api.auth_security.AuthenticationSecurityMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware', 'django.contrib.messages.middleware.MessageMiddleware',

@@ -37,7 +37,7 @@ undo/redo 默认 Cmd/Ctrl+Z 和 Cmd/Ctrl+Shift+Z 同样来自共享 JSON。二�
 
 toggle-text-focus 使用同一 shortcut_overrides，默认 Tab，只能在「字幕输入焦点切换」下拉框选择 Tab / Ctrl+Space，选项和默认来自共享 JSON。该动作不展示自由输入、录制或单项恢复按钮；选择 Tab 或全部恢复默认即可恢复。随保存快捷键提交，busy 时禁用，失败保留草稿，音频显示保存不覆盖未保存选择。普通快捷键循环排除此动作，前后端仍统一检查它与其他动作的最终绑定冲突；App 的原有设置检查将保存结果传入保留的工作区，无新同步通道。浏览器回归见 subtitle-focus.mjs 与 personal-settings-pending.mjs。
 
-诊断：api 的会话/登录/退出成功响应只发布 user.id 给 diagnostics 身份边界，不传密码/CSRF/Session 或完整响应；异步旧身份响应隔离。诊断身份持久化不阻塞账号请求。账号/项目请求与 ASS 共用 diagnosticFetch，请求正文/认证头不采集。详见 ../diagnostics/README.md。
+诊断：api 只向 diagnostics 交付 user.id 和本次身份确认的代次与顺序校验。会话查询先读取共享 fence，解析成功正文后等待有界的跨页确认，过期结果返回 `request_superseded`。登录和退出的代次头必须匹配当前新版 Cookie。无代次头时，保持主动操作在途，发起一次新的会话观察并比较身份；观察沿用本页顺序、Cookie 和请求前共享 fence，确认完成后才接纳主动响应。账号/项目请求与 ASS 共用 diagnosticFetch，诊断不采集认证数据或请求/响应正文。事务和降级协议见 [诊断账号生命周期](../diagnostics/README.md#安全与账号生命周期)。
 
 页面顶栏由 `page-ui/PageLayout` 统一，PersonalPanel 的保存/录制反馈、MembersPanel 页内错误等通过 HeaderNotice 显示在 44px 栏内，不增加表单高度。dialog 的校验仍留在弹窗。个人设置正文独有诊断导出按钮；ExportDiagnostics 通过 onError 把错误交给 SettingsPage，诊断模块不反向依赖页面布局。回归：`npm run test:compact-layout`、`npm run test:personal-settings-pending`。
 

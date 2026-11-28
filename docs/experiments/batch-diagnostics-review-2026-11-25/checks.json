@@ -1,0 +1,45 @@
+{
+  "typecheck": 0,
+  "unit": {
+    "exitCode": 0,
+    "files": 70,
+    "tests": 583
+  },
+  "productionBuild": 0,
+  "targeted": 0,
+  "batchBrowserInitial": 0,
+  "batchBrowserFinal": 0,
+  "diagnosticsBrowser": 0,
+  "searchBrowser": 0,
+  "workspaceHistory": {
+    "currentExitCode": 1,
+    "baselineExitCode": 1,
+    "sameLocation": "workspace-history-projects.mjs:82",
+    "reason": "waiting for editor workbench hidden while leave protection remains visible",
+    "suitePassed": false
+  },
+  "productionAB": {
+    "exitCode": 0,
+    "runs": 20,
+    "alternatingRoundsPerVariantPerCount": 5,
+    "counts": [
+      2000,
+      5000
+    ],
+    "cpuRate": 4
+  },
+  "probe": {
+    "exitCode": 0,
+    "runs": 12,
+    "matchedActions": 48,
+    "roundsPerVariantPerCount": 3
+  },
+  "probeNegative": {
+    "exitCode": 0,
+    "identicalSetTrackCalls": 0,
+    "identicalCompletion": false,
+    "wrongContentCompletion": false,
+    "staleCompletion": false
+  },
+  "frozenAfterSourceMatchesWorkingTree": true
+}

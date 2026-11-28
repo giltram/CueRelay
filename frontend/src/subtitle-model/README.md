@@ -7,7 +7,8 @@
 - `style-snapshot.ts`：withStyleSnapshot 只替换权威 source/styles/script，保留 cues 引用；由 project-data 保存合并和 workspace-ui 历史适配共用。是否允许合并由保存策略校验，纯函数不访问服务器或历史。
 - `snapshot-equality.ts`：JSON 快照内容比较忽略对象键序，保留数组顺序、字段存在性与标量类型；避免 PostgreSQL JSONB 对象键序变化导致保存策略误报冲突。
 - `timing.ts`：已应用字幕的非负整数、10ms 网格、10 小时以内和 start ≤ end 契约。零时长行允许编辑和持久化，不自动拉长；视频帧与拆分的正时长要求由各操作负责。原 `media/playback` 重新导出同名接口，保持已有调用方兼容；QC 直接引用纯模型。
-- `time-shift.ts`：`shiftCueTimes(document, targets, offsetMs)` 接受明确的全文标记或字幕 ID 集合，以及带方向的毫秒偏移。复用 `validateInterval` 检查所有目标行的结果，失败只返回原因。成功保留文档事件顺序、时长和字幕元数据，未修改行复用原引用。零偏移或无目标时返回原文档。零时长和上下界测试见 `time-shift.test.ts`。
+- `batch-samples.ts`：仅消费转换已知的实际修改数和共享的不可变 cue 引用，最多投影八行，按原 ASS 事件顺序覆盖首中尾；不做字段 diff、不持有 recorder、历史或完整副本。批量公开投影归 contracts/batch-edit。
+- `time-shift.ts`：`shiftCueTimes(document, targets, offsetMs)` 接受明确的全文标记或字幕 ID 集合，以及带方向的毫秒偏移。复用 `validateInterval` 检查所有目标行的结果，失败只返回原因。成功保留文档事件顺序、时长和字幕元数据，未修改行复用原引用。成功另返回明确时间平移描述（范围、偏移、实际行数及有界行数样本），由调用方接纳后用于诊断；零偏移或无目标时返回原文档且没有描述。零时长和上下界测试见 `time-shift.test.ts`。
 - `ass-text.ts`：查找用词法投影，仅识别完整 override 块，不验证数值范围、整行相互作用或完整 ASS。不能作为导入/保存/导出合法性依据；后端 ass_format 仍独占正式规则。
 - `text-statistics.ts`：可见文本投影及 Unicode 字素统计，供字幕表 CPS 与 QC 复用。投影不判断 ASS 合法性，格式支持范围仍由后端 ass_format 独占。
 

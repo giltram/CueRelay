@@ -1,0 +1,6 @@
+{
+  "productionModules": 177,
+  "relativeImportCycles": [],
+  "diagnosticsLeafViolations": [],
+  "limitations": "Same relative static/dynamic-import regex and ts/tsx resolution scope as diagnostics/boundaries.test.ts; not a full semantic dependency graph."
+}

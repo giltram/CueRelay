@@ -2,6 +2,7 @@
 from message_contracts import localized, wire_messages, Message
 import json
 from functools import wraps
+from uuid import uuid4
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.core.exceptions import ObjectDoesNotExist, PermissionDenied, ValidationError, RequestDataTooBig
@@ -12,6 +13,7 @@ from django.views.decorators.debug import sensitive_post_parameters, sensitive_v
 from accounts import services as accounts
 from organizations import services as organizations
 from organizations.models import Organization, OrganizationMembership as Membership
+from .session_middleware import observe_session_user
 
 
 def error(code, message, status, details=None):
@@ -89,9 +91,34 @@ def string(value, max_length=150):
     return value
 
 
+DIAGNOSTIC_GENERATION_COOKIE = 'cuerelay_diagnostic_generation'
+DIAGNOSTIC_GENERATION_HEADER = 'X-CueRelay-Diagnostic-Generation'
+LEGACY_DIAGNOSTIC_COOKIE = 'cuerelay_diagnostic_identity'
+
+
+def session_response(request, user, *, identity_changed=False):
+    response = JsonResponse({'user': accounts.safe_user(user) if user is not None else None, 'csrf_token': get_token(request)})
+    if identity_changed:
+        # Only explicit auth transitions write this cookie. The browser applies
+        # Set-Cookie before JavaScript can discard a stale session observation.
+        generation = uuid4().hex
+        max_age = None if request.session.get_expire_at_browser_close() else request.session.get_expiry_age()
+        response.set_cookie(DIAGNOSTIC_GENERATION_COOKIE, generation,
+                            max_age=max_age, secure=settings.SESSION_COOKIE_SECURE, samesite='Lax')
+        response.headers[DIAGNOSTIC_GENERATION_HEADER] = generation
+        if LEGACY_DIAGNOSTIC_COOKIE in request.COOKIES:
+            response.delete_cookie(LEGACY_DIAGNOSTIC_COOKIE, samesite='Lax')
+    return response
+
+
 @endpoint(['GET'], anonymous=True)
 def session(request):
-    return {'user': accounts.safe_user(request.user) if request.user.is_authenticated else None, 'csrf_token': get_token(request)}
+    user = observe_session_user(request)
+    response = session_response(request, user if user.is_authenticated else None)
+    # Django would otherwise expire a stale session cookie in this response.
+    # Its headers may reach the browser after a different account signs in.
+    response.session_cookie_read_only = True
+    return response
 
 
 @endpoint(['POST'], anonymous=True)
@@ -105,14 +132,14 @@ def sign_in(request):
     if user is None:
         return error('invalid_credentials', localized('server.incorrectUsernameOrPassword', '用户名或密码不正确。', {}), 401)
     login(request, user)
-    return {'user': accounts.safe_user(user), 'csrf_token': get_token(request)}
+    return session_response(request, user, identity_changed=True)
 
 
 @endpoint(['POST'])
 def sign_out(request):
     payload(request, [])
     logout(request)
-    return {'user': None, 'csrf_token': get_token(request)}
+    return session_response(request, None, identity_changed=True)
 
 
 @endpoint(['GET'])

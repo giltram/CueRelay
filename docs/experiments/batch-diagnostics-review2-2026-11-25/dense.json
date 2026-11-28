@@ -1,0 +1,638 @@
+{
+  "node": "v26.4.0",
+  "throttle": "none",
+  "warmups": 10,
+  "rounds": 15,
+  "runs": [
+    {
+      "repetitions": 256,
+      "round": 0,
+      "variant": "before",
+      "ms": 8.104917,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 0,
+      "variant": "after",
+      "ms": 4.101625000000013,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 1,
+      "variant": "before",
+      "ms": 8.20675,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 1,
+      "variant": "after",
+      "ms": 3.7922079999999596,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 2,
+      "variant": "before",
+      "ms": 8.97845799999999,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 2,
+      "variant": "after",
+      "ms": 4.096457999999984,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 3,
+      "variant": "before",
+      "ms": 8.812333000000024,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 3,
+      "variant": "after",
+      "ms": 3.883166000000017,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 4,
+      "variant": "before",
+      "ms": 8.491041999999993,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 4,
+      "variant": "after",
+      "ms": 3.69820900000002,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 5,
+      "variant": "before",
+      "ms": 8.737541000000022,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 5,
+      "variant": "after",
+      "ms": 3.789000000000044,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 6,
+      "variant": "before",
+      "ms": 8.379166999999995,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 6,
+      "variant": "after",
+      "ms": 3.826166999999998,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 7,
+      "variant": "before",
+      "ms": 7.932583999999963,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 7,
+      "variant": "after",
+      "ms": 3.8555000000000064,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 8,
+      "variant": "before",
+      "ms": 8.15462500000001,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 8,
+      "variant": "after",
+      "ms": 3.854958999999951,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 9,
+      "variant": "before",
+      "ms": 7.98558399999996,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 9,
+      "variant": "after",
+      "ms": 3.9482499999999163,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 10,
+      "variant": "before",
+      "ms": 8.312374999999975,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 10,
+      "variant": "after",
+      "ms": 3.960916999999995,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 11,
+      "variant": "before",
+      "ms": 8.241915999999947,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 11,
+      "variant": "after",
+      "ms": 3.6171659999999974,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 12,
+      "variant": "before",
+      "ms": 8.509541000000013,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 12,
+      "variant": "after",
+      "ms": 3.844249999999988,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 13,
+      "variant": "before",
+      "ms": 8.214791999999989,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 13,
+      "variant": "after",
+      "ms": 3.8350410000000466,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 14,
+      "variant": "before",
+      "ms": 7.90016700000001,
+      "count": 10240
+    },
+    {
+      "repetitions": 256,
+      "round": 14,
+      "variant": "after",
+      "ms": 3.824958000000038,
+      "count": 10240
+    },
+    {
+      "repetitions": 512,
+      "round": 0,
+      "variant": "before",
+      "ms": 26.366292000000044,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 0,
+      "variant": "after",
+      "ms": 7.4155000000000655,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 1,
+      "variant": "before",
+      "ms": 26.392124999999965,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 1,
+      "variant": "after",
+      "ms": 7.249500000000012,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 2,
+      "variant": "before",
+      "ms": 26.955416000000014,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 2,
+      "variant": "after",
+      "ms": 7.661292000000003,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 3,
+      "variant": "before",
+      "ms": 26.24279200000001,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 3,
+      "variant": "after",
+      "ms": 7.289916999999832,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 4,
+      "variant": "before",
+      "ms": 26.658249999999953,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 4,
+      "variant": "after",
+      "ms": 7.223165999999992,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 5,
+      "variant": "before",
+      "ms": 26.181917000000112,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 5,
+      "variant": "after",
+      "ms": 7.73116600000003,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 6,
+      "variant": "before",
+      "ms": 26.308084000000008,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 6,
+      "variant": "after",
+      "ms": 7.714041999999836,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 7,
+      "variant": "before",
+      "ms": 28.611249999999927,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 7,
+      "variant": "after",
+      "ms": 7.597082999999884,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 8,
+      "variant": "before",
+      "ms": 25.510416000000077,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 8,
+      "variant": "after",
+      "ms": 7.61320899999987,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 9,
+      "variant": "before",
+      "ms": 27.1724999999999,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 9,
+      "variant": "after",
+      "ms": 7.603417000000036,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 10,
+      "variant": "before",
+      "ms": 25.386291999999912,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 10,
+      "variant": "after",
+      "ms": 7.611625000000004,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 11,
+      "variant": "before",
+      "ms": 27.650459000000183,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 11,
+      "variant": "after",
+      "ms": 7.333834000000024,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 12,
+      "variant": "before",
+      "ms": 28.274999999999864,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 12,
+      "variant": "after",
+      "ms": 8.400624999999991,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 13,
+      "variant": "before",
+      "ms": 31.74912500000005,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 13,
+      "variant": "after",
+      "ms": 15.037584000000152,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 14,
+      "variant": "before",
+      "ms": 30.136000000000195,
+      "count": 20480
+    },
+    {
+      "repetitions": 512,
+      "round": 14,
+      "variant": "after",
+      "ms": 8.804082999999991,
+      "count": 20480
+    },
+    {
+      "repetitions": 1024,
+      "round": 0,
+      "variant": "before",
+      "ms": 91.78079200000002,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 0,
+      "variant": "after",
+      "ms": 14.754750000000058,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 1,
+      "variant": "before",
+      "ms": 88.49779100000023,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 1,
+      "variant": "after",
+      "ms": 13.800333000000137,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 2,
+      "variant": "before",
+      "ms": 90.28920800000014,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 2,
+      "variant": "after",
+      "ms": 14.3207910000001,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 3,
+      "variant": "before",
+      "ms": 86.05704199999991,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 3,
+      "variant": "after",
+      "ms": 14.076207999999951,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 4,
+      "variant": "before",
+      "ms": 127.56475,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 4,
+      "variant": "after",
+      "ms": 22.789042000000336,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 5,
+      "variant": "before",
+      "ms": 122.84162500000002,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 5,
+      "variant": "after",
+      "ms": 20.311375000000226,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 6,
+      "variant": "before",
+      "ms": 121.33362499999976,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 6,
+      "variant": "after",
+      "ms": 20.911125000000084,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 7,
+      "variant": "before",
+      "ms": 139.71683299999995,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 7,
+      "variant": "after",
+      "ms": 19.586667000000034,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 8,
+      "variant": "before",
+      "ms": 117.75654099999974,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 8,
+      "variant": "after",
+      "ms": 17.988334000000123,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 9,
+      "variant": "before",
+      "ms": 139.72070799999983,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 9,
+      "variant": "after",
+      "ms": 19.280499999999847,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 10,
+      "variant": "before",
+      "ms": 124.11695899999995,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 10,
+      "variant": "after",
+      "ms": 44.59862499999963,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 11,
+      "variant": "before",
+      "ms": 116.60762500000055,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 11,
+      "variant": "after",
+      "ms": 20.991500000000087,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 12,
+      "variant": "before",
+      "ms": 120.4292919999998,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 12,
+      "variant": "after",
+      "ms": 15.492333000000144,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 13,
+      "variant": "before",
+      "ms": 103.60766599999988,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 13,
+      "variant": "after",
+      "ms": 17.16608300000007,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 14,
+      "variant": "before",
+      "ms": 102.59299999999985,
+      "count": 40960
+    },
+    {
+      "repetitions": 1024,
+      "round": 14,
+      "variant": "after",
+      "ms": 15.327375000000757,
+      "count": 40960
+    }
+  ]
+}

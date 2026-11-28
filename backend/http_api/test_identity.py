@@ -1,9 +1,12 @@
 from django.contrib import admin
+from django.contrib.sessions.models import Session
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.test import Client, TestCase
+from django.utils import timezone
 from accounts.models import User, PersonalSettings
 from application.identity_admin import save_account
+from http_api.identity_views import DIAGNOSTIC_GENERATION_COOKIE, DIAGNOSTIC_GENERATION_HEADER, LEGACY_DIAGNOSTIC_COOKIE
 from organizations.models import Organization, OrganizationMembership as Membership
 from organizations.services import create_organization, add_member, change_member
 
@@ -55,6 +58,96 @@ class IdentityTests(TestCase):
         for _ in range(10):
             self.send('/auth/login', {'username': 'alice', 'password': 'wrong'})
         self.assertEqual(self.send('/auth/login', {'username': 'alice', 'password': PASSWORD}).status_code, 429)
+
+    def test_diagnostic_generation_rotates_without_exposing_the_session_credential(self):
+        self.assertNotIn(DIAGNOSTIC_GENERATION_COOKIE, self.client.get('/api/auth/session').cookies)
+        generations = []
+        for user in [self.user, self.other, self.user, None]:
+            response = self.login(user) if user else self.send('/auth/logout')
+            self.assertEqual(response.status_code, 200)
+            marker = response.cookies[DIAGNOSTIC_GENERATION_COOKIE]
+            generation = marker.value
+            self.assertRegex(generation, r'^[0-9a-f]{32}$')
+            self.assertEqual(response.headers[DIAGNOSTIC_GENERATION_HEADER], generation)
+            self.assertNotEqual(generation, self.client.cookies['sessionid'].value)
+            self.assertEqual(marker['samesite'], 'Lax')
+            self.assertEqual(marker['path'], '/')
+            self.assertFalse(marker['httponly'])
+            self.assertGreater(int(marker['max-age']), 0)
+            self.assertNotIn(DIAGNOSTIC_GENERATION_COOKIE, response.json())
+            self.assertNotIn(DIAGNOSTIC_GENERATION_COOKIE, self.client.get('/api/auth/session').cookies)
+            generations.append(generation)
+        self.assertEqual(len(set(generations)), len(generations))
+        self.client.force_login(self.other)
+        observed = self.client.get('/api/auth/session')
+        self.assertEqual(observed.json()['user']['id'], self.other.pk)
+        self.assertNotIn(DIAGNOSTIC_GENERATION_COOKIE, observed.cookies)
+        marker_only = Client()
+        marker_only.cookies[DIAGNOSTIC_GENERATION_COOKIE] = generations[-1]
+        self.assertEqual(marker_only.get('/api/auth/me').status_code, 401)
+
+    def test_anonymous_session_observation_does_not_replace_an_authenticated_diagnostic_generation(self):
+        for cookie_present in [False, True]:
+            with self.subTest(cookie_present=cookie_present):
+                self.login()
+                if cookie_present:
+                    Session.objects.filter(session_key=self.client.cookies['sessionid'].value).update(expire_date=timezone.now())
+                else:
+                    del self.client.cookies['sessionid']
+                observed = self.client.get('/api/auth/session')
+                self.assertIsNone(observed.json()['user'])
+                self.assertNotIn('sessionid', observed.cookies)
+                self.assertNotIn(DIAGNOSTIC_GENERATION_COOKIE, observed.cookies)
+                self.assertNotIn(DIAGNOSTIC_GENERATION_HEADER, observed.headers)
+                self.assertIn('Cookie', observed.headers['Vary'])
+
+    def test_session_observation_does_not_refresh_the_session_cookie(self):
+        self.login()
+        with self.settings(SESSION_SAVE_EVERY_REQUEST=True):
+            observed = self.client.get('/api/auth/session')
+        self.assertEqual(observed.json()['user']['id'], self.user.pk)
+        self.assertNotIn('sessionid', observed.cookies)
+
+        anonymous = Client(enforce_csrf_checks=True)
+        initialized = anonymous.get('/api/auth/session')
+        self.assertIn('csrftoken', initialized.cookies)
+        self.assertNotIn('sessionid', initialized.cookies)
+        self.assertEqual(self.login(client=anonymous).status_code, 200)
+        signed_out = self.send('/auth/logout', client=anonymous)
+        self.assertEqual(signed_out.cookies['sessionid']['max-age'], 0)
+
+    def test_session_observation_leaves_fallback_key_available_for_normal_rotation(self):
+        old_secret = 'test-only-old-session-signing-key'
+        with self.settings(SECRET_KEY=old_secret):
+            self.assertEqual(self.login().status_code, 200)
+        old_session_key = self.client.cookies['sessionid'].value
+        original = Session.objects.values('session_data', 'expire_date').get(session_key=old_session_key)
+        with self.settings(SECRET_KEY='test-only-new-session-signing-key', SECRET_KEY_FALLBACKS=[old_secret],
+                           SESSION_SAVE_EVERY_REQUEST=True):
+            observed = self.client.get('/api/auth/session')
+            self.assertEqual(observed.json()['user'], {'id': self.user.pk, 'username': 'alice', 'is_dev': False})
+            self.assertNotIn('sessionid', observed.cookies)
+            self.assertNotIn(DIAGNOSTIC_GENERATION_COOKIE, observed.cookies)
+            after_observation = Session.objects.values('session_data', 'expire_date').filter(session_key=old_session_key).first()
+            profile = self.client.get('/api/auth/me')
+            self.assertEqual(profile.status_code, 200)
+            self.assertEqual(after_observation, original)
+            self.assertEqual(profile.json()['user']['id'], self.user.pk)
+            self.assertNotEqual(profile.cookies['sessionid'].value, old_session_key)
+            self.assertFalse(Session.objects.filter(session_key=old_session_key).exists())
+        with self.settings(SECRET_KEY='test-only-new-session-signing-key'):
+            self.assertEqual(self.client.get('/api/auth/me').status_code, 200)
+
+    def test_pre_upgrade_session_observes_without_resending_legacy_cookie_and_rotates_on_login(self):
+        self.client.force_login(self.user)
+        self.client.cookies[LEGACY_DIAGNOSTIC_COOKIE] = f'{self.user.pk}.' + 'a' * 32
+        response = self.client.get('/api/auth/session')
+        self.assertEqual(response.json()['user']['id'], self.user.pk)
+        self.assertNotIn(LEGACY_DIAGNOSTIC_COOKIE, response.cookies)
+        self.assertNotIn(DIAGNOSTIC_GENERATION_COOKIE, response.cookies)
+        login_response = self.login(self.other)
+        self.assertEqual(login_response.cookies[LEGACY_DIAGNOSTIC_COOKIE]['max-age'], 0)
+        self.assertRegex(login_response.cookies[DIAGNOSTIC_GENERATION_COOKIE].value, r'^[0-9a-f]{32}$')
 
     def test_profile_is_read_only(self):
         for actor in [self.user, self.other, self.dev]:

@@ -17,7 +17,7 @@ const document: AssDocument = {
 
 it('shifts selected cues by the same amount while retaining fields, duration and event order', () => {
   const result = shiftCueTimes(document, new Set(['early', 'point']), 1000);
-  expect(result).toEqual({ document: { ...document, cues: [
+  expect(result).toMatchObject({ document: { ...document, cues: [
     document.cues[0],
     { ...document.cues[1], start_ms: 1100, end_ms: 1300 },
     { ...document.cues[2], start_ms: 1200, end_ms: 1200 },
@@ -32,7 +32,7 @@ it('shifts selected cues by the same amount while retaining fields, duration and
 });
 
 it('shifts the whole document earlier and accepts exact endpoints of the ASS time range', () => {
-  expect(shiftCueTimes(document, 'all', -100)).toEqual({ document: { ...document, cues: [
+  expect(shiftCueTimes(document, 'all', -100)).toMatchObject({ document: { ...document, cues: [
     { ...document.cues[0], start_ms: 800, end_ms: 1100 },
     { ...document.cues[1], start_ms: 0, end_ms: 200 },
     { ...document.cues[2], start_ms: 100, end_ms: 100 },

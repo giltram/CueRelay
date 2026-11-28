@@ -1,0 +1,1043 @@
+{
+  "environment": {
+    "browser": "147.0.7727.101",
+    "node": "v26.4.0",
+    "cpu": "Apple M3 Pro",
+    "ram": 19327352832,
+    "os": "23.6.0",
+    "origin": "http://127.0.0.1:58174",
+    "rounds": 3,
+    "counts": [
+      201
+    ],
+    "rates": [
+      1,
+      4
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "bundle": {
+      "path": "/assets/index-BSZcPm0r.js",
+      "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+    }
+  },
+  "runs": [
+    {
+      "count": 201,
+      "rate": 1,
+      "typing": [
+        {
+          "elapsedMs": 1726.8600000143051,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 5.509999990463257,
+            "p95": 8.149999976158142,
+            "max": 10.459999978542328,
+            "total": 135.4000000357628
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 1.5250001549720764,
+          "layoutMs": 22.171999999999997,
+          "layouts": 49,
+          "scriptMs": 79.16199999999999
+        },
+        {
+          "elapsedMs": 1676.2949999570847,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 4.840000033378601,
+            "p95": 7.655000030994415,
+            "max": 8.625,
+            "total": 114.4600002169609
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1570,
+          "rowReadMs": 1.2250001430511475,
+          "layoutMs": 13.921000000000003,
+          "layouts": 49,
+          "scriptMs": 55.80200000000002
+        },
+        {
+          "elapsedMs": 1718.3849999904633,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 5.839999973773956,
+            "p95": 9.5450000166893,
+            "max": 11.050000011920929,
+            "total": 144.0699999332428
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 1.3399999737739563,
+          "layoutMs": 21.506000000000004,
+          "layouts": 49,
+          "scriptMs": 76.731
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 472.36500000953674,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 9.830000042915344,
+            "p95": 15.165000021457672,
+            "max": 15.165000021457672,
+            "total": 44.06500005722046
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.4700000286102295,
+          "layoutMs": 7.2689999999999975,
+          "layouts": 10,
+          "scriptMs": 27.341999999999977
+        },
+        {
+          "elapsedMs": 467.4450000524521,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 10.040000021457672,
+            "p95": 11.4200000166893,
+            "max": 11.4200000166893,
+            "total": 36.394999980926514
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.36000001430511475,
+          "layoutMs": 7.214999999999999,
+          "layouts": 9,
+          "scriptMs": 16.934000000000005
+        },
+        {
+          "elapsedMs": 468.2300000190735,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 10.335000038146973,
+            "p95": 11.144999980926514,
+            "max": 11.144999980926514,
+            "total": 36.08500003814697
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.21999996900558472,
+          "layoutMs": 6.9410000000000025,
+          "layouts": 9,
+          "scriptMs": 16.58499999999996
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5118.785000026226,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 0.8999999165534973,
+          "layoutMs": 60.491,
+          "layouts": 619,
+          "scriptMs": 85.366
+        },
+        {
+          "elapsedMs": 5126.955000042915,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 0.9499997496604919,
+          "layoutMs": 54.246000000000016,
+          "layouts": 645,
+          "scriptMs": 78.86599999999999
+        },
+        {
+          "elapsedMs": 5126.185000002384,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.2650002837181091,
+          "layoutMs": 62.07400000000002,
+          "layouts": 657,
+          "scriptMs": 87.85100000000001
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1144.25,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 2.924999713897705,
+          "layoutMs": 10.195999999999984,
+          "layouts": 20,
+          "scriptMs": 51.16799999999999
+        },
+        {
+          "elapsedMs": 1136.1100000143051,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 2.5550003051757812,
+          "layoutMs": 9.349999999999998,
+          "layouts": 20,
+          "scriptMs": 40.736
+        },
+        {
+          "elapsedMs": 1144.2350000143051,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 4.06999933719635,
+          "layoutMs": 13.734999999999998,
+          "layouts": 20,
+          "scriptMs": 61.06699999999998
+        }
+      ],
+      "threshold": [
+        {
+          "deletion": {
+            "elapsedMs": 141.64500004053116,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 1201,
+            "rowReadMs": 0.9150000214576721,
+            "layoutMs": 6.929000000000018,
+            "layouts": 2,
+            "scriptMs": 14.49900000000004
+          },
+          "undo": {
+            "elapsedMs": 119.09999996423721,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.12999993562698364,
+            "layoutMs": 1.365000000000005,
+            "layouts": 2,
+            "scriptMs": 7.373000000000074
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 20.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 5.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        },
+        {
+          "deletion": {
+            "elapsedMs": 150.44999998807907,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 1201,
+            "rowReadMs": 0.8999999761581421,
+            "layoutMs": 8.313000000000015,
+            "layouts": 2,
+            "scriptMs": 16.889000000000042
+          },
+          "undo": {
+            "elapsedMs": 122.95500004291534,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.16500002145767212,
+            "layoutMs": 1.6479999999999828,
+            "layouts": 2,
+            "scriptMs": 9.175000000000043
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 20.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 5.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        },
+        {
+          "deletion": {
+            "elapsedMs": 140.76499998569489,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 1201,
+            "rowReadMs": 0.9299999475479126,
+            "layoutMs": 7.207999999999992,
+            "layouts": 2,
+            "scriptMs": 15.894999999999992
+          },
+          "undo": {
+            "elapsedMs": 117.23000001907349,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 285,
+            "rowReadMs": 0.2399999499320984,
+            "layoutMs": 1.255000000000006,
+            "layouts": 2,
+            "scriptMs": 10.97300000000001
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 20.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 5.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        }
+      ]
+    },
+    {
+      "count": 201,
+      "rate": 4,
+      "typing": [
+        {
+          "elapsedMs": 1821.2799999713898,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 10.694999992847443,
+            "p95": 13.274999976158142,
+            "max": 16.975000023841858,
+            "total": 265.22999984025955
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.4350003004074097,
+          "layoutMs": 36.77799999999999,
+          "layouts": 49,
+          "scriptMs": 170.53
+        },
+        {
+          "elapsedMs": 1792.0699999928474,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 9.985000014305115,
+            "p95": 11.125,
+            "max": 13.010000050067902,
+            "total": 241.75999999046326
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1570,
+          "rowReadMs": 3.379999876022339,
+          "layoutMs": 42.63900000000001,
+          "layouts": 50,
+          "scriptMs": 153.00399999999996
+        },
+        {
+          "elapsedMs": 1793.5199999809265,
+          "inputToTwoRaf": {
+            "n": 24,
+            "p50": 10.055000007152557,
+            "p95": 11.504999995231628,
+            "max": 12.855000019073486,
+            "total": 245.03499978780746
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 1529,
+          "rowReadMs": 2.144999623298645,
+          "layoutMs": 43.315999999999995,
+          "layouts": 48,
+          "scriptMs": 143.78900000000004
+        }
+      ],
+      "search": [
+        {
+          "elapsedMs": 466.3700000047684,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 10.365000009536743,
+            "p95": 14.574999988079071,
+            "max": 14.574999988079071,
+            "total": 43.780000030994415
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 195,
+          "rowReadMs": 0.5800000429153442,
+          "layoutMs": 6.929999999999992,
+          "layouts": 10,
+          "scriptMs": 27.46000000000004
+        },
+        {
+          "elapsedMs": 458.8349999785423,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 9.180000007152557,
+            "p95": 10.724999964237213,
+            "max": 10.724999964237213,
+            "total": 36.4099999666214
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 0.07999998331069946,
+          "layoutMs": 6.167000000000006,
+          "layouts": 9,
+          "scriptMs": 16.38099999999998
+        },
+        {
+          "elapsedMs": 459.4650000333786,
+          "inputToTwoRaf": {
+            "n": 4,
+            "p50": 9.199999988079071,
+            "p95": 10.959999978542328,
+            "max": 10.959999978542328,
+            "total": 36.919999957084656
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 156,
+          "rowReadMs": 1.024999976158142,
+          "layoutMs": 5.232999999999988,
+          "layouts": 9,
+          "scriptMs": 16.46100000000006
+        }
+      ],
+      "play": [
+        {
+          "elapsedMs": 5127.305000007153,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 4.354999840259552,
+          "layoutMs": 66.12199999999999,
+          "layouts": 642,
+          "scriptMs": 108.68599999999995
+        },
+        {
+          "elapsedMs": 5125.5199999809265,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 1.9349998831748962,
+          "layoutMs": 56.60500000000002,
+          "layouts": 644,
+          "scriptMs": 104.29099999999991
+        },
+        {
+          "elapsedMs": 5123.459999978542,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 820,
+          "rowReadMs": 2.21999990940094,
+          "layoutMs": 61.624999999999986,
+          "layouts": 643,
+          "scriptMs": 102.33799999999982
+        }
+      ],
+      "scroll": [
+        {
+          "elapsedMs": 1115.0199999809265,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 3013,
+          "rowReadMs": 6.0450000166893005,
+          "layoutMs": 15.218000000000009,
+          "layouts": 20,
+          "scriptMs": 83.49200000000012
+        },
+        {
+          "elapsedMs": 1115.214999973774,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 6.7799999713897705,
+          "layoutMs": 19.917999999999992,
+          "layouts": 20,
+          "scriptMs": 85.64600000000011
+        },
+        {
+          "elapsedMs": 1113.3349999785423,
+          "inputToTwoRaf": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "longTasks": {
+            "n": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "rowReads": 2730,
+          "rowReadMs": 6.78499972820282,
+          "layoutMs": 19.499000000000045,
+          "layouts": 20,
+          "scriptMs": 75.10800000000017
+        }
+      ],
+      "threshold": [
+        {
+          "deletion": {
+            "elapsedMs": 204.84499996900558,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 1,
+              "p50": 62,
+              "p95": 62,
+              "max": 62,
+              "total": 62
+            },
+            "rowReads": 1201,
+            "rowReadMs": 1.290000081062317,
+            "layoutMs": 20.145999999999997,
+            "layouts": 2,
+            "scriptMs": 45.2450000000002
+          },
+          "undo": {
+            "elapsedMs": 134.7849999666214,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.6350001096725464,
+            "layoutMs": 3.182000000000018,
+            "layouts": 2,
+            "scriptMs": 16.488999999999976
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 20.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 5.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        },
+        {
+          "deletion": {
+            "elapsedMs": 187.13000005483627,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 1,
+              "p50": 57,
+              "p95": 57,
+              "max": 57,
+              "total": 57
+            },
+            "rowReads": 1201,
+            "rowReadMs": 3.4000000953674316,
+            "layoutMs": 17.938999999999982,
+            "layouts": 2,
+            "scriptMs": 35.27300000000011
+          },
+          "undo": {
+            "elapsedMs": 144.87000000476837,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.5049999356269836,
+            "layoutMs": 3.477999999999981,
+            "layouts": 2,
+            "scriptMs": 19.20200000000016
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 20.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 5.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        },
+        {
+          "deletion": {
+            "elapsedMs": 184.375,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 1,
+              "p50": 54,
+              "p95": 54,
+              "max": 54,
+              "total": 54
+            },
+            "rowReads": 1201,
+            "rowReadMs": 2.8499999046325684,
+            "layoutMs": 17.609000000000098,
+            "layouts": 2,
+            "scriptMs": 33.768999999999934
+          },
+          "undo": {
+            "elapsedMs": 134.94999998807907,
+            "inputToTwoRaf": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "longTasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "rowReads": 171,
+            "rowReadMs": 0.3299999237060547,
+            "layoutMs": 2.7159999999999407,
+            "layouts": 2,
+            "scriptMs": 17.746000000000038
+          },
+          "before": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "focused": {
+            "first": "new-45",
+            "inset": 20,
+            "windowed": true,
+            "mounted": 29
+          },
+          "deleted": {
+            "first": "new-45",
+            "inset": 20.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "native": {
+            "first": "new-50",
+            "inset": 5.5,
+            "windowed": false,
+            "mounted": 200
+          },
+          "restored": {
+            "first": "new-50",
+            "inset": 6,
+            "windowed": true,
+            "mounted": 28
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "readingFailures": []
+}

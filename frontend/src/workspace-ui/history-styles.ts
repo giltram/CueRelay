@@ -19,6 +19,6 @@ export function adoptHistoryStyles(history: EditHistory, snapshot: AssDocument):
   for (const document of documents(history)) cache.set(document, withStyleSnapshot(document, snapshot));
   const state = (value: EditState): EditState => !value.document || cache.get(value.document) === value.document
     ? value : { ...value, document: cache.get(value.document)! };
-  const steps = (values: EditHistory['past']) => values.map(step => ({ before: state(step.before), after: state(step.after) }));
+  const steps = (values: EditHistory['past']) => values.map(step => ({ ...step, before: state(step.before), after: state(step.after) }));
   return { ...endGroup(history), present: state(history.present), past: steps(history.past), future: steps(history.future) };
 }

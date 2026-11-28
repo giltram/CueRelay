@@ -1,0 +1,887 @@
+{
+  "environment": {
+    "browser": "147.0.7727.101",
+    "node": "v26.4.0",
+    "cpu": "Apple M3 Pro",
+    "os": "23.6.0",
+    "ram": 19327352832,
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "cpuRate": 1,
+    "rounds": 3,
+    "media": {
+      "size": 508139,
+      "sha256": "a1fa0d048a78c67281920c3e504ac4732c29bae425ae2418926a27afd66b2a3d",
+      "duration_ms": 30000
+    },
+    "build": "vite production / preview",
+    "preview": "formal ASS preview disabled equally; actual media and audio analysis enabled",
+    "chromeArgs": [
+      "--autoplay-policy=no-user-gesture-required",
+      "--disable-audio-output"
+    ],
+    "memory": "not reported: no reliable whole-process attribution"
+  },
+  "fixtures": [
+    {
+      "count": 500,
+      "bytes": 64383,
+      "sha256": "f7284c337e8c74494a0ec3bd92ac23b4adaa68975860981fc9bb17b628900515",
+      "maxCues": 5000,
+      "maxBytes": 1048576
+    },
+    {
+      "count": 5000,
+      "bytes": 656351,
+      "sha256": "9fdef5d5fd5de3dc49604e4a0299754e8e44f8b659b3b50e65759cc8efeb0164",
+      "maxCues": 5000,
+      "maxBytes": 1048576
+    }
+  ],
+  "runs": [
+    {
+      "label": "current",
+      "origin": "http://127.0.0.1:58174",
+      "count": 500,
+      "round": 0,
+      "bundle": {
+        "path": "/assets/index-BSZcPm0r.js",
+        "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+      },
+      "expand": {
+        "latencyMs": 21.644999980926514,
+        "elapsedMs": 50.82499998807907,
+        "mounted": 11,
+        "maxMounted": 11,
+        "taskMs": 14.661999999999981,
+        "scriptMs": 4.554000000000002,
+        "layoutMs": 0.9379999999999978,
+        "layouts": 6,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.319999999999936,
+          "p95": 9.070000000000164,
+          "min": 7.704999999999927,
+          "max": 9.070000000000164
+        },
+        "framesOver25ms": 0
+      },
+      "far": {
+        "latencyMs": 19.214999973773956,
+        "elapsedMs": 46.91499996185303,
+        "mounted": 16,
+        "maxMounted": 16,
+        "taskMs": 19.89100000000002,
+        "scriptMs": 7.259000000000001,
+        "layoutMs": 3.540999999999999,
+        "layouts": 4,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.289999999999964,
+          "p95": 9.10499999999979,
+          "min": 7.5750000000000455,
+          "max": 9.10499999999979
+        },
+        "framesOver25ms": 0
+      },
+      "scroll": {
+        "latencyMs": null,
+        "elapsedMs": 1501.2950000166893,
+        "mounted": 15,
+        "maxMounted": 18,
+        "taskMs": 354.55699999999996,
+        "scriptMs": 54.64300000000001,
+        "layoutMs": 23.512000000000004,
+        "layouts": 98,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 182,
+          "median": 8.289999999999964,
+          "p95": 9.154999999999973,
+          "min": 5.835000000000036,
+          "max": 10.475000000000136
+        },
+        "framesOver25ms": 0
+      },
+      "play": {
+        "latencyMs": null,
+        "elapsedMs": 3041.314999997616,
+        "mounted": 12,
+        "maxMounted": 18,
+        "taskMs": 892.6820000000001,
+        "scriptMs": 118.315,
+        "layoutMs": 51.72,
+        "layouts": 533,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 367,
+          "median": 8.329999999999927,
+          "p95": 9.159999999999854,
+          "min": 5.619999999999891,
+          "max": 10.519999999999982
+        },
+        "framesOver25ms": 0
+      },
+      "collapsedPlay": {
+        "latencyMs": null,
+        "elapsedMs": 3037.074999988079,
+        "mounted": 0,
+        "maxMounted": 0,
+        "taskMs": 727.5799999999999,
+        "scriptMs": 51.47299999999999,
+        "layoutMs": 25.186000000000014,
+        "layouts": 385,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 366,
+          "median": 8.324999999998909,
+          "p95": 9.270000000000437,
+          "min": 5.085000000000036,
+          "max": 10.514999999999418
+        },
+        "framesOver25ms": 0
+      }
+    },
+    {
+      "label": "current",
+      "origin": "http://127.0.0.1:58174",
+      "count": 500,
+      "round": 1,
+      "bundle": {
+        "path": "/assets/index-BSZcPm0r.js",
+        "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+      },
+      "expand": {
+        "latencyMs": 21.089999973773956,
+        "elapsedMs": 47.0349999666214,
+        "mounted": 11,
+        "maxMounted": 11,
+        "taskMs": 13.264999999999999,
+        "scriptMs": 3.9870000000000045,
+        "layoutMs": 0.7900000000000025,
+        "layouts": 7,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.335000000000036,
+          "p95": 8.509999999999991,
+          "min": 8.180000000000064,
+          "max": 8.509999999999991
+        },
+        "framesOver25ms": 0
+      },
+      "far": {
+        "latencyMs": 21.25,
+        "elapsedMs": 45.68499994277954,
+        "mounted": 16,
+        "maxMounted": 16,
+        "taskMs": 14.078000000000007,
+        "scriptMs": 4.99899999999999,
+        "layoutMs": 2.284999999999999,
+        "layouts": 4,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 7.894999999999982,
+          "p95": 8.590000000000146,
+          "min": 6,
+          "max": 8.590000000000146
+        },
+        "framesOver25ms": 0
+      },
+      "scroll": {
+        "latencyMs": null,
+        "elapsedMs": 1502.949999988079,
+        "mounted": 15,
+        "maxMounted": 18,
+        "taskMs": 330.434,
+        "scriptMs": 50.455,
+        "layoutMs": 21.136000000000003,
+        "layouts": 98,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 182,
+          "median": 8.309999999999945,
+          "p95": 9.220000000000027,
+          "min": 4.829999999999927,
+          "max": 12.599999999999909
+        },
+        "framesOver25ms": 0
+      },
+      "play": {
+        "latencyMs": null,
+        "elapsedMs": 3036.6200000047684,
+        "mounted": 12,
+        "maxMounted": 18,
+        "taskMs": 900.768,
+        "scriptMs": 121.31700000000001,
+        "layoutMs": 52.641999999999996,
+        "layouts": 527,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 363,
+          "median": 8.329999999999927,
+          "p95": 9.299999999999272,
+          "min": 5.600000000000364,
+          "max": 12.019999999999982
+        },
+        "framesOver25ms": 0
+      },
+      "collapsedPlay": {
+        "latencyMs": null,
+        "elapsedMs": 3042.5,
+        "mounted": 0,
+        "maxMounted": 0,
+        "taskMs": 722.744,
+        "scriptMs": 51.537,
+        "layoutMs": 23.426000000000002,
+        "layouts": 377,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 357,
+          "median": 8.325000000000728,
+          "p95": 10.554999999999382,
+          "min": 5.595000000000255,
+          "max": 15.840000000000146
+        },
+        "framesOver25ms": 0
+      }
+    },
+    {
+      "label": "current",
+      "origin": "http://127.0.0.1:58174",
+      "count": 500,
+      "round": 2,
+      "bundle": {
+        "path": "/assets/index-BSZcPm0r.js",
+        "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+      },
+      "expand": {
+        "latencyMs": 21.369999945163727,
+        "elapsedMs": 47.439999997615814,
+        "mounted": 11,
+        "maxMounted": 11,
+        "taskMs": 13.052000000000008,
+        "scriptMs": 3.8989999999999996,
+        "layoutMs": 0.7720000000000018,
+        "layouts": 7,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.325000000000045,
+          "p95": 8.345000000000027,
+          "min": 8.325000000000045,
+          "max": 8.345000000000027
+        },
+        "framesOver25ms": 0
+      },
+      "far": {
+        "latencyMs": 23.335000038146973,
+        "elapsedMs": 49.205000042915344,
+        "mounted": 16,
+        "maxMounted": 16,
+        "taskMs": 13.824000000000003,
+        "scriptMs": 4.645999999999997,
+        "layoutMs": 2.208999999999999,
+        "layouts": 4,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.339999999999918,
+          "p95": 8.35499999999979,
+          "min": 8.310000000000173,
+          "max": 8.35499999999979
+        },
+        "framesOver25ms": 0
+      },
+      "scroll": {
+        "latencyMs": null,
+        "elapsedMs": 1510.7450000047684,
+        "mounted": 15,
+        "maxMounted": 18,
+        "taskMs": 364.12100000000004,
+        "scriptMs": 53.674000000000014,
+        "layoutMs": 22.775999999999996,
+        "layouts": 98,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 182,
+          "median": 8.335000000000036,
+          "p95": 9.115000000000009,
+          "min": 5.330000000000155,
+          "max": 9.319999999999936
+        },
+        "framesOver25ms": 0
+      },
+      "play": {
+        "latencyMs": null,
+        "elapsedMs": 3033.310000002384,
+        "mounted": 12,
+        "maxMounted": 18,
+        "taskMs": 878.025,
+        "scriptMs": 115.72399999999999,
+        "layoutMs": 49.409,
+        "layouts": 528,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 361,
+          "median": 8.329999999999927,
+          "p95": 9.514999999999418,
+          "min": 5.335000000000036,
+          "max": 14.724999999999909
+        },
+        "framesOver25ms": 0
+      },
+      "collapsedPlay": {
+        "latencyMs": null,
+        "elapsedMs": 3041.2450000047684,
+        "mounted": 0,
+        "maxMounted": 0,
+        "taskMs": 767.196,
+        "scriptMs": 54.82500000000001,
+        "layoutMs": 25.691000000000006,
+        "layouts": 373,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 355,
+          "median": 8.334999999999127,
+          "p95": 10.965000000000146,
+          "min": 1.3350000000000364,
+          "max": 16.585000000000036
+        },
+        "framesOver25ms": 0
+      }
+    },
+    {
+      "label": "current",
+      "origin": "http://127.0.0.1:58174",
+      "count": 5000,
+      "round": 0,
+      "bundle": {
+        "path": "/assets/index-BSZcPm0r.js",
+        "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+      },
+      "expand": {
+        "latencyMs": 19.22999995946884,
+        "elapsedMs": 44.264999985694885,
+        "mounted": 11,
+        "maxMounted": 11,
+        "taskMs": 14.998999999999985,
+        "scriptMs": 5.746999999999988,
+        "layoutMs": 0.836,
+        "layouts": 7,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 7.785000000000082,
+          "p95": 8.829999999999927,
+          "min": 5.714999999999918,
+          "max": 8.829999999999927
+        },
+        "framesOver25ms": 0
+      },
+      "far": {
+        "latencyMs": 21.7950000166893,
+        "elapsedMs": 48.75,
+        "mounted": 17,
+        "maxMounted": 17,
+        "taskMs": 13.521000000000004,
+        "scriptMs": 4.787,
+        "layoutMs": 2.121999999999999,
+        "layouts": 4,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.2650000000001,
+          "p95": 8.50500000000011,
+          "min": 8.160000000000082,
+          "max": 8.50500000000011
+        },
+        "framesOver25ms": 0
+      },
+      "scroll": {
+        "latencyMs": null,
+        "elapsedMs": 1517.2400000095367,
+        "mounted": 16,
+        "maxMounted": 18,
+        "taskMs": 327.93799999999993,
+        "scriptMs": 45.68399999999999,
+        "layoutMs": 19.504,
+        "layouts": 102,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 182,
+          "median": 8.295000000000073,
+          "p95": 8.804999999999836,
+          "min": 5.819999999999709,
+          "max": 9.404999999999745
+        },
+        "framesOver25ms": 0
+      },
+      "play": {
+        "latencyMs": null,
+        "elapsedMs": 3033.9199999570847,
+        "mounted": 12,
+        "maxMounted": 18,
+        "taskMs": 1072.453,
+        "scriptMs": 195.77499999999998,
+        "layoutMs": 95.26600000000002,
+        "layouts": 1003,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 362,
+          "median": 8.324999999999818,
+          "p95": 9.8799999999992,
+          "min": 5.445000000000164,
+          "max": 16.36499999999978
+        },
+        "framesOver25ms": 0
+      },
+      "collapsedPlay": {
+        "latencyMs": null,
+        "elapsedMs": 3036.7099999785423,
+        "mounted": 0,
+        "maxMounted": 0,
+        "taskMs": 764.9359999999998,
+        "scriptMs": 52.71799999999999,
+        "layoutMs": 24.459999999999983,
+        "layouts": 379,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 360,
+          "median": 8.335000000000036,
+          "p95": 10.069999999999709,
+          "min": 1.4949999999998909,
+          "max": 16.274999999999636
+        },
+        "framesOver25ms": 0
+      }
+    },
+    {
+      "label": "current",
+      "origin": "http://127.0.0.1:58174",
+      "count": 5000,
+      "round": 1,
+      "bundle": {
+        "path": "/assets/index-BSZcPm0r.js",
+        "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+      },
+      "expand": {
+        "latencyMs": 21.435000002384186,
+        "elapsedMs": 47.535000026226044,
+        "mounted": 11,
+        "maxMounted": 11,
+        "taskMs": 15.812999999999994,
+        "scriptMs": 6.882,
+        "layoutMs": 0.7750000000000014,
+        "layouts": 7,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.335000000000036,
+          "p95": 8.5,
+          "min": 8.335000000000036,
+          "max": 8.5
+        },
+        "framesOver25ms": 0
+      },
+      "far": {
+        "latencyMs": 22.535000026226044,
+        "elapsedMs": 50.32499998807907,
+        "mounted": 17,
+        "maxMounted": 17,
+        "taskMs": 14.248999999999985,
+        "scriptMs": 5.261000000000002,
+        "layoutMs": 2.147,
+        "layouts": 4,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.360000000000127,
+          "p95": 9.184999999999945,
+          "min": 7.4249999999999545,
+          "max": 9.184999999999945
+        },
+        "framesOver25ms": 0
+      },
+      "scroll": {
+        "latencyMs": null,
+        "elapsedMs": 1511.6349999904633,
+        "mounted": 16,
+        "maxMounted": 18,
+        "taskMs": 342.024,
+        "scriptMs": 48.699000000000005,
+        "layoutMs": 20.804999999999996,
+        "layouts": 102,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 182,
+          "median": 8.339999999999918,
+          "p95": 8.88000000000011,
+          "min": 5.8400000000001455,
+          "max": 10.5
+        },
+        "framesOver25ms": 0
+      },
+      "play": {
+        "latencyMs": null,
+        "elapsedMs": 3037.285000026226,
+        "mounted": 12,
+        "maxMounted": 18,
+        "taskMs": 1080.497,
+        "scriptMs": 193.331,
+        "layoutMs": 93.58699999999999,
+        "layouts": 1021,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 367,
+          "median": 8.329999999999927,
+          "p95": 9.069999999999709,
+          "min": 5.5099999999997635,
+          "max": 14.800000000000182
+        },
+        "framesOver25ms": 0
+      },
+      "collapsedPlay": {
+        "latencyMs": null,
+        "elapsedMs": 3032.824999988079,
+        "mounted": 0,
+        "maxMounted": 0,
+        "taskMs": 763.0629999999999,
+        "scriptMs": 56.70599999999998,
+        "layoutMs": 31.161999999999995,
+        "layouts": 374,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 356,
+          "median": 8.329999999999927,
+          "p95": 11.515000000000327,
+          "min": 4.595000000000255,
+          "max": 14.579999999999927
+        },
+        "framesOver25ms": 0
+      }
+    },
+    {
+      "label": "current",
+      "origin": "http://127.0.0.1:58174",
+      "count": 5000,
+      "round": 2,
+      "bundle": {
+        "path": "/assets/index-BSZcPm0r.js",
+        "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+      },
+      "expand": {
+        "latencyMs": 23.375,
+        "elapsedMs": 47.38499999046326,
+        "mounted": 11,
+        "maxMounted": 11,
+        "taskMs": 18.581000000000014,
+        "scriptMs": 7.911000000000001,
+        "layoutMs": 1.1099999999999999,
+        "layouts": 6,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.334999999999809,
+          "p95": 8.625,
+          "min": 5.990000000000009,
+          "max": 8.625
+        },
+        "framesOver25ms": 0
+      },
+      "far": {
+        "latencyMs": 21.07499998807907,
+        "elapsedMs": 48.11999994516373,
+        "mounted": 17,
+        "maxMounted": 17,
+        "taskMs": 17.925000000000026,
+        "scriptMs": 6.2089999999999925,
+        "layoutMs": 2.923000000000002,
+        "layouts": 4,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 5,
+          "median": 8.194999999999936,
+          "p95": 8.379999999999882,
+          "min": 7.894999999999982,
+          "max": 8.379999999999882
+        },
+        "framesOver25ms": 0
+      },
+      "scroll": {
+        "latencyMs": null,
+        "elapsedMs": 1543.125,
+        "mounted": 16,
+        "maxMounted": 18,
+        "taskMs": 365.33099999999996,
+        "scriptMs": 58.85600000000001,
+        "layoutMs": 24.266999999999996,
+        "layouts": 102,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 182,
+          "median": 8.325000000000045,
+          "p95": 10.455000000000382,
+          "min": 5.070000000000164,
+          "max": 16.964999999999918
+        },
+        "framesOver25ms": 0
+      },
+      "play": {
+        "latencyMs": null,
+        "elapsedMs": 3033.2049999833107,
+        "mounted": 12,
+        "maxMounted": 18,
+        "taskMs": 1044.1059999999998,
+        "scriptMs": 187.671,
+        "layoutMs": 90.11000000000001,
+        "layouts": 1019,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 364,
+          "median": 8.329999999999927,
+          "p95": 8.88000000000011,
+          "min": 5.829999999999927,
+          "max": 12.395000000000437
+        },
+        "framesOver25ms": 0
+      },
+      "collapsedPlay": {
+        "latencyMs": null,
+        "elapsedMs": 3041.135000050068,
+        "mounted": 0,
+        "maxMounted": 0,
+        "taskMs": 767.685,
+        "scriptMs": 53.25099999999999,
+        "layoutMs": 23.880999999999986,
+        "layouts": 388,
+        "longTasks": {
+          "n": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "total": 0
+        },
+        "frameMs": {
+          "n": 370,
+          "median": 8.324999999999818,
+          "p95": 9.195000000000618,
+          "min": 5.199999999999818,
+          "max": 11.510000000000218
+        },
+        "framesOver25ms": 0
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "reference",
+    "script": "reference-performance.mjs",
+    "options": {
+      "REFERENCE_PERF_URLS": "current=http://127.0.0.1:58174",
+      "REFERENCE_PERF_OUTPUT": "/private/tmp/cuerelay-perf-audit-stmtom0i/reference.json",
+      "REFERENCE_PERF_ROUNDS": "3"
+    },
+    "started": "2026-11-23T13:37:07.678978+00:00",
+    "elapsedSeconds": 58.548134088516235,
+    "exitCode": 0
+  },
+  {
+    "name": "media-original",
+    "script": "media-memory.mjs",
+    "options": {
+      "PERF_URL": "http://127.0.0.1:58174",
+      "MEDIA_CYCLES": "8",
+      "MEDIA_RELEASE_SECONDS": "30",
+      "MEDIA_OUTPUT": "/private/tmp/cuerelay-perf-audit-stmtom0i/media-original.json"
+    },
+    "started": "2026-11-23T13:38:06.229284+00:00",
+    "elapsedSeconds": 118.00291895866394,
+    "exitCode": 0
+  },
+  {
+    "name": "threshold",
+    "script": "audit-threshold.mjs",
+    "options": {
+      "PERF_URL": "http://127.0.0.1:58174",
+      "PERF_COUNTS": "201",
+      "PERF_RATES": "1,4",
+      "PERF_ROUNDS": "3",
+      "PERF_OUTPUT": "/private/tmp/cuerelay-perf-audit-stmtom0i/threshold.json"
+    },
+    "started": "2026-11-23T13:40:04.233567+00:00",
+    "elapsedSeconds": 65.97357320785522,
+    "exitCode": 0
+  },
+  {
+    "name": "combined",
+    "script": "audit-combined.mjs",
+    "options": {
+      "PERF_URL": "http://127.0.0.1:58174",
+      "AUDIT_OUTPUT": "/private/tmp/cuerelay-perf-audit-stmtom0i/combined.json"
+    },
+    "started": "2026-11-23T13:41:10.208002+00:00",
+    "elapsedSeconds": 263.8524248600006,
+    "exitCode": 0
+  }
+]

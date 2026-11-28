@@ -1,0 +1,22 @@
+--- a/frontend/src/diagnostics/recorder.ts
++++ b/frontend/src/diagnostics/recorder.ts
+@@ -60,6 +60,7 @@
+     return this.ready;
+   }
+   record(module: string, action: string, outcome: Outcome, data: EventData = {}, scope = this.version, context = this.context) {
++    const auditStarted = performance.now();
+     try {
+       if (scope !== this.version || this.blocked) return;
+       const safe = safeData(data);
+@@ -75,7 +76,10 @@
+       this.memory.push(row); this.dirty.add(row.id); this.bytes += row.bytes;
+       this.prune();
+       if (!this.timer) this.timer = setTimeout(() => { this.timer = undefined; void this.flush(); }, LIMITS.batchMs);
+-    } catch { this.storageFailed = true; }
++    } catch { this.storageFailed = true; } finally {
++      const audit = (globalThis as any).__auditRecord ??= { calls: 0, ms: 0 };
++      audit.calls++; audit.ms += performance.now() - auditStarted;
++    }
+   }
+   private prune(expireAll = false) {
+     const cutoff = Date.now() - LIMITS.ageMs;

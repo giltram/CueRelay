@@ -64,3 +64,16 @@ it('keeps filenames safe and bounded while preserving the username in JSON', asy
   expect(new TextEncoder().encode(filename).length).toBeLessThan(255);
   expect(filename).toContain('-id-7-user-');
 });
+
+it('explains intentional sampling separately from safety truncation and historical eviction', async () => {
+  const event = { id: 'batch', tabId: 'tab', sessionId: 'session', sequence: 1, timestamp: new Date().toISOString(), elapsedMs: 1,
+    context: { page: 'local' }, module: 'editor', action: 'undo', outcome: 'changed' as const,
+    data: { operationId: 'original', batch: { kind: 'time_shift' as const, direction: 'undo' as const, scope: 'all' as const,
+      offsetMs: 10, affectedCueCount: 5000, sampledCueCount: 8, omittedCueCount: 4992, samples: [] } } };
+  vi.mocked(diagnostics.collect).mockResolvedValue({ events: [event], coverage: {
+    storage: 'indexeddb', storageFailure: null, accountIsolated: true, evicted: 0, truncated: 0, limits: LIMITS,
+  } });
+  const report = await diagnosticReport();
+  expect(report.summary.recentBatchChanges).toEqual(['撤销时间平移：实际修改 5000 行，保留 8 行样本，4992 行未采集（操作 original）。']);
+  expect(report.summary.missingInformation.join('')).not.toMatch(/字段已脱敏或截断|记录因预算或保留时间淘汰/);
+});

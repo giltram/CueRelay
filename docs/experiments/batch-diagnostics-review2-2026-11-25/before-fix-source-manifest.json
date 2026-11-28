@@ -1,0 +1,15 @@
+{
+  "diagnostics/batch.ts": "90054a25e2864d3205cff612c027ec06b4d11d5c9055c25f7afbdb9a5e319cb2",
+  "diagnostics/identifier.ts": "ec124626ca0075fd10d0bc33a56dd1aa829541ad74b5c93a3315607ee5f45ce7",
+  "diagnostics/recorder.ts": "8a83379fbb840fae9d9f74ac568ee9934ffb0600aa1f0ecaa49544681dd892e5",
+  "diagnostics/safety.ts": "3cee8f7d67aee8a9effc792eb080b669603903f5a652441e52b6bf0dc81885d4",
+  "diagnostics/schema.ts": "f8700c07fc6f16ad40c338262ee69a0ebf043a009aeb3fec05395b12daeeea35",
+  "diagnostics/storage.ts": "77bcfe5f0efaaaceb43f623a908a29894b95f6ac3bcd63b5c73b6512fc2d0f01",
+  "contracts/batch-edit.ts": "3599ba9a74e400ea2121c2df3c297424ffdf571349cf60fec3d190fb45b73d3a",
+  "contracts/sensitive-text.ts": "2441f30e457bf206bcee13f374e79f2eef900eabfa2a5cea431b8eb9bbcf9b3b",
+  "workspace-ui/cue-replacement.ts": "c29323af25e1ae97512623532989ba482b1b654d2078b7d175e731cdbdb0c448",
+  "workspace-ui/cue-search.ts": "a3e0d8c486fbeee1913bea941b5efc3e5f416592157626f82d23d7a44f09b199",
+  "subtitle-model/ass-text.ts": "8680960c3060e9cb28c21ebf113d9588a289b8bbe29c08bd336ebc17eb97c78b",
+  "subtitle-model/batch-samples.ts": "ae8a26d776ac15fa31f1c2c5e865ec3d9d5f6c83aea99adaeb3fb292c5163dc9",
+  "subtitle-model/cue-order.ts": "2c9096abc09cd7de27d4b765eb7e991261d7cb3af50d82fa09c1b5f08948d8b2"
+}

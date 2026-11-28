@@ -17,6 +17,14 @@
 
 登录只验证摘要，不重新应用设置策略，因此既有短密码仍可登录，不强制立即改密。
 
+JSON 登录和退出成功时设置独立的 `cuerelay_diagnostic_generation` Cookie。它仅包含独立生成的随机值（32 个十六进制字符），沿用会话过期策略、生产 Secure 设置及 `SameSite=Lax`。登录和退出在同源响应头回显此值。客户端接纳带代次头的成功响应时必须读到匹配的新版 Cookie，缺失或读取失败会丢弃正文。兼容旧部署时，无头的登录或退出成功响应必须与随后一次会话查询确认的用户 ID 一致，退出对应匿名。确认查询沿用会话观察的请求顺序、Cookie 和共享 fence 校验。
+
+`GET /api/auth/session` 返回 Django 确认的用户，并继续用 `get_token` 初始化 CSRF 和保留 `Vary: Cookie`。仅这一观察响应跳过 Django SessionMiddleware 的响应写入，包括有效会话续期和过期 `sessionid` 删除。于是携带已过期 A 会话的迟到观察无法删除 B 登录后浏览器收到的新会话 Cookie，即使页面忽略观察正文。被动查询使用会话数据副本运行 Django 认证。若 `SECRET_KEY_FALLBACKS` 验证通过，普通请求继续使用原 Cookie，并按 Django 流程轮换会话键及发放新 Cookie。显式登录、退出、业务授权和 CSRF 校验沿用原处理。现行 Django CSRF 仍可随观察响应重发独立 CSRF Cookie，受保护写请求照常校验请求头和 Cookie。
+
+客户端在发出会话观察前捕获浏览器代次和 IndexedDB fence。接纳时校验本页顺序、代次和共享 fence，已提交的被动过期也能拒绝较早的正文。跨页事务、冻结页通知和存储降级见 [浏览器诊断账号生命周期](../frontend/src/diagnostics/README.md#安全与账号生命周期)。
+
+既有登录会话可继续使用。升级期间只读取旧 `cuerelay_diagnostic_identity` 标记的随机后缀，账号仍取自 Django 响应。同一次已有会话沿用已匹配的诊断库。下次成功登录或退出时设置新 Cookie 并删除请求携带的旧标记。旧标记也会按原期限到期，新旧 Cookie 同时存在时只使用新代次。更早的无标记会话由已确认账号和 IndexedDB 隔离，下次登录或退出启用新代次。
+
 ## 账号失败限制
 
 `accounts.backends.AccountBackend` 复用 Django ModelBackend 的密码校验、未知账号等成本哈希和活动账号检查。所有 Django authenticate/aauthenticate 登录均先经过该 backend，实际包括 JSON 登录及 Admin 登录。

@@ -1,0 +1,42 @@
+{
+  "algorithm": "sha256",
+  "excludes": "checksums.json itself",
+  "report": {
+    "file": "performance-audit-2026-11-23.md",
+    "sha256": "8e8d1caee1ef82ad9b82e8b01ea21f01039fd970dd74a84620f1a4dba98418e0"
+  },
+  "evidence": {
+    "audit-combined-initial.mjs": "ffd7cfb7bb5eee45fb8a81f0bfc619d8e8fc5155f179de0da4eeb15b6ee896fd",
+    "audit-combined.mjs": "504f8f03dde896716eeddbc1a5072c899c98952ee6f21f3769ea4af381343dfa",
+    "audit-diagnostic.mjs": "4ba6f8e56e2bbee8643c7783880506f23b0f0b0760b9c2769a414c4467122863",
+    "audit-threshold.mjs": "62b2d8382a23abb65c67ede7338a95cf13d40839b4b4a1513742c8a563ebe1db",
+    "boundaries.json": "df25f99faba905c8928416fae22808a1b70dbab00b2d5da9064a3ab68a58b50c",
+    "browser-original.json": "bb61a03d471f5fd3a1a74705f6a1e39ad9dc2e096a7e242b03fd22cbb25d141d",
+    "browser-original.log": "fdad1cd218c6ebf64cee02e61f4f3d3c89405ffb7eeccd04f5777aea5d86c37f",
+    "build.log": "d6ec61289cffee03b9a22d092c06306eab11fcd32d7b5b607569dd7b59b56ffc",
+    "combined.json": "bb384bf81d1f1e480597fd496a3bb8aa2756759ae16d1b795dd592827dddd11d",
+    "combined.log": "d8960a61e1e1151a7bc3892a3b889431de377334591e7dd0e34730847ef07c6e",
+    "diagnostic-build.log": "9c966d7f9037e5ea1969e4da5a379d1ea9d757e22beda845221af88f6f79782a",
+    "diagnostic-instrumentation.patch": "92e73b0be90d9f86c84584f303da0acadbe3718dff95b05e759d7faf3469ad0f",
+    "diagnostic.json": "99c5c32130c76f41afcee6ce1eb4e6fbdbb6ad59e30b85bca37b15f031878784",
+    "diagnostic.log": "1482616d9263e1a348623e2cd98906a5f29af71b937bfe787c3fc49b6b2055d0",
+    "final-verification.json": "0b0afb95cd7082c091feb0e60f0be39a5adb3d39f4b5cfb12a03c4a491101737",
+    "initial-status.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lifecycle.json": "8e03171d758969461d9ff345792dc84b96fb9c3d2222c3d94499e8e817986deb",
+    "lifecycle.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "media-original.json": "b3c172a3217397729dca698fc09a52e281ce95671eaa635442eedf5c6b8a7138",
+    "media-original.log": "67f27e05273b4545fd33d962c94c7b8a40e1f93b666935621a83e311824882ea",
+    "metadata.json": "70152aea8f687aa460a5c2690e3a7ee4c9b2da3664cadfa8530ef76b7c20a315",
+    "prepare-diagnostic.py": "54ec2f9cecef0ef4e32dfe2d63c57c3f9c3b7f43f3ae61d5344758d84fbea6dc",
+    "rebuild-original.log": "4ed7c71f0930162dd7f0f21196166dad2da8d0b91a633573e71b1d1b2ecbc086",
+    "reference.json": "05fc6cb5329c5439e66c37bdf6a5aeefc04f3a2967395b326523590a55b162ea",
+    "reference.log": "236a942842f4c0d0e9720fa88de42f7092764e3bf8bdf9f272c20e4d5162bf0a",
+    "remaining-runs.json": "51db3060483b45fe934860080da62d4648c381f3b0bf90728b1fbc84dc823c34",
+    "reproduce.md": "e8548b010decc31f1e427eeb7f8192087afa6fdf64a27af69d10f8b460f20c4b",
+    "serve-reproduction.py": "06387e48de97b5f2d0ff457bd71bce6b463d189cd23393589ed66da8e259d29c",
+    "serve.py": "b89838cfcef8dd0d8101c65f82811c51357a9487c566f1e2dfb6c0d12a8867c6",
+    "source-manifest.json": "d7e2a6d69c40a45126ffcab20117ca965fd2e6e54360f947a2094627d5a38621",
+    "threshold.json": "e2032c8b06e97c9067cfdd84f3315983d6c9256ed251ee55fd1dbfb7922d59b9",
+    "threshold.log": "fb1b4732b5699a1beb27852f83382ff93ab1de56a6af94cdedb0cbcdcbbd868d"
+  }
+}

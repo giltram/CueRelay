@@ -1,0 +1,58 @@
+--- a/frontend/src/diagnostics/recorder.ts
++++ b/frontend/src/diagnostics/recorder.ts
+@@ -60,6 +60,7 @@
+     return this.ready;
+   }
+   record(module: string, action: string, outcome: Outcome, data: EventData = {}, scope = this.version, context = this.context) {
++    const batchProbeStarted = performance.now();
+     try {
+       if (scope !== this.version || this.blocked) return;
+       const safe = safeData(data);
+@@ -75,7 +76,13 @@
+       this.memory.push(row); this.dirty.add(row.id); this.bytes += row.bytes;
+       this.prune();
+       if (!this.timer) this.timer = setTimeout(() => { this.timer = undefined; void this.flush(); }, LIMITS.batchMs);
+-    } catch { this.storageFailed = true; }
++    } catch { this.storageFailed = true; } finally {
++      const probe = (globalThis as any).__batchRecord ??= { calls: 0, ms: 0, maxMs: 0, editorCalls: 0, batchCalls: 0 };
++      const ms = performance.now() - batchProbeStarted;
++      probe.calls++; probe.ms += ms; probe.maxMs = Math.max(probe.maxMs, ms);
++      if (module === 'editor') probe.editorCalls++;
++      if ((data as any).batch) probe.batchCalls++;
++    }
+   }
+   private prune(expireAll = false) {
+     const cutoff = Date.now() - LIMITS.ageMs;
+--- a/frontend/src/workspace-ui/edit-diagnostics.ts
++++ b/frontend/src/workspace-ui/edit-diagnostics.ts
+@@ -9,6 +9,7 @@
+   private timer?: ReturnType<typeof setTimeout>;
+   constructor(private emit: Emit = (action, outcome, data, scope, context) => diagnostics.record('editor', action, outcome, data, scope, context), private owner?: number) {}
+   observe(before: EditState, after: EditState, group: string | null, action = 'edit') {
++    const batchProbeStarted = performance.now();
+     try {
+       if (this.owner !== undefined && !diagnostics.isOwner(this.owner)) return;
+       if (this.pending && (group === null || group !== this.pending.group)) this.flush();
+@@ -18,7 +19,11 @@
+       // Bounded inactivity flush is independent of undo grouping, including IME.
+       this.timer = setTimeout(() => this.flush(), 1000);
+       if (group === null) this.flush();
+-    } catch { /* Diagnostics must never change edit behavior. */ }
++    } catch { /* Diagnostics must never change edit behavior. */ } finally {
++      const probe = (globalThis as any).__batchEdit ??= { calls: 0, ms: 0, maxMs: 0 };
++      const ms = performance.now() - batchProbeStarted;
++      probe.calls++; probe.ms += ms; probe.maxMs = Math.max(probe.maxMs, ms);
++    }
+   }
+   flush() {
+     clearTimeout(this.timer);
+--- a/frontend/src/ass-preview/preview-session.ts
++++ b/frontend/src/ass-preview/preview-session.ts
+@@ -86,6 +86,7 @@
+         if (next.content !== this.content) await this.renderer.setTrack(next.content);
+         if (this.disposed || this.failed || next.version !== this.version) continue;
+         this.content = next.content;
++        (globalThis as any).__batchPreview = { at: performance.now(), version: next.version };
+         this.renderer.setVisible(this.visible);
+         this.status({ phase: 'ready' });
+       }

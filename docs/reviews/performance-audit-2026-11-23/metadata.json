@@ -1,0 +1,53 @@
+{
+  "head": "1e4be3165fbf25560ca6e0dafe16c58a0131ffd7",
+  "started": "2026-11-23T21:29:18.131441+08:00",
+  "temp": "/private/tmp/cuerelay-perf-audit-stmtom0i",
+  "workspace": "/Users/wezy/Documents/code/CueRelay",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t14.8.5\nBuildVersion:\t\t23J423\n",
+  "node": "v26.4.0",
+  "python": "Python 3.11.8",
+  "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "packageLockSha256": "f825113e0981f376e291f2276e578092a56186b4bb0bfdc322ae8b260ff16828",
+  "backend": "Threaded wsgiref with original Django application.settings; PGHOST points to non-existent temp socket directory; no DB usage",
+  "previewPort": 58174,
+  "backendPort": 58173,
+  "buildExitCode": 0,
+  "originalMatrixExitCode": 0,
+  "setupAttempts": [
+    {
+      "stage": "Django loopback bind",
+      "result": "PermissionError: [Errno 1] Operation not permitted",
+      "resolution": "same command executed with approved sandbox escalation"
+    },
+    {
+      "stage": "Vite preview loopback bind",
+      "result": "listen EPERM: operation not permitted 127.0.0.1:58174",
+      "resolution": "same command executed with approved sandbox escalation"
+    }
+  ],
+  "resumeCheck": {
+    "headUnchanged": true,
+    "trackedHashesUnchanged": true,
+    "originalDriverStillRunning": true,
+    "completedGroupsAtResume": 8,
+    "servicesStillListening": true
+  },
+  "builds": {
+    "production": {
+      "path": "/assets/index-BSZcPm0r.js",
+      "sha256": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e",
+      "bytes": 1065917
+    },
+    "diagnostic": {
+      "path": "/assets/index-Dy_6EGqF.js",
+      "sha256": "1cccdb257248964f30c896cb97a85a4ee77735d6bd36b10817eccd91cd1dd552",
+      "bytes": 1066033
+    }
+  },
+  "diagnosticOutcome": "Three complete sampled rounds, no report errors/failure. Chrome exited; Node remained in browser.close and was terminated explicitly (PID 6960); not a normal script pass.",
+  "fixtureCorrection": "Initial combined lifecycle project-list fixture incorrectly included detail fields. Its list bytes/idle CPU are excluded; dedicated lifecycle rerun uses summary-only list. Original interaction rounds did not issue project-list GET and remain valid.",
+  "diagnosticExitCode": 143,
+  "lifecycleExitCode": 0,
+  "diagnosticBuildExitCode": 0,
+  "originalRebuildExitCode": 0
+}

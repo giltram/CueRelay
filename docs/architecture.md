@@ -1,5 +1,15 @@
 # CueRelay 架构入口
 
+2026-11-28 批量诊断与会话补修：全部替换从完整原文及 ASS 可见文本识别凭证，样本先遮挡再限 512 个 UTF-16 单元。全部替换对样本脱敏后仍可见的文本检查完整凭证副本，包含普通文字与保留的赋值标签相接的副本，以及来自未抽样命中行的副本。命中则在建立历史描述前遮挡整批参数和样本正文。IndexedDB 物理版本 5 在升级事务内清理无标记及 v2–v6 的全部替换投影，包装行版本为 7，导出格式仍为 v1。登录及退出以当前诊断 Cookie 匹配响应头，无头响应经新的会话观察确认。被动查询在会话副本上执行 Django 认证，保留 CSRF 初始化。匹配旧密钥的会话由后续普通请求完成换钥和发放 Cookie。前端在发出查询前捕获共享 fence，身份确认、批写和导出通过 IndexedDB 事务与跨页失效信号协调。契约见 [批量采集边界](../frontend/src/diagnostics/README.md#批量采集边界) 和 [账号安全](account-security.md)。
+
+2026-11-26 批量诊断补修：全部替换在抽样前检查原始 ASS 和可见文本中的敏感范围及左边界。命中但文本相同的行参与安全判断，实际改动才计数。查找或替换参数含有命中行识别出的完整敏感值时，与触及敏感范围一样，隐藏整批参数及样本两侧正文。IndexedDB 物理版本升至 2，原地保留 store 和账号 fence。版本升级事务先清理无标记、v2 和 v3 的全部替换记录，再允许新版访问；旧写入器收到 `versionchange` 后关闭，显式打开物理版本 1 会被拒绝。包装行版本为 4，导出格式仍采用 v1。依赖方向保持 `workspace-ui → {contracts, subtitle-model, diagnostics}` 和 `diagnostics → contracts`。契约见 [批量采集边界](../frontend/src/diagnostics/README.md#批量采集边界)。
+
+2026-11-25 第二轮批量诊断修复：全部替换复用查找的 ASS 可见文本/偏移，将原文与可见凭证范围合并后二分查询；敏感实际改动的行在选样时同时隐藏前后文本，未抽样敏感行仍隐藏整批参数。IndexedDB 包装行独立标记 batchProjectionVersion=2，未按该规则处理的旧 replace_all（包括 undo/redo）保守隐藏参数和样本文本后迁移一次；有效当前行不再重复 update，普通 v1 格式、账号 fence、组织过滤和预算保持不变。新证据见 [第二轮验证](experiments/batch-diagnostics-review2-2026-11-25.md)。
+
+2026-11-25 审查修复：contracts/sensitive-text 统一有界前缀脱敏与实际替换命中范围判定；全部替换任一修改命中的原文/结果敏感即隐藏批次参数，再安全投影进入 EditStep。批量 data 仅 operationId/batch，Recorder 和 IndexedDB 交接均按含外壳的安全 JSON 强制 8KiB。全部替换等待 exportAss 后检查快照/权限/取消；时间平移仅本地 validateInterval 后接纳，不等待预览，后续 ASS 预览仍可能失败。纯模型不依赖 diagnostics，规则仅向下依赖 contracts。新证据与历史口径更正见 experiments/batch-diagnostics-review-2026-11-25.md。
+
+2026-11-25 批量诊断：仅时间平移（全文/选区）和全部替换返回 contracts/batch-edit 的明确计数/参数及最多八行投影；纯转换仍不依赖诊断。`EditorWorkbench → use-edit-history → {edit-history, edit-diagnostics → diagnostics}` 将安全有界描述和稳定操作 ID 附在实际 EditStep，接纳后每步一条，undo/redo 随真实 past/future 引用原 ID；先 flush 普通输入，跳过该步完整 diff。其它命令保留精细采集，不以行数猜测摘要。diagnostics 继续仅向下依赖 contracts；safeData 白名单/脱敏后按含外壳的 UTF-8 JSON 限批量 8KiB，样本覆盖首中尾，准确计数/参数优先，抽样、安全截断与窗口淘汰分开。owner/scope/context、组织过滤、IndexedDB fence、总量1500条/2MiB及历史原子性/限额不变。契约见 [工作区](../frontend/src/workspace-ui/README.md#批量诊断2026-11-25)、[诊断](../frontend/src/diagnostics/README.md#批量采集边界)，验证见 [实施记录](experiments/batch-diagnostics.md)。
+
 2026-11-23 参考快照乱序接纳：`{app-workspace, project-ui} → project-data/reference-snapshot → contracts/projects` 共用纯版本比较；同一资源/生命周期仅更高 reference.version 替换，相同版本保留对象，带版本的 cues=null 明确清除。工作区状态确认保留权限及参考快照，旧显式 reload 仅在新确认 revision/status 相同且无更新拒绝时采用正文，并合入已接纳的最新参考；观察仍不能替换正文/revision/媒体。设置页 props 与 PUT 结果共用单调接纳，写请求完成反馈/候选清理独立于权威快照是否更新，后续 CAS 用最新版本。身份/项目/会话屏障保持，无全局状态或反向依赖。契约见工作区、项目 UI 与 project-data README，回归入口 `npm run test:reference-response-races`。
 
 2026-11-23 全屏视频：`media/LocalVideoPlayer` 仅在本 stage 全屏时将 video 单击通过显式 onTogglePlayback 回调交给 `workspace-ui/EditorWorkbench`；左右方向键复用全屏键盘过滤和 seekPlayback，以实时视频时钟跳转 ±5 秒并截断媒体边界，保持播放/暂停。播放和定位继续统一取消音频试听，不更改字幕/时间草稿/历史；无新增状态或反向依赖。交互契约及回归见 [工作区模块](../frontend/src/workspace-ui/README.md#全屏视频交互)。
@@ -356,13 +366,13 @@ App 分别管理组织列表和个人设置的数据版本与反馈版本。当�
 
 ## 问题诊断与一键导出（2026-10-30）
 
-[浏览器 diagnostics](../frontend/src/diagnostics/README.md) 独立拥有格式、安全白名单、有界记录、IndexedDB 与中文 JSON 导出；[后端 diagnostics](../backend/diagnostics/README.md) 拥有 HTTP 关联及安全 JSON 日志。依赖方向是 `{App, account-ui, project-data, workspace-ui, media, ass-preview} → diagnostics → 浏览器 API`、`application → diagnostics → Django/标准库`，无反向业务导入。Worker 仅复用 diagnostics/safety 纯函数和格式类型，不引入账号或工作区依赖。
+[浏览器 diagnostics](../frontend/src/diagnostics/README.md) 独立拥有格式、安全白名单、有界记录、IndexedDB 与中文 JSON 导出；[后端 diagnostics](../backend/diagnostics/README.md) 拥有 HTTP 关联及安全 JSON 日志。依赖方向是 `{App, account-ui, project-data, workspace-ui, media, ass-preview} → diagnostics → {contracts, 浏览器 API}`、`application → diagnostics → Django/标准库`，无反向业务导入。Worker 仅复用 diagnostics/safety 纯函数和格式类型，不引入账号或工作区依赖。
 
 2026-11-06 用户诊断归属：App 通过 `provideAccountStatus` 提供只读用户和当前组织，诊断叶子在账号/代次/组织校验后仅导出用户名、用户 ID、dev 身份及组织角色/管理权限。`environment.account` 和下载文件名复用同一投影与导出时间，用户名进行文件名安全替换/长度限制；用户不可用明确标记，不回退旧账号。元数据仅在导出时读取，不落诊断存储、不增加请求，禁止复制完整用户对象或密码/令牌等认证凭证。字段和回归入口见诊断模块 README / export.test.ts。
 
-EditorWorkbench/媒体层通过显式事件和只读状态 getter 接入；编辑观察器只消费已有不可变状态引用，在现有分组边界/诊断停输定时器/导出前生成字幕逐行差异，不读写私有业务状态，不更改撤销分组。字幕、媒体、保存 revision、历史的原有所有权不变。默认允许实际编辑正文；禁止采集认证信息、原始请求/响应/console、媒体内容、文件名/路径/摘要或完整字幕快照。原始错误文本可能回显密码，故仅采集安全错误类型/源码位置。
+EditorWorkbench/媒体层通过显式事件和只读状态 getter 接入；编辑观察器消费已有不可变状态引用；普通编辑在现有分组边界/诊断停输定时器/导出前生成字幕逐行差异，明确的时间平移/全部替换则消费实际 EditStep 上的安全有界描述并跳过该步全量 diff（包括对应 undo/redo，见入口批量契约）。不读写私有业务状态，不更改撤销分组。字幕、媒体、保存 revision、历史的原有所有权不变。默认允许实际编辑正文；禁止采集认证信息、原始请求/响应/console、媒体内容、文件名/路径/摘要或完整字幕快照。原始错误文本可能回显密码，故仅采集安全错误类型/源码位置。
 
-默认 1500 条、每条 16KiB、总事件 2MiB、24 小时，2 秒批写；按旧事件淘汰，记录缺失/脱敏/截断和内存降级。账号切换/退出以 IndexedDB control fence 原子清理，跨标签页旧来源失效；BroadcastChannel 仅作诊断身份失效通知，不同步业务。导出检查账号代次和当前组织，只读组合浏览器已收集信息；后端不可用也可导出，不能确认的账号数据保守隐藏。导出不是业务恢复、重放或审计机制。
+默认 1500 条、普通每条 16KiB、批量每条 8KiB、总事件 2MiB、24 小时，2 秒批写；按旧事件淘汰，记录缺失/脱敏/截断和内存降级。全部替换在命中行收集完整凭证值，再检查样本脱敏后仍可见的副本，包括来自未采样行的值。IndexedDB 物理版本 5 在升级事务内遮挡旧 replace_all 文本。登录、退出更新独立的浏览器诊断代次，无头响应通过新的会话观察确认。被动观察保留 CSRF 初始化，认证的会话变更只作用在副本上。普通请求沿用 Django SessionMiddleware 的响应处理。诊断在会话查询前读取共享 fence，并在事务中比较最新状态。观察到过期时即使 Cookie 同代也轮换 fence、清空旧记录；迟到观察无法用旧 fence 重新绑定、写入或导出。批写及导出共用 fence 检查。跨页内存失效通知弃用接收页的账号状态，同时保留同账号冻结页降级的正常读取。无共享读写或通知时的边界见 [诊断账号生命周期](../frontend/src/diagnostics/README.md#安全与账号生命周期)。
 
 `diagnostics/errors` 的 `captureDiagnosticOrigin()` 在操作起点捕获账号代次及页面上下文，`reportFailure` 必须显式接收此 origin；同账号切页保留原组织/项目，账号变化丢弃旧错误，业务模块仍向下依赖诊断叶子。身份确认取消待写定时器时重置句柄，后续事件继续 2 秒批写。
 

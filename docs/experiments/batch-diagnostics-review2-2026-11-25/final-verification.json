@@ -1,0 +1,9 @@
+{
+  "productSourceMatchesMeasuredFrozenBuild": true,
+  "existingEvidenceFilesChecked": 111,
+  "existingEvidenceChanged": [],
+  "allRequiredChecks": "checks.json",
+  "runtimeProductionPerformance": "production-clean-summary.json",
+  "uncommitted": true,
+  "diffCheckExitCode": 0
+}

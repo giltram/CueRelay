@@ -1,0 +1,13 @@
+{
+  "browser": "147.0.7727.101",
+  "healthyBatches": 50,
+  "migratedRows": 4,
+  "subsequentCollectUpdates": 0,
+  "appendOrdinaryUpdates": 0,
+  "reopenUpdates": 0,
+  "firstExportSafe": true,
+  "persistentRowsSafe": true,
+  "organizationFilter": true,
+  "accountFence": true,
+  "errors": []
+}

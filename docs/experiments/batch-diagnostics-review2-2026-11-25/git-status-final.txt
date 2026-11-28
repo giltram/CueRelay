@@ -1,0 +1,46 @@
+ M docs/architecture.md
+ M frontend/browser-tests/README.md
+ M frontend/package.json
+ M frontend/src/diagnostics/README.md
+ M frontend/src/diagnostics/export.test.ts
+ M frontend/src/diagnostics/export.ts
+ M frontend/src/diagnostics/recorder.test.ts
+ M frontend/src/diagnostics/recorder.ts
+ M frontend/src/diagnostics/safety.ts
+ M frontend/src/diagnostics/schema.ts
+ M frontend/src/diagnostics/storage.ts
+ M frontend/src/subtitle-model/README.md
+ M frontend/src/subtitle-model/time-shift.test.ts
+ M frontend/src/subtitle-model/time-shift.ts
+ M frontend/src/workspace-ui/EditorWorkbench.tsx
+ M frontend/src/workspace-ui/README.md
+ M frontend/src/workspace-ui/cue-replacement.test.ts
+ M frontend/src/workspace-ui/cue-replacement.ts
+ M frontend/src/workspace-ui/edit-diagnostics.ts
+ M frontend/src/workspace-ui/edit-history.ts
+ M frontend/src/workspace-ui/history-styles.ts
+ M frontend/src/workspace-ui/use-edit-history.ts
+?? docs/experiments/batch-diagnostics-review-2026-11-25.md
+?? docs/experiments/batch-diagnostics-review-2026-11-25/
+?? docs/experiments/batch-diagnostics-review2-2026-11-25.md
+?? docs/experiments/batch-diagnostics-review2-2026-11-25/
+?? docs/experiments/batch-diagnostics.md
+?? docs/experiments/batch-diagnostics/
+?? docs/plans/batch-diagnostics-review-2026-11-25.md
+?? docs/plans/batch-diagnostics-review2-2026-11-25.md
+?? docs/plans/batch-diagnostics.md
+?? docs/reviews/performance-audit-2026-11-23.md
+?? docs/reviews/performance-audit-2026-11-23/
+?? frontend/browser-tests/batch-diagnostics-dense.mjs
+?? frontend/browser-tests/batch-diagnostics-performance.mjs
+?? frontend/browser-tests/batch-diagnostics-probe.mjs
+?? frontend/browser-tests/batch-diagnostics-sensitive.mjs
+?? frontend/browser-tests/batch-diagnostics-storage.mjs
+?? frontend/browser-tests/batch-diagnostics.mjs
+?? frontend/browser-tests/batch-preview-probe-checks.mjs
+?? frontend/src/contracts/batch-edit.ts
+?? frontend/src/contracts/sensitive-text.test.ts
+?? frontend/src/contracts/sensitive-text.ts
+?? frontend/src/diagnostics/batch.ts
+?? frontend/src/subtitle-model/batch-samples.ts
+?? frontend/src/workspace-ui/batch-diagnostics.test.ts

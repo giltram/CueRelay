@@ -1,0 +1,18 @@
+{
+  "historicalFilesChecked": 63,
+  "historicalFilesUnchanged": 62,
+  "intentionalToolChange": [
+    "docs/experiments/batch-diagnostics/instrument.py"
+  ],
+  "workingTreeSourceMatchesMeasuredAfter": true,
+  "servicesStopped": 8,
+  "testPortsHaveListeners": false,
+  "gitDiffCheckExitCode": 0,
+  "notRun": [
+    "final pixel/draw completion timing",
+    "real weak device and remote RTT",
+    "Firefox/WebKit",
+    "real disk full and crash tail retention"
+  ],
+  "knownBaselineFailure": "workspace-history-projects.mjs:82"
+}

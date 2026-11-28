@@ -1,0 +1,54 @@
+{
+  "stopped": [
+    {
+      "port": 58203,
+      "pid": 48212,
+      "command": ".venv/bin/python docs/reviews/performance-audit-2026-11-23/serve-reproduction.py"
+    },
+    {
+      "port": 58204,
+      "pid": 48250,
+      "command": "node /Users/wezy/Documents/code/CueRelay/frontend/node_modules/.bin/vite --host 127.0.0.1 --port 58204 --strictPort"
+    },
+    {
+      "port": 58205,
+      "pid": 48950,
+      "command": "node /private/tmp/cuerelay-batch-review-9h9l4h4d/before/frontend/node_modules/.bin/vite preview --host 127.0.0.1 --port 58205 --strictPort"
+    },
+    {
+      "port": 58206,
+      "pid": 49521,
+      "command": "node /private/tmp/cuerelay-batch-review-9h9l4h4d/after/frontend/node_modules/.bin/vite preview --host 127.0.0.1 --port 58206 --strictPort"
+    },
+    {
+      "port": 58207,
+      "pid": 49970,
+      "command": "node /private/tmp/cuerelay-batch-review-9h9l4h4d/before-probe/frontend/node_modules/.bin/vite preview --host 127.0.0.1 --port 58207 --strictPort"
+    },
+    {
+      "port": 58208,
+      "pid": 49745,
+      "command": "node /private/tmp/cuerelay-batch-review-9h9l4h4d/after-probe/frontend/node_modules/.bin/vite --host 127.0.0.1 --port 58208 --strictPort"
+    },
+    {
+      "port": 58209,
+      "pid": 50069,
+      "command": "node /private/tmp/cuerelay-batch-review-9h9l4h4d/after-probe/frontend/node_modules/.bin/vite preview --host 127.0.0.1 --port 58209 --strictPort"
+    },
+    {
+      "port": 58210,
+      "pid": 50357,
+      "command": "node /private/tmp/cuerelay-batch-review-9h9l4h4d/before/frontend/node_modules/.bin/vite --host 127.0.0.1 --port 58210 --strictPort"
+    }
+  ],
+  "remainingListeners": {
+    "58203": "",
+    "58204": "",
+    "58205": "",
+    "58206": "",
+    "58207": "",
+    "58208": "",
+    "58209": "",
+    "58210": ""
+  }
+}

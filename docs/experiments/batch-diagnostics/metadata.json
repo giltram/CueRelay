@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-25",
+  "timezone": "Asia/Shanghai",
+  "baselineHead": "1e4be3165fbf25560ca6e0dafe16c58a0131ffd7",
+  "temporaryRoot": "/private/tmp/cuerelay-batch-ab",
+  "ports": {
+    "statelessAss": 58173,
+    "baselineProduction": 58174,
+    "afterProduction": 58175,
+    "beforeProbe": 58176,
+    "afterProbe": 58177,
+    "afterDev": 5194,
+    "baselineDev": 58178
+  },
+  "config": {
+    "mainCounts": [
+      2000,
+      5000
+    ],
+    "referenceCount": 5000,
+    "cpuRate": 4,
+    "roundsPerVariant": 5,
+    "order": "before,after alternating; fresh browser context per round",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "builds": {
+    "before": {
+      "assets/index-BSZcPm0r.js": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+    },
+    "after": {
+      "assets/index-B-FF0FV9.js": "d5ae5e7b2f6558a26238b376d687dabec517d40061d03cef1086eaaf0c550d0b"
+    },
+    "beforeProbe": {
+      "assets/index-BriNSRQg.js": "2fb27723a5da528f7bacb39b417153f00a289d74cc17609e21565f902a45c812"
+    },
+    "afterProbe": {
+      "assets/index-CnEKMZ0M.js": "6ba376d57df7079afb160b32f2247aa7e63f84f6755bb239dc337c9e04d59bd3"
+    }
+  },
+  "runtime": {
+    "node": "v26.4.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "23.6.0",
+    "cpuModel": "Apple M3 Pro",
+    "logicalCpus": 11,
+    "browser": "147.0.7727.101"
+  }
+}

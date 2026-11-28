@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-11-25T00:26:43.971060+08:00",
+  "head": "1e4be3165fbf25560ca6e0dafe16c58a0131ffd7",
+  "originalTrackedFileCount": 793,
+  "changedOriginalFiles": [],
+  "unexpectedStatusEntries": [],
+  "gitStatus": "?? docs/reviews/performance-audit-2026-11-23.md\n?? docs/reviews/performance-audit-2026-11-23/audit-combined-initial.mjs\n?? docs/reviews/performance-audit-2026-11-23/audit-combined.mjs\n?? docs/reviews/performance-audit-2026-11-23/audit-diagnostic.mjs\n?? docs/reviews/performance-audit-2026-11-23/audit-threshold.mjs\n?? docs/reviews/performance-audit-2026-11-23/boundaries.json\n?? docs/reviews/performance-audit-2026-11-23/browser-original.json\n?? docs/reviews/performance-audit-2026-11-23/checksums.json\n?? docs/reviews/performance-audit-2026-11-23/combined.json\n?? docs/reviews/performance-audit-2026-11-23/diagnostic-instrumentation.patch\n?? docs/reviews/performance-audit-2026-11-23/diagnostic.json\n?? docs/reviews/performance-audit-2026-11-23/final-verification.json\n?? docs/reviews/performance-audit-2026-11-23/initial-status.txt\n?? docs/reviews/performance-audit-2026-11-23/lifecycle.json\n?? docs/reviews/performance-audit-2026-11-23/media-original.json\n?? docs/reviews/performance-audit-2026-11-23/metadata.json\n?? docs/reviews/performance-audit-2026-11-23/prepare-diagnostic.py\n?? docs/reviews/performance-audit-2026-11-23/reference.json\n?? docs/reviews/performance-audit-2026-11-23/remaining-runs.json\n?? docs/reviews/performance-audit-2026-11-23/reproduce.md\n?? docs/reviews/performance-audit-2026-11-23/serve-reproduction.py\n?? docs/reviews/performance-audit-2026-11-23/serve.py\n?? docs/reviews/performance-audit-2026-11-23/source-manifest.json\n?? docs/reviews/performance-audit-2026-11-23/threshold.json\n",
+  "gitDiffStat": "",
+  "gitDiffCheckExitCode": 0,
+  "nodeSyntaxChecks": [
+    {
+      "file": "audit-combined-initial.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "audit-combined.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "audit-diagnostic.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "audit-threshold.mjs",
+      "exitCode": 0,
+      "error": ""
+    }
+  ],
+  "pythonProbeSyntax": "compiled in memory; no execution or pycache",
+  "evidenceJson": "all parsed",
+  "reportLinks": "all referenced existing files resolved",
+  "servicePorts": {
+    "ports": [
+      58173,
+      58174,
+      58176
+    ],
+    "lsofExitCode": 1,
+    "listeners": ""
+  },
+  "limitations": "Fingerprint verification covers original tracked files; dependencies were reused without installation/upgrades. No full unit or database test suite was executed."
+}

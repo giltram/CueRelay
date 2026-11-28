@@ -1,4 +1,5 @@
-import { EditDiagnostics } from './edit-diagnostics';
+import type { BatchChange, BatchOperation } from '../contracts/batch-edit';
+import { EditDiagnostics, prepareBatchOperation } from './edit-diagnostics';
 import { diagnostics } from '../diagnostics';
 import { useEffect, useRef, useState } from 'react';
 import { createHistory, endGroup, navigate, record, redo, sameEdit, undo, type EditState } from './edit-history';
@@ -20,10 +21,10 @@ export function useEditHistory(initial: EditState, diagnosticOwner?: number) {
   const input = useRef({ key: '', time: 0 });
   const publish = () => setState(history.current.present);
   function finish() { observer.flush(); history.current = endGroup(history.current); input.current.key = ''; generation.current++; }
-  function apply(next: EditState, group: string | null = null) {
+  function apply(next: EditState, group: string | null = null, batch?: BatchOperation) {
     const previous = history.current.present;
-    history.current = record(history.current, next, group);
-    observer.observe(previous, history.current.present, group); publish();
+    history.current = record(history.current, next, group, batch);
+    observer.observe(previous, history.current.present, group, 'edit', batch); publish();
   }
   return {
     state, epoch,
@@ -54,13 +55,20 @@ export function useEditHistory(initial: EditState, diagnosticOwner?: number) {
       } else finish();
       apply(next, group);
     },
+    batch(next: EditState, change: BatchChange) {
+      if (sameEdit(history.current.present, next)) return;
+      finish();
+      const batch = prepareBatchOperation(change);
+      apply(next, null, batch);
+    },
     navigate(next: EditState) { finish(); history.current = navigate(history.current, next); publish(); },
     baseline(next: EditState) { finish(); history.current = createHistory(next); setEpoch(value => value + 1); publish(); },
     travel(direction: 'undo' | 'redo') {
       finish();
       const previous = history.current.present;
+      const step = (direction === 'undo' ? history.current.past : history.current.future).at(-1);
       history.current = direction === 'undo' ? undo(history.current) : redo(history.current);
-      observer.observe(previous, history.current.present, null, direction);
+      observer.observe(previous, history.current.present, null, direction, step?.batch);
       if (!sameEdit(previous, history.current.present)) setEpoch(value => value + 1);
       publish();
     },

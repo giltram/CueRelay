@@ -67,7 +67,7 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 
 ## 历史契约
 
-每个状态包含 `document`、`selectedId`、可选多选 ID / 连选锚点、原始 `startText` / `endText`，以及未选行时用于识别草稿变化的默认出点。文档和未修改子对象共享引用，每步保存 before/after 引用，最多 100 步；不逐步深拷贝。File、PCM、媒体位置、视窗/缩放、服务端 revision、savedDocument 均不在历史内。
+每个状态包含 `document`、`selectedId`、可选多选 ID / 连选锚点、原始 `startText` / `endText`，以及未选行时用于识别草稿变化的默认出点。文档和未修改子对象共享引用，每步保存 before/after 引用，最多 100 步；不逐步深拷贝。明确批量命令还可附带 contracts/batch-edit.BatchOperation（随机稳定 ID、有界安全参数和最多八行投影），随实际步骤进入 past/future，不使用“上次批次”全局变量。样式快照适配保留这份元数据；baseline/原生历史重置及新分支自然清除失效关联。File、PCM、媒体位置、视窗/缩放、服务端 revision、savedDocument 均不在历史内。
 
 所有修改入口经 `edit`：边界单击、时间输入、文本、查找替换、行样式、播放头裁剪、提交、删除、拆分、本地样式/脚本操作。纯选行经 `navigate`，不生成步骤，但下一编辑准确捕获当时的选行及草稿。纯媒体动作不改编辑状态。成功加载/导入经 `baseline`；失败、相同值和校验拒绝不增加步骤，也不清除重做分支。新编辑清除重做。
 
@@ -119,7 +119,7 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 
 ## 诊断
 
-use-edit-history 向只读 edit-diagnostics 观察器报告已有 before/after 引用，按连续输入/手势合并逐行差异；诊断自身 flush 不结束历史分组。导出通过账号/组织受限 getter 读取未保存状态、当前 revision、video 技术状态、试听和预览，不提交时间草稿或操纵业务状态。范围/敏感边界/预算见 [diagnostics](../diagnostics/README.md)。
+use-edit-history 向只读 edit-diagnostics 观察器报告已有 before/after 引用；普通编辑按连续输入/手势合并逐行差异，明确批量命令使用实际历史步骤上的安全描述并跳过全量 diff，详见下方批量诊断。诊断自身 flush 不结束历史分组。导出通过账号/组织受限 getter 读取未保存状态、当前 revision、video 技术状态、试听和预览，不提交时间草稿或操纵业务状态。范围/敏感边界/预算见 [diagnostics](../diagnostics/README.md)。
 
 ## 字幕文本查找
 
@@ -204,3 +204,16 @@ CueContextMenu 鼠标打开时聚焦容器、不预选操作，键盘打开时�
 ## 只读项目参考
 
 EditorWorkbench通过ResizableWorkbench的可选mediaFooter在左列视频及播放控制下方组合reference-subtitles/ReferencePanel，仅传项目参考、当前已应用选中cue区间、原video/currentTime、试听playing与getPosition及visible。无参考或无当前读取权限时不渲染；与canEdit无关，可在未选片/只读状态查看。面板自身处理匹配/时钟订阅和滚动，不反向读取工作区内部、不进入历史/QC/导出/草稿/预览。收起状态由EditorWorkbench拥有，ReferenceToggle经LocalVideoPlayer.additionalActions与显示/隐藏预览字幕同一行，视频导入在画面中央并于验证成功后消失，以aria-controls关联受控ReferencePanel，移除参考时重置收起；参考正文不再有独立标题行，省出的22px用于显示参考。键盘/点击捕获显式跳过data-reference-subtitles和data-reference-toggle，原生选文复制和面板收起不会执行打轴命令或夺走输入焦点。参考区利用本列剩余高度，正文内部滚动；下边距为4px，与右侧字幕文本框下边距一致；展开/收起含间隔分别预留86px/0px，不改变默认上方区高度，空间不足时缩小16:9画面。窄屏顺序为视频/控制→内容高度参考区（最大120px，收起时自然高度）→音频/编辑→字幕表。media不依赖参考业务。规则/测试在相邻reference-subtitles/README.md，实验与实际验证见docs/plans/reference-below-video.md。
+
+
+## 批量诊断（2026-11-25）
+
+`EditorWorkbench → {time-shift, cue-replacement} → {contracts/batch-edit, subtitle-model/batch-samples}` 返回明确命令类型、实际计数和样本；平移范围来自命令参数，全部替换计数按真正被接纳的非重叠替换，不凭文档行数猜命令。转换完成后用已知修改行数和未变对象引用做一次轻量选样，只有八行进入投影，没有逐行诊断事件或两份文档副本。小批次全保留，大批次按 ASS 事件顺序均匀覆盖首中尾。
+
+`useEditHistory.batch(next, change)` 只用于这两类命令。适配器 prepareBatchOperation 调用诊断叶子的安全投影，先限制历史描述，再一次 record，观察器跳过该步全量 diff；普通输入先 flush，导出继续同步刷新观察器。travel 在 undo/redo 前读取实际 past/future 尾步骤的 batch，记录方向和原 ID，支持普通编辑交错、分支淘汰、历史上限与 baseline。描述不改变历史分组、文档/选择/草稿或保存原子性。失败/零修改/校验未接纳不调用 batch；单次替换及其它命令沿用 edit。
+
+诊断白名单、8 KiB 完整事件预算及抽样/安全截断/淘汰的区别见 [diagnostics](../diagnostics/README.md#批量采集边界)。回归：batch-diagnostics.test.ts、edit-history/edit-diagnostics/history-styles 及 `npm run test:batch-diagnostics`；性能驱动 `browser-tests/batch-diagnostics-performance.mjs` 沿用原生产组合场景，证据与命令见 docs/experiments/batch-diagnostics.md。
+
+全部替换在转换中用 contracts/sensitive-text 检查命中行的原文和可见文本，并从未抽样行收集完整凭证值。样本先按完整原文与可见文本脱敏，检查仍保留的文本中有无完整凭证副本（包括跨到赋值标签的副本），再限 512 个 UTF-16 单元。改动触及敏感范围、参数复用凭证值或样本出现完整残留时，在返回命令描述前遮挡参数和样本正文。字幕内容、真实计数与样本 ID 继续进入原有路径。全部替换等待 exportAss 并再次检查快照、权限和取消状态后接纳。时间平移通过本地 validateInterval 后同步接纳，ASS 预览仍有独立的校验结果。
+
+`cue-replacement` 在选样前检查命中行的原始 ASS 和 `projectCueText` 可见凭证，包括可能使标签成立或失效的左侧字符及命中但无需改字的行。可见偏移映回源范围，排序合并后用二分查询，并复用语法一致性检查的结果投影。检查认出的完整值暂存于本次转换，最多 256 种，按查找的英文大小写规则比对两侧样本的原文和可见文本。遇到命中触及敏感范围、参数复用完整值、样本裸副本或达到集合上限后仍有新值时，整批遮挡文本，保留采样 ID 和计数。普通操作保留参数及样本文本，样本中的 ASS 凭证局部遮挡时标记 `safetyTruncated`。真实工作区、ASS HTTP、撤销重做、逐步下载和持久记录回归见 `browser-tests/batch-diagnostics-sensitive.mjs`。

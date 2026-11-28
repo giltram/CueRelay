@@ -1,0 +1,3277 @@
+{
+  "browser": "147.0.7727.101",
+  "reference": {
+    "count": 5000,
+    "bytes": 656351,
+    "sha256": "9fdef5d5fd5de3dc49604e4a0299754e8e44f8b659b3b50e65759cc8efeb0164",
+    "maxCues": 5000,
+    "maxBytes": 1048576
+  },
+  "media": {
+    "size": 508139,
+    "sha256": "a1fa0d048a78c67281920c3e504ac4732c29bae425ae2418926a27afd66b2a3d",
+    "duration_ms": 30000
+  },
+  "mainCounts": [
+    2000,
+    5000
+  ],
+  "rates": [
+    4
+  ],
+  "rounds": 3,
+  "variants": [
+    {
+      "name": "before",
+      "url": "http://127.0.0.1:58176"
+    },
+    {
+      "name": "after",
+      "url": "http://127.0.0.1:58177"
+    }
+  ],
+  "runs": [
+    {
+      "count": 2000,
+      "rate": 4,
+      "variant": "before",
+      "round": 0,
+      "samples": [
+        {
+          "round": 0,
+          "replace": {
+            "record": {
+              "calls": 2004,
+              "ms": 79.2450001835823,
+              "maxMs": 2.175000011920929,
+              "editorCalls": 2000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 83,
+              "maxMs": 83
+            },
+            "previewReadyMs": 469.4050000309944,
+            "elapsedMs": 780.5250000357628,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 84,
+              "p95": 84,
+              "max": 84,
+              "total": 84
+            },
+            "frames": {
+              "n": 67,
+              "p50": 8.330000000000382,
+              "p95": 33.345000000000255,
+              "max": 85.38499999999976,
+              "total": 769.74
+            },
+            "rafCalls": 33,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 324.09999999999985,
+            "scriptMs": 139.388,
+            "layoutMs": 4.568000000000002,
+            "heap": 15870112,
+            "actionResult": 242.44999998807907,
+            "network": [
+              {
+                "at": 1795578287905,
+                "requestId": "322bd3a8-7e64-4277-acae-f77dcdc94ff1",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 50,
+                "status": 200,
+                "responseBytes": 219469
+              },
+              {
+                "at": 1795578288252,
+                "requestId": "d3fa9849-1cda-46ec-97ca-c327bab208b6",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 2002,
+              "ms": 74.96499979496002,
+              "maxMs": 1.9900000095367432,
+              "editorCalls": 2000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 77.31499999761581,
+              "maxMs": 77.31499999761581
+            },
+            "previewReadyMs": 303.375,
+            "elapsedMs": 611.5099999904633,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 95,
+              "p95": 95,
+              "max": 95,
+              "total": 95
+            },
+            "frames": {
+              "n": 61,
+              "p50": 8.329999999999927,
+              "p95": 9.2800000000002,
+              "max": 91.57999999999993,
+              "total": 603.4850000000001
+            },
+            "rafCalls": 23,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 149.7489999999999,
+            "scriptMs": 116.68600000000006,
+            "layoutMs": 1.9939999999999958,
+            "heap": 21927516,
+            "network": [
+              {
+                "at": 1795578288913,
+                "requestId": "e62a07e4-4e5b-4276-a1da-710c283016b0",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 2003,
+              "ms": 74.31499975919724,
+              "maxMs": 2.810000002384186,
+              "editorCalls": 2001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 78.66000002622604,
+              "maxMs": 78.66000002622604
+            },
+            "previewReadyMs": 318.31500005722046,
+            "elapsedMs": 626.2900000214577,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 105,
+              "p95": 105,
+              "max": 105,
+              "total": 105
+            },
+            "frames": {
+              "n": 60,
+              "p50": 8.25,
+              "p95": 10.914999999999964,
+              "max": 111.80000000000018,
+              "total": 615.8050000000003
+            },
+            "rafCalls": 26,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 173.03700000000012,
+            "scriptMs": 121.01799999999996,
+            "layoutMs": 3.1100000000000017,
+            "heap": 25005696,
+            "actionResult": 121.90499997138977,
+            "network": [
+              {
+                "at": 1795578289620,
+                "requestId": "f46b1621-d086-49ec-9050-c881943e36ae",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324575,
+                "durationMs": 51,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 2003,
+              "ms": 73.40499997138977,
+              "maxMs": 3.7699999809265137,
+              "editorCalls": 2001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 78.94999998807907,
+              "maxMs": 78.94999998807907
+            },
+            "previewReadyMs": 309.164999961853,
+            "elapsedMs": 618.6349999904633,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 96,
+              "p95": 96,
+              "max": 96,
+              "total": 96
+            },
+            "frames": {
+              "n": 59,
+              "p50": 8.49499999999989,
+              "p95": 16.025000000000546,
+              "max": 92.21500000000015,
+              "total": 613.0950000000003
+            },
+            "rafCalls": 22,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 264.9280000000003,
+            "scriptMs": 189.04200000000003,
+            "layoutMs": 2.924999999999997,
+            "heap": 21526040,
+            "network": [
+              {
+                "at": 1795578290241,
+                "requestId": "5ca02c26-3ab6-4f2c-8846-8b91ae8912aa",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 52,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 2000,
+      "rate": 4,
+      "variant": "after",
+      "round": 0,
+      "samples": [
+        {
+          "round": 0,
+          "replace": {
+            "record": {
+              "calls": 5,
+              "ms": 0.9499999284744263,
+              "maxMs": 0.5149999856948853,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.4649999737739563,
+              "maxMs": 0.4649999737739563
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 2.2549999952316284,
+              "maxMs": 2.2549999952316284
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 0.48000001907348633,
+              "maxMs": 0.48000001907348633
+            },
+            "previewReadyMs": 361.67500001192093,
+            "elapsedMs": 673.3700000047684,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 71,
+              "p50": 8.269999999999982,
+              "p95": 10.105000000000018,
+              "max": 55.440000000000055,
+              "total": 669.3299999999999
+            },
+            "rafCalls": 35,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 158.33399999999997,
+            "scriptMs": 88.26200000000006,
+            "layoutMs": 3.946999999999992,
+            "heap": 15634380,
+            "actionResult": 162.7750000357628,
+            "network": [
+              {
+                "at": 1795578292620,
+                "requestId": "9d3a4a41-abd6-4eb0-82d4-4fb2be60e34d",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 49,
+                "status": 200,
+                "responseBytes": 219469
+              },
+              {
+                "at": 1795578292857,
+                "requestId": "27cd7f0d-0151-4514-9c91-cb9b9910e402",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 3,
+              "ms": 0.29500001668930054,
+              "maxMs": 0.18000000715255737,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.1499999761581421,
+              "maxMs": 0.1499999761581421
+            },
+            "previewReadyMs": 227.5450000166893,
+            "elapsedMs": 537.9599999785423,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 61,
+              "p50": 8.334999999999582,
+              "p95": 10.299999999999727,
+              "max": 17.43000000000029,
+              "total": 529.2399999999998
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 70.76900000000008,
+            "scriptMs": 39.145000000000095,
+            "layoutMs": 3.1299999999999937,
+            "heap": 14468852,
+            "network": [
+              {
+                "at": 1795578293444,
+                "requestId": "0d183279-96d4-4822-a49e-44182fd00c77",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 50,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.8349999785423279,
+              "maxMs": 0.7249999642372131,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.06499999761581421,
+              "maxMs": 0.06499999761581421
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 0.0350000262260437,
+              "maxMs": 0.0350000262260437
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 0.10500001907348633,
+              "maxMs": 0.10500001907348633
+            },
+            "previewReadyMs": 231.44499999284744,
+            "elapsedMs": 538.7649999856949,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 57,
+              "p50": 8.304999999999836,
+              "p95": 15.514999999999873,
+              "max": 25.47499999999991,
+              "total": 524.94
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 89.78099999999989,
+            "scriptMs": 38.567999999999934,
+            "layoutMs": 4.022999999999999,
+            "heap": 19865424,
+            "actionResult": 38.105000019073486,
+            "network": [
+              {
+                "at": 1795578294067,
+                "requestId": "67056001-ef7a-46f1-bdd4-996ec57c280e",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324575,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.8299999833106995,
+              "maxMs": 0.3799999952316284,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.38999998569488525,
+              "maxMs": 0.38999998569488525
+            },
+            "previewReadyMs": 238.44999998807907,
+            "elapsedMs": 541.8199999928474,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 63,
+              "p50": 8.335000000000036,
+              "p95": 9.50500000000011,
+              "max": 17.800000000000182,
+              "total": 537.48
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 74.50500000000004,
+            "scriptMs": 41.60399999999997,
+            "layoutMs": 3.272999999999998,
+            "heap": 16026880,
+            "network": [
+              {
+                "at": 1795578294607,
+                "requestId": "1c83d6d1-fa85-4833-80d2-c411e1f581d1",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 61,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 2000,
+      "rate": 4,
+      "variant": "before",
+      "round": 1,
+      "samples": [
+        {
+          "round": 1,
+          "replace": {
+            "record": {
+              "calls": 2004,
+              "ms": 79.16500008106232,
+              "maxMs": 2.1049999594688416,
+              "editorCalls": 2000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 85.42500001192093,
+              "maxMs": 85.42500001192093
+            },
+            "previewReadyMs": 445.29499995708466,
+            "elapsedMs": 755.0049999952316,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 86,
+              "p95": 86,
+              "max": 86,
+              "total": 86
+            },
+            "frames": {
+              "n": 63,
+              "p50": 8.480000000000018,
+              "p95": 33.200000000000045,
+              "max": 75.90499999999997,
+              "total": 748.3399999999999
+            },
+            "rafCalls": 33,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 330.50100000000003,
+            "scriptMs": 137.07799999999997,
+            "layoutMs": 4.920999999999995,
+            "heap": 12416768,
+            "actionResult": 245.76499998569489,
+            "network": [
+              {
+                "at": 1795578296987,
+                "requestId": "8863773d-7780-4a1b-b675-5b8604d820d3",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 51,
+                "status": 200,
+                "responseBytes": 219469
+              },
+              {
+                "at": 1795578297309,
+                "requestId": "082067e8-5835-4869-a412-8ae8edb612a7",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 2002,
+              "ms": 73.90999978780746,
+              "maxMs": 1.2850000262260437,
+              "editorCalls": 2000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 75.51500004529953,
+              "maxMs": 75.51500004529953
+            },
+            "previewReadyMs": 300.8799999952316,
+            "elapsedMs": 608.7849999666214,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 93,
+              "p95": 93,
+              "max": 93,
+              "total": 93
+            },
+            "frames": {
+              "n": 60,
+              "p50": 8.465000000000146,
+              "p95": 11.474999999999909,
+              "max": 92.58999999999969,
+              "total": 598.605
+            },
+            "rafCalls": 23,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 144.58799999999994,
+            "scriptMs": 115.73299999999998,
+            "layoutMs": 2.5440000000000045,
+            "heap": 17405308,
+            "network": [
+              {
+                "at": 1795578297971,
+                "requestId": "46c97b7d-0c2e-4fa3-b11f-8fb515469814",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 2003,
+              "ms": 74.3050000667572,
+              "maxMs": 3.2799999713897705,
+              "editorCalls": 2001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 79.28999996185303,
+              "maxMs": 79.28999996185303
+            },
+            "previewReadyMs": 312.5499999523163,
+            "elapsedMs": 619.6049999594688,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 106,
+              "p95": 106,
+              "max": 106,
+              "total": 106
+            },
+            "frames": {
+              "n": 58,
+              "p50": 8.300000000000182,
+              "p95": 11.550000000000182,
+              "max": 117.06500000000005,
+              "total": 613.3250000000003
+            },
+            "rafCalls": 24,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 173.45199999999994,
+            "scriptMs": 118,
+            "layoutMs": 3.5220000000000113,
+            "heap": 20661500,
+            "actionResult": 130.57500004768372,
+            "network": [
+              {
+                "at": 1795578298664,
+                "requestId": "be99fefe-175a-4f48-a2e9-bf3ab76b3caf",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324575,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 2003,
+              "ms": 75.81499993801117,
+              "maxMs": 3.8899999856948853,
+              "editorCalls": 2001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 80.17999994754791,
+              "maxMs": 80.17999994754791
+            },
+            "previewReadyMs": 312.1100000143051,
+            "elapsedMs": 618.7599999904633,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 99,
+              "p95": 99,
+              "max": 99,
+              "total": 99
+            },
+            "frames": {
+              "n": 60,
+              "p50": 8.325000000000728,
+              "p95": 12.550000000000182,
+              "max": 104.5949999999998,
+              "total": 611.2600000000002
+            },
+            "rafCalls": 23,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 157.16200000000003,
+            "scriptMs": 121.08300000000006,
+            "layoutMs": 2.910999999999997,
+            "heap": 22612860,
+            "network": [
+              {
+                "at": 1795578299289,
+                "requestId": "41a2bf12-002d-4a3e-9ee5-0da1ad8ae037",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 50,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 2000,
+      "rate": 4,
+      "variant": "after",
+      "round": 1,
+      "samples": [
+        {
+          "round": 1,
+          "replace": {
+            "record": {
+              "calls": 5,
+              "ms": 0.794999897480011,
+              "maxMs": 0.3049999475479126,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.2149999737739563,
+              "maxMs": 0.2149999737739563
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 2.8950000405311584,
+              "maxMs": 2.8950000405311584
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 0.8400000333786011,
+              "maxMs": 0.8400000333786011
+            },
+            "previewReadyMs": 434.6100000143051,
+            "elapsedMs": 742.7300000190735,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 52,
+              "p95": 52,
+              "max": 52,
+              "total": 52
+            },
+            "frames": {
+              "n": 74,
+              "p50": 8.349999999999909,
+              "p95": 16.810000000000173,
+              "max": 74.93499999999995,
+              "total": 732.7550000000001
+            },
+            "rafCalls": 40,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 193.15899999999996,
+            "scriptMs": 105.67399999999999,
+            "layoutMs": 5.353999999999997,
+            "heap": 16501956,
+            "actionResult": 228.52999997138977,
+            "network": [
+              {
+                "at": 1795578301683,
+                "requestId": "9169d04f-5c71-49d3-a4b5-f0dc98b5a285",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 96,
+                "status": 200,
+                "responseBytes": 219469
+              },
+              {
+                "at": 1795578301978,
+                "requestId": "7477af02-46ad-489f-b0eb-f09956a58e06",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 52,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 3,
+              "ms": 0.44999998807907104,
+              "maxMs": 0.3149999976158142,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.4100000262260437,
+              "maxMs": 0.4100000262260437
+            },
+            "previewReadyMs": 230.90499997138977,
+            "elapsedMs": 541.5849999785423,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 62,
+              "p50": 8.46499999999969,
+              "p95": 9.389999999999873,
+              "max": 17.404999999999745,
+              "total": 536.0149999999999
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 79.25199999999988,
+            "scriptMs": 40.67500000000002,
+            "layoutMs": 2.748,
+            "heap": 15308648,
+            "network": [
+              {
+                "at": 1795578302572,
+                "requestId": "0ebc79c0-130f-41aa-8484-a64e47a30dc8",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.89000004529953,
+              "maxMs": 0.7400000095367432,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.07999998331069946,
+              "maxMs": 0.07999998331069946
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 0.06000000238418579,
+              "maxMs": 0.06000000238418579
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 0.29499995708465576,
+              "maxMs": 0.29499995708465576
+            },
+            "previewReadyMs": 319.6850000023842,
+            "elapsedMs": 629.0600000023842,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 66,
+              "p50": 8.315000000000055,
+              "p95": 9.315000000000055,
+              "max": 50.320000000000164,
+              "total": 616.1800000000003
+            },
+            "rafCalls": 32,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 155.03599999999994,
+            "scriptMs": 61.779000000000025,
+            "layoutMs": 5.239999999999995,
+            "heap": 20642800,
+            "actionResult": 63.69999998807907,
+            "network": [
+              {
+                "at": 1795578303259,
+                "requestId": "dce38302-4aad-431a-9f40-270f1b8b99c3",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324575,
+                "durationMs": 113,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.17000001668930054,
+              "maxMs": 0.06000000238418579,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.06999999284744263,
+              "maxMs": 0.06999999284744263
+            },
+            "previewReadyMs": 225.9000000357628,
+            "elapsedMs": 531.7200000286102,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 60,
+              "p50": 8.324999999999818,
+              "p95": 9.25500000000011,
+              "max": 25.77500000000009,
+              "total": 524.2100000000005
+            },
+            "rafCalls": 23,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 79.445,
+            "scriptMs": 40.47400000000001,
+            "layoutMs": 3.2879999999999994,
+            "heap": 17003572,
+            "network": [
+              {
+                "at": 1795578303870,
+                "requestId": "fae01b6f-1ead-4143-ba53-acb34f9e9b71",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 2000,
+      "rate": 4,
+      "variant": "before",
+      "round": 2,
+      "samples": [
+        {
+          "round": 2,
+          "replace": {
+            "record": {
+              "calls": 2004,
+              "ms": 80.62999975681305,
+              "maxMs": 2.1550000309944153,
+              "editorCalls": 2000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 85.33499997854233,
+              "maxMs": 85.33499997854233
+            },
+            "previewReadyMs": 458.625,
+            "elapsedMs": 762.7599999904633,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 86,
+              "p95": 86,
+              "max": 86,
+              "total": 86
+            },
+            "frames": {
+              "n": 66,
+              "p50": 8.335000000000036,
+              "p95": 24.279999999999745,
+              "max": 90.97999999999979,
+              "total": 754.335
+            },
+            "rafCalls": 32,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 339.24099999999993,
+            "scriptMs": 144.54600000000005,
+            "layoutMs": 4.541000000000003,
+            "heap": 12357940,
+            "actionResult": 252.25499999523163,
+            "network": [
+              {
+                "at": 1795578306365,
+                "requestId": "e2fdbf01-6369-4f3b-a6c2-66fae0fd1825",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 52,
+                "status": 200,
+                "responseBytes": 219469
+              },
+              {
+                "at": 1795578306688,
+                "requestId": "a514d779-da33-45b1-8230-6a0c8a3f071d",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 54,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 2002,
+              "ms": 78.40499985218048,
+              "maxMs": 2.4200000166893005,
+              "editorCalls": 2000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 82.49499994516373,
+              "maxMs": 82.49499994516373
+            },
+            "previewReadyMs": 310.47999995946884,
+            "elapsedMs": 619.4399999976158,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 99,
+              "p95": 99,
+              "max": 99,
+              "total": 99
+            },
+            "frames": {
+              "n": 63,
+              "p50": 8.269999999999982,
+              "p95": 9.289999999999964,
+              "max": 95.76500000000033,
+              "total": 608.23
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 151.961,
+            "scriptMs": 122.193,
+            "layoutMs": 3.398999999999999,
+            "heap": 17154248,
+            "network": [
+              {
+                "at": 1795578307356,
+                "requestId": "45668fd9-7c4c-4edb-8f5f-0c442e4a84ac",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 50,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 2003,
+              "ms": 73.81000012159348,
+              "maxMs": 2.5950000286102295,
+              "editorCalls": 2001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 79.06499999761581,
+              "maxMs": 79.06499999761581
+            },
+            "previewReadyMs": 314.44499999284744,
+            "elapsedMs": 622.1349999904633,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 106,
+              "p95": 106,
+              "max": 106,
+              "total": 106
+            },
+            "frames": {
+              "n": 58,
+              "p50": 8.4699999999998,
+              "p95": 11.329999999999927,
+              "max": 113.375,
+              "total": 617.7399999999998
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 189.02300000000017,
+            "scriptMs": 122.32300000000006,
+            "layoutMs": 2.949000000000007,
+            "heap": 11644720,
+            "actionResult": 124.60000002384186,
+            "network": [
+              {
+                "at": 1795578308056,
+                "requestId": "a8113cd2-0164-40e9-a111-cc482d356838",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324575,
+                "durationMs": 49,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 2003,
+              "ms": 70.41999989748001,
+              "maxMs": 0.800000011920929,
+              "editorCalls": 2001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 73.24499994516373,
+              "maxMs": 73.24499994516373
+            },
+            "previewReadyMs": 301.19499999284744,
+            "elapsedMs": 608.5299999713898,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 93,
+              "p95": 93,
+              "max": 93,
+              "total": 93
+            },
+            "frames": {
+              "n": 59,
+              "p50": 8.170000000000073,
+              "p95": 22.949999999999818,
+              "max": 88.80499999999938,
+              "total": 599.8649999999998
+            },
+            "rafCalls": 24,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 247.80900000000017,
+            "scriptMs": 174.98100000000005,
+            "layoutMs": 3.3360000000000056,
+            "heap": 19441304,
+            "network": [
+              {
+                "at": 1795578308672,
+                "requestId": "6e2a5844-8c54-492e-a382-0bf5e426f9e1",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 2000,
+      "rate": 4,
+      "variant": "after",
+      "round": 2,
+      "samples": [
+        {
+          "round": 2,
+          "replace": {
+            "record": {
+              "calls": 5,
+              "ms": 0.7749999761581421,
+              "maxMs": 0.5799999833106995,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.5999999642372131,
+              "maxMs": 0.5999999642372131
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 1.9399999976158142,
+              "maxMs": 1.9399999976158142
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 0.9649999737739563,
+              "maxMs": 0.9649999737739563
+            },
+            "previewReadyMs": 361.22000002861023,
+            "elapsedMs": 671.3000000119209,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 67,
+              "p50": 8.454999999999927,
+              "p95": 16.65000000000009,
+              "max": 57.08999999999992,
+              "total": 667.9300000000003
+            },
+            "rafCalls": 34,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 157.6480000000001,
+            "scriptMs": 85.60200000000002,
+            "layoutMs": 3.4040000000000044,
+            "heap": 16484984,
+            "actionResult": 164.20000004768372,
+            "network": [
+              {
+                "at": 1795578311032,
+                "requestId": "24c7203b-d3cf-433b-b1d3-31a7eee43860",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 49,
+                "status": 200,
+                "responseBytes": 219469
+              },
+              {
+                "at": 1795578311266,
+                "requestId": "3fc1b0b2-a711-4679-9dd9-53f7aa7005ad",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 49,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 3,
+              "ms": 0.27500003576278687,
+              "maxMs": 0.16500002145767212,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.07499998807907104,
+              "maxMs": 0.07499998807907104
+            },
+            "previewReadyMs": 226.53500002622604,
+            "elapsedMs": 530.4350000023842,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 62,
+              "p50": 8.230000000000018,
+              "p95": 9.784999999999854,
+              "max": 16.329999999999927,
+              "total": 520.7750000000001
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 70.09999999999982,
+            "scriptMs": 37.48499999999999,
+            "layoutMs": 2.8520000000000074,
+            "heap": 15313736,
+            "network": [
+              {
+                "at": 1795578311855,
+                "requestId": "bcfbb2ec-1e07-4e7b-bc08-23043d8a2dfa",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 49,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.7749999761581421,
+              "maxMs": 0.6649999618530273,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.6699999570846558,
+              "maxMs": 0.6699999570846558
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 0.039999961853027344,
+              "maxMs": 0.039999961853027344
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 0.7049999833106995,
+              "maxMs": 0.7049999833106995
+            },
+            "previewReadyMs": 233.39000004529953,
+            "elapsedMs": 540.9250000119209,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 59,
+              "p50": 8.340000000000146,
+              "p95": 12.359999999999673,
+              "max": 25.5949999999998,
+              "total": 527.165
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 92.30500000000008,
+            "scriptMs": 40.52,
+            "layoutMs": 4.253999999999994,
+            "heap": 20634912,
+            "actionResult": 39.02999997138977,
+            "network": [
+              {
+                "at": 1795578312473,
+                "requestId": "bef51b28-861b-4b05-ae43-636296cecc0d",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324575,
+                "durationMs": 48,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.5350000262260437,
+              "maxMs": 0.42000001668930054,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.07499998807907104,
+              "maxMs": 0.07499998807907104
+            },
+            "previewReadyMs": 236.81999999284744,
+            "elapsedMs": 544.0900000333786,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 64,
+              "p50": 8.210000000000036,
+              "p95": 9.159999999999854,
+              "max": 22.894999999999982,
+              "total": 541.8200000000002
+            },
+            "rafCalls": 25,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 74.28100000000003,
+            "scriptMs": 38.98000000000002,
+            "layoutMs": 3.9809999999999985,
+            "heap": 16999404,
+            "network": [
+              {
+                "at": 1795578313014,
+                "requestId": "c1167a60-528e-4f75-aa43-9aa3dff7a5f5",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 324574,
+                "durationMs": 59,
+                "status": 200,
+                "responseBytes": 219469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 5000,
+      "rate": 4,
+      "variant": "before",
+      "round": 0,
+      "samples": [
+        {
+          "round": 0,
+          "replace": {
+            "record": {
+              "calls": 5004,
+              "ms": 189.69999980926514,
+              "maxMs": 3.449999988079071,
+              "editorCalls": 5000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 197.99000000953674,
+              "maxMs": 197.99000000953674
+            },
+            "previewReadyMs": 864.6750000119209,
+            "elapsedMs": 1173.5400000214577,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 2,
+              "p50": 198,
+              "p95": 198,
+              "max": 198,
+              "total": 288
+            },
+            "frames": {
+              "n": 83,
+              "p50": 8.440000000000055,
+              "p95": 50.61500000000024,
+              "max": 188.2800000000002,
+              "total": 1170.3200000000002
+            },
+            "rafCalls": 46,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 567.8379999999999,
+            "scriptMs": 225.0829999999999,
+            "layoutMs": 3.5059999999999953,
+            "heap": 22019672,
+            "actionResult": 582.6399999856949,
+            "network": [
+              {
+                "at": 1795578315667,
+                "requestId": "b7e67303-b120-4933-934e-c1b2c9037252",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 124,
+                "status": 200,
+                "responseBytes": 549469
+              },
+              {
+                "at": 1795578316250,
+                "requestId": "f24ba0c3-054d-470b-9862-19976be2c15e",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 116,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 5002,
+              "ms": 180.405000269413,
+              "maxMs": 2.974999964237213,
+              "editorCalls": 5000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 188.30000001192093,
+              "maxMs": 188.30000001192093
+            },
+            "previewReadyMs": 572.1800000071526,
+            "elapsedMs": 882.039999961853,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 211,
+              "p95": 211,
+              "max": 211,
+              "total": 211
+            },
+            "frames": {
+              "n": 72,
+              "p50": 8.335000000000036,
+              "p95": 17.929999999999836,
+              "max": 207.52999999999975,
+              "total": 883.875
+            },
+            "rafCalls": 35,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 321.37400000000025,
+            "scriptMs": 260.48499999999996,
+            "layoutMs": 2.381000000000008,
+            "heap": 24691252,
+            "network": [
+              {
+                "at": 1795578317166,
+                "requestId": "fbc4fc13-dd30-4def-abdb-99727b799e1b",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 131,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 5003,
+              "ms": 185.04000008106232,
+              "maxMs": 3.6100000143051147,
+              "editorCalls": 5001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 192.53500002622604,
+              "maxMs": 192.53500002622604
+            },
+            "previewReadyMs": 572.5300000309944,
+            "elapsedMs": 883.5800000429153,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 225,
+              "p95": 225,
+              "max": 225,
+              "total": 225
+            },
+            "frames": {
+              "n": 65,
+              "p50": 8.705000000000837,
+              "p95": 16.63000000000011,
+              "max": 233.86499999999978,
+              "total": 877.2950000000001
+            },
+            "rafCalls": 32,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 501.7800000000001,
+            "scriptMs": 338.1319999999999,
+            "layoutMs": 5.03300000000001,
+            "heap": 19210728,
+            "actionResult": 246.74500000476837,
+            "network": [
+              {
+                "at": 1795578318148,
+                "requestId": "fafd6d17-7522-494a-b9a8-f2d25d9674ae",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819575,
+                "durationMs": 123,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 5003,
+              "ms": 184.0899996161461,
+              "maxMs": 3.925000011920929,
+              "editorCalls": 5001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 193.0349999666214,
+              "maxMs": 193.0349999666214
+            },
+            "previewReadyMs": 563.2599999904633,
+            "elapsedMs": 870.9749999642372,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 216,
+              "p95": 216,
+              "max": 216,
+              "total": 216
+            },
+            "frames": {
+              "n": 73,
+              "p50": 8.220000000000255,
+              "p95": 10.359999999999673,
+              "max": 211.8800000000001,
+              "total": 859.125
+            },
+            "rafCalls": 35,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 358.2869999999998,
+            "scriptMs": 280.15900000000005,
+            "layoutMs": 1.3089999999999908,
+            "heap": 29933124,
+            "network": [
+              {
+                "at": 1795578319033,
+                "requestId": "30b18e70-8e27-49d7-8df0-8ceaa29d895b",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 119,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 5000,
+      "rate": 4,
+      "variant": "after",
+      "round": 0,
+      "samples": [
+        {
+          "round": 0,
+          "replace": {
+            "record": {
+              "calls": 5,
+              "ms": 1.384999930858612,
+              "maxMs": 0.7599999904632568,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.12000000476837158,
+              "maxMs": 0.12000000476837158
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 2.8050000071525574,
+              "maxMs": 2.8050000071525574
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 1.574999988079071,
+              "maxMs": 1.574999988079071
+            },
+            "previewReadyMs": 687.0200000405312,
+            "elapsedMs": 998.6200000047684,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 97,
+              "p95": 97,
+              "max": 97,
+              "total": 97
+            },
+            "frames": {
+              "n": 86,
+              "p50": 8.425000000000182,
+              "p95": 25.83999999999969,
+              "max": 136.57500000000005,
+              "total": 991.315
+            },
+            "rafCalls": 51,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 316.1240000000001,
+            "scriptMs": 182.69100000000006,
+            "layoutMs": 3.238000000000005,
+            "heap": 16908168,
+            "actionResult": 348.1850000023842,
+            "network": [
+              {
+                "at": 1795578321791,
+                "requestId": "186216fc-8529-437b-af8a-227136eccc1e",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 122,
+                "status": 200,
+                "responseBytes": 549469
+              },
+              {
+                "at": 1795578322184,
+                "requestId": "57d35105-a667-410a-a1ef-15e8fafeb121",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 116,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 3,
+              "ms": 0.6450000405311584,
+              "maxMs": 0.5250000357627869,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.06999999284744263,
+              "maxMs": 0.06999999284744263
+            },
+            "previewReadyMs": 367.71499997377396,
+            "elapsedMs": 678.1499999761581,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 70,
+              "p50": 8.340000000000146,
+              "p95": 11.289999999999964,
+              "max": 67.35500000000002,
+              "total": 666.7700000000004
+            },
+            "rafCalls": 33,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 125.60400000000004,
+            "scriptMs": 72.59799999999994,
+            "layoutMs": 2.249999999999988,
+            "heap": 28502432,
+            "network": [
+              {
+                "at": 1795578322919,
+                "requestId": "7a8b7052-8455-4a39-a53e-5077f2f26a51",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 115,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 3,
+              "ms": 1.2549999952316284,
+              "maxMs": 0.7400000095367432,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.4699999690055847,
+              "maxMs": 0.4699999690055847
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 0.04499995708465576,
+              "maxMs": 0.04499995708465576
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 1.0499999523162842,
+              "maxMs": 1.0499999523162842
+            },
+            "previewReadyMs": 388.39999997615814,
+            "elapsedMs": 698.4799999594688,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 69,
+              "p50": 8.265000000000327,
+              "p95": 10.724999999999454,
+              "max": 75.50999999999976,
+              "total": 688.2250000000004
+            },
+            "rafCalls": 35,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 159.49400000000003,
+            "scriptMs": 77.67500000000005,
+            "layoutMs": 3.051999999999999,
+            "heap": 22773304,
+            "actionResult": 51.519999980926514,
+            "network": [
+              {
+                "at": 1795578323688,
+                "requestId": "d723e725-ae98-4d59-9afb-d2eb6e2d928b",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819575,
+                "durationMs": 128,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.9200000762939453,
+              "maxMs": 0.8300000429153442,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.8400000333786011,
+              "maxMs": 0.8400000333786011
+            },
+            "previewReadyMs": 365.835000038147,
+            "elapsedMs": 673.0250000357628,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 68,
+              "p50": 8.43499999999949,
+              "p95": 12.06500000000051,
+              "max": 69.95500000000084,
+              "total": 662.165
+            },
+            "rafCalls": 33,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 118.93199999999982,
+            "scriptMs": 65.33499999999992,
+            "layoutMs": 3.3310000000000004,
+            "heap": 29711260,
+            "network": [
+              {
+                "at": 1795578324382,
+                "requestId": "fa8fa236-114e-465a-9103-649b7b12ddca",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 116,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 5000,
+      "rate": 4,
+      "variant": "before",
+      "round": 1,
+      "samples": [
+        {
+          "round": 1,
+          "replace": {
+            "record": {
+              "calls": 5004,
+              "ms": 189.0300006866455,
+              "maxMs": 3.4649999737739563,
+              "editorCalls": 5000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 201.5250000357628,
+              "maxMs": 201.5250000357628
+            },
+            "previewReadyMs": 867.7699999809265,
+            "elapsedMs": 1177.3849999904633,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 2,
+              "p50": 202,
+              "p95": 202,
+              "max": 202,
+              "total": 291
+            },
+            "frames": {
+              "n": 86,
+              "p50": 8.445000000000164,
+              "p95": 41.945000000000164,
+              "max": 194.5250000000001,
+              "total": 1169.6150000000002
+            },
+            "rafCalls": 49,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 568.12,
+            "scriptMs": 223.462,
+            "layoutMs": 3.849000000000005,
+            "heap": 22076036,
+            "actionResult": 589.3249999880791,
+            "network": [
+              {
+                "at": 1795578327111,
+                "requestId": "171b227b-934e-48c4-9070-0c852c448fd3",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 129,
+                "status": 200,
+                "responseBytes": 549469
+              },
+              {
+                "at": 1795578327700,
+                "requestId": "f2c33a78-7b5b-4011-bf34-7d0cf5b4609f",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 115,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 5002,
+              "ms": 183.80500012636185,
+              "maxMs": 2.7649999856948853,
+              "editorCalls": 5000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 187.49500000476837,
+              "maxMs": 187.49500000476837
+            },
+            "previewReadyMs": 555.4549999833107,
+            "elapsedMs": 864.0999999642372,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 210,
+              "p95": 210,
+              "max": 210,
+              "total": 210
+            },
+            "frames": {
+              "n": 71,
+              "p50": 8.230000000000018,
+              "p95": 9.38000000000011,
+              "max": 208.28499999999985,
+              "total": 848.895
+            },
+            "rafCalls": 34,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 316.2290000000001,
+            "scriptMs": 261.31000000000006,
+            "layoutMs": 2.4259999999999975,
+            "heap": 24877212,
+            "network": [
+              {
+                "at": 1795578328620,
+                "requestId": "c6357a7e-088a-4ea4-be70-543e00ceb62b",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 116,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 5003,
+              "ms": 181.8550000190735,
+              "maxMs": 3.715000033378601,
+              "editorCalls": 5001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 187.20500004291534,
+              "maxMs": 187.20500004291534
+            },
+            "previewReadyMs": 565.3999999761581,
+            "elapsedMs": 874.7099999785423,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 218,
+              "p95": 218,
+              "max": 218,
+              "total": 218
+            },
+            "frames": {
+              "n": 66,
+              "p50": 8.285000000000764,
+              "p95": 25.625,
+              "max": 232.40499999999975,
+              "total": 867.4849999999997
+            },
+            "rafCalls": 31,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 477.9710000000001,
+            "scriptMs": 329.81499999999994,
+            "layoutMs": 3.737000000000004,
+            "heap": 18996348,
+            "actionResult": 243.3299999833107,
+            "network": [
+              {
+                "at": 1795578329566,
+                "requestId": "6409e557-3f1e-4631-9fe2-f53f96b6f6b5",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819575,
+                "durationMs": 120,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 5003,
+              "ms": 187.19999986886978,
+              "maxMs": 4.7200000286102295,
+              "editorCalls": 5001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 197.14500004053116,
+              "maxMs": 197.14500004053116
+            },
+            "previewReadyMs": 584.2700000405312,
+            "elapsedMs": 887.7750000357628,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 222,
+              "p95": 222,
+              "max": 222,
+              "total": 222
+            },
+            "frames": {
+              "n": 71,
+              "p50": 8.460000000000036,
+              "p95": 10.7549999999992,
+              "max": 225.14000000000033,
+              "total": 883.5050000000001
+            },
+            "rafCalls": 36,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 365.61999999999983,
+            "scriptMs": 285.19699999999995,
+            "layoutMs": 2.2969999999999935,
+            "heap": 30145248,
+            "network": [
+              {
+                "at": 1795578330458,
+                "requestId": "bb8f48f7-8022-4b91-8205-25782ffb31ab",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 132,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 5000,
+      "rate": 4,
+      "variant": "after",
+      "round": 1,
+      "samples": [
+        {
+          "round": 1,
+          "replace": {
+            "record": {
+              "calls": 5,
+              "ms": 1.1899999976158142,
+              "maxMs": 0.9599999785423279,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.9799999594688416,
+              "maxMs": 0.9799999594688416
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 2.100000023841858,
+              "maxMs": 2.100000023841858
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 1.1500000357627869,
+              "maxMs": 1.1500000357627869
+            },
+            "previewReadyMs": 676.964999973774,
+            "elapsedMs": 979.8499999642372,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 91,
+              "p95": 91,
+              "max": 91,
+              "total": 91
+            },
+            "frames": {
+              "n": 89,
+              "p50": 8.329999999999927,
+              "p95": 17.5,
+              "max": 127.88499999999999,
+              "total": 970.6200000000001
+            },
+            "rafCalls": 55,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 296.56499999999994,
+            "scriptMs": 173.28600000000006,
+            "layoutMs": 3.388000000000002,
+            "heap": 16907956,
+            "actionResult": 337.7199999690056,
+            "network": [
+              {
+                "at": 1795578333176,
+                "requestId": "0c60c357-5944-4b71-9d69-b107b5897bf1",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 121,
+                "status": 200,
+                "responseBytes": 549469
+              },
+              {
+                "at": 1795578333558,
+                "requestId": "cccc4935-f822-4fc4-afd4-39ef8720623e",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 129,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 3,
+              "ms": 0.9950000047683716,
+              "maxMs": 0.8550000190734863,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.0899999737739563,
+              "maxMs": 0.0899999737739563
+            },
+            "previewReadyMs": 369.0049999952316,
+            "elapsedMs": 682.1399999856949,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 67,
+              "p50": 8.8449999999998,
+              "p95": 12.824999999999818,
+              "max": 59.54500000000007,
+              "total": 674.6950000000002
+            },
+            "rafCalls": 33,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 128.34999999999997,
+            "scriptMs": 72.79099999999994,
+            "layoutMs": 3.1079999999999997,
+            "heap": 28495420,
+            "network": [
+              {
+                "at": 1795578334295,
+                "requestId": "1f038088-aebd-47c5-9f10-5bdd376ff218",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 117,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 3,
+              "ms": 1.4649999737739563,
+              "maxMs": 0.75,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.6749999523162842,
+              "maxMs": 0.6749999523162842
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 0.04999995231628418,
+              "maxMs": 0.04999995231628418
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 1.0149999856948853,
+              "maxMs": 1.0149999856948853
+            },
+            "previewReadyMs": 386.5250000357628,
+            "elapsedMs": 695.3650000095367,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 69,
+              "p50": 8.330000000000382,
+              "p95": 11.764999999999873,
+              "max": 74.91999999999962,
+              "total": 687.9249999999997
+            },
+            "rafCalls": 35,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 164.072,
+            "scriptMs": 75.70999999999995,
+            "layoutMs": 3.7470000000000003,
+            "heap": 22803624,
+            "actionResult": 48.230000019073486,
+            "network": [
+              {
+                "at": 1795578335069,
+                "requestId": "a317b608-3b5f-4732-ac92-d96f3905a4ba",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819575,
+                "durationMs": 124,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.8349999189376831,
+              "maxMs": 0.7199999690055847,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.7549999952316284,
+              "maxMs": 0.7549999952316284
+            },
+            "previewReadyMs": 367.02999997138977,
+            "elapsedMs": 678.339999973774,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 71,
+              "p50": 8.324999999999818,
+              "p95": 10.789999999999964,
+              "max": 56.61000000000058,
+              "total": 666.2950000000001
+            },
+            "rafCalls": 33,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 130.19500000000005,
+            "scriptMs": 72.72699999999999,
+            "layoutMs": 2.937999999999996,
+            "heap": 29710352,
+            "network": [
+              {
+                "at": 1795578335760,
+                "requestId": "1fa91659-0c54-4dde-b579-32b6b46e5dab",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 116,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 5000,
+      "rate": 4,
+      "variant": "before",
+      "round": 2,
+      "samples": [
+        {
+          "round": 2,
+          "replace": {
+            "record": {
+              "calls": 5004,
+              "ms": 192.82999938726425,
+              "maxMs": 3.2549999952316284,
+              "editorCalls": 5000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 200.18000000715256,
+              "maxMs": 200.18000000715256
+            },
+            "previewReadyMs": 868.1299999952316,
+            "elapsedMs": 1176.574999988079,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 2,
+              "p50": 201,
+              "p95": 201,
+              "max": 201,
+              "total": 292
+            },
+            "frames": {
+              "n": 81,
+              "p50": 8.315000000000055,
+              "p95": 39.27500000000009,
+              "max": 200.63999999999987,
+              "total": 1170.715
+            },
+            "rafCalls": 46,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 568.511,
+            "scriptMs": 226.82799999999997,
+            "layoutMs": 3.500000000000003,
+            "heap": 21808044,
+            "actionResult": 584.3700000047684,
+            "network": [
+              {
+                "at": 1795578338579,
+                "requestId": "d7d13012-4218-445f-b2b7-611d0c16f213",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 120,
+                "status": 200,
+                "responseBytes": 549469
+              },
+              {
+                "at": 1795578339163,
+                "requestId": "e059401b-c591-4352-8c72-0a81a1983ef0",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 115,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 5002,
+              "ms": 184.04500007629395,
+              "maxMs": 2.1449999809265137,
+              "editorCalls": 5000,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 192.49000000953674,
+              "maxMs": 192.49000000953674
+            },
+            "previewReadyMs": 574.1899999976158,
+            "elapsedMs": 885.160000026226,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 215,
+              "p95": 215,
+              "max": 215,
+              "total": 215
+            },
+            "frames": {
+              "n": 71,
+              "p50": 8.329999999999927,
+              "p95": 12.1899999999996,
+              "max": 213.42000000000007,
+              "total": 877.9699999999998
+            },
+            "rafCalls": 35,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 323.6880000000002,
+            "scriptMs": 264.028,
+            "layoutMs": 2.791999999999989,
+            "heap": 24878432,
+            "network": [
+              {
+                "at": 1795578340084,
+                "requestId": "380399be-5759-4c14-9096-478a2aea49e8",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 129,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 5003,
+              "ms": 188.82499980926514,
+              "maxMs": 3.875,
+              "editorCalls": 5001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 194.94499999284744,
+              "maxMs": 194.94499999284744
+            },
+            "previewReadyMs": 570.4000000357628,
+            "elapsedMs": 880.8500000238419,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 227,
+              "p95": 227,
+              "max": 227,
+              "total": 227
+            },
+            "frames": {
+              "n": 66,
+              "p50": 8.329999999999927,
+              "p95": 24.984999999999673,
+              "max": 237.48499999999967,
+              "total": 873.8099999999995
+            },
+            "rafCalls": 31,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 497.7960000000001,
+            "scriptMs": 333.744,
+            "layoutMs": 3.939999999999999,
+            "heap": 19245108,
+            "actionResult": 250.9650000333786,
+            "network": [
+              {
+                "at": 1795578341057,
+                "requestId": "97ff0aa7-7c01-401f-86d7-22bc235d9d86",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819575,
+                "durationMs": 120,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 5003,
+              "ms": 184.46499943733215,
+              "maxMs": 3.709999978542328,
+              "editorCalls": 5001,
+              "batchCalls": 0
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 194.2950000166893,
+              "maxMs": 194.2950000166893
+            },
+            "previewReadyMs": 557.3149999976158,
+            "elapsedMs": 864.0149999856949,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 216,
+              "p95": 216,
+              "max": 216,
+              "total": 216
+            },
+            "frames": {
+              "n": 70,
+              "p50": 8.3149999999996,
+              "p95": 9.295000000000073,
+              "max": 213.59999999999945,
+              "total": 848.0199999999995
+            },
+            "rafCalls": 33,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 348.8410000000002,
+            "scriptMs": 272.3450000000001,
+            "layoutMs": 4.102000000000008,
+            "heap": 29877064,
+            "network": [
+              {
+                "at": 1795578341937,
+                "requestId": "316068ec-59ae-48d5-a56f-85dc5123fe70",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 116,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    },
+    {
+      "count": 5000,
+      "rate": 4,
+      "variant": "after",
+      "round": 2,
+      "samples": [
+        {
+          "round": 2,
+          "replace": {
+            "record": {
+              "calls": 5,
+              "ms": 1.1099998354911804,
+              "maxMs": 0.5099999904632568,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.10499995946884155,
+              "maxMs": 0.10499995946884155
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 2.340000033378601,
+              "maxMs": 2.340000033378601
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 1.774999976158142,
+              "maxMs": 1.774999976158142
+            },
+            "previewReadyMs": 681.7300000190735,
+            "elapsedMs": 991.1200000047684,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 1,
+              "p50": 93,
+              "p95": 93,
+              "max": 93,
+              "total": 93
+            },
+            "frames": {
+              "n": 87,
+              "p50": 8.345000000000255,
+              "p95": 11.230000000000018,
+              "max": 143.68500000000017,
+              "total": 987.155
+            },
+            "rafCalls": 52,
+            "workerPosts": 2,
+            "dom": 450,
+            "mainRows": 17,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 303.102,
+            "scriptMs": 177.21800000000005,
+            "layoutMs": 3.6390000000000033,
+            "heap": 16896996,
+            "actionResult": 348.7150000333786,
+            "network": [
+              {
+                "at": 1795578344661,
+                "requestId": "e69e308d-5904-4a6a-b6e3-65d62f157e24",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 131,
+                "status": 200,
+                "responseBytes": 549469
+              },
+              {
+                "at": 1795578345057,
+                "requestId": "062169a7-8d2f-48bc-a5ae-a08b6c23c2ef",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 118,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoReplace": {
+            "record": {
+              "calls": 3,
+              "ms": 0.16999995708465576,
+              "maxMs": 0.06499999761581421,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.06999999284744263,
+              "maxMs": 0.06999999284744263
+            },
+            "previewReadyMs": 365.8349999785423,
+            "elapsedMs": 677.9099999666214,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 73,
+              "p50": 8.235000000000127,
+              "p95": 9.299999999999727,
+              "max": 58.51500000000033,
+              "total": 665.9749999999999
+            },
+            "rafCalls": 36,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 123.17900000000014,
+            "scriptMs": 70.62199999999996,
+            "layoutMs": 2.779999999999991,
+            "heap": 28482924,
+            "network": [
+              {
+                "at": 1795578345785,
+                "requestId": "9b594c1c-86ed-4faf-be32-45e150af25ad",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 118,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "shift": {
+            "record": {
+              "calls": 3,
+              "ms": 1.5149999856948853,
+              "maxMs": 0.7400000095367432,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.7450000047683716,
+              "maxMs": 0.7450000047683716
+            },
+            "prepare": {
+              "calls": 1,
+              "ms": 0.04500001668930054,
+              "maxMs": 0.04500001668930054
+            },
+            "sample": {
+              "calls": 1,
+              "ms": 1.0099999904632568,
+              "maxMs": 1.0099999904632568
+            },
+            "previewReadyMs": 388.4150000214577,
+            "elapsedMs": 696.9449999928474,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 69,
+              "p50": 8.309999999999945,
+              "p95": 10.539999999999964,
+              "max": 75.19499999999971,
+              "total": 688.2099999999996
+            },
+            "rafCalls": 36,
+            "workerPosts": 2,
+            "dom": 464,
+            "mainRows": 20,
+            "referenceRows": 12,
+            "cacheBytes": 5284864,
+            "taskMs": 150.17199999999997,
+            "scriptMs": 73.50500000000004,
+            "layoutMs": 2.6410000000000045,
+            "heap": 22756636,
+            "actionResult": 51.535000026226044,
+            "network": [
+              {
+                "at": 1795578346554,
+                "requestId": "d9297ce6-a5ea-4d33-b7ec-a89c6607734c",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819575,
+                "durationMs": 130,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "undoShift": {
+            "record": {
+              "calls": 3,
+              "ms": 0.5649999380111694,
+              "maxMs": 0.4649999737739563,
+              "editorCalls": 1,
+              "batchCalls": 1
+            },
+            "edit": {
+              "calls": 1,
+              "ms": 0.06999999284744263,
+              "maxMs": 0.06999999284744263
+            },
+            "previewReadyMs": 366.7249999642372,
+            "elapsedMs": 674.6349999904633,
+            "inputs": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "tasks": {
+              "n": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0,
+              "total": 0
+            },
+            "frames": {
+              "n": 72,
+              "p50": 8.329999999999927,
+              "p95": 16.13000000000011,
+              "max": 66.55500000000029,
+              "total": 671.3200000000006
+            },
+            "rafCalls": 34,
+            "workerPosts": 2,
+            "dom": 462,
+            "mainRows": 20,
+            "referenceRows": 11,
+            "cacheBytes": 5284864,
+            "taskMs": 118.9960000000001,
+            "scriptMs": 67.97399999999998,
+            "layoutMs": 2.601999999999993,
+            "heap": 29692720,
+            "network": [
+              {
+                "at": 1795578347249,
+                "requestId": "e7190317-377a-41f8-9178-577b94213a32",
+                "method": "POST",
+                "path": "/api/ass/export",
+                "bodyBytes": 819574,
+                "durationMs": 117,
+                "status": 200,
+                "responseBytes": 549469
+              }
+            ]
+          },
+          "previewAtEnd": "ready"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "lifecycle": []
+}

@@ -1,9 +1,12 @@
 import { DiagnosticRecorder } from './recorder';
 import { IndexedDiagnosticStorage } from './storage';
+import { browserDiagnosticEpoch, isDiagnosticCookie } from './browser-identity';
 import { safeAccount, safeError } from './safety';
 import type { AccountStatus, WorkspaceStatus } from './schema';
 export { safeError } from './safety';
-export const diagnostics = new DiagnosticRecorder(new IndexedDiagnosticStorage(), fence => { try { channel?.postMessage(fence); } catch { /* optional */ } });
+export const diagnostics = new DiagnosticRecorder(new IndexedDiagnosticStorage(), fence => {
+  try { channel?.postMessage(fence); } catch { /* optional */ }
+}, browserDiagnosticEpoch);
 let channel: BroadcastChannel | undefined;
 export function startDiagnostics() {
   try {
@@ -11,9 +14,13 @@ export function startDiagnostics() {
     diagnostics.setCoordinationAvailable(true);
     channel.onmessage = event => {
       const value = event.data;
-      if (typeof value?.owner === 'string' && typeof value?.epoch === 'string') diagnostics.invalidate(value);
+      if (typeof value?.owner === 'string' && typeof value?.epoch === 'string' &&
+          (value.browserEpoch === undefined || typeof value.browserEpoch === 'string')) diagnostics.invalidate(value);
     };
   } catch { /* IndexedDB fence remains authoritative when channels are unavailable. */ }
+  globalThis.cookieStore?.addEventListener('change', event => {
+    if ([...event.changed, ...event.deleted].some(cookie => isDiagnosticCookie(cookie.name))) void diagnostics.observeBrowserIdentity();
+  });
   window.addEventListener('error', event => diagnostics.record('app', 'unhandled_exception', 'error', { error: safeError(event.error) }));
   window.addEventListener('unhandledrejection', event => diagnostics.record('app', 'unhandled_rejection', event.reason?.name === 'AbortError' ? 'cancelled' : 'error', { error: safeError(event.reason) }));
   window.addEventListener('pagehide', () => { void diagnostics.collect(); });

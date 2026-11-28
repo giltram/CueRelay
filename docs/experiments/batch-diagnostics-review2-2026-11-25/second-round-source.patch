@@ -1,0 +1,322 @@
+--- before-fix/frontend/src/contracts/sensitive-text.ts
++++ after/frontend/src/contracts/sensitive-text.ts
+@@ -18,9 +18,28 @@
+ export interface SensitiveRange { start: number; end: number }
+ /** Source offsets, before redaction; used only on bounded subtitle lines. */
+ export function sensitiveTextRanges(value: string): SensitiveRange[] {
+-  return rules.flatMap(([pattern]) => Array.from(value.matchAll(pattern), match => ({ start: match.index, end: match.index + match[0].length })));
++  return mergeSensitiveRanges(rules.flatMap(([pattern]) => Array.from(value.matchAll(pattern), match => ({ start: match.index, end: match.index + match[0].length }))));
+ }
+ 
++/** Sorted, disjoint ranges allow logarithmic lookup for dense replacement matches. */
++export function mergeSensitiveRanges(ranges: SensitiveRange[]): SensitiveRange[] {
++  ranges.sort((a, b) => a.start - b.start || a.end - b.end);
++  const merged: SensitiveRange[] = [];
++  for (const range of ranges) {
++    const previous = merged.at(-1);
++    if (previous && range.start <= previous.end) previous.end = Math.max(previous.end, range.end);
++    else merged.push({ ...range });
++  }
++  return merged;
++}
++
++/** Requires sorted, disjoint ranges from sensitiveTextRanges/mergeSensitiveRanges. */
+ export function overlapsSensitiveText(ranges: readonly SensitiveRange[], start: number, end: number): boolean {
+-  return ranges.some(range => start === end ? range.start <= start && start < range.end : start < range.end && end > range.start);
++  let low = 0, high = ranges.length;
++  while (low < high) {
++    const middle = (low + high) >>> 1;
++    if (ranges[middle].end <= start) low = middle + 1;
++    else high = middle;
++  }
++  return low < ranges.length && (start === end ? ranges[low].start <= start : ranges[low].start < end);
+ }
+--- before-fix/frontend/src/contracts/sensitive-text.test.ts
++++ after/frontend/src/contracts/sensitive-text.test.ts
+@@ -0,0 +1,19 @@
++import { expect, it } from 'vitest';
++import { mergeSensitiveRanges, overlapsSensitiveText, sensitiveTextRanges } from './sensitive-text';
++
++it('merges overlapping credential rules and queries half-open or empty edit spans', () => {
++  const ranges = mergeSensitiveRanges([{ start: 8, end: 12 }, { start: 1, end: 5 }, { start: 3, end: 8 }, { start: 20, end: 25 }]);
++  expect(ranges).toEqual([{ start: 1, end: 12 }, { start: 20, end: 25 }]);
++  for (let start = 0; start <= 26; start++) for (let end = start; end <= 26; end++) {
++    expect(overlapsSensitiveText(ranges, start, end)).toBe(ranges.some(range => start === end
++      ? range.start <= start && start < range.end : start < range.end && end > range.start));
++  }
++  expect(overlapsSensitiveText([], 0, 0)).toBe(false);
++});
++
++it('normalizes overlapping source rules before dense lookup', () => {
++  const source = 'token=https://example.test/value token=v zzzz';
++  const ranges = sensitiveTextRanges(source);
++  expect(ranges).toEqual([{ start: 0, end: 32 }, { start: 33, end: 40 }]);
++  expect(overlapsSensitiveText(ranges, source.indexOf('zzzz'), source.length)).toBe(false);
++});
+--- before-fix/frontend/src/diagnostics/schema.ts
++++ after/frontend/src/diagnostics/schema.ts
+@@ -35,5 +35,7 @@
+   audition: string; preview: string;
+ }
+ export interface Fence { owner: string; epoch: string }
+-export interface StoredEvent { id: string; fence: Fence; bytes: number; event: DiagnosticEvent }
++/** Storage-only safety revision, independent of the backwards-compatible v1 export. */
++export const BATCH_PROJECTION_VERSION = 2;
++export interface StoredEvent { id: string; fence: Fence; bytes: number; event: DiagnosticEvent; batchProjectionVersion?: number }
+ export const byteSize = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).byteLength;
+--- before-fix/frontend/src/diagnostics/recorder.ts
++++ after/frontend/src/diagnostics/recorder.ts
+@@ -1,6 +1,6 @@
+ import { fitBatchEvent } from './batch';
+ import { diagnosticId } from './identifier';
+-import { byteSize, LIMITS, type Context, type DiagnosticEvent, type EventData, type Fence, type Outcome, type StoredEvent } from './schema';
++import { BATCH_PROJECTION_VERSION, byteSize, LIMITS, type Context, type DiagnosticEvent, type EventData, type Fence, type Outcome, type StoredEvent } from './schema';
+ import { safeContext, safeData } from './safety';
+ import { FenceChanged, type DiagnosticStorage } from './storage';
+ 
+@@ -75,7 +75,8 @@
+         event.data = { reason: 'event_size_limit' }; event.truncated = true; bytes = byteSize(event);
+       }
+       if (event.truncated) this.truncated++;
+-      const row = { id: event.id, fence: this.fence ?? { owner: this.owner, epoch: 'memory' }, bytes, event };
++      const row = { id: event.id, fence: this.fence ?? { owner: this.owner, epoch: 'memory' }, bytes, event,
++        ...(safe.batch ? { batchProjectionVersion: BATCH_PROJECTION_VERSION } : {}) };
+       this.memory.push(row); this.dirty.add(row.id); this.bytes += row.bytes;
+       this.prune();
+       if (!this.timer) this.timer = setTimeout(() => { this.timer = undefined; void this.flush(); }, LIMITS.batchMs);
+--- before-fix/frontend/src/diagnostics/storage.ts
++++ after/frontend/src/diagnostics/storage.ts
+@@ -1,6 +1,6 @@
+ import { diagnosticId } from './identifier';
+ import { fitBatchEvent } from './batch';
+-import { LIMITS, type Fence, type StoredEvent } from './schema';
++import { BATCH_PROJECTION_VERSION, LIMITS, type Fence, type StoredEvent } from './schema';
+ export class FenceChanged extends Error {}
+ export interface DiagnosticStorage {
+   identify(owner: string, current?: () => boolean): Promise<Fence>;
+@@ -8,6 +8,21 @@
+   batch(fence: Fence, events: StoredEvent[]): Promise<{ events: StoredEvent[]; evicted: number }>;
+ }
+ const equal = (a: Fence, b: Fence) => a.owner === b.owner && a.epoch === b.epoch;
++
++/** Old samples have already lost credential context. Re-scanning cannot prove
++ * their parameters or either text safe, so migrate all replacement directions. */
++function projectStoredBatch(row: StoredEvent) {
++  const batch = row.event.data.batch;
++  if (!batch) return;
++  if (row.batchProjectionVersion !== BATCH_PROJECTION_VERSION && batch.kind === 'replace_all') {
++    batch.query = batch.replacement = '[redacted]';
++    batch.samples = batch.samples.map(sample => ({ cueId: sample.cueId, beforeText: '[redacted]', afterText: '[redacted]' }));
++    batch.safetyTruncated = true;
++    row.event.truncated = true;
++  }
++  row.bytes = fitBatchEvent(row.event);
++  row.batchProjectionVersion = BATCH_PROJECTION_VERSION;
++}
+ 
+ /** Single database/control row serializes account switches with writes/exports across tabs. */
+ export class IndexedDiagnosticStorage implements DiagnosticStorage {
+@@ -66,7 +81,7 @@
+         let bytes = 0, evicted = 0;
+         const cutoff = Date.now() - LIMITS.ageMs;
+         for (const row of incoming) {
+-          if (row.event.data.batch) row.bytes = fitBatchEvent(row.event);
++          projectStoredBatch(row);
+           if (row.bytes <= (row.event.data.batch ? LIMITS.batchEventBytes : LIMITS.eventBytes)) events.put(row);
+         }
+         const cursor = events.openCursor();
+@@ -74,10 +89,13 @@
+           const item = cursor.result;
+           if (!item) { done({ events: rows, evicted }); return; }
+           const row = item.value as StoredEvent;
+-          if (row.event.data.batch) { row.bytes = fitBatchEvent(row.event); item.update(row); }
++          const previous = row.event.data.batch ? JSON.stringify(row) : undefined;
++          projectStoredBatch(row);
+           if (!equal(row.fence, fence) || Date.parse(row.event.timestamp) < cutoff || row.bytes > (row.event.data.batch ? LIMITS.batchEventBytes : LIMITS.eventBytes)) {
+             item.delete(); evicted++;
+           } else {
++            // Valid current rows are read-only. Corrected/migrated rows write once.
++            if (previous !== undefined && previous !== JSON.stringify(row)) item.update(row);
+             rows.push(row); bytes += row.bytes;
+             // IDs start with timestamp, so eviction is chronological across page sessions.
+             while (rows.length > LIMITS.events || bytes > LIMITS.bytes) {
+--- before-fix/frontend/src/workspace-ui/cue-replacement.ts
++++ after/frontend/src/workspace-ui/cue-replacement.ts
+@@ -1,4 +1,4 @@
+-import { sensitiveTextRanges, overlapsSensitiveText, type SensitiveRange } from '../contracts/sensitive-text';
++import { sensitiveTextRanges, mergeSensitiveRanges, overlapsSensitiveText, type SensitiveRange } from '../contracts/sensitive-text';
+ import type { BatchChange } from '../contracts/batch-edit';
+ import { batchSamples } from '../subtitle-model/batch-samples';
+ import type { MessageValue } from '../contracts/messages';
+@@ -29,11 +29,12 @@
+   const cues = [...document.cues];
+   const encoder = new TextEncoder();
+   let affectedCueCount = 0, sensitiveParameters = false;
++  const privateSamples = new Set<string>();
+   let count = 0, changedBytes = 0, targetFound = false;
+   for (const [index, cue] of document.cues.entries()) {
+     if (target !== 'all' && cue.id !== target.cueId) continue;
+     if (target !== 'all' && cue.text !== target.source) return { reason: 'stale-match' };
+-    const result = replaceInSource(cue.text, query, encoded, visibleReplacement, target === 'all' ? undefined : target.start, target === 'all' && !sensitiveParameters);
++    const result = replaceInSource(cue.text, query, encoded, visibleReplacement, target === 'all' ? undefined : target.start, target === 'all');
+     if ('reason' in result) return result;
+     targetFound ||= result.found;
+     if (!result.count) continue;
+@@ -43,18 +44,20 @@
+     count += result.count;
+     affectedCueCount++;
+     sensitiveParameters ||= result.sensitive;
++    if (result.sensitive) privateSamples.add(cue.id);
+   }
+   if (target !== 'all' && !targetFound) return { reason: 'stale-match' };
+   return { document: count ? { ...document, cues } : document, count,
+     ...(count && target === 'all' ? { change: { kind: 'replace_all' as const, query: sensitiveParameters ? '[redacted]' : query, replacement: sensitiveParameters ? '[redacted]' : replacement,
+-      ...(sensitiveParameters ? { safetyTruncated: true as const } : {}), replacementCount: count, affectedCueCount,
+-      samples: batchSamples(document.cues, cues, affectedCueCount, (before, after) => ({ cueId: after.id, beforeText: before.text, afterText: after.text })),
++      ...(sensitiveParameters || privateSamples.size ? { safetyTruncated: true as const } : {}), replacementCount: count, affectedCueCount,
++      samples: batchSamples(document.cues, cues, affectedCueCount, (before, after) => ({ cueId: after.id, beforeText: privateSamples.has(after.id) ? '[redacted]' : sampleText(before.text), afterText: privateSamples.has(after.id) ? '[redacted]' : sampleText(after.text) })),
+     } } : {}) };
+ }
+ 
+ function replaceInSource(source: string, query: string, encoded: string, visibleReplacement: string, targetStart?: number, checkSensitive = false):
+   { text: string; count: number; found: boolean; sensitive: boolean } | { reason: ReplaceFailure } {
+-  const { visible, offsets } = projectCueText(source);
++  const projection = projectCueText(source);
++  const { visible, offsets } = projection;
+   const rawParts: string[] = [], visibleParts: string[] = [];
+   let rawEnd = 0, visibleEnd = 0, count = 0, written = 0, found = false, sensitive = false;
+   let sensitiveBefore: SensitiveRange[] | undefined;
+@@ -67,7 +70,7 @@
+     const matchedRaw = ranges.map(range => source.slice(range.start, range.end)).join('');
+     if (matchedRaw === encoded) continue;
+     if (checkSensitive && !sensitive) {
+-      sensitiveBefore ??= sensitiveTextRanges(source);
++      sensitiveBefore ??= projectedSensitiveRanges(source, projection);
+       sensitive = ranges.some(range => overlapsSensitiveText(sensitiveBefore!, range.start, range.end));
+       // Keep offsets into the actual output, including preserved intervening tags.
+       const start = written + ranges[0].start - rawEnd;
+@@ -94,12 +97,39 @@
+   const text = rawParts.join('') + source.slice(rawEnd);
+   if (text === source) return { text, count: 0, found, sensitive: false };
+   // Repairs to an invalid draft must not accidentally turn its remaining literal text into ASS syntax.
+-  if (projectCueText(text).visible !== visibleParts.join('') + visible.slice(visibleEnd)) {
++  const afterProjection = projectCueText(text);
++  if (afterProjection.visible !== visibleParts.join('') + visible.slice(visibleEnd)) {
+     return { reason: 'changed-syntax' };
+   }
++  let sensitiveAfter: SensitiveRange[] = [];
+   if (checkSensitive && !sensitive) {
+-    const sensitiveAfter = sensitiveTextRanges(text);
++    sensitiveAfter = projectedSensitiveRanges(text, afterProjection);
+     sensitive = inserted.some(range => overlapsSensitiveText(sensitiveAfter, range.start, range.end));
+   }
+   return { text, count, found, sensitive };
+ }
++
++/** Detect both literal ASS source and its searchable text. Map visible credentials
++ * back to source once, keeping formatting bytes inside the protected span. */
++function projectedSensitiveRanges(source: string, { visible, offsets }: ReturnType<typeof projectCueText>): SensitiveRange[] {
++  const raw = sensitiveTextRanges(source);
++  if (source === visible) return raw;
++  return mergeSensitiveRanges([...raw, ...sensitiveTextRanges(visible).map(range => ({
++    start: offsets[range.start].start, end: offsets[range.end - 1].end,
++  }))]);
++}
++
++/** Only sampled rows need text projection. Keep ordinary content and the existing
++ * diagnostics raw-source redaction; protect ASS-obscured credentials as well. */
++function sampleText(source: string): string {
++  const projection = projectCueText(source);
++  if (projection.visible === source) return source;
++  const ranges = projectedSensitiveRanges(source, projection);
++  let end = 0;
++  const parts: string[] = [];
++  for (const range of ranges) {
++    parts.push(source.slice(end, range.start), '[redacted]');
++    end = range.end;
++  }
++  return parts.join('') + source.slice(end);
++}
+--- before-fix/frontend/src/workspace-ui/batch-diagnostics.test.ts
++++ after/frontend/src/workspace-ui/batch-diagnostics.test.ts
+@@ -206,3 +206,80 @@
+   const batch = prepareBatchOperation({ ...result.change, query: quoted, replacement: quoted })!;
+   expect(JSON.stringify(batch)).not.toContain(marker);
+ });
++
++it.each([
++  { name: 'remove label', source: 'token=REVIEW_MARKER', query: 'token=', replacement: '', expected: 'REVIEW_MARKER' },
++  { name: 'create label', source: 'label=REVIEW_MARKER', query: 'label', replacement: 'token', expected: 'token=REVIEW_MARKER' },
++  { name: 'ASS separator', source: 'Bearer\\hREVIEW_OLD', query: 'REVIEW_OLD', replacement: 'REVIEW_NEW', expected: 'Bearer\\hREVIEW_NEW' },
++  { name: 'ASS label', source: 'to{\\i1}ken=REVIEW_OLD', query: 'REVIEW_OLD', replacement: 'REVIEW_NEW', expected: 'to{\\i1}ken=REVIEW_NEW' },
++  { name: 'ASS output becomes sensitive', source: 'la{\\i1}bel=REVIEW_MARKER', query: 'label', replacement: 'token', expected: 'token{\\i1}=REVIEW_MARKER' },
++])('protects both sample sides through actual history/export: $name', async ({ source, query, replacement, expected }) => {
++  const log = recorder(); await log.identify(1);
++  const observer = new EditDiagnostics((action, outcome, data) => log.record('editor', action, outcome, data));
++  const before = state(2, source); const ordinary = query.includes('REVIEW_') ? 'ordinary unchanged' : `ordinary ${query}`;
++  before.document!.cues[1].text = ordinary;
++  const result = replaceCueText(before.document!, { query, replacement, target: 'all' });
++  if (!('document' in result) || !result.change) throw Error('fixture');
++  expect(result.document.cues[0].text).toBe(expected);
++  const batch = prepareBatchOperation(result.change)!;
++  let history = record(createHistory(before), { ...before, document: result.document }, null, batch);
++  observer.observe(before, history.present, null, 'edit', history.past.at(-1)!.batch);
++  for (const direction of ['undo', 'redo'] as const) {
++    const previous = history.present, step = (direction === 'undo' ? history.past : history.future).at(-1)!;
++    history = direction === 'undo' ? undo(history) : redo(history);
++    observer.observe(previous, history.present, null, direction, step.batch);
++  }
++  expect(history.present.document!.cues[0].text).toBe(expected);
++  const report = await log.collect();
++  expect(report.events.map(e => e.data.batch?.direction)).toEqual(['apply', 'undo', 'redo']);
++  expect(new Set(report.events.map(e => e.data.operationId)).size).toBe(1);
++  expect(JSON.stringify(report)).not.toMatch(/REVIEW_(?:MARKER|OLD|NEW)/);
++  for (const event of report.events) {
++    expect(event.data.batch).toMatchObject({ query: '[redacted]', replacement: '[redacted]', samples: [
++      { cueId: 'cue-0', beforeText: '[redacted]', afterText: '[redacted]' },
++      ...(!query.includes('REVIEW_') ? [{ cueId: 'cue-1', beforeText: ordinary, afterText: `ordinary ${replacement}` }] : []),
++    ] });
++    expect(byteSize(event)).toBeLessThanOrEqual(8192);
++  }
++});
++
++it.each(['Bearer\\hREVIEW_OLD', 'to{\\i1}ken=REVIEW_OLD'])('protects batch parameters outside the eight samples: %s', source => {
++  const before = state(20, 'OLD ordinary'); before.document!.cues[1].text = source;
++  const result = replaceCueText(before.document!, { query: 'OLD', replacement: 'NEW', target: 'all' });
++  if (!('document' in result) || result.change?.kind !== 'replace_all') throw Error('fixture');
++  expect(result.document.cues[1].text).toBe(source.replace('OLD', 'NEW'));
++  expect(result.change).toMatchObject({ query: '[redacted]', replacement: '[redacted]', replacementCount: 20 });
++  expect(result.change.samples.map(s => s.cueId)).not.toContain('cue-1');
++  expect(result.change.samples[0]).toMatchObject({ beforeText: 'OLD ordinary', afterText: 'NEW ordinary' });
++});
++
++it.each([256, 512, 1024])('preserves dense non-sensitive matches and normal parameters: %i', repetitions => {
++  const before = state(10, 'token=v zzzz '.repeat(repetitions));
++  const result = replaceCueText(before.document!, { query: 'z', replacement: 'y', target: 'all' });
++  if (!('document' in result) || result.change?.kind !== 'replace_all') throw Error('fixture');
++  expect(result.count).toBe(10 * 4 * repetitions);
++  expect(result.document.cues.every(cue => cue.text === 'token=v yyyy '.repeat(repetitions))).toBe(true);
++  expect(result.change).toMatchObject({ query: 'z', replacement: 'y', affectedCueCount: 10 });
++  expect(result.change.samples).toHaveLength(8);
++  expect(result.change.samples.every(s => s.beforeText === before.document!.cues[0].text && s.afterText === 'token=v yyyy '.repeat(repetitions))).toBe(true);
++  const safe = prepareBatchOperation(result.change)!.change;
++  if (safe.kind !== 'replace_all') throw Error('fixture');
++  expect(safe.query).toBe('z'); expect(safe.replacement).toBe('y');
++  expect(safe.samples.every(s => s.beforeText.startsWith('token=[redacted] zzzz ') && s.afterText.startsWith('token=[redacted] yyyy ')
++    && s.beforeText.length <= 512 && s.afterText.length <= 512)).toBe(true);
++});
++
++
++it('protects ASS-obscured credentials in samples when the edited text is elsewhere', async () => {
++  const log = recorder(); await log.identify(1);
++  const observer = new EditDiagnostics((action, outcome, data) => log.record('editor', action, outcome, data));
++  const before = state(1, 'Bearer\\hREVIEW_MARKER ordinary');
++  const result = replaceCueText(before.document!, { query: 'ordinary', replacement: 'normal', target: 'all' });
++  if (!('document' in result) || !result.change) throw Error('fixture');
++  observer.observe(before, { ...before, document: result.document }, null, 'edit', prepareBatchOperation(result.change));
++  const report = await log.collect();
++  expect(JSON.stringify(report)).not.toContain('REVIEW_MARKER');
++  expect(report.events[0].data.batch).toMatchObject({ query: 'ordinary', replacement: 'normal', samples: [
++    { beforeText: '[redacted] ordinary', afterText: '[redacted] normal' },
++  ] });
++});

@@ -1,0 +1,32 @@
+{
+  "platform": "macOS-14.8.5-arm64-arm-64bit",
+  "node": "v26.4.0",
+  "baseline": "1e4be3165fbf25560ca6e0dafe16c58a0131ffd7",
+  "cpuRate": 4,
+  "viewport": [
+    1440,
+    900
+  ],
+  "mainCounts": [
+    2000,
+    5000
+  ],
+  "referenceCount": 5000,
+  "productionRoundsPerVariant": 5,
+  "probeRoundsPerVariant": 3,
+  "bundles": {
+    "before": {
+      "frontend/dist/assets/index-BSZcPm0r.js": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e"
+    },
+    "after": {
+      "frontend/dist/assets/index-axWmiZnQ.js": "eb1666906498729f13e0fc7e8ad36398a837c86e19a12ee100ac860dc43c0bb3"
+    },
+    "before-probe": {
+      "frontend/dist/assets/index-Cp7KhYry.js": "66464962a35d775003ffac4b479cd852c8f3bda3f03ca716c6a94d693f2ee31d"
+    },
+    "after-probe": {
+      "frontend/dist/assets/index-C3uwn7O5.js": "2d4213b5fca3f666af64d059b2c216b26b93599cdb6e31e8d6a6b45489cf4d9d"
+    }
+  },
+  "packageLockSha256": "f825113e0981f376e291f2276e578092a56186b4bb0bfdc322ae8b260ff16828"
+}

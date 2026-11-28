@@ -13,7 +13,7 @@ export interface SearchCursor { cueId: string; source: string; start: number }
 export type SearchDirection = 'next' | 'previous';
 
 // English case folding preserves UTF-16 offsets, including non-English text.
-const foldEnglish = (text: string) => text.replace(/[A-Z]/g, letter => letter.toLowerCase());
+export const foldEnglish = (text: string) => text.replace(/[A-Z]/g, letter => letter.toLowerCase());
 
 /** Search projection only. Unsupported or incomplete syntax stays literal. */
 export function projectCueText(source: string) {

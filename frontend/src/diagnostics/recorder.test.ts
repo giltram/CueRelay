@@ -40,6 +40,38 @@ describe('bounded diagnostics and identity isolation', () => {
     expect(result.events).toHaveLength(1); expect(result.events[0].sequence).toBe(1);
     expect(result.events[0].sessionId).not.toBe(refreshed.sessionId);
   });
+  it('ignores a same-account memory fallback without ignoring real generation changes', async () => {
+    const storage = new MemoryStorage(), recorder = new DiagnosticRecorder(storage);
+    await recorder.identify(1);
+    const scope = recorder.scope();
+    recorder.record('editor', 'before_restart', 'changed');
+    recorder.invalidate({ owner: '1', epoch: 'memory' });
+    expect(recorder.isOwner(1)).toBe(true);
+    expect(recorder.scope()).toBe(scope);
+    recorder.record('editor', 'after_restart', 'changed');
+    expect((await recorder.collect()).events.map(event => event.action)).toEqual(['before_restart', 'after_restart']);
+    await storage.identify('2');
+    const returned = await storage.identify('1');
+    recorder.invalidate(returned);
+    recorder.record('editor', 'late', 'changed', {}, scope);
+    expect(recorder.isOwner(1)).toBe(false);
+    expect((await recorder.collect()).events).toEqual([]);
+  });
+  it('revokes the storage identity request after timing out', async () => {
+    vi.useFakeTimers();
+    let stillCurrent: (() => boolean) | undefined;
+    const storage: DiagnosticStorage = {
+      identify: (_, current) => { stillCurrent = current; return new Promise(() => {}); },
+      batch: async () => { throw Error('unavailable storage'); },
+    };
+    const recorder = new DiagnosticRecorder(storage);
+    const pending = recorder.identify(1);
+    expect(stillCurrent?.()).toBe(true);
+    await vi.advanceTimersByTimeAsync(2000);
+    await pending;
+    expect(stillCurrent?.()).toBe(false);
+    expect((await recorder.collect()).coverage.storage).toBe('memory_fallback');
+  });
   it('limits count, size, total bytes and lifetime while marking omissions', async () => {
     const unavailable: DiagnosticStorage = { identify: async () => { throw Error(); }, batch: async () => { throw Error(); } };
     const recorder = new DiagnosticRecorder(unavailable); recorder.setCoordinationAvailable(true); await recorder.identify(1);
@@ -125,4 +157,28 @@ it('expires old rows even if a wall-clock change placed them after newer rows', 
   vi.setSystemTime(now);
   const result = await recorder.collect();
   expect(result.events.map(event => event.data.reason)).toEqual(['newer']);
+});
+
+it.each(['a', '\u0001', '中🙂"\\'])('enforces the final batch envelope budget through storage and collect (%s)', async unit => {
+  const storage = new MemoryStorage(), recorder = new DiagnosticRecorder(storage);
+  await recorder.identify(1); recorder.setContext({ page: 'workspace', organizationId: 123, projectId: 456 });
+  const body = { text: 'a'.repeat(4096), start_ms: 0, end_ms: 1, style_id: 's' };
+  recorder.record('editor', 'batch_edit', 'changed', { operationId: 'stable-id', before: body, after: body,
+    reason: 'extra ordinary payload', batch: { kind: 'replace_all', direction: 'apply', query: unit.repeat(256), replacement: unit.repeat(256),
+      replacementCount: 10000, affectedCueCount: 5000, sampledCueCount: 8, omittedCueCount: 4992,
+      samples: Array.from({ length: 8 }, (_, i) => ({ cueId: `${i}${unit.repeat(100)}`, beforeText: unit.repeat(512), afterText: unit.repeat(512) })),
+    } });
+  await recorder.flush();
+  expect(storage.rows).toHaveLength(1);
+  for (const row of storage.rows) {
+    expect(row.bytes).toBe(byteSize(row.event)); expect(row.bytes).toBeLessThanOrEqual(8192);
+    expect(Object.keys(row.event.data).sort()).toEqual(['batch', 'operationId']);
+  }
+  const refreshed = new DiagnosticRecorder(storage); await refreshed.identify(1);
+  refreshed.setContext({ page: 'workspace', organizationId: 123 });
+  const result = await refreshed.collect();
+  expect(result.events).toHaveLength(1);
+  expect(byteSize(result.events[0])).toBeLessThanOrEqual(8192);
+  expect(result.events[0].data).toMatchObject({ operationId: 'stable-id', batch: { kind: 'replace_all', replacementCount: 10000, affectedCueCount: 5000,
+    query: unit.repeat(256).slice(0, 256), replacement: unit.repeat(256).slice(0, 256) } });
 });

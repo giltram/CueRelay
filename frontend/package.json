@@ -48,6 +48,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test:editing-operations": "node browser-tests/editing-operations.mjs",
     "test:workspace-history": "node browser-tests/workspace-history.mjs",
+    "test:batch-diagnostics": "node browser-tests/batch-diagnostics.mjs",
+    "test:diagnostic-identity-order": "node browser-tests/diagnostic-identity-order.mjs",
     "test:diagnostics": "node browser-tests/diagnostics.mjs && node browser-tests/diagnostics-errors.mjs",
     "test:subtitle-line-menu": "node browser-tests/subtitle-line-menu.mjs",
     "test:cue-window": "node browser-tests/cue-window.mjs",

@@ -402,7 +402,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     if (signal.aborted || transforming.current || composing.current || current.document !== snapshot) {
       return { message: msg('workspaceUi.replacementStale') };
     }
-    edits.edit({ ...current, document: result.document });
+    const next = { ...current, document: result.document };
+    if (result.change) edits.batch(next, result.change);
+    else edits.edit(next);
     setHasEdits(true);
     return { count: result.count };
   }
@@ -418,8 +420,10 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     if ('reason' in result) return msg(timeShiftErrors[result.reason]);
     if (result.document !== state.document) {
       const shifted = result.document.cues.find(cue => cue.id === state.selectedId);
-      edits.edit({ ...state, document: result.document, ...(shifted && shifted !== active
-        ? { startText: formatTime(shifted.start_ms), endText: formatTime(shifted.end_ms) } : {}) });
+      const next = { ...state, document: result.document, ...(shifted && shifted !== active
+        ? { startText: formatTime(shifted.start_ms), endText: formatTime(shifted.end_ms) } : {}) };
+      if (result.change) edits.batch(next, result.change);
+      else edits.edit(next);
       setHasEdits(true);
       cancelAudition();
     }

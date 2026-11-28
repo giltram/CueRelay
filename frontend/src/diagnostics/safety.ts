@@ -1,3 +1,6 @@
+import { redactSensitiveText } from '../contracts/sensitive-text';
+import { BATCH_SAMPLE_TEXT_LIMIT, type BatchChange, type TextSample, type TimingSample } from '../contracts/batch-edit';
+import type { BatchEvent } from './schema';
 import type { AccountStatus, Context, CueFields, EventData, SafeError, TimeDraft } from './schema';
 
 /** No free-form error messages: libraries/servers can echo passwords, filenames or bodies. */
@@ -16,13 +19,7 @@ export function safeError(value: unknown): SafeError {
   return { type, message: type === 'AbortError' ? '操作已取消' : '模块报告错误；未采集原始错误文本', stack };
 }
 export function safeText(value: string, limit = 4096): string {
-  return value.slice(0, limit)
-    .replace(/\b(?:Bearer|Basic)\s+[^\s,;]+/gi, '[credential]')
-    .replace(/\b(password|passwd|cookie|session(?:[_-]?id)?|csrf(?:[_-]?token)?|authorization|api[ _-]?key|lease[ _-]?token|token)\b\s*[=:]\s*(?:"[^"]*"|'[^']*'|[^\s,;]+)/gi, '$1=[redacted]')
-    .replace(/\bsk-[A-Za-z0-9_-]{16,}/g, '[credential]')
-    .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+\b/g, '[credential]')
-    .replace(/(?:https?|file|blob):\/\/[^\s<>"']+/gi, '[url]')
-    .replace(/(?:[A-Za-z]:\\|\/(?:Users|home|private|tmp)\/)[^\s<>"']+/g, '[path]');
+  return redactSensitiveText(value.slice(0, limit)).slice(0, limit);
 }
 /** Route templates, never query strings, search terms, usernames or arbitrary paths. */
 export function safeRoute(path: string): string {
@@ -48,6 +45,11 @@ const draft = (v: TimeDraft): TimeDraft => ({ startText: safeText(v.startText, 4
 const fieldNames = new Set(['name', 'Fontname', 'Fontsize', 'PrimaryColour', 'SecondaryColour', 'OutlineColour', 'BackColour', 'Bold', 'Italic', 'Underline', 'StrikeOut', 'ScaleX', 'ScaleY', 'Spacing', 'Angle', 'BorderStyle', 'Outline', 'Shadow', 'Alignment', 'MarginL', 'MarginR', 'MarginV', 'Encoding', 'play_res_x', 'play_res_y', 'scaled_border_and_shadow']);
 export function safeData(input: EventData): EventData {
   const out: EventData = {};
+  if (input.batch) {
+    out.batch = safeBatch(input.batch);
+    if (typeof input.operationId === 'string') out.operationId = safeText(input.operationId, 100);
+    return out; // A batch cannot carry ordinary before/after bodies or other payloads.
+  }
   for (const key of ['status', 'durationMs', 'revision', 'count'] as const) if (typeof input[key] === 'number' && Number.isFinite(input[key])) out[key] = input[key];
   for (const key of ['operationId', 'requestId', 'method', 'reason', 'cueId', 'styleId'] as const) if (typeof input[key] === 'string') out[key] = safeText(input[key], 100);
   if (input.route) out.route = safeRoute(input.route);
@@ -58,4 +60,32 @@ export function safeData(input: EventData): EventData {
   if (input.error) out.error = { type: /^[A-Za-z]{1,40}$/.test(input.error.type) ? input.error.type : 'Error', message: '模块报告错误；未采集原始错误文本', stack: input.error.stack.filter(line => /^(?:src\/[\w/.-]+\.[jt]sx?|assets\/[\w.-]+\.js):\d+:\d+$/.test(line)).slice(0, 12) };
   if (input.fields) out.fields = Object.fromEntries(Object.entries(input.fields).filter(([key]) => fieldNames.has(key)).slice(0, 40).map(([key, value]) => [key, typeof value === 'string' ? safeText(value, 200) : value]));
   return out;
+}
+
+/** Project once before JSON encoding; raw long strings never reach the byte counter. */
+export function safeBatch(input: BatchEvent): BatchEvent | undefined {
+  if (!['time_shift', 'replace_all'].includes(input.kind)
+    || !['apply', 'undo', 'redo'].includes(input.direction)
+    || !Number.isSafeInteger(input.affectedCueCount) || input.affectedCueCount < 1) return;
+  let changed = false;
+  const text = (value: string, limit: number) => {
+    const safe = safeText(value, limit).slice(0, limit); changed ||= safe !== value; return safe;
+  };
+  const samples = input.samples.slice(0, Math.min(8, input.affectedCueCount));
+  let result: BatchChange;
+  if (input.kind === 'time_shift') {
+    if (!['all', 'selection'].includes(input.scope) || !Number.isSafeInteger(input.offsetMs)) return;
+    const timing = (value: TimingSample['before']) => ({ start_ms: value.start_ms, end_ms: value.end_ms });
+    result = { kind: 'time_shift', scope: input.scope, offsetMs: input.offsetMs, affectedCueCount: input.affectedCueCount,
+      samples: (samples as TimingSample[]).map(sample => ({ cueId: text(sample.cueId, 100), before: timing(sample.before), after: timing(sample.after) })) };
+  } else {
+    if (!Number.isSafeInteger(input.replacementCount) || input.replacementCount < 1) return;
+    result = { kind: 'replace_all', query: text(input.query, 256), replacement: text(input.replacement, 256),
+      replacementCount: input.replacementCount, affectedCueCount: input.affectedCueCount,
+      samples: (samples as TextSample[]).map(sample => ({ cueId: text(sample.cueId, 100),
+        beforeText: text(sample.beforeText, BATCH_SAMPLE_TEXT_LIMIT), afterText: text(sample.afterText, BATCH_SAMPLE_TEXT_LIMIT) })) };
+  }
+  return { ...result, direction: input.direction, sampledCueCount: samples.length, omittedCueCount: input.affectedCueCount - samples.length,
+    ...(input.sampleBudgetReduced ? { sampleBudgetReduced: true } : {}),
+    ...(changed || input.safetyTruncated ? { safetyTruncated: true } : {}) };
 }

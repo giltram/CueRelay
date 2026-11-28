@@ -1,0 +1,47 @@
+{
+  "baseline": "1e4be3165fbf25560ca6e0dafe16c58a0131ffd7",
+  "platform": "macOS-14.8.5-arm64-arm-64bit",
+  "node": "v26.4.0",
+  "viewport": [
+    1440,
+    900
+  ],
+  "cpuRate": 4,
+  "mainCount": 5000,
+  "referenceCount": 5000,
+  "roundsPerVariant": 5,
+  "before": "/private/tmp/cuerelay-batch-review-9h9l4h4d/before",
+  "after": "/private/tmp/cuerelay-batch-review2/after",
+  "productSourceMatchesFrozen": true,
+  "sourceDifferences": [],
+  "bundles": {
+    "before": {
+      "frontend/dist/assets/jassub-worker-CkfUMbe_.wasm": "2b7e65f65ab7c84736dbcc5f2bbe3af9536db142f65ca8673b54bca21f38fbf8",
+      "frontend/dist/assets/worker-_5lvd79F.js": "10aabe949a54010b4ce687d462b3c594e715ac17829c4347196f84d3c025a02d",
+      "frontend/dist/assets/index-BSZcPm0r.js": "7e589fe6495bb9f8dcc1ec6dde4363406d54f9a5a5a31a4cac2076701a11ae3e",
+      "frontend/dist/assets/audition.worker-CC2cE-qI.js": "a90a5d8e9f0a0da1c7260451128c7d83dc05099092ad4d7d9a23443b019c83d1",
+      "frontend/dist/assets/jassub-worker-modern-Bwy5Vua-.wasm": "e6b436efa71e03274cdb993d38553f7870f37e798d7c83ba7856651c66bb087d",
+      "frontend/dist/assets/NotoSansSC-Regular-1QBZ4P5s.otf": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+      "frontend/dist/assets/audio.worker-Da1QudLg.js": "a1cbb3784bd8f4a53299a3114db9cca989d655ccbe5d01773246e2e80ffe66ca",
+      "frontend/dist/assets/jassub-worker-rtd6KI2y.js": "495a60f150fc909b61e1667350a215de2fc77e1e0e00ed634a0d6bb34888fb9f",
+      "frontend/dist/assets/index-DS0u8thf.css": "85658a3b22b1e93f92bc9823e92f955891db661c059fc3dd1945c679a331e082",
+      "frontend/dist/assets/file-hash.worker-DXtSE5fD.js": "793136c67611b9360970be0ffc6c0ee58e0eac79a6445ffde599fede34d3c4cb",
+      "frontend/dist/assets/fonts-pE_hQFbP.js": "245adc7d09fb38d0045413c0f0775b2835bd60cdc162820abd5a701cf770321c",
+      "frontend/dist/assets/default-jVcJgvWm.woff2": "886929903707c5bb28b07cd2eed69921b3d5ef5c49c73a0dd1e187ebf6546a4c"
+    },
+    "after": {
+      "frontend/dist/assets/jassub-worker-CkfUMbe_.wasm": "2b7e65f65ab7c84736dbcc5f2bbe3af9536db142f65ca8673b54bca21f38fbf8",
+      "frontend/dist/assets/worker-_5lvd79F.js": "10aabe949a54010b4ce687d462b3c594e715ac17829c4347196f84d3c025a02d",
+      "frontend/dist/assets/audition.worker-CC2cE-qI.js": "a90a5d8e9f0a0da1c7260451128c7d83dc05099092ad4d7d9a23443b019c83d1",
+      "frontend/dist/assets/jassub-worker-modern-Bwy5Vua-.wasm": "e6b436efa71e03274cdb993d38553f7870f37e798d7c83ba7856651c66bb087d",
+      "frontend/dist/assets/NotoSansSC-Regular-1QBZ4P5s.otf": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+      "frontend/dist/assets/audio.worker-Da1QudLg.js": "a1cbb3784bd8f4a53299a3114db9cca989d655ccbe5d01773246e2e80ffe66ca",
+      "frontend/dist/assets/jassub-worker-rtd6KI2y.js": "495a60f150fc909b61e1667350a215de2fc77e1e0e00ed634a0d6bb34888fb9f",
+      "frontend/dist/assets/index-Dkza2GX2.js": "3426e61a2dd360ac95f8d9f0b65fea7d9b64472365b2b8c3051367bebf99dbe3",
+      "frontend/dist/assets/index-DS0u8thf.css": "85658a3b22b1e93f92bc9823e92f955891db661c059fc3dd1945c679a331e082",
+      "frontend/dist/assets/file-hash.worker-DXtSE5fD.js": "793136c67611b9360970be0ffc6c0ee58e0eac79a6445ffde599fede34d3c4cb",
+      "frontend/dist/assets/fonts-pE_hQFbP.js": "245adc7d09fb38d0045413c0f0775b2835bd60cdc162820abd5a701cf770321c",
+      "frontend/dist/assets/default-jVcJgvWm.woff2": "886929903707c5bb28b07cd2eed69921b3d5ef5c49c73a0dd1e187ebf6546a4c"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import type { BatchOperation } from '../contracts/batch-edit';
 import type { AssDocument } from '../contracts/subtitles';
 
 /** Only local editable state. No media, persistence metadata or viewport. */
@@ -11,7 +12,7 @@ export interface EditState {
   /** Untouched out-point with no active row. Selection resets it to zero. */
   unselectedEndMs?: number;
 }
-export interface EditStep { before: EditState; after: EditState }
+export interface EditStep { before: EditState; after: EditState; batch?: BatchOperation }
 export interface EditHistory {
   present: EditState;
   past: readonly EditStep[];
@@ -50,7 +51,7 @@ export function endGroup(history: EditHistory): EditHistory {
 export function navigate(history: EditHistory, present: EditState): EditHistory {
   return { ...endGroup(history), present };
 }
-export function record(history: EditHistory, present: EditState, group: string | null = null): EditHistory {
+export function record(history: EditHistory, present: EditState, group: string | null = null, batch?: BatchOperation): EditHistory {
   if (sameEdit(history.present, present)) return history;
   const base = group !== null && history.group === group ? history.groupBase! : history;
   const before = base.present;
@@ -58,7 +59,7 @@ export function record(history: EditHistory, present: EditState, group: string |
   // Retain the group's original branches until it ends. Returning to origin
   // must not consume a redo branch or evict a step at the history limit.
   return { ...history, present: unchanged ? before : present,
-    past: unchanged ? base.past : [...base.past, { before, after: present }].slice(-history.limit),
+    past: unchanged ? base.past : [...base.past, { before, after: present, ...(batch ? { batch } : {}) }].slice(-history.limit),
     future: unchanged ? base.future : [], group,
     groupBase: group === null ? null : { present: before, past: base.past, future: base.future },
   };

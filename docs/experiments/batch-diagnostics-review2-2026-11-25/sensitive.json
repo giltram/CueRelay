@@ -1,0 +1,76 @@
+{
+  "browser": "147.0.7727.101",
+  "results": [
+    {
+      "name": "remove-label",
+      "count": 1,
+      "secretId": "new-0",
+      "serializerCalls": 4,
+      "bodyVerified": true,
+      "exportSafe": true,
+      "directions": 3,
+      "stableOperationId": true
+    },
+    {
+      "name": "create-label",
+      "count": 1,
+      "secretId": "new-0",
+      "serializerCalls": 4,
+      "bodyVerified": true,
+      "exportSafe": true,
+      "directions": 3,
+      "stableOperationId": true
+    },
+    {
+      "name": "ASS-separator",
+      "count": 1,
+      "secretId": "new-0",
+      "serializerCalls": 4,
+      "bodyVerified": true,
+      "exportSafe": true,
+      "directions": 3,
+      "stableOperationId": true
+    },
+    {
+      "name": "ASS-label",
+      "count": 1,
+      "secretId": "new-0",
+      "serializerCalls": 4,
+      "bodyVerified": true,
+      "exportSafe": true,
+      "directions": 3,
+      "stableOperationId": true
+    },
+    {
+      "name": "ASS-create-label",
+      "count": 1,
+      "secretId": "new-0",
+      "serializerCalls": 4,
+      "bodyVerified": true,
+      "exportSafe": true,
+      "directions": 3,
+      "stableOperationId": true
+    },
+    {
+      "name": "unsampled-separator",
+      "count": 20,
+      "secretId": "new-1",
+      "serializerCalls": 4,
+      "bodyVerified": true,
+      "exportSafe": true,
+      "directions": 3,
+      "stableOperationId": true
+    },
+    {
+      "name": "unsampled-label",
+      "count": 20,
+      "secretId": "new-1",
+      "serializerCalls": 4,
+      "bodyVerified": true,
+      "exportSafe": true,
+      "directions": 3,
+      "stableOperationId": true
+    }
+  ],
+  "errors": []
+}

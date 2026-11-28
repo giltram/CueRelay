@@ -14,7 +14,10 @@ function makeDocument(...texts: string[]): AssDocument {
 }
 
 function replace(document: AssDocument, query: string, replacement: string, target: ReplaceCueRequest['target'] = 'all') {
-  return replaceCueText(document, { query, replacement, target });
+  const result = replaceCueText(document, { query, replacement, target });
+  if ('reason' in result) return result;
+  const { change: _change, ...edit } = result;
+  return edit;
 }
 
 it('preserves static override bytes and reset boundaries when replacing across tags', () => {

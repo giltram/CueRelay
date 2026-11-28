@@ -1,0 +1,1848 @@
+{
+  "production": {
+    "browser": "147.0.7727.101",
+    "failure": null,
+    "errors": [],
+    "configurations": [
+      {
+        "count": 2000,
+        "variant": "before",
+        "rounds": 5,
+        "finalPreviewPhases": [
+          "ready"
+        ],
+        "stages": {
+          "replace": {
+            "feedbackMs": {
+              "n": 5,
+              "median": 227.625,
+              "min": 223.75,
+              "max": 253.625
+            },
+            "scriptMs": {
+              "n": 5,
+              "median": 133.448,
+              "min": 133.297,
+              "max": 142.304
+            },
+            "longTasks": {
+              "totalCount": 5,
+              "maxMs": 81
+            },
+            "httpRequestMs": {
+              "n": 10,
+              "median": 50.5,
+              "min": 48,
+              "max": 105
+            },
+            "serverRequestMs": {
+              "n": 10,
+              "median": 47.0,
+              "min": 45,
+              "max": 66
+            }
+          },
+          "undoReplace": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 5,
+              "median": 102.786,
+              "min": 101.259,
+              "max": 116.078
+            },
+            "longTasks": {
+              "totalCount": 5,
+              "maxMs": 97
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 49,
+              "min": 48,
+              "max": 52
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 45,
+              "min": 44,
+              "max": 48
+            }
+          },
+          "shift": {
+            "feedbackMs": {
+              "n": 5,
+              "median": 106.225,
+              "min": 104.015,
+              "max": 118.365
+            },
+            "scriptMs": {
+              "n": 5,
+              "median": 107.483,
+              "min": 105.748,
+              "max": 116.416
+            },
+            "longTasks": {
+              "totalCount": 5,
+              "maxMs": 103
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 50,
+              "min": 48,
+              "max": 65
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 45,
+              "min": 44,
+              "max": 61
+            }
+          },
+          "undoShift": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 5,
+              "median": 99.845,
+              "min": 96.849,
+              "max": 105.183
+            },
+            "longTasks": {
+              "totalCount": 5,
+              "maxMs": 90
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 50,
+              "min": 47,
+              "max": 51
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 46,
+              "min": 44,
+              "max": 47
+            }
+          }
+        }
+      },
+      {
+        "count": 2000,
+        "variant": "after",
+        "rounds": 5,
+        "finalPreviewPhases": [
+          "ready"
+        ],
+        "stages": {
+          "replace": {
+            "feedbackMs": {
+              "n": 5,
+              "median": 150.715,
+              "min": 145.265,
+              "max": 160.15
+            },
+            "scriptMs": {
+              "n": 5,
+              "median": 76.856,
+              "min": 76.232,
+              "max": 85.028
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 10,
+              "median": 49.5,
+              "min": 48,
+              "max": 61
+            },
+            "serverRequestMs": {
+              "n": 10,
+              "median": 45.5,
+              "min": 44,
+              "max": 56
+            }
+          },
+          "undoReplace": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 5,
+              "median": 29.946,
+              "min": 29.43,
+              "max": 31.837
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 48,
+              "min": 47,
+              "max": 64
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 44,
+              "min": 44,
+              "max": 59
+            }
+          },
+          "shift": {
+            "feedbackMs": {
+              "n": 5,
+              "median": 34.27,
+              "min": 32.555,
+              "max": 38.395
+            },
+            "scriptMs": {
+              "n": 5,
+              "median": 36.142,
+              "min": 33.041,
+              "max": 38.621
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 48,
+              "min": 47,
+              "max": 49
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 45,
+              "min": 44,
+              "max": 45
+            }
+          },
+          "undoShift": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 5,
+              "median": 29.562,
+              "min": 27.661,
+              "max": 32.947
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 49,
+              "min": 48,
+              "max": 59
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 45,
+              "min": 44,
+              "max": 55
+            }
+          }
+        }
+      },
+      {
+        "count": 5000,
+        "variant": "before",
+        "rounds": 5,
+        "finalPreviewPhases": [
+          "ready"
+        ],
+        "stages": {
+          "replace": {
+            "feedbackMs": {
+              "n": 5,
+              "median": 511.425,
+              "min": 503.44,
+              "max": 575.81
+            },
+            "scriptMs": {
+              "n": 5,
+              "median": 153.355,
+              "min": 151.601,
+              "max": 176.464
+            },
+            "longTasks": {
+              "totalCount": 10,
+              "maxMs": 211
+            },
+            "httpRequestMs": {
+              "n": 10,
+              "median": 119.0,
+              "min": 115,
+              "max": 130
+            },
+            "serverRequestMs": {
+              "n": 10,
+              "median": 113.5,
+              "min": 111,
+              "max": 125
+            }
+          },
+          "undoReplace": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 5,
+              "median": 239.589,
+              "min": 235.677,
+              "max": 254.695
+            },
+            "longTasks": {
+              "totalCount": 5,
+              "maxMs": 215
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 121,
+              "min": 115,
+              "max": 132
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 117,
+              "min": 111,
+              "max": 123
+            }
+          },
+          "shift": {
+            "feedbackMs": {
+              "n": 5,
+              "median": 233.83,
+              "min": 233.155,
+              "max": 243.965
+            },
+            "scriptMs": {
+              "n": 5,
+              "median": 244.896,
+              "min": 239.976,
+              "max": 251.484
+            },
+            "longTasks": {
+              "totalCount": 5,
+              "maxMs": 219
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 118,
+              "min": 115,
+              "max": 127
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 113,
+              "min": 111,
+              "max": 122
+            }
+          },
+          "undoShift": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 5,
+              "median": 299.101,
+              "min": 293.038,
+              "max": 310.702
+            },
+            "longTasks": {
+              "totalCount": 5,
+              "maxMs": 209
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 119,
+              "min": 116,
+              "max": 125
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 113,
+              "min": 112,
+              "max": 121
+            }
+          }
+        }
+      },
+      {
+        "count": 5000,
+        "variant": "after",
+        "rounds": 5,
+        "finalPreviewPhases": [
+          "ready"
+        ],
+        "stages": {
+          "replace": {
+            "feedbackMs": {
+              "n": 5,
+              "median": 323.35,
+              "min": 316.67,
+              "max": 358.995
+            },
+            "scriptMs": {
+              "n": 5,
+              "median": 157.381,
+              "min": 152.011,
+              "max": 164.792
+            },
+            "longTasks": {
+              "totalCount": 5,
+              "maxMs": 92
+            },
+            "httpRequestMs": {
+              "n": 10,
+              "median": 122.5,
+              "min": 116,
+              "max": 141
+            },
+            "serverRequestMs": {
+              "n": 10,
+              "median": 117.0,
+              "min": 111,
+              "max": 135
+            }
+          },
+          "undoReplace": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 5,
+              "median": 54.368,
+              "min": 52.17,
+              "max": 60.408
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 116,
+              "min": 115,
+              "max": 129
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 111,
+              "min": 111,
+              "max": 123
+            }
+          },
+          "shift": {
+            "feedbackMs": {
+              "n": 5,
+              "median": 38.275,
+              "min": 36.87,
+              "max": 53.5
+            },
+            "scriptMs": {
+              "n": 5,
+              "median": 61.506,
+              "min": 60.003,
+              "max": 71.405
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 120,
+              "min": 114,
+              "max": 156
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 116,
+              "min": 111,
+              "max": 126
+            }
+          },
+          "undoShift": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 5,
+              "median": 52.541,
+              "min": 50.771,
+              "max": 55.93
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 5,
+              "median": 118,
+              "min": 115,
+              "max": 129
+            },
+            "serverRequestMs": {
+              "n": 5,
+              "median": 114,
+              "min": 111,
+              "max": 123
+            }
+          }
+        }
+      }
+    ]
+  },
+  "probe": {
+    "browser": "147.0.7727.101",
+    "failure": null,
+    "errors": [],
+    "configurations": [
+      {
+        "count": 2000,
+        "variant": "before",
+        "rounds": 3,
+        "finalPreviewPhases": [
+          "ready"
+        ],
+        "stages": {
+          "replace": {
+            "feedbackMs": {
+              "n": 3,
+              "median": 245.765,
+              "min": 242.45,
+              "max": 252.255
+            },
+            "scriptMs": {
+              "n": 3,
+              "median": 139.388,
+              "min": 137.078,
+              "max": 144.546
+            },
+            "longTasks": {
+              "totalCount": 3,
+              "maxMs": 86
+            },
+            "httpRequestMs": {
+              "n": 6,
+              "median": 50.5,
+              "min": 48,
+              "max": 54
+            },
+            "serverRequestMs": {
+              "n": 6,
+              "median": 46.5,
+              "min": 44,
+              "max": 48
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 2004,
+                "min": 2004,
+                "max": 2004
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 2000,
+                "min": 2000,
+                "max": 2000
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 0,
+                "min": 0,
+                "max": 0
+              },
+              "ms": {
+                "n": 3,
+                "median": 79.245,
+                "min": 79.165,
+                "max": 80.63
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 2.155,
+                "min": 2.105,
+                "max": 2.175
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 85.335,
+              "min": 83,
+              "max": 85.425
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 85.335,
+              "min": 83,
+              "max": 85.425
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 458.625,
+              "min": 445.295,
+              "max": 469.405
+            }
+          },
+          "undoReplace": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 3,
+              "median": 116.686,
+              "min": 115.733,
+              "max": 122.193
+            },
+            "longTasks": {
+              "totalCount": 3,
+              "maxMs": 99
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 48,
+              "min": 48,
+              "max": 50
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 45,
+              "min": 44,
+              "max": 45
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 2002,
+                "min": 2002,
+                "max": 2002
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 2000,
+                "min": 2000,
+                "max": 2000
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 0,
+                "min": 0,
+                "max": 0
+              },
+              "ms": {
+                "n": 3,
+                "median": 74.965,
+                "min": 73.91,
+                "max": 78.405
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 1.99,
+                "min": 1.285,
+                "max": 2.42
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 77.315,
+              "min": 75.515,
+              "max": 82.495
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 77.315,
+              "min": 75.515,
+              "max": 82.495
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 303.375,
+              "min": 300.88,
+              "max": 310.48
+            }
+          },
+          "shift": {
+            "feedbackMs": {
+              "n": 3,
+              "median": 124.6,
+              "min": 121.905,
+              "max": 130.575
+            },
+            "scriptMs": {
+              "n": 3,
+              "median": 121.018,
+              "min": 118,
+              "max": 122.323
+            },
+            "longTasks": {
+              "totalCount": 3,
+              "maxMs": 106
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 49,
+              "min": 48,
+              "max": 51
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 44,
+              "min": 44,
+              "max": 45
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 2003,
+                "min": 2003,
+                "max": 2003
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 2001,
+                "min": 2001,
+                "max": 2001
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 0,
+                "min": 0,
+                "max": 0
+              },
+              "ms": {
+                "n": 3,
+                "median": 74.305,
+                "min": 73.81,
+                "max": 74.315
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 2.81,
+                "min": 2.595,
+                "max": 3.28
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 79.065,
+              "min": 78.66,
+              "max": 79.29
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 79.065,
+              "min": 78.66,
+              "max": 79.29
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 314.445,
+              "min": 312.55,
+              "max": 318.315
+            }
+          },
+          "undoShift": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 3,
+              "median": 174.981,
+              "min": 121.083,
+              "max": 189.042
+            },
+            "longTasks": {
+              "totalCount": 3,
+              "maxMs": 99
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 50,
+              "min": 48,
+              "max": 52
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 46,
+              "min": 45,
+              "max": 49
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 2003,
+                "min": 2003,
+                "max": 2003
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 2001,
+                "min": 2001,
+                "max": 2001
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 0,
+                "min": 0,
+                "max": 0
+              },
+              "ms": {
+                "n": 3,
+                "median": 73.405,
+                "min": 70.42,
+                "max": 75.815
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 3.77,
+                "min": 0.8,
+                "max": 3.89
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 78.95,
+              "min": 73.245,
+              "max": 80.18
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 78.95,
+              "min": 73.245,
+              "max": 80.18
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 309.165,
+              "min": 301.195,
+              "max": 312.11
+            }
+          }
+        }
+      },
+      {
+        "count": 2000,
+        "variant": "after",
+        "rounds": 3,
+        "finalPreviewPhases": [
+          "ready"
+        ],
+        "stages": {
+          "replace": {
+            "feedbackMs": {
+              "n": 3,
+              "median": 164.2,
+              "min": 162.775,
+              "max": 228.53
+            },
+            "scriptMs": {
+              "n": 3,
+              "median": 88.262,
+              "min": 85.602,
+              "max": 105.674
+            },
+            "longTasks": {
+              "totalCount": 1,
+              "maxMs": 52
+            },
+            "httpRequestMs": {
+              "n": 6,
+              "median": 49.0,
+              "min": 48,
+              "max": 96
+            },
+            "serverRequestMs": {
+              "n": 6,
+              "median": 45.0,
+              "min": 44,
+              "max": 92
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "ms": {
+                "n": 3,
+                "median": 0.795,
+                "min": 0.775,
+                "max": 0.95
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 0.515,
+                "min": 0.305,
+                "max": 0.58
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 0.465,
+              "min": 0.215,
+              "max": 0.6
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 0.465,
+              "min": 0.215,
+              "max": 0.6
+            },
+            "sampleMs": {
+              "n": 3,
+              "median": 0.84,
+              "min": 0.48,
+              "max": 0.965
+            },
+            "prepareMs": {
+              "n": 3,
+              "median": 2.255,
+              "min": 1.94,
+              "max": 2.895
+            },
+            "previewReadyMs": {
+              "n": 3,
+              "median": 361.675,
+              "min": 361.22,
+              "max": 434.61
+            }
+          },
+          "undoReplace": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 3,
+              "median": 39.145,
+              "min": 37.485,
+              "max": 40.675
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 49,
+              "min": 48,
+              "max": 50
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 45,
+              "min": 44,
+              "max": 46
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 3,
+                "min": 3,
+                "max": 3
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "ms": {
+                "n": 3,
+                "median": 0.295,
+                "min": 0.275,
+                "max": 0.45
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 0.18,
+                "min": 0.165,
+                "max": 0.315
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 0.15,
+              "min": 0.075,
+              "max": 0.41
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 0.15,
+              "min": 0.075,
+              "max": 0.41
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 227.545,
+              "min": 226.535,
+              "max": 230.905
+            }
+          },
+          "shift": {
+            "feedbackMs": {
+              "n": 3,
+              "median": 39.03,
+              "min": 38.105,
+              "max": 63.7
+            },
+            "scriptMs": {
+              "n": 3,
+              "median": 40.52,
+              "min": 38.568,
+              "max": 61.779
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 48,
+              "min": 48,
+              "max": 113
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 45,
+              "min": 44,
+              "max": 102
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 3,
+                "min": 3,
+                "max": 3
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "ms": {
+                "n": 3,
+                "median": 0.835,
+                "min": 0.775,
+                "max": 0.89
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 0.725,
+                "min": 0.665,
+                "max": 0.74
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 0.08,
+              "min": 0.065,
+              "max": 0.67
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 0.08,
+              "min": 0.065,
+              "max": 0.67
+            },
+            "sampleMs": {
+              "n": 3,
+              "median": 0.295,
+              "min": 0.105,
+              "max": 0.705
+            },
+            "prepareMs": {
+              "n": 3,
+              "median": 0.04,
+              "min": 0.035,
+              "max": 0.06
+            },
+            "previewReadyMs": {
+              "n": 3,
+              "median": 233.39,
+              "min": 231.445,
+              "max": 319.685
+            }
+          },
+          "undoShift": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 3,
+              "median": 40.474,
+              "min": 38.98,
+              "max": 41.604
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 59,
+              "min": 48,
+              "max": 61
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 56,
+              "min": 44,
+              "max": 57
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 3,
+                "min": 3,
+                "max": 3
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "ms": {
+                "n": 3,
+                "median": 0.535,
+                "min": 0.17,
+                "max": 0.83
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 0.38,
+                "min": 0.06,
+                "max": 0.42
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 0.075,
+              "min": 0.07,
+              "max": 0.39
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 0.075,
+              "min": 0.07,
+              "max": 0.39
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 236.82,
+              "min": 225.9,
+              "max": 238.45
+            }
+          }
+        }
+      },
+      {
+        "count": 5000,
+        "variant": "before",
+        "rounds": 3,
+        "finalPreviewPhases": [
+          "ready"
+        ],
+        "stages": {
+          "replace": {
+            "feedbackMs": {
+              "n": 3,
+              "median": 584.37,
+              "min": 582.64,
+              "max": 589.325
+            },
+            "scriptMs": {
+              "n": 3,
+              "median": 225.083,
+              "min": 223.462,
+              "max": 226.828
+            },
+            "longTasks": {
+              "totalCount": 6,
+              "maxMs": 202
+            },
+            "httpRequestMs": {
+              "n": 6,
+              "median": 118.0,
+              "min": 115,
+              "max": 129
+            },
+            "serverRequestMs": {
+              "n": 6,
+              "median": 113.0,
+              "min": 111,
+              "max": 125
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 5004,
+                "min": 5004,
+                "max": 5004
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 5000,
+                "min": 5000,
+                "max": 5000
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 0,
+                "min": 0,
+                "max": 0
+              },
+              "ms": {
+                "n": 3,
+                "median": 189.7,
+                "min": 189.03,
+                "max": 192.83
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 3.45,
+                "min": 3.255,
+                "max": 3.465
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 200.18,
+              "min": 197.99,
+              "max": 201.525
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 200.18,
+              "min": 197.99,
+              "max": 201.525
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 867.77,
+              "min": 864.675,
+              "max": 868.13
+            }
+          },
+          "undoReplace": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 3,
+              "median": 261.31,
+              "min": 260.485,
+              "max": 264.028
+            },
+            "longTasks": {
+              "totalCount": 3,
+              "maxMs": 215
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 129,
+              "min": 116,
+              "max": 131
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 124,
+              "min": 111,
+              "max": 124
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 5002,
+                "min": 5002,
+                "max": 5002
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 5000,
+                "min": 5000,
+                "max": 5000
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 0,
+                "min": 0,
+                "max": 0
+              },
+              "ms": {
+                "n": 3,
+                "median": 183.805,
+                "min": 180.405,
+                "max": 184.045
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 2.765,
+                "min": 2.145,
+                "max": 2.975
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 188.3,
+              "min": 187.495,
+              "max": 192.49
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 188.3,
+              "min": 187.495,
+              "max": 192.49
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 572.18,
+              "min": 555.455,
+              "max": 574.19
+            }
+          },
+          "shift": {
+            "feedbackMs": {
+              "n": 3,
+              "median": 246.745,
+              "min": 243.33,
+              "max": 250.965
+            },
+            "scriptMs": {
+              "n": 3,
+              "median": 333.744,
+              "min": 329.815,
+              "max": 338.132
+            },
+            "longTasks": {
+              "totalCount": 3,
+              "maxMs": 227
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 120,
+              "min": 120,
+              "max": 123
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 115,
+              "min": 115,
+              "max": 118
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 5003,
+                "min": 5003,
+                "max": 5003
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 5001,
+                "min": 5001,
+                "max": 5001
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 0,
+                "min": 0,
+                "max": 0
+              },
+              "ms": {
+                "n": 3,
+                "median": 185.04,
+                "min": 181.855,
+                "max": 188.825
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 3.715,
+                "min": 3.61,
+                "max": 3.875
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 192.535,
+              "min": 187.205,
+              "max": 194.945
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 192.535,
+              "min": 187.205,
+              "max": 194.945
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 570.4,
+              "min": 565.4,
+              "max": 572.53
+            }
+          },
+          "undoShift": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 3,
+              "median": 280.159,
+              "min": 272.345,
+              "max": 285.197
+            },
+            "longTasks": {
+              "totalCount": 3,
+              "maxMs": 222
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 119,
+              "min": 116,
+              "max": 132
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 113,
+              "min": 113,
+              "max": 128
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 5003,
+                "min": 5003,
+                "max": 5003
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 5001,
+                "min": 5001,
+                "max": 5001
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 0,
+                "min": 0,
+                "max": 0
+              },
+              "ms": {
+                "n": 3,
+                "median": 184.465,
+                "min": 184.09,
+                "max": 187.2
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 3.925,
+                "min": 3.71,
+                "max": 4.72
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 194.295,
+              "min": 193.035,
+              "max": 197.145
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 194.295,
+              "min": 193.035,
+              "max": 197.145
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 563.26,
+              "min": 557.315,
+              "max": 584.27
+            }
+          }
+        }
+      },
+      {
+        "count": 5000,
+        "variant": "after",
+        "rounds": 3,
+        "finalPreviewPhases": [
+          "ready"
+        ],
+        "stages": {
+          "replace": {
+            "feedbackMs": {
+              "n": 3,
+              "median": 348.185,
+              "min": 337.72,
+              "max": 348.715
+            },
+            "scriptMs": {
+              "n": 3,
+              "median": 177.218,
+              "min": 173.286,
+              "max": 182.691
+            },
+            "longTasks": {
+              "totalCount": 3,
+              "maxMs": 97
+            },
+            "httpRequestMs": {
+              "n": 6,
+              "median": 121.5,
+              "min": 116,
+              "max": 131
+            },
+            "serverRequestMs": {
+              "n": 6,
+              "median": 115.5,
+              "min": 112,
+              "max": 127
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 5,
+                "min": 5,
+                "max": 5
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "ms": {
+                "n": 3,
+                "median": 1.19,
+                "min": 1.11,
+                "max": 1.385
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 0.76,
+                "min": 0.51,
+                "max": 0.96
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 0.12,
+              "min": 0.105,
+              "max": 0.98
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 0.12,
+              "min": 0.105,
+              "max": 0.98
+            },
+            "sampleMs": {
+              "n": 3,
+              "median": 1.575,
+              "min": 1.15,
+              "max": 1.775
+            },
+            "prepareMs": {
+              "n": 3,
+              "median": 2.34,
+              "min": 2.1,
+              "max": 2.805
+            },
+            "previewReadyMs": {
+              "n": 3,
+              "median": 681.73,
+              "min": 676.965,
+              "max": 687.02
+            }
+          },
+          "undoReplace": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 3,
+              "median": 72.598,
+              "min": 70.622,
+              "max": 72.791
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 117,
+              "min": 115,
+              "max": 118
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 112,
+              "min": 112,
+              "max": 113
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 3,
+                "min": 3,
+                "max": 3
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "ms": {
+                "n": 3,
+                "median": 0.645,
+                "min": 0.17,
+                "max": 0.995
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 0.525,
+                "min": 0.065,
+                "max": 0.855
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 0.07,
+              "min": 0.07,
+              "max": 0.09
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 0.07,
+              "min": 0.07,
+              "max": 0.09
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 367.715,
+              "min": 365.835,
+              "max": 369.005
+            }
+          },
+          "shift": {
+            "feedbackMs": {
+              "n": 3,
+              "median": 51.52,
+              "min": 48.23,
+              "max": 51.535
+            },
+            "scriptMs": {
+              "n": 3,
+              "median": 75.71,
+              "min": 73.505,
+              "max": 77.675
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 128,
+              "min": 124,
+              "max": 130
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 122,
+              "min": 115,
+              "max": 124
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 3,
+                "min": 3,
+                "max": 3
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "ms": {
+                "n": 3,
+                "median": 1.465,
+                "min": 1.255,
+                "max": 1.515
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 0.74,
+                "min": 0.74,
+                "max": 0.75
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 0.675,
+              "min": 0.47,
+              "max": 0.745
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 0.675,
+              "min": 0.47,
+              "max": 0.745
+            },
+            "sampleMs": {
+              "n": 3,
+              "median": 1.015,
+              "min": 1.01,
+              "max": 1.05
+            },
+            "prepareMs": {
+              "n": 3,
+              "median": 0.045,
+              "min": 0.045,
+              "max": 0.05
+            },
+            "previewReadyMs": {
+              "n": 3,
+              "median": 388.4,
+              "min": 386.525,
+              "max": 388.415
+            }
+          },
+          "undoShift": {
+            "feedbackMs": null,
+            "scriptMs": {
+              "n": 3,
+              "median": 67.974,
+              "min": 65.335,
+              "max": 72.727
+            },
+            "longTasks": {
+              "totalCount": 0,
+              "maxMs": 0
+            },
+            "httpRequestMs": {
+              "n": 3,
+              "median": 116,
+              "min": 116,
+              "max": 117
+            },
+            "serverRequestMs": {
+              "n": 3,
+              "median": 112,
+              "min": 111,
+              "max": 113
+            },
+            "record": {
+              "calls": {
+                "n": 3,
+                "median": 3,
+                "min": 3,
+                "max": 3
+              },
+              "editorCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "batchCalls": {
+                "n": 3,
+                "median": 1,
+                "min": 1,
+                "max": 1
+              },
+              "ms": {
+                "n": 3,
+                "median": 0.835,
+                "min": 0.565,
+                "max": 0.92
+              },
+              "maxMs": {
+                "n": 3,
+                "median": 0.72,
+                "min": 0.465,
+                "max": 0.83
+              }
+            },
+            "observeMs": {
+              "n": 3,
+              "median": 0.755,
+              "min": 0.07,
+              "max": 0.84
+            },
+            "observeMaxMs": {
+              "n": 3,
+              "median": 0.755,
+              "min": 0.07,
+              "max": 0.84
+            },
+            "sampleMs": null,
+            "prepareMs": null,
+            "previewReadyMs": {
+              "n": 3,
+              "median": 366.725,
+              "min": 365.835,
+              "max": 367.03
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-25",
+  "productionSourceFilesVerified": 183,
+  "productionSourceChangedSinceFinalBuild": [],
+  "productionAB": {
+    "exitCode": 0,
+    "rounds": 20
+  },
+  "independentProbe": {
+    "exitCode": 0,
+    "rounds": 12
+  },
+  "checks": {
+    "typecheck": 0,
+    "unitTests": {
+      "exitCode": 0,
+      "files": 70,
+      "tests": 574,
+      "includes": "relative dependency DAG and diagnostics leaf boundary"
+    },
+    "productionBuild": 0,
+    "cleanBatchBrowser": 0,
+    "cleanExistingDiagnosticsBrowser": 0,
+    "existingSearchBrowser": 0,
+    "existingHistoryBrowser": {
+      "exitCode": 1,
+      "baselineExitCode": 1,
+      "failure": "workspace-history-projects.mjs:82; pending unsaved time leave dialog stays visible"
+    },
+    "gitDiffCheck": 0,
+    "storedEvidenceSummaryReproduced": true
+  },
+  "originalAuditChecksumsVerified": 33,
+  "cleanedTestServicePids": [
+    67250,
+    67335,
+    67363,
+    72301,
+    72387,
+    72821,
+    73032
+  ],
+  "testPortsStillListening": [],
+  "initialUntrackedAuditPreserved": true,
+  "notMeasured": [
+    "final compositor pixel presentation time",
+    "remote RTT",
+    "real weak hardware",
+    "real disk exhaustion",
+    "Firefox/WebKit",
+    "full database/platform suites"
+  ]
+}

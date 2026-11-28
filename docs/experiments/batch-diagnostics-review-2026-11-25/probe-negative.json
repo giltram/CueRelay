@@ -1,0 +1,13 @@
+{
+  "identical": {
+    "extraSetTrackCalls": 0,
+    "completed": false
+  },
+  "positive": {
+    "completed": true,
+    "matched": true
+  },
+  "wrongContent": false,
+  "stale": false,
+  "calls": 5
+}

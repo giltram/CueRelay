@@ -105,3 +105,23 @@ Chrome 使用 `--disable-audio-output` 保持本机无音频设备时的原生�
 ## 参考字幕响应竞态
 
 `REFERENCE_RACES_URL=http://127.0.0.1:5291 npm run test:reference-response-races`，需先启动对应 Vite 开发/生产预览。真实 Chromium 与可控 HTTP 夹具，不使用业务数据库；ASS 夹具来自 Python codec，预览明确禁用。六组（七个场景）可单独传 `reload` / `reload-clear` / `settings` / `settings-clear` / `lifetime` / `revision`：相同正文 revision/status 的旧显式重载不得覆盖较新观察参考或复活已清除内容，观察不接纳远端正文，较新权限不会被旧重载恢复，较新正文 revision 阻止旧重载且仅新显式重载接纳正文；已提交 PUT v2 迟于刷新 GET v3 时，完成提示/候选清理但保留 v3（包括清除），下一次清除/上传须用 v3 并成功；会话禁用或同页切换到独立版本的另一项目后，迟到写不能改变快照、候选或反馈。原保存、撤权、草稿和真实媒体保留另由资源响应竞态套件覆盖。每组关闭独立 context，结束关闭浏览器。
+
+批量安全专项（独立 Chrome，需本地 Vite，工作区专项使用真实 ASS API）：
+
+- `DIAGNOSTICS_URL=<dev-origin> AUDIT_OUTPUT=<new-json> node browser-tests/batch-diagnostics-sensitive.mjs` 用真实工作区、合成视频和虚构字幕执行全部替换、撤销、重做。检查原始 ASS 和可见凭证、标签边界、未采样及命中但未改动的行、同行和跨行凭证副本（包括跨到赋值标签的副本）、无凭证对照、局部脱敏，以及跨 512 UTF-16 单元边界的原始和 ASS 可见 JWT。冻结旧页以同账号重开后，检查两页运行各自的 `startDiagnostics` 时三次编辑及即时下载。输出每步正文、完整下载 JSON 和 IndexedDB 行。
+- `DIAGNOSTICS_URL=<dev-origin> AUDIT_OUTPUT=<new-json> node browser-tests/batch-diagnostics-storage.mjs` 使用冻结的无标记及 v2/v4 写入器检查四个物理升级起点、无标记和 v2–v6 迁移、50 条合法 v7 批次、新旧页面交替空收集零写回、重开和超时释放，以及 8 KiB/1500 条/2 MiB/24 小时预算。冻结差异在 `fixtures/batch-diagnostics-v2/` 和 `fixtures/batch-diagnostics-v4/`，共同依赖复用原冻结文件。v5 使用审查样本建立物理版本 3 的旧库，v6 使用含虚构 JWT 前缀的物理版本 4 旧库。
+- `DIAGNOSTICS_URL=<dev-origin> AUDIT_OUTPUT=<new-json> node browser-tests/batch-diagnostics-identity.mjs` 需真实本机 Django 和隔离账号，通过 `DIAGNOSTICS_TEST_ACCOUNT_A`、`DIAGNOSTICS_TEST_ACCOUNT_B`、`DIAGNOSTICS_TEST_PASSWORD` 传入两个虚构账号及同一测试密码。冻结旧页和新版分别发起 A→B→A 及退出，无广播场景同时关闭 Cookie Store 事件。检查旧页无会话重查时的真实下载、持久代次、组织过滤、迟到操作及旧 fence 写入拒绝。隔离页以真实 Django 响应覆盖查询先于及晚于 B 登录到达两种顺序，分别忽略响应正文和经过账号客户端。
+- `DENSE_BEFORE=<directory-containing-src> AUDIT_OUTPUT=<new-json> node browser-tests/batch-diagnostics-dense.mjs`：无降速 Node 密集匹配，需将冻结 before-fix-src 复制为该目录的 src；按 256/512/1024 重复、10 行、热身后交替十五轮。
+
+本轮实测与边界见 [第三轮修复记录](../../docs/experiments/batch-diagnostics-review3-2026-11-26.md)。上一轮冻结基线见 [第二轮修复记录](../../docs/experiments/batch-diagnostics-review2-2026-11-25.md)。
+
+会话顺序回归使用系统 Chrome、新浏览器上下文和真实本机 Django。准备仅包含虚构账号的一次性 SQLite 测试库，配置独立的 Django settings，沿用 `application.test_settings`，仅将数据库指向临时文件并加入 Vite Origin 到 `CSRF_TRUSTED_ORIGINS`。运行迁移并建立两个测试账号，然后以 Vite 代理 Django。进入前端目录运行：
+
+```sh
+DIAGNOSTICS_URL=http://127.0.0.1:58344 \
+  DIAGNOSTICS_TEST_SQLITE='/private/tmp/<disposable-run>/review.sqlite3' \
+  DIAGNOSTICS_TEST_ACCOUNT_A='<fixture-a>' DIAGNOSTICS_TEST_ACCOUNT_B='<fixture-b>' \
+  DIAGNOSTICS_TEST_PASSWORD='<fixture-password>' npm run test:diagnostic-identity-order
+```
+
+测试按场景分别检查 Django 用户、浏览器 Cookie、客户端接纳结果、物理 owner/fence/事件和实际下载。测试只更新由当前 Chrome 上下文刚创建的测试会话到期时间，临时数据库和 Vite Origin 必须属于同一次运行。响应顺序由正文或真实 Django 最终响应的交付门控制。无头登录和退出使用真实 Django Cookie，仅在夹具中移除诊断头与标记，同时检查迟到正文和排队确认的共享 fence。另有原生 IndexedDB 写请求回滚与旧冻结通知对照。

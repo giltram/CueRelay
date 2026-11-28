@@ -1,0 +1,16 @@
+{
+  "stoppedTaskServerPids": [
+    58726,
+    58844,
+    60497,
+    60596
+  ],
+  "ports": [
+    58303,
+    58304,
+    58305,
+    58306
+  ],
+  "postStopLsofExitCode": 1,
+  "postStopListeners": []
+}
