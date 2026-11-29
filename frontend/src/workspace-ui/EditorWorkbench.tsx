@@ -35,6 +35,8 @@ import { useLineCommands } from './use-line-commands';
 import type { PasteField } from '../project-data/ass-api';
 import { PasteOverDialog } from './PasteOverDialog';
 import { TimeShiftDialog, type TimeShiftScope } from './TimeShiftDialog';
+import { TxtImportDialog } from './TxtImportDialog';
+import { useTxtImport } from './use-txt-import';
 import { DEFAULT_CUE_DURATION_MS, initializeDocument } from './cue-defaults';
 import { AudioTimeline } from './audio-timeline/AudioTimeline';
 import type { AudioDisplayMode } from '../media/audio/analysis-types';
@@ -93,6 +95,7 @@ interface Props {
   audioMode?: AudioDisplayMode;
   mouseSetsCueBoundary?: boolean;
   project?: ProjectDetail;
+  initialSelectedCueId?: string;
   initialMedia?: InitialVideo;
   mediaOwnerId?: number;
   readOnly?: boolean;
@@ -109,11 +112,14 @@ interface Props {
   onLeaveStateChange?: (state: WorkbenchLeaveState | null) => void;
 }
 
-export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', mouseSetsCueBoundary = true, project, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, onReload, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
+export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, onReload, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
   useLocale();
+  const initialCue = project?.document.cues.find(cue => cue.id === initialSelectedCueId);
   const edits = useEditHistory({
-    document: project?.document ?? null, selectedId: null, startText: formatTime(0),
-    endText: formatTime(DEFAULT_CUE_DURATION_MS), unselectedEndMs: DEFAULT_CUE_DURATION_MS,
+    document: project?.document ?? null, selectedId: initialCue?.id ?? null,
+    selectedIds: initialCue ? [initialCue.id] : [], selectionAnchorId: initialCue?.id ?? null,
+    startText: formatTime(initialCue?.start_ms ?? 0),
+    endText: formatTime(initialCue?.end_ms ?? DEFAULT_CUE_DURATION_MS), unselectedEndMs: DEFAULT_CUE_DURATION_MS,
   }, diagnosticOwner);
   const { document, selectedId, startText, endText } = edits.state;
   const selected = document?.cues.find(cue => cue.id === selectedId);
@@ -167,11 +173,15 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const textEditorId = useId();
   const styleSelectId = useId();
   const transforming = useRef(false);
+  const txtImport = useTxtImport({ current: edits.current,
+    apply: (before, document) => overwriteLineFields(before, document, ['text']),
+    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !timeShiftOpen,
+    editable: canEdit, pending: transforming, onBusy: setBusy });
   const lineCommands = useLineCommands({ current: edits.current, apply: applyLineEdit, overwrite: overwriteLineFields,
-    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !timeShiftOpen, editable: canEdit,
+    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !timeShiftOpen && !txtImport.session, editable: canEdit,
     pending: transforming, composing, onBusy: setBusy, file: mediaFile, video, duration });
   const pasteOver = lineCommands.over;
-  const controlsAvailable = visible && !shortcutsPaused && !busy && !pendingImport && !stylesOpen && !pasteOver;
+  const controlsAvailable = visible && !shortcutsPaused && !busy && !pendingImport && !stylesOpen && !pasteOver && !txtImport.session;
   const controlsEnabled = controlsAvailable && !timeShiftOpen;
   const canOpenTimeShift = controlsAvailable && canEdit && Boolean(document?.cues.length);
   const restoreTextCursor = useRef<number | null>(null);
@@ -190,7 +200,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const selectedIds = selectedLineIds(edits.state);
   const selectedStyleId = document ? selectedLineStyle(document, selectedIds) : '';
   // Inspection/export operates on the retained document, even after session expiry.
-  const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen;
+  const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && !txtImport.session;
   const glossaryEnabled = qcEnabled && !shortcutsPaused;
   const qc = useSubtitleQc(document, project?.media.duration_ms ?? (duration > 0 ? duration : null), qcEnabled);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
@@ -242,9 +252,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
 
   const leaveState = useMemo<WorkbenchLeaveState>(() => ({
     unsaved, pendingTiming,
-    canSave: Boolean(project && onSave && canEdit && documentChanged && !pendingTiming && !busy && !pendingImport),
-    busy: Boolean(busy || pendingImport),
-  }), [unsaved, pendingTiming, project, onSave, canEdit, documentChanged, busy, pendingImport]);
+    canSave: Boolean(project && onSave && canEdit && documentChanged && !pendingTiming && !busy && !pendingImport && !txtImport.session),
+    busy: Boolean(busy || pendingImport || txtImport.session),
+  }), [unsaved, pendingTiming, project, onSave, canEdit, documentChanged, busy, pendingImport, txtImport.session]);
   useEffect(() => { onLeaveStateChange?.(leaveState); }, [onLeaveStateChange, leaveState]);
   useEffect(() => () => onLeaveStateChange?.(null), [onLeaveStateChange]);
   const hasProtectedContent = leaveState.unsaved || leaveState.busy;
@@ -715,6 +725,15 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
               event.target.value = '';
             }} />
           </label>}
+          <label className="file-picker">
+            {t('workspaceUi.txtImport')}<input aria-label={t('workspaceUi.txtImport')} type="file" accept=".txt"
+              disabled={!controlsEnabled || !canEdit || !document || !selectedIds.length}
+              onChange={event => {
+                const file = event.currentTarget.files?.[0];
+                event.currentTarget.value = '';
+                if (file) { video?.pause(); cancelAudition(); void txtImport.open(file); }
+              }} />
+          </label>
           <select className="subtitle-export primary" aria-label={t('workspaceUi.export')} value=""
             disabled={busy || !document || qc.checking} onKeyDown={event => event.stopPropagation()}
             onChange={event => {
@@ -852,6 +871,10 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       </>} />
 
       {pasteOver && <PasteOverDialog busy={busy} error={error} onClose={() => lineCommands.close()} onApply={fields => run(() => lineCommands.applyOver(fields))} />}
+      {txtImport.session?.before.document && <TxtImportDialog document={txtImport.session.before.document}
+        ids={selectedLineIds(txtImport.session.before)} parsed={txtImport.session.parsed}
+        working={txtImport.session.working} error={txtImport.session.error}
+        onClose={txtImport.close} onApply={() => void txtImport.confirm()} />}
       {timeShiftOpen && canOpenTimeShift && <TimeShiftDialog selectedCount={selectedIds.length} totalCount={document?.cues.length ?? 0}
         pendingTiming={pendingTiming} onClose={() => setTimeShiftOpen(false)} onApply={applyTimeShift} />}
       {!project && stylesOpen && document && <ProjectStyleManager document={document} cueRows={cueRows} selectedCueId={selectedId} editable={canEdit}

@@ -84,6 +84,57 @@ async function cleanAndSaved() {
   console.log('PASS clean: reverted/saved projects leave without prompts; new project opens directly; clean reload has no warning');
 }
 
+async function newlyCreatedProject() {
+  const f = await fixture();
+  try {
+    const { page, state } = f;
+    const initial = { id: 'new-initial', start_ms: 0, end_ms: 2000, text: '', style_id: state.project.document.styles[0].id };
+    state.project = { ...state.project, document: { ...state.project.document, cues: [initial] } };
+    await f.context.route('**/api/organizations/1/projects', async route => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      assert.equal(route.request().postDataJSON().source, null);
+      return route.fulfill({ json: { project: state.project } });
+    });
+    await page.goto(origin + '/');
+    await button(page, '新建项目').click();
+    await page.getByLabel('项目名称', { exact: true }).fill('New empty project');
+    await page.getByLabel('基准视频', { exact: true }).setInputFiles(video);
+    await expect(button(page, '创建并打开')).toBeEnabled();
+    await button(page, '创建并打开').click();
+    await expect(page).toHaveURL(origin + projectPath);
+    const rows = page.locator('.cue-list tbody tr'), main = page.locator('main.editor-workbench');
+    await expect(rows).toHaveCount(1);
+    await expect(button(page, '选择第 1 行')).toHaveAttribute('aria-pressed', 'true');
+    await expect(text(page)).toBeEnabled();
+    await expect(text(page)).toHaveValue('');
+    await expect(page.getByLabel('入点', { exact: true })).toHaveValue('0:00:00.00');
+    await expect(page.getByLabel('出点', { exact: true })).toHaveValue('0:00:02.00');
+    await expect(button(page, '保存项目')).toBeDisabled();
+    await home(page).click(); await expect(guard(page)).toHaveCount(0);
+    await page.goBack(); await expect(text(page)).toBeEnabled();
+    await main.focus(); await page.keyboard.press('KeyG');
+    await expect(rows).toHaveCount(2);
+    await expect(button(page, '选择第 2 行')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByLabel('入点', { exact: true })).toHaveValue('0:00:02.00');
+    await expect(page.getByLabel('出点', { exact: true })).toHaveValue('0:00:04.00');
+    await page.keyboard.press('Control+z');
+    await expect(rows).toHaveCount(1);
+    await expect(button(page, '选择第 1 行')).toHaveAttribute('aria-pressed', 'true');
+    await expect(button(page, '保存项目')).toBeDisabled();
+    await page.keyboard.press('Control+Shift+z');
+    await expect(rows).toHaveCount(2);
+    await button(page, '保存项目').click();
+    await expect(page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true })).toBeVisible();
+    await expect(button(page, '保存项目')).toBeDisabled();
+    assert.equal(f.saves.length, 1);
+    assert.deepEqual(state.project.document.cues[0], initial);
+    assert.deepEqual(state.project.document.cues.map(cue => [cue.start_ms, cue.end_ms]), [[0, 2000], [2000, 4000]]);
+    await page.reload(); await expect(rows).toHaveCount(2);
+    assert.deepEqual(f.nativePrompts, []);
+  } finally { await f.close(); }
+  console.log('PASS newly created: saved default row selected, clean navigation, G appends one, undo/redo and reload preserve rows');
+}
+
 async function saveBeforeNavigation() {
   const f = await fixture();
   try {
@@ -104,7 +155,7 @@ async function saveBeforeNavigation() {
     await expect(page).toHaveURL(origin + projectPath);
     await expect(button(page, '明确放弃并继续')).toBeDisabled();
     await f.finishSave(f.saves[0], true);
-    await expect(guard(page).getByRole('status')).toContainText('Save failed');
+    await expect(guard(page).getByRole('status').filter({ hasText: 'Save failed' })).toBeVisible();
     await expect(button(page, '保存并离开')).toBeEnabled();
     await expect(page).toHaveURL(origin + projectPath);
     await button(page, '保存并离开').click();
@@ -213,6 +264,7 @@ async function localAndEnglish() {
 
 try {
   browser = await chromium.launch({ headless: true });
+  await newlyCreatedProject();
   await cleanAndSaved();
   await saveBeforeNavigation();
   await timingAndDiscard();

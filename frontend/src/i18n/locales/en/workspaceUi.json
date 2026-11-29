@@ -186,5 +186,18 @@
   "draftActionFailed": "Could not complete the draft action. Reopen the workspace and try again.",
   "draftUnavailable": "This draft is no longer available.",
   "subtitleReadOnlyState": " · subtitles read only",
-  "subtitlePermissionRevoked": "Subtitle editing is disabled for members. Your local draft is kept; viewing and export remain available."
+  "subtitlePermissionRevoked": "Subtitle editing is disabled for members. Your local draft is kept; viewing and export remain available.",
+  "txtFileType": "Choose a .txt translation file.",
+  "txtTooLarge": "TXT translations must not exceed 1MiB.",
+  "txtEncoding": "Only UTF-8 TXT (with or without BOM) is supported. Keep the original file and save a UTF-8 copy before retrying.",
+  "txtImport": "Import TXT translations",
+  "txtMappingHint": "Fill the selected empty subtitles in table order, changing text only. Blank lines are skipped; other lines are preserved and checked against the existing ASS text rules.",
+  "txtCounts": "Translation lines: {{lines}} · Selected subtitles: {{targets}} · Blank lines skipped: {{skipped}}",
+  "txtPreview": "Translation preview (original TXT line numbers)",
+  "txtWorking": "Reading or validating translations…",
+  "txtApply": "Fill translations",
+  "txtSelectionRequired": "Select the empty subtitle lines to fill first.",
+  "txtLineLimit": "TXT must contain 1–5000 nonblank translation lines.",
+  "txtCountMismatch": "The TXT has {{lines}} lines and {{targets}} subtitles are selected. Adjust the file or selection and retry. Nothing has been filled.",
+  "txtNonemptyTargets": "Some selected subtitles already contain text. Select only empty subtitles. Nothing has been filled."
 }

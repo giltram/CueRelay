@@ -182,7 +182,9 @@ class WorkspaceRegressionTests(RegressionFixture):
         created = Project.objects.get(name='无字幕创建')
         self.assertEqual(Project.objects.count(), 2)
         self.assertEqual((created.revision, created.description), (1, '创建说明保留'))
-        self.assertEqual(created.document['cues'], [])
+        cue = created.document['cues'][0]
+        self.assertEqual(created.document['cues'], [{'id': cue['id'], 'start_ms': 0, 'end_ms': 2000,
+                                                   'text': '', 'style_id': created.document['styles'][0]['id']}])
         self.assertEqual(created.media, self.project.media)
         self.assertEqual(created.updated_by_id, self.organizer.pk)
 

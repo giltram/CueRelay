@@ -2,12 +2,13 @@
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from threading import Barrier
+from uuid import UUID
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, connections, connection, transaction
 from django.test import Client, TestCase, TransactionTestCase
 from accounts.models import User
 from organizations.services import create_organization, add_member
-from ass_format import AssError, empty_document
+from ass_format import AssError, empty_document, serialize_ass
 from .models import Project
 from .services import create_project, save_document, set_archived, update_project, ProjectConflict
 
@@ -41,7 +42,14 @@ class ProjectContractTests(TestCase):
 
     def test_atomic_creation_and_validated_media_ass(self):
         self.assertEqual(self.project.revision, 1)
-        self.assertEqual(self.project.document['cues'], [])
+        cues = self.project.document['cues']
+        self.assertEqual(len(cues), 1)
+        cue = cues[0]
+        UUID(cue['id'].removeprefix('new-'))
+        self.assertEqual(cue, {'id': cue['id'], 'start_ms': 0, 'end_ms': 2000,
+                              'text': '', 'style_id': self.project.document['styles'][0]['id']})
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.document['cues'], cues)
         self.assertEqual(self.project.created_by, self.organizer)
         for media in [{}, {**MEDIA, 'size': True}, {**MEDIA, 'sha256': 'bad'}, {**MEDIA, 'duration_ms': 36_000_000}, {**MEDIA, 'path': '/private/video'}]:
             with self.subTest(media=media), self.assertRaises(ValidationError):
@@ -52,6 +60,15 @@ class ProjectContractTests(TestCase):
         response = self.send('', {'name': '导入', 'description': '', 'media': MEDIA, 'source': empty_document()['source']})
         self.assertEqual(response.status_code, 200)
         self.assertIn('document', response.json()['project'])
+        self.assertEqual(response.json()['project']['document']['cues'], [])
+
+    def test_initial_cue_ids_are_unique_and_imported_rows_are_preserved(self):
+        other = create_project(self.organizer, self.org.pk, name='other', description='', media=MEDIA, source=None)
+        self.assertNotEqual(other.document['cues'][0]['id'], self.project.document['cues'][0]['id'])
+        source = serialize_ass(with_cue(empty_document(), text='imported text'))
+        imported = create_project(self.organizer, self.org.pk, name='imported', description='', media=MEDIA, source=source)
+        self.assertEqual(len(imported.document['cues']), 1)
+        self.assertEqual(imported.document['cues'][0]['text'], 'imported text')
 
     def test_list_filter_search_pagination_excludes_documents(self):
         for index in range(27):

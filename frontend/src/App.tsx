@@ -372,6 +372,7 @@ export default function App() {
           retry={route.kind === 'project' ? workspaceState.retry : undefined} exportDraft={workspace ? () => void exportDraft() : undefined} />}
       {workspace && <div hidden={!visible}><EditorWorkbench key={workspace.generation} ref={workbench} header={visible ? header : null} title={<HomeLink navigate={navigate} />}
         diagnosticOwner={owner.id} mediaOwnerId={user && !workspaceState.accessDenied ? user.id : undefined} visible={visible} project={workspace.project} initialMedia={workspace.initialMedia}
+        initialSelectedCueId={workspace.initialSelectedCueId}
         draftScope={draftScope(owner.id, workspace.project?.organization_id ?? workspace.localOrganizationId, workspace.project?.id)}
         onCheckDraftRevision={workspace.project ? workspaceState.checkDraftRevision : undefined}
         readOnly={Boolean(workspace.project && (workspace.project.status === 'archived' || workspace.project.effective_permissions?.edit_subtitles === false || !user || workspaceState.accessDenied))}

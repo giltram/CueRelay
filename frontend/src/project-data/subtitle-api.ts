@@ -42,3 +42,14 @@ export async function readSrtFile(file: File): Promise<string> {
   }
   return source;
 }
+
+/** TXT preparation stays local; the editor validates the resulting ASS snapshot before applying. */
+export async function readTranslationFile(file: File): Promise<string> {
+  if (!/\.txt$/i.test(file.name)) throw new MessageError(describe('workspaceUi.txtFileType', '请选择 .txt 译文文件。'));
+  if (file.size > 1024 * 1024) throw new MessageError(describe('workspaceUi.txtTooLarge', 'TXT 译文不能超过 1MiB。'));
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer());
+  } catch {
+    throw new MessageError(describe('workspaceUi.txtEncoding', '仅支持 UTF-8 TXT（可含 BOM）；请保留原件并另存编码后重试。'));
+  }
+}

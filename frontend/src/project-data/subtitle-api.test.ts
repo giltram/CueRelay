@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { exportSrt, importSubtitleFile, readSrtFile } from './subtitle-api';
+import { exportSrt, importSubtitleFile, readSrtFile, readTranslationFile } from './subtitle-api';
 import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
 import { formatMessage, applyLanguage } from '../i18n';
 
@@ -60,5 +60,27 @@ it('decodes reference files without converting them into ASS or sending data bef
   await expect(readSrtFile(new File([new Uint8Array([255])], 'ref.srt'))).rejects.toThrow('UTF-8');
   await expect(readSrtFile(new File(['text'], 'ref.ass'))).rejects.toThrow('.srt');
   await expect(readSrtFile(new File([new Uint8Array(1024*1024+1)], 'ref.srt'))).rejects.toThrow('1MiB');
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('reads UTF-8 TXT locally, removes its BOM and preserves line endings and whitespace', async () => {
+  const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
+  const source = '  中文 😀\r\n\r\n第二行\r第三行\n';
+  for (const bom of ['', '\ufeff']) {
+    expect(await readTranslationFile(new File([bom + source], 'translations.TXT'))).toBe(source);
+  }
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('rejects invalid TXT encodings, file types and file budgets before sending data', async () => {
+  const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
+  for (const bytes of [[0xff, 0xfe, 0x31, 0], [0xc3, 0x28], [0xed, 0xa0, 0x80]]) {
+    await expect(readTranslationFile(new File([new Uint8Array(bytes)], 'bad.txt')))
+      .rejects.toMatchObject({ descriptor: { key: 'workspaceUi.txtEncoding' } });
+  }
+  await expect(readTranslationFile(new File(['text'], 'text.srt')))
+    .rejects.toMatchObject({ descriptor: { key: 'workspaceUi.txtFileType' } });
+  await expect(readTranslationFile(new File([new Uint8Array(1024 * 1024 + 1)], 'large.txt')))
+    .rejects.toMatchObject({ descriptor: { key: 'workspaceUi.txtTooLarge' } });
   expect(fetch).not.toHaveBeenCalled();
 });

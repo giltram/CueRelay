@@ -1,5 +1,7 @@
 # Project and ASS transport
 
+`subtitle-api.readTranslationFile` reads `.txt` translation files locally with strict UTF-8 decoding (optional BOM, 1MiB). It does not parse rows, send file bytes, or own editor state. The workspace's separate TXT fill flow validates the candidate with `ass-api.exportAss` before one undoable edit; project persistence remains explicit. Decode/encoding/type/budget tests are in `subtitle-api.test.ts`.
+
 `projects-api` exposes authenticated project requests through an injected JsonRequest. `project-style-save` and `project-document-save` own the existing one-shot safe retry policies; document/source/style equality stays in explicit lower-level contracts/helpers. They do not own editor state or translate messages.
 
 `ass-api` is the stateless conversion boundary for import/export/inspection/split/clipboard. `styles-api` also exposes template requests and local pure style transformations. Non-success responses preserve all specific issues, source lines and reason/params as contracts/messages descriptors inside MessageError; request IDs remain attached. Older servers retain exact legacy message details. Display code formats errors in its current language; changing language never repeats a request or retries a save.

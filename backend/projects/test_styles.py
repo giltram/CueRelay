@@ -90,6 +90,7 @@ class StyleIntegrationTests(TestCase):
         self.assertEqual(Project.objects.count(), count)
 
     def test_import_many_saves_once_with_independent_snapshots(self):
+        original_cues = deepcopy(self.project.document['cues'])
         second = create_template(self.actor, self.org.pk, **{**self.template_data, 'name': 'Second',
             'reference': {**self.template_data['reference'], 'play_res_x': 1280, 'play_res_y': 720}})
         imports = [self.import_op('Copy'), {**self.import_op('Scaled'), 'template_id': second['id'], 'mode': 'scale'}]
@@ -106,7 +107,7 @@ class StyleIntegrationTests(TestCase):
             {'template_id': self.template['id'], 'revision': 1}, {'template_id': second['id'], 'revision': 1}])
         self.assertEqual(self.project.revision, 2)
         self.assertEqual(self.project.updated_by, self.member)
-        self.assertEqual(self.project.document['cues'], [])
+        self.assertEqual(self.project.document['cues'], original_cues)
         self.assertEqual(self.operation({'type': 'import_many', 'imports': imports}, revision=1).status_code, 409)
         set_archived(self.actor, self.org.pk, self.project.pk, 2, archived=True)
         self.project.refresh_from_db()

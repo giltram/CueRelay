@@ -1,5 +1,13 @@
 # 工作区编辑状态与历史
 
+## 新项目默认行（2026-11-30）
+
+未附初始字幕的新项目由 projects.create_project 原子保存一条 0–2 秒空字幕，样式为项目第一项。app-workspace.adoptCreated → App → EditorWorkbench 仅通过 initialSelectedCueId 请求初始选中第一行，并同步单选/锚点/时间输入；默认行属于服务器保存基准，不增加编辑历史、不产生未保存标记或本机草稿。初始化参数仅用于新实例，后续选择与草稿恢复仍归 use-edit-history。
+
+G/Enter 的 commitTiming 连续提交逻辑保持：写回当前行，末尾新增并选中下一条；新项目首次按 G 从一条变两条。导入文档、已有项目、删空和格式层空文档不补行。验证：backend/projects/tests.py、npm run test:workspace-navigation；真库创建流程断言同时维护于 browser-tests/project-form.mjs。
+
+2026-11-30 实测通过：typecheck、43 项相关单元测试、69 项 projects 后端测试、完整 workspace-navigation 浏览器夹具，以及真库 test_project_create_empty / test_project_create_ass / test_reference_creation 三项端到端场景。测试使用独立临时 PostgreSQL，不访问开发数据库。
+
 ## 项目视频分栏记忆（2026-11-29）
 
 `EditorWorkbench → workbench-layout-storage → contracts/projects` 构造账号、组织、项目、视频 SHA-256 和大小隔离的 `cuerelay:workbench-layout:v1:…` key，显式交给 `ResizableWorkbench.persistenceKey`。存储模块独占本功能的 localStorage 读写，只保存有限的 0–1 宽度比例，不依赖媒体句柄存储、路由或账号服务。
@@ -34,6 +42,14 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 本地原导入控件接受 `.ass,.srt`，经 project-data/subtitle-api 使用同一文档、初始化、替换确认与历史基线；失败保留正文、原始时间、选择、撤销栈与本机草稿。SRT 默认样式/10ms 舍入和不能无损表示的文字边界见 [格式契约](../../../backend/srt_format/README.md)。项目工作区继续不提供文件替换。
 
 顶栏统一使用「导出」原生下拉菜单，选择 `.ass` 或 `.srt` 即执行对应格式的现有导出流程；选择后恢复「导出」，允许连续重复选择。支持 `base-select` 时与全屏倍速菜单共用弹出层间距、圆角、选项高度和箭头样式，使用顶栏浅色配色并向下展开；不支持时保留系统菜单。菜单的键盘操作不触发打轴快捷键，忙碌、文档未就绪或 QC 检查中禁用。SRT 与 ASS 共用 QC，导出流程仅额外记录本次 QC 的输出格式；SRT 在同一面板一次说明格式损失并继续下载。两种普通导出均只使用已应用的内存 document，不提交时间草稿/保存/改变样式。文件名函数接受可选格式，默认仍 ASS。`WorkbenchHandle.exportDraft`、恢复副本的 exportSnapshot 永远走 ASS，不受本次 SRT 选择影响。会话失效时同样可检查/导出保留稿。真实隔离回归见 `frontend/regression/srt.spec.mjs`。
+
+## TXT 译文填入（2026-11-29）
+
+本地和项目顶栏的「导入 TXT 译文」只填入选中的已有空字幕行，不创建或扩展行。`use-txt-import` 捕获完整编辑状态与选择，`project-data/subtitle-api.readTranslationFile` 仅本机严格读取 UTF-8 / 可含 BOM / 1MiB 的 `.txt`；`subtitle-model/txt-translations` 按 CRLF / CR / LF 分行、跳过空白行，保留其它文字及原行号。预览完整展示译文、跳过空行数与目标数。按字幕表稳定时间顺序对应所选行，非空译文 1–5000 行且数量必须精确匹配，目标有文字则整批拒绝。正文沿用现有 ASS 规则，完整候选经 `exportAss` 预检；失败保留预览、文档、时间草稿与撤销分支，无部分填入或静默丢弃。
+
+成功只用 `overwriteLineFields(..., ['text'])` 写一次现有历史，保留事件顺序、目标时间/样式/元数据、其它行引用、原始时间草稿和多选；自动进入既有 IndexedDB 草稿，项目仍需手动保存，不修改 revision / 保存基准。弹窗冻结编辑、QC 和快捷键并向离页保护报告 busy；关闭/隐藏/账号暂停/撤权/卸载取消验证，读取与验证结果还须匹配原编辑状态及会话引用。未验证片源及只读项目不可填入。
+
+依赖保持 `workspace-ui → {project-data, subtitle-model, contracts, diagnostics}`；纯解析/映射仅依赖 contracts 与 cue-order，底层不导入 UI。测试：`txt-translations.test.ts`、`subtitle-api.test.ts`、`npm run test:txt-translations`。范围与执行记录见 [TXT 译文计划](../../../docs/plans/txt-translations.md)。
 
 ## 字幕 QC
 

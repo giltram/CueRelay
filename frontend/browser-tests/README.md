@@ -1,5 +1,7 @@
 # 浏览器验证
 
+TXT 译文专项：先运行 `npm run dev -- --port 5297 --strictPort`，再运行 `TXT_TRANSLATIONS_URL=http://127.0.0.1:5297 npm run test:txt-translations`。使用独立 Chromium、真实纯 ASS codec、合成视频和 IndexedDB，无业务数据库写入。覆盖精确时间排序映射、空白/不匹配/已有文字/编码/大小/格式拒绝、原始时间与多选/元数据保留、单步撤销重做/草稿、取消/撤权迟到结果、媒体校验和手动保存，以及中英文/伪本地化 1440/800px 弹窗。截图输出新的临时目录；真实 OS 文件选择及数据库持久化由其它验收覆盖。
+
 首轮接入真实 Django/PostgreSQL 的自动回归位于相邻 `regression/`，由 Django LiveServerTestCase 启动，不依赖本目录的 HTTP fixture 或外部服务。新克隆运行命令和 CI 范围见 [测试运行手册](../../docs/testing.md)。本目录旧脚本继续作为专项检查保留，未全部纳入 CI。
 
 现有功能套件入口见 `package.json` 的 `test:*`，要求已安装 Chrome、FFmpeg、Node 和仓库 `.venv`。`ass-codec.mjs` 调用后端纯 codec 创建合法夹具，不访问数据库。脚本分别使用各自的 URL 环境变量，默认地址请查看对应文件。

@@ -152,10 +152,12 @@ test('project reference optional creation validates atomically and English short
   await dialog.getByLabel('选择参考 SRT', { exact: true }).setInputFiles(file(source));
   await button(dialog, '创建并打开').click();
   await expect(dialog).toHaveCount(0);
-  await expect(panel(page).locator('[data-reference-unmatched]')).toBeVisible();
+  await expect(panel(page).locator('[data-reference-current]')).toHaveText(['参考甲 <script>', '参考乙', '参考丙']);
   const path = '/api' + new URL(page.url()).pathname.replace('/workspace', '');
   const created = await readProject(page, path);
-  expect(created.document.cues).toEqual([]); expect(created.reference.cues).toHaveLength(4);
+  expect(created.document.cues).toEqual([{ id: expect.any(String), start_ms: 0, end_ms: 2000,
+    text: '', style_id: created.document.styles[0].id }]);
+  expect(created.reference.cues).toHaveLength(4);
   await request(page.context(), '/api/me/settings', 'PATCH', { language_preference: 'en' });
   await page.reload();
   await page.setViewportSize({ width: 1100, height: 620 });

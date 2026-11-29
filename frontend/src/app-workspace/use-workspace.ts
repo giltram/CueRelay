@@ -11,7 +11,7 @@ import type { InitialVideo, SelectedVideo } from '../media/video-file-access';
 import type { Route } from '../navigation/routes';
 import { ReadOrder } from '../request-state/read-order';
 
-interface Workspace { project?: ProjectDetail; initialMedia?: InitialVideo; localOrganizationId?: number; generation: number }
+interface Workspace { project?: ProjectDetail; initialSelectedCueId?: string; initialMedia?: InitialVideo; localOrganizationId?: number; generation: number }
 interface LoadState { key: string; status: 'loading' | 'ready' | 'error'; error?: Error }
 interface StatusContext { key: string; order: ReadOrder; confirmed?: Pick<ProjectDetail, 'revision' | 'status' | 'effective_permissions' | 'reference'> }
 
@@ -60,7 +60,8 @@ export function useWorkspace(route: Route, request: JsonRequest, enabled: boolea
   const adoptCreated = useCallback((project: ProjectDetail, video?: SelectedVideo) => {
     sequence.current++; created.current = projectKey(project.organization_id, project.id);
     statusContext.current = null; routeAttempt.current = null;
-    setWorkspace({ project, generation: ++generation.current, ...(video ? { initialMedia: { ...video, sha256: project.media.sha256 } } : {}) });
+    setWorkspace({ project, initialSelectedCueId: project.document.cues[0]?.id, generation: ++generation.current,
+      ...(video ? { initialMedia: { ...video, sha256: project.media.sha256 } } : {}) });
     setLoad({ key: created.current, status: 'ready' }); setAccessDenied(false); setStatusIssue(null);
   }, []);
   const organizationId = route.kind === 'project' ? route.organizationId : undefined;

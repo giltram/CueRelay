@@ -173,10 +173,14 @@ try {
   const emptyProjectPath = new URL(emptyPage.url()).pathname.replace(/\/workspace$/, '');
   const emptyResponse = await context.request.get(`/api${emptyProjectPath}`);
   const empty = (await emptyResponse.json()).project.document;
-  assert.deepEqual(empty.cues, []);
+  assert.equal(empty.cues.length, 1);
+  assert.deepEqual(empty.cues[0], { id: empty.cues[0].id, start_ms: 0, end_ms: 2000,
+    text: '', style_id: empty.styles[0].id });
+  assert.equal(await emptyPage.getByRole('button', { name: '选择第 1 行', exact: true }).getAttribute('aria-pressed'), 'true');
+  assert(await emptyPage.getByRole('button', { name: '保存项目', exact: true }).isDisabled());
   assert.deepEqual(empty.styles.map(style => style.name), ['Default']);
   assert.equal(empty.script.play_res_x, 640);
-  record('移除有效 ASS 后用同一个按钮创建，空字幕、默认样式和脚本分辨率均已保存');
+  record('移除有效 ASS 后创建，默认空字幕已保存并选中，默认样式和脚本分辨率均已保存');
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ browser: browser.version(), checks, errors, artifacts }, null, 2));
 } catch (error) {

@@ -317,6 +317,9 @@ main > :is(.error, .warning, .confirm) { flex-shrink: 0; max-height: 120px; over
 .time-shift-form { display: grid; gap: 12px; }
 .time-shift-form p { margin-block: 0; }
 .time-shift-form .hint { margin-top: 4px; }
+.txt-import-content { display: grid; gap: 12px; }
+.txt-import-content p { margin: 0; }
+.txt-import-content textarea { width: 100%; resize: vertical; min-height: 96px; max-height: 35dvh; white-space: pre; }
 .shortcut-row { display: flex; align-items: end; gap: 8px; }
 .shortcut-row label { flex: 1; }
 @media (max-width: 900px) {

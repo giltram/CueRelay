@@ -180,5 +180,18 @@
   "draftActionFailed": "无法完成草稿操作。请重新打开工作区后再试。",
   "draftUnavailable": "此草稿已不可用。",
   "subtitleReadOnlyState": " · 字幕只读",
-  "subtitlePermissionRevoked": "当前成员无字幕编辑权限。本地稿件已保留，仍可浏览与导出。"
+  "subtitlePermissionRevoked": "当前成员无字幕编辑权限。本地稿件已保留，仍可浏览与导出。",
+  "txtFileType": "请选择 .txt 译文文件。",
+  "txtTooLarge": "TXT 译文不能超过 1MiB。",
+  "txtEncoding": "仅支持 UTF-8 TXT（可含 BOM）；请保留原件并另存编码后重试。",
+  "txtImport": "导入 TXT 译文",
+  "txtMappingHint": "按字幕表顺序填入选中的空字幕行，只修改文字。空白行会跳过，非空行原样保留，并按现有 ASS 文本规则验证。",
+  "txtCounts": "译文 {{lines}} 行 · 选中 {{targets}} 行 · 跳过空白 {{skipped}} 行",
+  "txtPreview": "译文预览（原 TXT 行号）",
+  "txtWorking": "正在读取或验证译文…",
+  "txtApply": "填入译文",
+  "txtSelectionRequired": "请先选择要填入的空字幕行。",
+  "txtLineLimit": "TXT 须包含 1–5000 行非空译文。",
+  "txtCountMismatch": "译文有 {{lines}} 行，选中了 {{targets}} 行。请调整 TXT 或选择范围后重试，未填入任何内容。",
+  "txtNonemptyTargets": "选中的字幕行已有文字。请仅选择空字幕行，未填入任何内容。"
 }

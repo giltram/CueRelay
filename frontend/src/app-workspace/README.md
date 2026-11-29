@@ -9,6 +9,8 @@
 
 公开接口：workspace/visible/projectLoad/accessDenied/statusIssue；clear、adoptCreated、save、split、reload、updateSummary、checkDraftRevision、retry。checkDraftRevision 供草稿恢复读取当前服务端 revision，不改变保留实例的保存基准。save 接收 contracts/projects.ProjectSaveRequest（document、上次成功保存的 baseDocument/revision、历史所需样式 ID），返回 ProjectSaveResult（project 摘要和实际保存 document）；基准与历史信息只在内存传递，不进入 HTTP。App 在获得切换许可后调用 clear；在列表点击新建时先处理该文档保留的旧稿保护，再打开本地单页表单；创建成功后把已有详情与所选 File/可选只读句柄交给 adoptCreated，再 push 工作区 URL。创建表单不拥有页面路由，不新开标签页。初始化 File 只留本标签页内存，不放 URL/history/Storage；media 模块在播放器校验通过后仅将句柄存入本机 IndexedDB。
 
+adoptCreated 通过 initialSelectedCueId 明确请求工作台初始选中返回文档的第一行；只在新实例初始化采用，不覆盖后续选择或草稿恢复。未附初始字幕的新项目由后端在创建时持久化默认空行；本模块不修改文档。普通路由打开与显式重载仍不预选行。
+
 路由进入项目时调用既有 projects-api.get，序号与 effect 清理隔离已过期响应。重返同组织同项目只更新归档状态，不替换内存文档或保存 revision；新标签页/刷新没有保留实例，加载服务器快照；media 按当前账号、组织、项目和媒体基准尝试恢复本机句柄，重新完整校验，失败则手动选片。轮询/焦点检查也只观察状态，不悄悄接受远端 revision；撤权/不存在时禁止继续编辑并保留导出。显式 reload 在 App 的导出/取消/明确放弃流程后读取新快照并更换挂载代号。
 
 同一账号/项目的路由读取、显式 reload 和后台状态观察共用 request-state/ReadOrder。成功状态及明确 permission_denied/not_found 按数据版本排序，暂时失败只影响反馈；路由恢复资格与通用反馈顺序分开：每次路由建立独立 RouteAttempt，同步记录读取版本及已恢复事实，LoadState 只负责展示加载/就绪/错误；较新成功恢复后，即使随后撤权，迟到的旧路由错误也不能隐藏已恢复的只读编辑器或带来过时的不存在提示。每次路由重试建立新的读取门槛。只有本次路由或已接纳的较新成功能建立 ready；较新轮询和路由都暂时失败时保留路由错误及重试入口。背景成功仍可接纳状态数据，但发起早于本次路由的隐藏轮询不能清除其加载/错误状态。发起晚于路由的有效成功能恢复访问及 ready，不替换文档。save/split 返回 project_archived 时，在响应确认时推进状态版本并清空快照确认信息；已经发出的 active 轮询不能解除归档，只允许确认后发出的成功检查恢复。两个写入路径复用 confirmArchived，且只作用于开始写入时的原状态上下文。

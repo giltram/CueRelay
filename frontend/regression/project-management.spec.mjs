@@ -37,10 +37,14 @@ test('project creates without subtitles after validation failure retains inputs'
   expect(response.status()).toBe(200); expect(response.request().postDataJSON().source).toBeNull();
   const project = (await response.json()).project;
   expect(project).toMatchObject({ name: '无字幕创建', description: '创建说明保留', revision: 1, status: 'active' });
-  expect(project.document.cues).toEqual([]);
+  expect(project.document.cues).toEqual([{ id: expect.any(String), start_ms: 0, end_ms: 2000,
+    text: '', style_id: project.document.styles[0].id }]);
   expect(project.media).toEqual((await readProject(page)).media);
   await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/workspace$`));
-  await page.reload(); await expect(rows(page)).toHaveCount(0);
+  await expect(button(page, '选择第 1 行')).toHaveAttribute('aria-pressed', 'true');
+  await expect(text(page)).toBeEnabled();
+  await expect(button(page, '保存项目')).toBeDisabled();
+  await page.reload(); await expect(rows(page)).toHaveCount(1);
   expect(await readProject(page, `${organizationPath}/projects/${project.id}`)).toEqual(project);
 });
 

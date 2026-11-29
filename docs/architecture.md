@@ -1,5 +1,9 @@
 # CueRelay 架构入口
 
+2026-11-30 新项目默认字幕：projects.create_project 对 source=null 的创建在样式导入后补一条 0–2 秒空字幕并原子持久化，格式空文档与显式导入保持原样。app-workspace.adoptCreated 经 App 的 initialSelectedCueId 显式交给 EditorWorkbench，只初始化选行/时间，不改服务器基准、编辑历史或 G/Enter 连续提交规则。无新模型/协议或反向依赖，契约见 [工作区](../frontend/src/workspace-ui/README.md#新项目默认行2026-11-30) 和 [项目](../backend/projects/README.md)。
+
+2026-11-29 TXT 译文填入：用户确认仅填入已有选中空字幕行，跳过空白行。`workspace-ui/use-txt-import → {project-data/subtitle-api, project-data/ass-api, subtitle-model/txt-translations}` 分别负责快照/生命周期、UTF-8 本机读取、现有完整 ASS 预检及纯解析/按表顺序精确映射。数量不匹配或目标有文字时整批拒绝，预览保留完整非空原文和 TXT 行号。成功仅通过原文字覆盖接口提交一次历史，时间草稿、多选、样式/元数据、草稿/手动保存及媒体权限边界不变；取消/隐藏/撤权隔离迟到结果。无新后端协议、持久模型、行创建或反向依赖。契约见 [工作区模块](../frontend/src/workspace-ui/README.md#txt-译文填入2026-11-29)，范围和实测见 [执行记录](plans/txt-translations.md)。
+
 2026-11-29 项目视频分栏记忆：`workspace-ui/EditorWorkbench → workbench-layout-storage → contracts/projects` 构造账号/组织/项目/视频 SHA-256 与大小隔离的 localStorage key，显式传给 ResizableWorkbench。仅持久化用户请求的宽度比例，拖动结束/键盘调整保存、双击删除；初始化及标识变化恢复，屏幕/参考区约束不回写，高度仍由现有布局公式推导。存储不可用/内容损坏回退默认，不进入字幕、草稿、历史或项目 revision；普通本地工作区仍只保留内存布局。无新增后端协议、模块反向依赖或控件。契约及回归见 [工作区模块](../frontend/src/workspace-ui/README.md#项目视频分栏记忆2026-11-29)。
 
 2026-11-28 批量诊断与会话补修：全部替换从完整原文及 ASS 可见文本识别凭证，样本先遮挡再限 512 个 UTF-16 单元。全部替换对样本脱敏后仍可见的文本检查完整凭证副本，包含普通文字与保留的赋值标签相接的副本，以及来自未抽样命中行的副本。命中则在建立历史描述前遮挡整批参数和样本正文。IndexedDB 物理版本 5 在升级事务内清理无标记及 v2–v6 的全部替换投影，包装行版本为 7，导出格式仍为 v1。登录及退出以当前诊断 Cookie 匹配响应头，无头响应经新的会话观察确认。被动查询在会话副本上执行 Django 认证，保留 CSRF 初始化。匹配旧密钥的会话由后续普通请求完成换钥和发放 Cookie。前端在发出查询前捕获共享 fence，身份确认、批写和导出通过 IndexedDB 事务与跨页失效信号协调。契约见 [批量采集边界](../frontend/src/diagnostics/README.md#批量采集边界) 和 [账号安全](account-security.md)。
