@@ -115,10 +115,10 @@ main { display: flex; flex-direction: column; gap: 12px; height: 100dvh; min-hei
 .workbench[data-resizing] > :not(.workbench-divider) { pointer-events: none; }
 .media-panel, .editing-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .media-panel { --media-footer-space: 0px; container-type: size; }
-/* Reserve the reference viewport, border and 4px gaps above and below. */
-.media-panel:has(.media-footer) { --media-footer-space: 86px; }
+/* The transport owns the 4px gap above; reserve the viewport and 4px bottom inset. */
+.media-panel:has(.media-footer) { --media-footer-space: 82px; }
 .media-panel:has(.media-footer .reference-panel[hidden]) { --media-footer-space: 0px; }
-.media-footer { display: flex; flex-direction: column; flex: 1; min-height: calc(var(--media-footer-space) - 8px); margin: 4px 0; }
+.media-footer { display: flex; flex-direction: column; flex: 1; min-height: calc(var(--media-footer-space) - 4px); margin: 0 0 4px; }
 .media-panel:has(.media-footer) > .player-section { flex: none; }
 .media-footer:has(.reference-panel[hidden]) { display: none; }
 .player-section { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
@@ -181,7 +181,7 @@ input.video-progress { appearance: none; flex: none; height: 20px; margin: 0; pa
 .video-placeholder .file-picker { pointer-events: auto; }
 .video-placeholder span { position: absolute; top: calc(50% + 24px); left: 0; right: 0; text-align: center; font-size: 12px; color: #92a095; }
 .hint { margin-top: 8px; color: var(--text-muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
-.transport { display: flex; flex-wrap: wrap; flex-shrink: 0; align-items: center; gap: 6px 4px; margin-top: 2px; }
+.transport { display: flex; flex-wrap: wrap; flex-shrink: 0; align-items: center; gap: 6px 4px; margin-top: 2px; padding-bottom: 4px; }
 .transport-actions { display: flex; align-items: center; gap: 4px; max-width: 100%; margin-left: auto; }
 .transport-actions > button { min-height: 28px; padding: 2px 6px; font-size: 12px; }
 .playback-button { width: 28px; min-height: 28px; padding: 4px; }

@@ -88,6 +88,9 @@ function assertLayout(g, desktop = true) {
   assert(Math.max(...g.actions.map(action => action.y)) - Math.min(...g.actions.map(action => action.y)) < .5, 'both action buttons remain on one row');
   assert(g.fitsWidth, 'no page-wide horizontal overflow');
   assert(g.reference.y >= g.transport.bottom, 'reference follows playback controls');
+  const buttonsBottom = Math.max(g.play.bottom, ...g.actions.map(action => action.bottom));
+  assert(Math.abs(g.transport.bottom - buttonsBottom - 4) < .5, 'playback buttons retain 4px bottom spacing');
+  if (desktop) assert(Math.abs(g.reference.top - buttonsBottom - 4) < .5, 'expanded reference border sits 4px below playback buttons');
   assert(g.content.height >= 50, 'reference retains room for three compact lines');
   assert(Math.abs(g.frame.width / g.frame.height - 16 / 9) < .01, 'video preserves aspect ratio');
   assert(g.sameVideo, 'layout keeps the same media node');
@@ -165,7 +168,7 @@ try {
   const previousControlGap = await page.addStyleTag({ content: `
     .workbench { --video-controls-reserve: 92px; }
     .transport { margin-top: 8px; }
-    .media-panel:has(.media-footer) { --media-footer-space: 80px; }
+    .media-panel:has(.media-footer) { --media-footer-space: 76px; }
   ` });
   const beforeControlGap = await geometry(); await previousControlGap.evaluate(node => node.remove());
   const tighterControls = await geometry();
@@ -174,7 +177,7 @@ try {
   assert(Math.abs(tighterControls.frame.width - beforeControlGap.frame.width) < 1, 'tighter transport preserves video width');
   assert(Math.abs(tighterControls.list.height - beforeControlGap.list.height) < 1, 'saved transport gap stays in the reference column');
   checks.push('transport gap shrinks from 8px to 2px; the reference gets 6px without changing video or list sizes');
-  const referenceGap = tighterControls.reference.top - tighterControls.transport.bottom;
+  const referenceGap = tighterControls.reference.top - Math.max(tighterControls.play.bottom, ...tighterControls.actions.map(action => action.bottom));
   const inputGap = tighterControls.text.top - Math.max(...tighterControls.fields.map(field => field.bottom));
   assert(Math.abs(referenceGap - inputGap) < .5, 'reference-to-controls gap matches timing-to-text input gap');
   assert(referenceGap <= 4.5, 'short references do not add space above their border');
@@ -182,19 +185,21 @@ try {
   const previousSpacing = await page.addStyleTag({ content: `
     .workbench { padding-top: 12px; padding-bottom: 12px; --video-controls-space: 96px !important;
       flex-basis: max(var(--default-workbench-height), var(--requested-workbench-height, 0px)); }
-    .media-panel:has(.media-footer) { --media-footer-space: 80px; }
+    .media-panel:has(.media-footer) { --media-footer-space: 76px; }
   ` });
   const beforeCompact = await geometry(); await previousSpacing.evaluate(node => node.remove());
   const compact = await geometry();
-  assert(Math.abs(compact.list.height - beforeCompact.list.height - 48) < 1, 'unused controls reserve and bottom padding go to subtitle list');
+  assert(Math.abs(compact.list.height - beforeCompact.list.height - 44) < 1, 'unused controls reserve and bottom padding go to subtitle list');
   assert(Math.abs(compact.frame.height - beforeCompact.frame.height - 8) < 1, 'tighter top and progress spacing gives the video another 8px of height');
   assert(Math.abs(compact.reference.bottom - compact.text.bottom) < .5, 'reference and editor share the same bottom inset');
-  checks.push('compact layout gives 48px to the subtitle list; tighter top and progress spacing gives the video another 8px of height');
+  checks.push('compact layout gives 44px to the subtitle list; tighter top and progress spacing gives the video another 8px of height');
   assert.equal(await panel.locator('[data-reference-current]').count(), 2);
   await text.focus(); await page.getByRole('button', { name: '收起参考字幕', exact: true }).click();
   assert(await text.evaluate(node => node === document.activeElement), 'collapse preserves translation focus');
   assert.equal(await panel.locator('.reference-content').count(), 0);
   const collapsed = await geometry();
+  const collapsedButtonsBottom = Math.max(collapsed.play.bottom, ...collapsed.actions.map(action => action.bottom));
+  assert(Math.abs(collapsed.transport.bottom - collapsedButtonsBottom - 4) < .5, 'collapsed reference retains 4px below playback buttons');
   assert.equal(collapsed.upper.height, expanded.upper.height); assert.equal(collapsed.list.height, expanded.list.height);
   await page.getByRole('button', { name: '展开参考字幕', exact: true }).click();
   assert(await text.evaluate(node => node === document.activeElement), 'expand preserves translation focus');
@@ -275,6 +280,9 @@ try {
   await page.screenshot({ path: join(artifacts, 'reference-dragged.png'), fullPage: true });
   await text.focus(); await page.getByRole('button', { name: '收起参考字幕', exact: true }).click();
   assert(await text.evaluate(node => node === document.activeElement));
+  const draggedCollapsed = await geometry();
+  const draggedButtonsBottom = Math.max(draggedCollapsed.play.bottom, ...draggedCollapsed.actions.map(action => action.bottom));
+  assert(Math.abs(draggedCollapsed.upper.bottom - 1 - draggedButtonsBottom - 4) < .5, 'height-constrained collapsed buttons stay 4px from the inner border');
   await page.getByRole('button', { name: '展开参考字幕', exact: true }).click(); assertLayout(await geometry());
   await page.setViewportSize({ width: 1440, height: 600 }); assertLayout(await geometry());
   await separator.focus(); await page.keyboard.press('Home'); assertLayout(await geometry());
@@ -306,7 +314,7 @@ try {
   await english.getByRole('button', { name: 'Import video', exact: true }).waitFor();
   for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 390, height: 844 }]) {
     await english.setViewportSize(viewport);
-    assert.equal(await english.locator('.reference-toggle').textContent(), 'Collapse reference subtitles');
+    assert.equal(await english.locator('.reference-toggle').textContent(), 'Hide reference subtitles');
     assert.equal(await english.getByRole('button', { name: 'Show preview subtitles', exact: true }).textContent(), 'Hide preview subtitles');
     assert(await english.locator('.video-stage').evaluate(node => {
       const stage = node.getBoundingClientRect(), button = node.querySelector('.file-picker').getBoundingClientRect();
@@ -318,9 +326,9 @@ try {
   }
   await english.locator('.video-stage input[type="file"]').setInputFiles(file);
   await english.getByRole('button', { name: 'Import video', exact: true }).waitFor({ state: 'detached' });
-  await english.getByRole('button', { name: 'Collapse reference subtitles', exact: true }).click();
+  await english.getByRole('button', { name: 'Hide reference subtitles', exact: true }).click();
   assert(await english.locator('[data-reference-subtitles]').evaluate(node => node.hidden));
-  await english.getByRole('button', { name: 'Expand reference subtitles', exact: true }).click();
+  await english.getByRole('button', { name: 'Show reference subtitles', exact: true }).click();
   assert(await english.locator('.reference-content').isVisible());
   await english.close();
   checks.push('English renamed controls, centered import at desktop/narrow widths, verified import disappearance and reference collapse/expand');
