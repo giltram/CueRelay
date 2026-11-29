@@ -34,9 +34,11 @@ export function LocalVideoPlayer({ onVideo, onTime, onDuration, onError, onFile,
   useLocale();
   const ref = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const speedSelectedWithMouse = useRef(false);
   const source = useVideoSource({ expectedMedia, initialMedia, persistenceKey, enabled, onError, onVerifiedChange, onDuration });
   const { file, locked, checking, progress } = source;
   const [fullscreen, setFullscreen] = useState(false);
+  const [playbackRate, setPlaybackRate] = useState(1);
   useEffect(() => {
     const changed = () => setFullscreen(document.fullscreenElement === stage.current);
     document.addEventListener('fullscreenchange', changed);
@@ -61,8 +63,31 @@ export function LocalVideoPlayer({ onVideo, onTime, onDuration, onError, onFile,
     };
   }, [file, onVideo]);
 
+  function returnPlaybackFocusAfterSpeedSelection(select: HTMLSelectElement) {
+    if (!speedSelectedWithMouse.current) return;
+    // Let the native picker finish closing and restoring its own focus first.
+    requestAnimationFrame(() => {
+      if (!speedSelectedWithMouse.current || !select.isConnected
+        || (CSS.supports('selector(:open)') && select.matches(':open')) || document.activeElement !== select
+        || document.fullscreenElement !== stage.current) return;
+      speedSelectedWithMouse.current = false;
+      stage.current?.focus({ preventScroll: true });
+    });
+  }
+
+  const progressSlider = <input className="video-progress" type="range" aria-label={t("media.videoPosition")}
+    min={0} max={duration || 1} step="any" value={Math.min(currentTime, duration)}
+    style={{ '--video-progress': `${duration ? Math.max(0, Math.min(1, currentTime / duration)) * 100 : 0}%` } as CSSProperties}
+    aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
+    onPointerUp={event => {
+      if (event.pointerType === 'mouse' && event.button === 0 && document.fullscreenElement === stage.current) {
+        stage.current?.focus({ preventScroll: true });
+      }
+    }}
+    disabled={!duration} onChange={event => onSeek(event.currentTarget.valueAsNumber)} />;
+
   return <section className="player-section">
-    <div className="video-stage" ref={stage}>
+    <div className="video-stage" ref={stage} tabIndex={-1}>
       <video ref={ref} playsInline preload="metadata"
         onClick={() => {
           if (document.fullscreenElement === stage.current) onTogglePlayback();
@@ -73,6 +98,7 @@ export function LocalVideoPlayer({ onVideo, onTime, onDuration, onError, onFile,
         }}
         onTimeUpdate={e => onTime(e.currentTarget.currentTime * 1000)}
         onSeeked={e => onTime(e.currentTarget.currentTime * 1000)}
+        onRateChange={e => setPlaybackRate(e.currentTarget.playbackRate)}
         onError={() => {
           if (!file) return;
           diagnostics.record('media', 'video_error', 'error', { status: ref.current?.error?.code });
@@ -93,14 +119,28 @@ export function LocalVideoPlayer({ onVideo, onTime, onDuration, onError, onFile,
       }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={fullscreen ? 'M2 6h4V2m4 0v4h4M6 14v-4H2m12 0h-4v4' : 'M6 2H2v4m8-4h4v4M2 10v4h4m8-4v4h-4'} />
       </svg></button>}
+      {fullscreen && <div className="video-fullscreen-progress">
+        <div className="video-fullscreen-playback">{playbackControls}</div>
+        {progressSlider}
+        <select className="video-playback-speed" aria-label={t("media.playbackSpeed")} value={playbackRate}
+          onPointerDown={event => { speedSelectedWithMouse.current = event.pointerType === 'mouse'; }}
+          onKeyDown={() => { speedSelectedWithMouse.current = false; }}
+          onClick={event => {
+            if (event.detail > 0 && event.target instanceof HTMLOptionElement) {
+              returnPlaybackFocusAfterSpeedSelection(event.currentTarget);
+            }
+          }}
+          disabled={!duration} onChange={event => {
+            if (ref.current) ref.current.playbackRate = Number(event.currentTarget.value);
+            returnPlaybackFocusAfterSpeedSelection(event.currentTarget);
+          }}>
+          {[0.5, 0.75, 1, 1.25, 1.5, 2].map(rate => <option key={rate} value={rate}>{rate}×</option>)}
+        </select>
+      </div>}
     </div>
-    <input className="video-progress" type="range" aria-label={t("media.videoPosition")}
-      min={0} max={duration || 1} step="any" value={Math.min(currentTime, duration)}
-      style={{ '--video-progress': `${duration ? Math.max(0, Math.min(1, currentTime / duration)) * 100 : 0}%` } as CSSProperties}
-      aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
-      disabled={!duration} onChange={event => onSeek(event.currentTarget.valueAsNumber)} />
+    {!fullscreen && progressSlider}
     <div className="transport" role="group" aria-label={t("media.videoImportAndPlaybackControls")}>
-      {playbackControls}
+      {!fullscreen && playbackControls}
       {checking && <HeaderNotice>{t("media.verificationProgress", { percent: Math.round(progress * 100) })}<button onClick={source.cancel}>{t("media.cancelVerification")}</button></HeaderNotice>}
       {source.notice && <HeaderNotice>{formatMessage(source.notice)}{source.needsAuthorization &&
         <button disabled={checking || !enabled} onClick={source.authorize}>{t("media.authorizeVideoAgain")}</button>}</HeaderNotice>}

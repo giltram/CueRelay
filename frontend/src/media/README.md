@@ -16,6 +16,18 @@
 
 仅本播放器 stage 全屏时，单击 video 通过显式 `onTogglePlayback` 回调交给工作区切换播放/暂停；全屏按钮不触发此回调，普通画面点击保持原行为。全屏 Space 与左右方向键的过滤由 `playback.ts` 提供，工作区拥有实际播放、5 秒相对定位及试听取消，不在媒体组件中建立第二套播放状态。
 
+普通模式与全屏复用同一份 `.video-progress` JSX、样式及 `onSeek` 接口，同时仅挂载一条进度条。全屏时进度条位于 stage 内的视频下方，独占底部空间，不覆盖画面及 ASS canvas；普通模式恢复原有位置。点击、拖动与原生方向键/Home/End 定位保持当前播放/暂停状态，不改字幕或时间草稿。全屏下鼠标主键点击/拖动结束（pointerup）后将焦点移回 `.video-stage`（tabIndex=-1，仅供程序聚焦），不阻止原生拖动；之后 Space 切换播放、左右键跳转 5 秒。通过 Tab 进入滑条则保留焦点，方向键/Home/End 及 Space 均遵守原生输入规则。普通模式和非鼠标输入的焦点行为不变。
+
+全屏进度条底色沿用播放器深灰绿 `#17231f`，仅在 `.video-fullscreen-progress` 内覆盖轨道与滑块配色：已播放/滑块为 `#8db69f`，未播放为 `#46514b`。尺寸和形状复用原样式，普通模式配色不变。
+
+全屏 stage 仅承接鼠标操作后的播放焦点，不显示容器级 outline；进度条、按钮和倍速选择通过键盘聚焦时仍保留各自的焦点提示。
+
+支持 base-select 时，倍速按钮固定64px宽，文字和原生箭头作为一组水平/垂直居中；`::picker-icon` 随 select 的 `:open` 状态翻转，开菜单朝上，关闭朝下，不引入额外开关状态。
+
+全屏控制行左侧复用 `playbackControls` 的播放按钮和当前时间/总时长，中间为进度条，右侧为原生倍速选择（0.5/0.75/1/1.25/1.5/2×）。窄屏仅将进度条换到下一行。播放/时钟控件同时仅挂载一份，退出时回到普通 transport；倍速直接修改同一 video.playbackRate，React 仅通过 ratechange 镜像选择值，退出全屏保留该 video 的速度，不持久化到账号/项目，不改变独立音频试听速度。select 焦点沿用现有快捷键保护；鼠标选定倍速（含再次选择当前项）后，等原生菜单完成关闭再将焦点交回全屏 stage，恢复 Space/左右键播放快捷键。仅以 ref 记录输入来源，键盘事件清除鼠标标记；键盘选择保留 select 焦点，卸载/离开全屏/焦点已移走时不抢回。
+
+倍速继续使用原生 select/option；`@supports (appearance: base-select) and selector(::picker(select))` 内仅用 CSS 增强：弹层优先向上、右侧对齐、每行至少28px，继承全屏深色配色。高度受可用视口限制，空间充足时完整展示六项；极短视口保留原生滚动。不支持时保持系统菜单。选项选择、方向键/Enter、Esc 及外点关闭由浏览器负责，无额外菜单组件或开关状态；选择后的鼠标焦点交接由上述逻辑负责。API 参考：[MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select)。
+
 ## 恢复行为与边界
 
 App 将当前已登录且仍有项目访问权的账号 ID 传入工作区；工作区构造项目专属 key，媒体模块不反查账号或路由。新建项目经 ProjectForm → ProjectsPanel → App → app-workspace → EditorWorkbench 显式传递 SelectedVideo。只有 media 的存储函数执行 IndexedDB 读写，业务 HTTP DTO 不变。
@@ -31,7 +43,7 @@ App 将当前已登录且仍有项目访问权的账号 ID 传入工作区；工
 - `npm test -- --run` / `npm run typecheck` / `npm run build`。
 - `npm run test:video-restore`：Chrome、FFmpeg、Vite 默认 5204（`VIDEO_RESTORE_URL` 可覆盖），隔离 HTTP 夹具，不写开发数据库。使用真实 IndexedDB 和可序列化 OPFS 句柄；系统选片/权限决定用夹具模拟，覆盖跨刷新、重新授权、完整摘要、取消/迟到结果、账号/组织/项目/基准隔离、创建交接、选择器/存储失败及本地工作区行为。
 - `npm run test:video-progress`：普通视频选片/播放/进度和布局回归。真实操作系统选片及浏览器持久授权 UI 仍需人工验收。
-- `npm run test:fullscreen-playback`：Vite 默认 5173（`FULLSCREEN_PLAYBACK_URL` 可覆盖），真实 Chrome Fullscreen API 和合成视频，隔离 HTTP 夹具。覆盖全屏 Space/鼠标播放暂停、左右键 5 秒跳转、长按/边界、退出全屏及字幕草稿保留。
+- `npm run test:fullscreen-playback`：Vite 默认 5173（`FULLSCREEN_PLAYBACK_URL` 可覆盖），真实 Chrome Fullscreen API 和合成视频，隔离 HTTP 夹具。覆盖全屏 Space/鼠标播放暂停、左右键 5 秒跳转、长按/边界、进度条布局/样式/点击/拖动/原生键盘/时钟同步、退出全屏及字幕草稿保留。
 
 ## 中英文展示边界（2026-11-15）
 

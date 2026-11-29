@@ -35,6 +35,20 @@ describe('10ms timing contract', () => {
 
 describe('fullscreen playback shortcut guard', () => {
   const base = { code: 'Space', target: null, isComposing: false, keyCode: 0, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, repeat: false };
+  it('preserves native keyboard input when the video progress slider is focused with the keyboard', () => {
+    const target = { closest: (selector: string) => selector === 'input.video-progress[type="range"]'
+      || selector.split(', ').includes('input') ? {} : null } as unknown as EventTarget;
+    expect(isFullscreenPlaybackShortcut({ ...base, target, repeat: true }, false)).toBe(false);
+    for (const code of ['Space', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Enter']) {
+      expect(isFullscreenPlaybackShortcut({ ...base, target, code }, false)).toBe(false);
+    }
+    for (const property of ['ctrlKey', 'metaKey', 'altKey', 'shiftKey', 'isComposing', 'defaultPrevented']) {
+      expect(isFullscreenPlaybackShortcut({ ...base, target, [property]: true }, false)).toBe(false);
+    }
+    expect(isFullscreenPlaybackShortcut({ ...base, target }, true)).toBe(false);
+    expect(isFullscreenPlaybackShortcut({ ...base, target, keyCode: 229 }, false)).toBe(false);
+    expect(allowsShortcut({ ...base, target }, false)).toBe(false);
+  });
   it.each(['video', 'button', null])('accepts playback keys with %s focus while normal Space keeps its filtering', control => {
     const target = control ? { closest: (selector: string) => selector.split(', ').includes(control) ? {} : null } as unknown as EventTarget : null;
     for (const code of ['Space', 'ArrowLeft', 'ArrowRight']) {

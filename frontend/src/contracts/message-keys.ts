@@ -241,6 +241,7 @@ export type MessageKey =
   | "media.onlyTimesBelow10HoursAreSupported"
   | "media.permissionIsRequiredToReadThePreviousVideo"
   | "media.playbackOfTheFixedSourceStoppedPossiblyDue"
+  | "media.playbackSpeed"
   | "media.preparingAudioPlayback"
   | "media.sourceFixedValueExportSubtitlesAndRefreshBefore"
   | "media.theAudioSampleFormatChangedMidTrackAnalysis"

@@ -1,5 +1,7 @@
 # CueRelay 架构入口
 
+2026-11-29 项目视频分栏记忆：`workspace-ui/EditorWorkbench → workbench-layout-storage → contracts/projects` 构造账号/组织/项目/视频 SHA-256 与大小隔离的 localStorage key，显式传给 ResizableWorkbench。仅持久化用户请求的宽度比例，拖动结束/键盘调整保存、双击删除；初始化及标识变化恢复，屏幕/参考区约束不回写，高度仍由现有布局公式推导。存储不可用/内容损坏回退默认，不进入字幕、草稿、历史或项目 revision；普通本地工作区仍只保留内存布局。无新增后端协议、模块反向依赖或控件。契约及回归见 [工作区模块](../frontend/src/workspace-ui/README.md#项目视频分栏记忆2026-11-29)。
+
 2026-11-28 批量诊断与会话补修：全部替换从完整原文及 ASS 可见文本识别凭证，样本先遮挡再限 512 个 UTF-16 单元。全部替换对样本脱敏后仍可见的文本检查完整凭证副本，包含普通文字与保留的赋值标签相接的副本，以及来自未抽样命中行的副本。命中则在建立历史描述前遮挡整批参数和样本正文。IndexedDB 物理版本 5 在升级事务内清理无标记及 v2–v6 的全部替换投影，包装行版本为 7，导出格式仍为 v1。登录及退出以当前诊断 Cookie 匹配响应头，无头响应经新的会话观察确认。被动查询在会话副本上执行 Django 认证，保留 CSRF 初始化。匹配旧密钥的会话由后续普通请求完成换钥和发放 Cookie。前端在发出查询前捕获共享 fence，身份确认、批写和导出通过 IndexedDB 事务与跨页失效信号协调。契约见 [批量采集边界](../frontend/src/diagnostics/README.md#批量采集边界) 和 [账号安全](account-security.md)。
 
 2026-11-26 批量诊断补修：全部替换在抽样前检查原始 ASS 和可见文本中的敏感范围及左边界。命中但文本相同的行参与安全判断，实际改动才计数。查找或替换参数含有命中行识别出的完整敏感值时，与触及敏感范围一样，隐藏整批参数及样本两侧正文。IndexedDB 物理版本升至 2，原地保留 store 和账号 fence。版本升级事务先清理无标记、v2 和 v3 的全部替换记录，再允许新版访问；旧写入器收到 `versionchange` 后关闭，显式打开物理版本 1 会被拒绝。包装行版本为 4，导出格式仍采用 v1。依赖方向保持 `workspace-ui → {contracts, subtitle-model, diagnostics}` 和 `diagnostics → contracts`。契约见 [批量采集边界](../frontend/src/diagnostics/README.md#批量采集边界)。
@@ -12,7 +14,7 @@
 
 2026-11-23 参考快照乱序接纳：`{app-workspace, project-ui} → project-data/reference-snapshot → contracts/projects` 共用纯版本比较；同一资源/生命周期仅更高 reference.version 替换，相同版本保留对象，带版本的 cues=null 明确清除。工作区状态确认保留权限及参考快照，旧显式 reload 仅在新确认 revision/status 相同且无更新拒绝时采用正文，并合入已接纳的最新参考；观察仍不能替换正文/revision/媒体。设置页 props 与 PUT 结果共用单调接纳，写请求完成反馈/候选清理独立于权威快照是否更新，后续 CAS 用最新版本。身份/项目/会话屏障保持，无全局状态或反向依赖。契约见工作区、项目 UI 与 project-data README，回归入口 `npm run test:reference-response-races`。
 
-2026-11-23 全屏视频：`media/LocalVideoPlayer` 仅在本 stage 全屏时将 video 单击通过显式 onTogglePlayback 回调交给 `workspace-ui/EditorWorkbench`；左右方向键复用全屏键盘过滤和 seekPlayback，以实时视频时钟跳转 ±5 秒并截断媒体边界，保持播放/暂停。播放和定位继续统一取消音频试听，不更改字幕/时间草稿/历史；无新增状态或反向依赖。交互契约及回归见 [工作区模块](../frontend/src/workspace-ui/README.md#全屏视频交互)。
+2026-11-29 全屏视频：`media/LocalVideoPlayer` 仅在本 stage 全屏时将 video 单击通过显式 onTogglePlayback 回调交给 `workspace-ui/EditorWorkbench`；左右方向键复用全屏键盘过滤和 seekPlayback，以实时视频时钟跳转 ±5 秒并截断媒体边界，保持播放/暂停。全屏 stage 内的视频下方复用普通进度条 JSX/样式，始终只挂载一条，通过相同 onSeek → seekPlayback 定位；控制行左侧复用 playbackControls 的播放按钮和时钟，右侧倍速由 media 直接设置同一 video.playbackRate，并通过 ratechange 镜像 UI；退出全屏保留速度，不持久化。全屏滑条鼠标操作结束、鼠标选定倍速并关闭原生菜单后，焦点回到 stage，恢复 Space/左右键播放快捷键；Tab 聚焦滑条及 select 保留原生键盘操作，退出恢复原布局。播放和定位继续统一取消音频试听，不更改字幕/时间草稿/历史；无新增业务状态或反向依赖。交互契约及回归见 [工作区模块](../frontend/src/workspace-ui/README.md#全屏视频交互)。
 
 2026-11-23 参考字幕整份浏览：`workspace-ui → reference-subtitles/ReferencePanel → {matching, use-reference-window → window}`。工作台仅增加主表每次选行（含重复点击）的瞬时定位序号，不进入文档/历史；参考模块独占完整只读列表的可变行高窗口、测量/阅读锚点和跟随。手动浏览/选字暂停跟随，主表点击及视频/真实音频播放启动恢复；匹配组未变化不提交逐帧 React 更新。窗口保留可视区及前后各6行，远距目标先挂载再按真实换行高度校正；宽度变化保留阅读行。收起/隐藏/卸载停止相应观察与采样，不向 media 或 workspace-ui 内部表格模块反向依赖。契约见 [对照模块](../frontend/src/reference-subtitles/README.md)，实际浏览器对照见 [验证记录](experiments/reference-scroll.md)。
 

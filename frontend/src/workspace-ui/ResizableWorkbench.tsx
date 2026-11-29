@@ -2,12 +2,14 @@ import { t } from "../i18n";
 import { useLocale } from "../i18n/react";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { clampMediaWidth, defaultMediaWidth, maximumMediaWidth, mediaWidthBounds, requiredWorkbenchHeight } from './workbench-sizing';
+import { readWorkbenchShare, rememberWorkbenchShare } from './workbench-layout-storage';
 
 interface Props {
   media: ReactNode;
   mediaFooter?: ReactNode;
   editor: ReactNode;
   subtitles: ReactNode;
+  persistenceKey?: string;
 }
 
 interface Geometry {
@@ -23,7 +25,7 @@ interface Geometry {
 }
 
 /** Layout state stays here; resizing never changes media or subtitle state. */
-export function ResizableWorkbench({ media, mediaFooter, editor, subtitles }: Props) {
+export function ResizableWorkbench({ media, mediaFooter, editor, subtitles, persistenceKey }: Props) {
   useLocale();
   const container = useRef<HTMLDivElement>(null);
   const subtitlePane = useRef<HTMLDivElement>(null);
@@ -31,13 +33,22 @@ export function ResizableWorkbench({ media, mediaFooter, editor, subtitles }: Pr
   const divider = useRef<HTMLDivElement>(null);
   const footer = useRef<HTMLDivElement>(null);
   const hasMediaFooter = Boolean(mediaFooter);
-  const drag = useRef<{ pointerId: number; offset: number } | null>(null);
+  const drag = useRef<{ pointerId: number; offset: number; share?: number } | null>(null);
   const [geometry, setGeometry] = useState<Geometry | null>(null);
   const [requestedShare, setRequestedShare] = useState<number | null>(null);
   const [resizing, setResizing] = useState(false);
   const mediaId = useId();
   const editorId = useId();
   const subtitleId = useId();
+
+  useLayoutEffect(() => {
+    // Identity changes reset only layout state, without remounting the media or editor.
+    const pointerId = drag.current?.pointerId;
+    drag.current = null;
+    if (pointerId !== undefined && divider.current?.hasPointerCapture(pointerId)) divider.current.releasePointerCapture(pointerId);
+    setResizing(false);
+    setRequestedShare(readWorkbenchShare(persistenceKey));
+  }, [persistenceKey]);
 
   useLayoutEffect(() => {
     const element = root.current!;
@@ -100,7 +111,10 @@ export function ResizableWorkbench({ media, mediaFooter, editor, subtitles }: Pr
     } as CSSProperties : undefined;
 
   function updateWidth(width: number) {
-    if (geometry?.width && bounds) setRequestedShare(clampMediaWidth(width, bounds) / geometry.width);
+    if (!geometry?.width || !bounds) return;
+    const share = clampMediaWidth(width, bounds) / geometry.width;
+    setRequestedShare(share);
+    return share;
   }
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
@@ -115,11 +129,12 @@ export function ResizableWorkbench({ media, mediaFooter, editor, subtitles }: Pr
 
   function moveDrag(event: PointerEvent<HTMLDivElement>) {
     if (drag.current?.pointerId !== event.pointerId || !geometry) return;
-    updateWidth(event.clientX - geometry.left - drag.current.offset);
+    drag.current.share = updateWidth(event.clientX - geometry.left - drag.current.offset);
   }
 
   function endDrag(event: PointerEvent<HTMLDivElement>) {
     if (drag.current?.pointerId !== event.pointerId) return;
+    if (drag.current.share !== undefined) rememberWorkbenchShare(persistenceKey, drag.current.share);
     drag.current = null;
     setResizing(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
@@ -134,7 +149,8 @@ export function ResizableWorkbench({ media, mediaFooter, editor, subtitles }: Pr
     };
     if (event.key in widths) {
       event.preventDefault();
-      updateWidth(widths[event.key]);
+      const share = updateWidth(widths[event.key]);
+      if (share !== undefined) rememberWorkbenchShare(persistenceKey, share);
     }
   }
 
@@ -149,7 +165,7 @@ export function ResizableWorkbench({ media, mediaFooter, editor, subtitles }: Pr
         aria-valuenow={percent(mediaWidth)} aria-valuetext={t("workspaceUi.videoAreaWidthValuePixelsUpperAreaHeight", { v0: Math.round(mediaWidth), v1: Math.round(geometry?.height ?? 0) })}
         onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag}
         onPointerCancel={endDrag} onLostPointerCapture={endDrag} onKeyDown={adjustWithKeyboard}
-        onDoubleClick={() => setRequestedShare(null)} />
+        onDoubleClick={() => { setRequestedShare(null); rememberWorkbenchShare(persistenceKey, null); }} />
       <div className="editing-panel" id={editorId}>{editor}</div>
     </div>
     <div className="workbench-subtitles" ref={subtitlePane} id={subtitleId}>{subtitles}</div>

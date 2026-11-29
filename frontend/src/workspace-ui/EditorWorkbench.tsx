@@ -22,6 +22,7 @@ import { exportSrt, importSubtitleFile } from '../project-data/subtitle-api';
 import { CueTable } from './CueTable';
 import { TimePointControl } from './TimePointControl';
 import { ResizableWorkbench } from './ResizableWorkbench';
+import { workbenchLayoutKey } from './workbench-layout-storage';
 import { bindingFor, timingActions, effectiveBindings, isEditingShortcut, timingShortcut, type ShortcutOverrides } from './timing-shortcuts';
 import { handleSubtitleFocusShortcut } from './subtitle-focus';
 import { commitTiming } from './commit-timing';
@@ -749,7 +750,8 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
         {subtitles.status.phase === 'loading' ? t("workspaceUi.loadingAssSubtitles") : subtitles.status.phase === 'error'
           ? subtitles.status.message : formatMessage(preview.warning)}
       </HeaderNotice>}
-      <ResizableWorkbench subtitles={
+      <ResizableWorkbench persistenceKey={project && mediaOwnerId !== undefined
+        ? workbenchLayoutKey(mediaOwnerId, project.organization_id, project.id, project.media) : undefined} subtitles={
         <CueTable cues={document?.cues || []} styles={document?.styles || []} selectedId={selectedId} currentTime={currentTime}
           selectedIds={selectedIds} onContextSelect={cue => { if (!pendingTiming) selectCueForContext(cue); }}
           onAction={(action, cue) => {

@@ -1,7 +1,8 @@
 // Layout gestures with real local media; isolated APIs, no business database writes.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
@@ -21,15 +22,32 @@ page.on('pageerror', error => errors.push(String(error)));
 const documentFixture = uiDocument();
 documentFixture.cues = Array.from({ length: 30 }, (_, index) => ({ id: `cue-${index}`, start_ms: index * 100,
   end_ms: index * 100 + 100, style_id: documentFixture.styles[0].id, text: `字幕 ${index + 1}` }));
+const bytes = readFileSync(file);
+const originalMedia = { sha256: createHash('sha256').update(bytes).digest('hex'), size: bytes.length, duration_ms: 8000 };
+let actorId = 1, projectMedia = originalMedia;
+const project = { id: 1, organization_id: 1, name: 'Resize', description: '', status: 'active', revision: 1,
+  updated_at: '2026-11-29T00:00:00Z', created_at: '2026-11-29T00:00:00Z', updated_by: { username: 'resize' },
+  archived_at: null, archived_by: null, document: documentFixture };
+await page.addInitScript(() => {
+  if (sessionStorage.getItem('denyLayoutStorage')) {
+    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } });
+  }
+});
 await page.route('**/api/**', async route => {
   if (await unavailableAssPreview(route)) return;
   const path = new URL(route.request().url()).pathname;
   const fixtures = {
-    '/api/auth/session': { user: { id: 1, username: 'resize', is_dev: false } },
-    '/api/organizations': { organizations: [] },
-    '/api/me/settings': { shortcut_overrides: {}, audio_display_mode: 'spectrum', mouse_sets_cue_boundary: true },
+    '/api/auth/session': { user: { id: actorId, username: 'resize', is_dev: false } },
+    '/api/organizations': { organizations: [1, 2].map(id => ({ id, name: `Org ${id}`, role: 'organizer', can_manage: true })) },
+    '/api/me/settings': { handbook_seen: true, shortcut_overrides: {}, audio_display_mode: 'spectrum', mouse_sets_cue_boundary: true },
     '/api/ass/empty': { document: documentFixture },
   };
+  const match = path.match(/^\/api\/organizations\/(\d+)\/projects\/(\d+)$/);
+  if (match) return route.fulfill({ json: { project: { ...project, media: projectMedia,
+    organization_id: Number(match[1]), id: Number(match[2]) } } });
+  if (/^\/api\/organizations\/\d+\/projects$/.test(path)) {
+    return route.fulfill({ json: { projects: [], total: 0, page: 1, has_more: false } });
+  }
   if (fixtures[path]) return route.fulfill({ json: fixtures[path] });
   unexpected.push(path); return route.abort();
 });
@@ -120,6 +138,70 @@ try {
   await page.screenshot({ path: join(artifacts, 'restored-workspace.png') });
   checks.push('breakpoint change releases an active pointer gesture; desktop return keeps the same video and uncommitted timing draft');
   checks.push('same-document hide/history return restores expanded proportions without replacing the video or caption draft');
+
+  const baseURL = process.env.WORKBENCH_RESIZE_URL || 'http://127.0.0.1:5173';
+  const projectURL = (id = 1, org = 1) => `${baseURL}/organizations/${org}/projects/${id}/workspace`;
+  const storageKey = `cuerelay:workbench-layout:v1:1:1:1:${originalMedia.sha256}:${originalMedia.size}`;
+  const stored = () => page.evaluate(key => localStorage.getItem(key), storageKey);
+  const loadVideo = async () => {
+    await page.getByLabel('导入本地视频').setInputFiles(file);
+    await page.waitForFunction(() => document.querySelector('.audio-timeline')?.dataset.state === 'ready');
+    await settle();
+  };
+  await page.goto(projectURL()); await loadVideo();
+  const projectDefault = await snapshot();
+  const savedStart = await startDrag();
+  await page.mouse.move(savedStart.x + 110, savedStart.y, { steps: 8 }); await settle();
+  assert.equal(await stored(), null, 'pointer movement does not write storage');
+  await page.mouse.up(); await settle();
+  const saved = await snapshot(), savedValue = await stored();
+  assert(Number(savedValue) > 0);
+  await page.reload(); await loadVideo();
+  near((await snapshot()).media.width, saved.media.width, 'refresh restores the requested width');
+  near((await snapshot()).upper.height, saved.upper.height, 'refresh restores derived height');
+  await page.setViewportSize({ width: 1440, height: 540 }); await settle();
+  assert((await snapshot()).media.width < saved.media.width);
+  assert.equal(await stored(), savedValue, 'viewport clamping does not overwrite the preference');
+  await page.reload(); await loadVideo();
+  assert.equal(await stored(), savedValue);
+  await page.setViewportSize({ width: 390, height: 844 }); await settle();
+  assert.equal(await separator.isVisible(), false); assert.equal(await stored(), savedValue);
+  await page.setViewportSize({ width: 1440, height: 900 }); await settle();
+  near((await snapshot()).media.width, saved.media.width, 'desktop return restores the preferred width');
+  checks.push('project divider persists only on drag completion, survives refresh and retains its requested proportion through short and mobile viewports');
+
+  // Each fresh scope starts at default. Returning to the original scope restores its preference.
+  for (const scope of ['account', 'organization', 'project', 'video']) {
+    actorId = scope === 'account' ? 2 : 1;
+    projectMedia = scope === 'video' ? { ...originalMedia, sha256: 'b'.repeat(64) } : originalMedia;
+    await page.goto(projectURL(scope === 'project' ? 2 : 1, scope === 'organization' ? 2 : 1));
+    await separator.waitFor(); await settle();
+    near((await snapshot()).media.width, projectDefault.media.width, `${scope} starts with default layout`);
+    assert.equal(await stored(), savedValue);
+  }
+  actorId = 1; projectMedia = originalMedia;
+  await page.goto(projectURL()); await loadVideo();
+  near((await snapshot()).media.width, saved.media.width, 'returning to original scope restores layout');
+  await separator.focus(); await page.keyboard.press('Home'); await page.keyboard.press('Shift+ArrowRight'); await settle();
+  near((await snapshot()).media.width, 348, 'keyboard adjustments');
+  await page.reload(); await loadVideo();
+  near((await snapshot()).media.width, 348, 'keyboard preference survives refresh');
+  await separator.dblclick({ position: { x: 8, y: 40 } }); await settle();
+  assert.equal(await stored(), null);
+  await page.reload(); await loadVideo();
+  near((await snapshot()).media.width, projectDefault.media.width, 'double click resets the persisted layout');
+  checks.push('account, organization, project and video scopes are isolated; keyboard adjustments persist and double click removes the preference');
+
+  await page.evaluate(key => localStorage.setItem(key, '{broken'), storageKey);
+  await page.reload(); await loadVideo();
+  near((await snapshot()).media.width, projectDefault.media.width, 'invalid storage uses default layout');
+  await page.evaluate(() => sessionStorage.setItem('denyLayoutStorage', '1'));
+  await page.reload(); await loadVideo();
+  await separator.focus(); await page.keyboard.press('End'); await settle();
+  assert((await snapshot()).media.width > projectDefault.media.width);
+  await separator.dblclick({ position: { x: 8, y: 40 } }); await settle();
+  near((await snapshot()).media.width, projectDefault.media.width, 'reset works with storage denied');
+  checks.push('corrupt or unavailable localStorage falls back to default while resizing and resetting remain usable');
   assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
   const report = { browser: browser.version(), checks, errors, unexpected };
   writeFileSync(join(artifacts, 'report.json'), JSON.stringify(report, null, 2));

@@ -1,5 +1,13 @@
 # 工作区编辑状态与历史
 
+## 项目视频分栏记忆（2026-11-29）
+
+`EditorWorkbench → workbench-layout-storage → contracts/projects` 构造账号、组织、项目、视频 SHA-256 和大小隔离的 `cuerelay:workbench-layout:v1:…` key，显式交给 `ResizableWorkbench.persistenceKey`。存储模块独占本功能的 localStorage 读写，只保存有限的 0–1 宽度比例，不依赖媒体句柄存储、路由或账号服务。
+
+ResizableWorkbench 在初始布局/标识变化时恢复比例；标识变化取消旧拖动但不重挂媒体或编辑器。只有发生位移的拖动结束（含 pointercancel/lostpointercapture）及键盘调整写入；双击复位删除当前记录。窗口尺寸、参考区或断点导致的自动约束不回写，桌面恢复后继续使用原请求比例；上方高度仍由现有尺寸公式推导。跨标签页不主动同步，后一次明确调整供下次打开使用。无账号/项目标识的普通本地工作区只保留内存布局。
+
+缺失、格式损坏、非数值/越界比例或浏览器存储访问失败均回退默认布局；写入/删除失败不阻止本次操作。清理网站数据会清除偏好。布局不进入服务器项目、字幕草稿、保存 revision 或撤销历史。回归：`workbench-layout-storage.test.ts`、`workbench-sizing.test.ts`、`npm run test:workbench-resize`（真实 Chrome、合成媒体及隔离 HTTP）。
+
 ## member权限（2026-11-22）
 
 字幕readOnly可由项目effective_permissions.edit_subtitles关闭，不清理编辑历史、选择、草稿或媒体。glossaryEditable单独表示项目可访问且活动，再结合项目fork/edit权限，不依赖字幕readOnly；插入术语仍须字幕可编辑。能力恢复不重建document。参见 [成员权限](../../../docs/member-permissions.md)。
@@ -16,6 +24,10 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 仅当前视频所在 stage 全屏时，无修饰 Space 切换普通视频播放/暂停，左右方向键按 video 的实时 currentTime 后退/前进 5 秒，长按可连续跳转，位置截断至片头/片尾并保持播放或暂停。沿用工作区可见性、忙碌、弹窗和 IME/输入焦点保护；Space 长按只切换一次。单击全屏 video 由 LocalVideoPlayer 的 onTogglePlayback 显式回调复用 togglePlayback，采用相同的可用性门禁。全屏按钮点击仅切换全屏。
 
 播放与定位复用 togglePlayback / seekPlayback 取消独立音频试听；不读取或应用字幕时间草稿、不进入编辑历史、不依赖个人试听快捷键。普通画面点击和退出全屏后的快捷键维持既有规则。回归入口：`browser-tests/fullscreen-playback.mjs`，纯键盘过滤见 `media/playback.test.ts`。
+
+全屏视频下方的进度条由 LocalVideoPlayer 复用普通进度条的 JSX 和样式，继续调用 seekPlayback，保留播放/暂停状态。全屏鼠标点击/拖动结束后焦点回到播放器，Space 及左右键恢复普通全屏播放/5 秒跳转；通过 Tab 聚焦滑条时保留原生键盘操作，不触发全屏播放快捷键；退出全屏恢复原位置和原有快捷键过滤，video 实例保持不变。
+
+全屏控制行复用工作区注入的播放按钮和时间显示，右侧倍速由 media 直接操作同一 video.playbackRate；退出全屏保留速度。倍速选择不修改字幕、历史或独立音频试听，鼠标选定倍速后焦点回到播放器，键盘选择仍保留 select 焦点并过滤工作区快捷键。
 
 ## SRT 文件
 

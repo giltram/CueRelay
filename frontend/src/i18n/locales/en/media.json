@@ -8,6 +8,7 @@
   "enterFullscreen": "Enter fullscreen",
   "thisBrowserCannotEnterFullscreen": "This browser cannot enter fullscreen.",
   "videoPosition": "Video position",
+  "playbackSpeed": "Playback speed",
   "videoImportAndPlaybackControls": "Video import and playback controls",
   "cancelVerification": "Cancel verification",
   "authorizeVideoAgain": "Authorize video again",

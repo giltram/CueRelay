@@ -32,3 +32,14 @@ Safari/Firefox 未实测；没有本任务范围外需要自动实施的架构�
 `npm run typecheck`、`npm run test -- --run src/workspace-ui/workbench-sizing.test.ts`（8项）及 `npm run test:workbench-resize` 通过；后者检查拖动/键盘/复位、断点、最低高度、字幕草稿和媒体实例保留。浏览器使用隔离HTTP夹具，不写业务数据库。本轮未运行全量回归或Safari/Firefox。
 
 证据位于系统临时目录：`cuerelay-reference-layout-KzdJKU`、`cuerelay-workbench-resize-pYkwQy`；可通过上述脚本重跑。
+
+## 2026-11-29 项目视频分栏记忆
+
+项目分栏宽度比例保存在本浏览器 localStorage，按账号/组织/项目/视频 SHA-256 和大小隔离。仅明确拖动结束、键盘调整写入，双击删除；恢复继续受现有宽高预算约束，窗口/断点自动限制不回写。无标识的普通本地工作区仍只保留内存布局。存储契约见 workspace-ui/README.md。
+
+- `npm test -- --run src`：70 文件、621 项通过，包含新增存储回归、尺寸约束及前端相对依赖无环检查。
+- `npm run typecheck`、`npm run build`、`git diff --check`：通过。构建仍有大 chunk 提示。
+- `npm run test:workbench-resize`：真实 Chrome 147.0.7727.101、合成视频及隔离 HTTP 通过；包含原拖动/尺寸/草稿/媒体实例检查，以及松手才写入、刷新恢复宽高、短窗口刷新、移动断点返回、账号/组织/项目/视频隔离、键盘持久化、双击复位、损坏及拒绝存储降级。无页面异常或意外 API 请求，不写业务数据库。
+- `npm test -- --run`：631 项通过，但命令误收集 3 个 platform-tests Playwright 套件，因缺少 CUERELAY_REGRESSION_FIXTURES 在导入时失败；本轮不修改该独立测试入口配置。
+
+浏览器报告位于系统临时目录 `cuerelay-workbench-resize-qe7Eo0/report.json`，可用上述脚本重跑。本轮未实测 Safari/Firefox，无新增模块依赖环或需要自动实施的其它架构调整。

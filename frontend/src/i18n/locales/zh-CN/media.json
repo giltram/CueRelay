@@ -8,6 +8,7 @@
   "enterFullscreen": "进入全屏",
   "thisBrowserCannotEnterFullscreen": "当前浏览器无法进入全屏。",
   "videoPosition": "视频进度",
+  "playbackSpeed": "播放速度",
   "videoImportAndPlaybackControls": "视频导入与播放控制",
   "cancelVerification": "取消校验",
   "authorizeVideoAgain": "重新授权视频",

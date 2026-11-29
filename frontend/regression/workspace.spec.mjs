@@ -436,7 +436,7 @@ test('english language preserves editor state', async ({ page }) => {
   await page.bringToFront();
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page).toHaveTitle('CueRelay — Subtitle editor');
+  await expect(page).toHaveTitle('CueRelay Subtitle editor');
   await expect(page.getByRole('textbox', { name: 'Subtitle text input', exact: true })).toHaveValue('Unsubmitted English draft 用户内容');
   await expect(page.getByRole('textbox', { name: 'Start', exact: true })).toHaveValue('0:unfinished');
   expect(await page.evaluate(() => window.__languageVideo === document.querySelector('.video-stage video') && window.__languageSrc === window.__languageVideo.src)).toBe(true);
