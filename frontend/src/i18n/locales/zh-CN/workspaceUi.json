@@ -37,7 +37,7 @@
   "manageStyles": "管理样式",
   "importAss": "导入 ASS / SRT",
   "importBasicAss": "导入 ASS / SRT 字幕",
-  "exportAss": "导出 ASS",
+  "export": "导出",
   "converting": "正在转换…",
   "archivedProjectsCanOnlyBeViewedAndExported": "已归档项目仅可查看和导出。",
   "projectAccessCouldNotBeVerifiedYouCan": "当前无法验证项目访问权限，仅可查看和导出。请重新登录或检查组织权限。",

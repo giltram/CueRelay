@@ -80,6 +80,9 @@ main { display: flex; flex-direction: column; gap: 12px; height: 100dvh; min-hei
 .header-error { order: -1; color: #9b4535; }
 .header-warning { color: #806528; }
 .file-actions, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.subtitle-export.primary { width: auto; background: var(--accent); border-color: var(--accent); color: #fff; }
+.subtitle-export.primary:hover { background: #1c4937; border-color: #1c4937; }
+.subtitle-export option { background: var(--surface); color: #203331; }
 .file-picker { position: relative; flex-direction: row; font-size: 14px; }
 .file-picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: inherit; }
 /* Desktop height belongs to the viewport; each pane owns its overflow. */
@@ -137,27 +140,31 @@ main { display: flex; flex-direction: column; gap: 12px; height: 100dvh; min-hei
 .video-fullscreen-progress .video-playback-speed { width: auto; padding: 2px 6px; font-size: 12px; }
 /* Keep native select behavior; unsupported browsers retain the system picker. */
 @supports (appearance: base-select) and selector(::picker(select)) {
-  .video-playback-speed, .video-playback-speed::picker(select) { appearance: base-select; }
+  .video-playback-speed, .video-playback-speed::picker(select),
+  .subtitle-export, .subtitle-export::picker(select) { appearance: base-select; }
+  .subtitle-export.primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 20px; text-align: center; }
   .video-fullscreen-progress .video-playback-speed { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 64px; line-height: 20px; text-align: center; }
-  .video-playback-speed::picker-icon { margin: 0; line-height: 1; rotate: 0deg; }
-  .video-playback-speed:open::picker-icon { rotate: 180deg; }
-  .video-playback-speed::picker(select) {
-    position-area: block-start span-inline-start;
+  :is(.video-playback-speed, .subtitle-export)::picker-icon { margin: 0; line-height: 1; rotate: 0deg; }
+  :is(.video-playback-speed, .subtitle-export):open::picker-icon { rotate: 180deg; }
+  :is(.video-playback-speed, .subtitle-export)::picker(select) {
+    position-area: block-end span-inline-start;
     position-try-order: normal;
     position-try-fallbacks: flip-block;
     justify-self: end;
     width: max-content;
     min-width: 80px;
     max-block-size: stretch;
-    margin: 0 0 4px;
+    margin: 4px 0 0;
     padding: 4px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    background: #17231f;
-    color: #dce8df;
+    background: var(--surface);
+    color: #203331;
     font: inherit;
   }
-  .video-playback-speed option { min-height: 28px; padding: 4px 8px; border-radius: 4px; }
+  .video-playback-speed::picker(select) { position-area: block-start span-inline-start; margin: 0 0 4px; background: #17231f; color: #dce8df; }
+  :is(.video-playback-speed, .subtitle-export) option { min-height: 28px; padding: 4px 8px; border-radius: 4px; }
+  .subtitle-export option:is(:checked, :hover, :focus-visible) { background: #edf5ef; color: var(--accent); }
   .video-playback-speed option:is(:checked, :hover, :focus-visible) { background: #25382f; color: var(--accent); }
 }
 @media (max-width: 600px) {

@@ -9,7 +9,7 @@ export async function checkShortcutFocus(browser, url, videoFile) {
   page.on('pageerror', error => errors.push(String(error)));
   try {
     await openLocalWorkspace(page, url);
-    await page.waitForFunction(() => !document.querySelector('.file-actions button.primary').disabled);
+    await page.waitForFunction(() => !document.querySelector('.file-actions .subtitle-export').disabled);
     await page.getByLabel('导入本地视频').setInputFiles(videoFile);
     await page.waitForFunction(() => document.querySelector('.audio-timeline')?.dataset.state === 'ready');
     await page.getByLabel('导入 ASS / SRT 字幕').setInputFiles(resolve('../backend/ass_format/fixtures/basic.ass'));

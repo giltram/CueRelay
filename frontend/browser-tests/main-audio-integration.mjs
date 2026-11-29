@@ -157,7 +157,7 @@ try {
   assert.equal(await rows.count(), 2);
   for (const boundary of await page.getByRole('slider', { name: /^字幕/ }).all()) assert(await boundary.isDisabled());
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: '导出 ASS', exact: true }).click();
+  await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   assert(readFileSync(await (await download).path(), 'utf8').includes('音频交互保存回归'));
   check('隐藏工作区暂停新快捷键并保留媒体/模式/草稿；归档阻止边界/提交/删行，仍可导出');
   await page.screenshot({ path: join(directory, 'integrated.png'), fullPage: true });

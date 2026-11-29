@@ -323,7 +323,7 @@ try {
   await workspace.getByRole('button', { name: '选择第 1 行', exact: true }).click();
   await workspace.getByLabel('字幕中文文本').waitFor();
   assert.equal(await workspace.getByLabel('字幕中文文本').inputValue(), '人物 0');
-  const downloaded = workspace.waitForEvent('download'); await workspace.getByRole('button', { name: '导出 ASS', exact: true }).click();
+  const downloaded = workspace.waitForEvent('download'); await workspace.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   const download = await downloaded; await download.saveAs(join(artifacts, 'export.ass'));
   const exported = readFileSync(join(artifacts, 'export.ass'), 'utf8');
   assert(exported.includes('PlayResX: 1280'));

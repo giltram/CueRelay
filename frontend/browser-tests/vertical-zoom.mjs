@@ -85,7 +85,7 @@ const brightness = () => page.locator('.audio-stage canvas').evaluate(canvas => 
 const report = { browser: browser.version(), artifacts, errors, unexpected };
 try {
   await page.goto(new URL('/workspace/local', process.env.AUDIO_TIMELINE_URL || 'http://127.0.0.1:5173').href);
-  await page.waitForFunction(() => document.querySelector('.file-actions button.primary')?.disabled === false);
+  await page.waitForFunction(() => document.querySelector('.file-actions .subtitle-export')?.disabled === false);
   assert.equal(await page.getByRole('scrollbar').getAttribute('aria-disabled'), 'true');
   await page.getByLabel('导入本地视频').setInputFiles(file); await ready(); await painted();
   report.scrollbar = await checkAudioScrollbar(page);

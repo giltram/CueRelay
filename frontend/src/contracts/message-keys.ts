@@ -844,7 +844,7 @@ export type MessageKey =
   | "workspaceUi.endDetail"
   | "workspaceUi.enterTextToFind"
   | "workspaceUi.error"
-  | "workspaceUi.exportAss"
+  | "workspaceUi.export"
   | "workspaceUi.find"
   | "workspaceUi.findSubtitleText"
   | "workspaceUi.findSubtitles"

@@ -28,7 +28,8 @@ async function verifyVideo(page, selectFirst = true) {
 
 async function download(page, name) {
   const event = page.waitForEvent('download');
-  await button(page, name).click();
+  if (name === '导出 ASS') await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
+  else await button(page, name).click();
   return readFile(await (await event).path(), 'utf8');
 }
 

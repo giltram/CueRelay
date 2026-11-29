@@ -13,7 +13,7 @@ export async function enterLocalWorkspace(page) {
   }
   await local.or(video).waitFor();
   if (await local.isVisible()) await sameTab(local);
-  await page.waitForFunction(() => document.querySelector('.file-actions button.primary')?.disabled === false);
+  await page.waitForFunction(() => document.querySelector('.file-actions .subtitle-export')?.disabled === false);
 }
 
 export async function openLocalWorkspace(page, url) {

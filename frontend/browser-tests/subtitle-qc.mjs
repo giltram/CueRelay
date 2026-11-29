@@ -116,7 +116,7 @@ try {
   await text.fill('已修复快读'); await rerun();
   checks.push('issue click selects/scolls/seeks; unsaved edits invalidate results; recheck updates; toggle preserves table instance and raw drafts');
 
-  await page.getByRole('button', { name: '导出 ASS', exact: true }).click();
+  await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   await panel.getByText('导出前检查', { exact: true }).waitFor();
   assert.equal(await panel.locator('[data-qc-type="empty-text"] .qc-severity').textContent(), '警告');
   const downloaded = page.waitForEvent('download');
@@ -151,7 +151,7 @@ try {
   assert.equal(await findInput.inputValue(), '字幕');
   await panel.getByText('字幕检查', { exact: true }).waitFor();
   await page.waitForFunction(() => document.querySelector('.qc-status')?.textContent.includes('提示 1'));
-  await page.getByRole('button', { name: '导出 ASS', exact: true }).click();
+  await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   await panel.getByText('导出前检查', { exact: true }).waitFor();
 
   for (const viewport of [{ width: 1200, height: 768 }, { width: 1440, height: 600 }, { width: 1024, height: 768 }, { width: 390, height: 844 }]) {
@@ -221,7 +221,7 @@ try {
   await clean.goto(`${origin}/workspace/local`);
   await clean.getByRole('button', { name: '选择第 1 行', exact: true }).waitFor();
   const direct = clean.waitForEvent('download');
-  await clean.getByRole('button', { name: '导出 ASS', exact: true }).click();
+  await clean.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   assert(readFileSync(await (await direct).path(), 'utf8').includes('正常字幕'));
   assert.equal(await clean.getByRole('complementary', { name: '字幕质量检查' }).count(), 0);
   await clean.close(); checks.push('clean export downloads directly without an extra panel or confirmation');

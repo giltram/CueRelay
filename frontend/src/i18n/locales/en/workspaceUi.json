@@ -37,7 +37,7 @@
   "manageStyles": "Manage styles",
   "importAss": "Import ASS / SRT",
   "importBasicAss": "Import ASS / SRT subtitles",
-  "exportAss": "Export ASS",
+  "export": "Export",
   "converting": "Converting…",
   "archivedProjectsCanOnlyBeViewedAndExported": "Archived projects can only be viewed and exported.",
   "projectAccessCouldNotBeVerifiedYouCan": "Project access could not be verified. You can only view and export. Sign in again or check organization permissions.",

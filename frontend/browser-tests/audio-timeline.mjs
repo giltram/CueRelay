@@ -32,8 +32,8 @@ const report = { browser: browser.version(), errors, mediaUploads };
 try {
   await observeRuler(page);
   await openLocalWorkspace(page, process.env.AUDIO_TIMELINE_URL || 'http://127.0.0.1:5176/');
-  await page.getByRole('button', { name: '导出 ASS', exact: true }).waitFor();
-  await page.waitForFunction(() => !document.querySelector('.file-actions button.primary').disabled);
+  await page.getByRole('combobox', { name: '导出', exact: true }).waitFor();
+  await page.waitForFunction(() => !document.querySelector('.file-actions .subtitle-export').disabled);
   report.commitTiming = await checkCommitTiming(browser, page.url(), file);
   report.shortcutFocus = await checkShortcutFocus(browser, page.url(), file);
   await setAudioMode(page, 'spectrum');
@@ -226,7 +226,7 @@ try {
   assert.equal(await page.locator('.cue-list tbody tr').first().locator('.cue-text').textContent(), '音频回归测试');
   assert.equal(await page.getByRole('button', { name: '选择第 2 行', exact: true }).getAttribute('aria-pressed'), 'true');
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: '导出 ASS', exact: true }).click();
+  await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   const exported = await download;
   assert.equal(await exported.failure(), null);
   assert.match(exported.suggestedFilename(), /^cuerelay_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.ass$/);

@@ -11,7 +11,7 @@ const history = async (page, redo = false) => {
 
 async function download(page, format) {
   const event = page.waitForEvent('download');
-  await button(page, `导出 ${format}`).click();
+  await page.getByRole('combobox', { name: '导出', exact: true }).selectOption(format.toLowerCase());
   if (format === 'SRT') {
     const panel = page.locator('.subtitle-qc-panel');
     await expect(panel.getByText(/透明文字会变为可见文字/)).toBeVisible();

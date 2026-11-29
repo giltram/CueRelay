@@ -111,7 +111,7 @@ async function click(time, button = 'left', ruler = false) {
 }
 try {
   await page.goto(process.env.EDITING_URL || 'http://127.0.0.1:5189/workspace/local');
-  await page.waitForFunction(() => !document.querySelector('.file-actions button.primary')?.disabled);
+  await page.waitForFunction(() => !document.querySelector('.file-actions .subtitle-export')?.disabled);
   await page.getByLabel('导入本地视频').setInputFiles(file);
   await page.waitForFunction(() => document.querySelector('.audio-timeline')?.dataset.state === 'ready');
   await click(1); await click(4, 'right');

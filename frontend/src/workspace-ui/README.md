@@ -33,7 +33,7 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 
 本地原导入控件接受 `.ass,.srt`，经 project-data/subtitle-api 使用同一文档、初始化、替换确认与历史基线；失败保留正文、原始时间、选择、撤销栈与本机草稿。SRT 默认样式/10ms 舍入和不能无损表示的文字边界见 [格式契约](../../../backend/srt_format/README.md)。项目工作区继续不提供文件替换。
 
-「导出 SRT」与 ASS 共用 QC，导出流程仅额外记录本次 QC 的输出格式；SRT 在同一面板一次说明格式损失并继续下载。两种普通导出均只使用已应用的内存 document，不提交时间草稿/保存/改变样式。文件名函数接受可选格式，默认仍 ASS。`WorkbenchHandle.exportDraft`、恢复副本的 exportSnapshot 永远走 ASS，不受本次 SRT 选择影响。会话失效时同样可检查/导出保留稿。真实隔离回归见 `frontend/regression/srt.spec.mjs`。
+顶栏统一使用「导出」原生下拉菜单，选择 `.ass` 或 `.srt` 即执行对应格式的现有导出流程；选择后恢复「导出」，允许连续重复选择。支持 `base-select` 时与全屏倍速菜单共用弹出层间距、圆角、选项高度和箭头样式，使用顶栏浅色配色并向下展开；不支持时保留系统菜单。菜单的键盘操作不触发打轴快捷键，忙碌、文档未就绪或 QC 检查中禁用。SRT 与 ASS 共用 QC，导出流程仅额外记录本次 QC 的输出格式；SRT 在同一面板一次说明格式损失并继续下载。两种普通导出均只使用已应用的内存 document，不提交时间草稿/保存/改变样式。文件名函数接受可选格式，默认仍 ASS。`WorkbenchHandle.exportDraft`、恢复副本的 exportSnapshot 永远走 ASS，不受本次 SRT 选择影响。会话失效时同样可检查/导出保留稿。真实隔离回归见 `frontend/regression/srt.spec.mjs`。
 
 ## 字幕 QC
 
@@ -71,7 +71,7 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 
 问题点击复用 selectCueFromTable：选中现有 ID、取消试听、暂停视频并定位已应用入点，同时只滚动字幕表自身。无视频也可选行，超片长继续沿用原定位错误；同一行重选保留时间草稿，换行沿用原草稿处理。QC 不另建字幕编辑器、播放器或历史状态。面板按钮保留原生键盘行为并隔离打轴按键；面板内 Esc 或再次点击 QC 关闭。Ctrl/Cmd+F 在窄屏先显示原表格，再在渲染后聚焦原查找框；列宽、查找、选择及表格实例均保留。
 
-普通「导出 ASS」先执行 export 阶段检查，无问题直接下载，有问题在同一 QC 面板查看并继续导出。仅 error 禁用继续按钮，均对应原格式无效条件；warning/info 可继续。检查服务失败显示未完成，仍允许原导出器作最终校验。QC/导出只依赖保留文档及工作区可见性、导入/样式/粘贴面板状态，不受账号会话或编辑快捷键暂停限制；术语查询/插入仍保持原账号门禁。`WorkbenchHandle.exportDraft` 保持直接备份下载，离开/重载保护弹窗不被二次 QC 流程劫持。每种格式仅由对应后端序列化器输出，文件名规则共用。会话失效后的普通导出/警告继续/格式错误阻止见 `browser-tests/workspace-review-regressions.mjs`。
+普通导出选择 `.ass` 后先执行 export 阶段检查，无问题直接下载，有问题在同一 QC 面板查看并继续导出。仅 error 禁用继续按钮，均对应原格式无效条件；warning/info 可继续。检查服务失败显示未完成，仍允许原导出器作最终校验。QC/导出只依赖保留文档及工作区可见性、导入/样式/粘贴面板状态，不受账号会话或编辑快捷键暂停限制；术语查询/插入仍保持原账号门禁。`WorkbenchHandle.exportDraft` 保持直接备份下载，离开/重载保护弹窗不被二次 QC 流程劫持。每种格式仅由对应后端序列化器输出，文件名规则共用。会话失效后的普通导出/警告继续/格式错误阻止见 `browser-tests/workspace-review-regressions.mjs`。
 
 依赖：`EditorWorkbench → {use-subtitle-qc, SubtitleQcPanel, CueTable}`，`use-subtitle-qc → {subtitle-qc, project-data/ass-api}`，`subtitle-qc → {contracts, subtitle-model}`。纯规则和阈值见 [subtitle-qc](../subtitle-qc/README.md)；没有新保存模型、偏好、实时协作或运行时依赖。
 

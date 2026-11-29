@@ -17,7 +17,7 @@ async function login(page, path, english = false, organizer = false) {
 }
 
 async function srtDownload(page, english = false) {
-  await button(page, english ? 'Export SRT' : '导出 SRT').click();
+  await page.getByRole('combobox', { name: english ? 'Export' : '导出', exact: true }).selectOption('srt');
   const panel = page.locator('.subtitle-qc-panel');
   await expect(panel.getByText(english ? /ASS fonts, colors/ : /不携带 ASS 字体/)).toBeVisible();
   const event = page.waitForEvent('download');
@@ -28,7 +28,7 @@ async function srtDownload(page, english = false) {
 }
 
 async function assDownload(page) {
-  await button(page, '导出 ASS').click();
+  await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   const event = page.waitForEvent('download');
   await button(page.locator('.subtitle-qc-panel'), '继续导出 ASS').click();
   const download = await event;

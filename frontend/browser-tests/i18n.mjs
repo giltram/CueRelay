@@ -174,7 +174,7 @@ try {
     await changeWorkspaceLanguage(page, language);
     for (const viewport of [{ width: 1440, height: 900 }, { width: 1120, height: 680 }, { width: 800, height: 960 }]) {
       await page.setViewportSize(viewport);
-      await capture(page, `${language}-${viewport.width}-workspace-qc`, [page.locator('.qc-heading button').first(), page.locator('.file-actions button.primary').first()], ['.subtitle-qc-panel']);
+      await capture(page, `${language}-${viewport.width}-workspace-qc`, [page.locator('.qc-heading button').first(), page.locator('.file-actions .subtitle-export')], ['.subtitle-qc-panel']);
     }
   }
   await page.setViewportSize({ width: 1440, height: 960 }); await changeWorkspaceLanguage(page, 'en');

@@ -715,8 +715,17 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
               event.target.value = '';
             }} />
           </label>}
-          <button className="primary" disabled={busy || !document || qc.checking} onClick={() => run(() => exportWithQc())}>{t("workspaceUi.exportAss")}</button>
-          <button disabled={busy || !document || qc.checking} onClick={() => run(() => exportWithQc('srt'))}>{t('srt.export')}</button>
+          <select className="subtitle-export primary" aria-label={t('workspaceUi.export')} value=""
+            disabled={busy || !document || qc.checking} onKeyDown={event => event.stopPropagation()}
+            onChange={event => {
+              const format = event.currentTarget.value;
+              event.currentTarget.value = '';
+              if (format === 'ass' || format === 'srt') run(() => exportWithQc(format));
+            }}>
+            <option value="" disabled hidden>{t('workspaceUi.export')}</option>
+            <option value="ass">.ass</option>
+            <option value="srt">.srt</option>
+          </select>
         </div>
       }>
       <WorkspaceDraftNotice status={draft.status} candidates={draft.candidates} revision={project ? savedRevision : null}

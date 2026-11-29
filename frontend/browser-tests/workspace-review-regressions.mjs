@@ -26,13 +26,13 @@ async function expiredExport() {
     await text.fill('本地未保存字幕');
     // Retain the actual editor node across session observation.
     const editor = await text.elementHandle();
-    const button = page.getByRole('button', { name: '导出 ASS', exact: true });
+    const exportMenu = page.getByRole('combobox', { name: '导出', exact: true });
     state.anonymous = true;
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
     await expect(page.getByText('会话已失效或账号已变更。字幕、时间输入和视频保留在本页，请重新登录。')).toBeVisible();
-    await expect(button).toBeEnabled();
+    await expect(exportMenu).toBeEnabled();
     const downloaded = page.waitForEvent('download');
-    await button.click();
+    await exportMenu.selectOption('ass');
     const download = await downloaded;
     assert.match(readFileSync(await download.path(), 'utf8'), /本地未保存字幕/);
     assert.equal(state.inspections, 1);
@@ -42,7 +42,7 @@ async function expiredExport() {
 
     // Warnings still use the normal QC panel and allow a backup without authentication.
     await text.fill('');
-    await button.click();
+    await exportMenu.selectOption('ass');
     const panel = page.locator('.subtitle-qc-panel');
     await expect(panel.locator('[data-qc-type="empty-text"]')).toBeVisible();
     const continued = page.waitForEvent('download');
@@ -51,7 +51,7 @@ async function expiredExport() {
     assert.equal(state.exports, 2);
     // Format errors remain blocking; session expiry never bypasses ASS validation.
     await text.fill('{\\move(1,2)}invalid');
-    await button.click();
+    await exportMenu.selectOption('ass');
     await expect(panel.locator('[data-qc-type="unsupported-ass"]')).toBeVisible();
     await expect(panel.getByRole('button', { name: '继续导出 ASS', exact: true })).toBeDisabled();
     assert.equal(state.exports, 2);

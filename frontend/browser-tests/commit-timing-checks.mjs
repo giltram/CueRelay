@@ -11,10 +11,10 @@ export async function checkCommitTiming(browser, url, videoFile) {
   page.on('dialog', dialog => { dialogs.push(dialog.type()); void dialog.accept(); });
   try {
     await openLocalWorkspace(page, url);
-    await page.waitForFunction(() => !document.querySelector('.file-actions button.primary').disabled);
+    await page.waitForFunction(() => !document.querySelector('.file-actions .subtitle-export').disabled);
     // The untouched default row must not trigger an unsaved-changes refresh prompt.
     await page.locator('h1').click(); await page.reload(); await enterLocalWorkspace(page);
-    await page.waitForFunction(() => !document.querySelector('.file-actions button.primary').disabled);
+    await page.waitForFunction(() => !document.querySelector('.file-actions .subtitle-export').disabled);
     assert.deepEqual(dialogs, []);
     assert.equal(await page.locator('.cue-list tbody tr').count(), 1);
     assert.deepEqual(await page.locator('.cue-list tbody tr').first().locator('.time-cell').allTextContents(), ['0:00:00.00', '0:00:02.00']);
