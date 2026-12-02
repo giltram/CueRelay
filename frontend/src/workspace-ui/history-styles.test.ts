@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import type { AssDocument } from '../contracts/subtitles';
 import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
 import { createHistory, record, redo, undo, type EditState } from './edit-history';
+import { createTxtFilling, prepareTxtFill, retargetTxtFilling, txtTargetDecision } from '../subtitle-model/txt-filling';
 import { adoptHistoryStyles, historyStyleIds } from './history-styles';
 
 const document: AssDocument = { schema_version: 2, source: 'source', script: testScript,
@@ -61,4 +62,25 @@ it('keeps null states and reuses documents already on the authoritative definiti
   expect(adopted.present).toBe(initial);
   expect(undo(adopted).present).toBe(empty);
   expect(historyStyleIds(createHistory(empty))).toEqual([]);
+});
+
+
+it('invalidates TXT replacement proof across all history states on external style adoption', () => {
+  const empty = { ...document, cues: [{ ...document.cues[0], text: '' }] };
+  let sequence = 0;
+  const id = () => String(++sequence);
+  const filled = prepareTxtFill(empty, createTxtFilling(empty, 'a', '甲乙', id), 0, 1, id);
+  const draft = retargetTxtFilling(filled.document, filled.draft, 'a');
+  const before = { ...initial, document: filled.document, txtFilling: draft };
+  const replaced = prepareTxtFill(filled.document, draft, 1, 2, id);
+  const history = record(createHistory(before), { ...before, document: replaced.document, txtFilling: replaced.draft });
+  const snapshot = structuredClone(filled.document);
+  snapshot.styles[0].fields.Fontsize = '55';
+  const adopted = adoptHistoryStyles(history, snapshot);
+  for (const state of [adopted.present, undo(adopted).present, redo(undo(adopted)).present]) {
+    expect(txtTargetDecision(retargetTxtFilling(state.document!, state.txtFilling!, 'a'), state.document!)).toEqual({ kind: 'blocked', reason: 'modified' });
+  }
+  // Re-adopting the original appearance is not an undo of that authority.
+  const reverted = adoptHistoryStyles(adopted, filled.document);
+  expect(txtTargetDecision(retargetTxtFilling(reverted.present.document!, reverted.present.txtFilling!, 'a'), reverted.present.document!)).toEqual({ kind: 'blocked', reason: 'modified' });
 });

@@ -1,4 +1,5 @@
 import type { WorkspaceDraft } from './model';
+import { isTxtFillingDraft } from './txt-filling-validation';
 
 const databaseName = 'cuerelay-workspace-drafts';
 const storeName = 'drafts';
@@ -44,12 +45,13 @@ function complete(transaction: IDBTransaction): Promise<void> {
 }
 
 function isDraft(record: WorkspaceDraft): boolean {
-  return record?.schemaVersion === 1 && record.document?.schema_version === 2
+  return record?.schemaVersion === 1
+    && (record.txtFilling === undefined || isTxtFillingDraft(record.txtFilling)) && record.document?.schema_version === 2
     && typeof record.id === 'string' && typeof record.tabId === 'string' && typeof record.version === 'string'
     && Number.isFinite(new Date(record.updatedAt).getTime())
     && (record.baseRevision === null || Number.isSafeInteger(record.baseRevision))
     && (record.localTimingOnly === undefined
-      || (record.localTimingOnly === true && record.baseRevision === null && Boolean(record.timing)))
+      || (record.localTimingOnly === true && record.baseRevision === null && Boolean(record.timing || record.txtFilling)))
     && typeof record.document.source === 'string' && Boolean(record.document.script)
     && Array.isArray(record.document.styles) && Array.isArray(record.document.cues)
     && (record.timing === null || (typeof record.timing?.startText === 'string'

@@ -1,0 +1,13 @@
+.txt-filling { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; border: 1px solid var(--border, #d6d8dc); background: var(--surface); overflow: hidden; }
+.txt-filling-toolbar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border, #d6d8dc); }
+.txt-filling-toolbar button { margin-left: auto; }
+.txt-filling-hint, .txt-filling-start { padding: 8px 12px; font-size: 13px; line-height: 1.6; }
+.txt-filling-source { flex: 1; min-height: 80px; overflow: auto; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.9; user-select: text; }
+.txt-filling-source:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.txt-filling-source.is-editing { box-shadow: inset 0 0 0 2px var(--accent); }
+.txt-filling-source textarea { display: inline-block; width: 100%; min-height: 160px; font: inherit; line-height: inherit; white-space: pre-wrap; padding: 4px; resize: vertical; }
+.txt-filled { background: #cbd6ce; color: inherit; }
+.txt-filled[data-recent] { background: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+.txt-filled.txt-changed, .txt-filled.txt-deleted { text-decoration: underline dotted; text-underline-offset: 4px; }
+.txt-filling-source ::selection { background: #b6d3f3; color: #152536; }
+.txt-filling-warning { margin: 0; padding: 6px 12px; font-size: 13px; color: var(--danger, #9c362d); }

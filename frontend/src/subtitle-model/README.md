@@ -14,3 +14,9 @@
 - `text-statistics.ts`：可见文本投影及 Unicode 字素统计，供字幕表 CPS 与 QC 复用。投影不判断 ASS 合法性，格式支持范围仍由后端 ass_format 独占。
 
 直接消费者包括 workspace-ui、project-ui、project-data、media/playback 和 subtitle-qc。测试位于 workspace-ui/cue-cps.test.ts、media/playback.test.ts 与 subtitle-qc/check-subtitles.test.ts。
+
+
+`txt-filling.ts` 拥有个人填轴的纯转换：从当前 cue 开始按表格时间顺序找后续空行、保留来源的手动目标切换、一次候选填入、受保护片段编辑、关联状态与未填正文判断。数据结构归 `contracts/txt-filling`，本模块不依赖 React、DOM、历史、存储、媒体或服务端。UTF-16 偏移由调用方通过原生 Selection 提供，禁止截开 surrogate pair；CR/LF 是段落边界，不猜角色前缀。目标校验和准备结果供工作台逐次验证/接纳，不表示服务器租约或保存成功。回归见 `txt-filling.test.ts`。
+
+
+G 安全覆盖：`txtTargetDecision` 是 UI 与命令共用的 fill/replace/blocked 判定；稳定 cue ID、当前工作稿 ID、完整 cue 结果与样式定义快照均须匹配且证明未失效。`prepareTxtFill` 仅释放当前 cue 自己的来源，再切分/建立唯一新分配；拒绝占用别人的片段。相同来源分配返回 changed=false，仅由调用方导航。`invalidateTxtAssignments` 在普通编辑/新基线边界永久标记该状态下的不匹配证明；undo/redo 恢复完整状态而不是重新推断归属。旧记录无 proof 可保留关联，不能取得覆盖权。模型无服务器版本或外部编辑日志，未观察的中间版本无法检测。

@@ -1,0 +1,165 @@
+import type { AssDocument, Cue } from '../contracts/subtitles';
+import type { TxtFillingDraft, TxtFragment, TxtTarget } from '../contracts/txt-filling';
+import { orderCues } from './cue-order';
+
+export type FillingFailure = 'selection' | 'paragraph' | 'assigned' | 'finished' | 'target' | 'nonempty' | 'source' | 'linked-target' | 'unproven' | 'modified';
+export class FillingError extends Error {
+  constructor(public readonly reason: FillingFailure) { super(reason); }
+}
+export const hasBody = (text: string) => /[^\p{P}\p{Z}\s]/u.test(text);
+const cueTarget = (cue: Cue): TxtTarget => ({ cueId: cue.id, startMs: cue.start_ms, endMs: cue.end_ms });
+
+/** Retain assignment snapshots, including deleted cues; only navigation changes. */
+export function retargetTxtFilling(document: AssDocument, draft: TxtFillingDraft, cueId: string): TxtFillingDraft {
+  if (!document.cues.some(cue => cue.id === cueId)) throw new FillingError('target');
+  const assignedIds = new Set(draft.fragments.flatMap(part => part.assignment ? [part.assignment.cueId] : []));
+  const assignedTargets = draft.targets.filter(target => assignedIds.has(target.cueId));
+  const targets = [...assignedTargets, ...orderCues(document.cues).filter(cue => !assignedIds.has(cue.id)).map(cueTarget)];
+  return { ...draft, targets, currentTarget: targets.find(target => target.cueId === cueId)! };
+}
+export function createTxtFilling(document: AssDocument, cueId: string | null, source: string, id: () => string): TxtFillingDraft {
+  const cue = document.cues.find(cue => cue.id === cueId);
+  if (!cue) throw new FillingError('target');
+  if (cue.text.trim()) throw new FillingError('nonempty');
+  if (!hasBody(source)) throw new FillingError('source');
+  const fragment = { id: id(), text: source };
+  return { version: 1, id: id(), originalText: source, fragments: [fragment],
+    targets: orderCues(document.cues).map(cueTarget), targetIndex: 0, currentTarget: cueTarget(cue),
+    reading: { fragmentId: fragment.id, offset: 0 } };
+}
+export function txtCurrentTarget(draft: TxtFillingDraft): TxtTarget | null {
+  return draft.currentTarget === undefined ? draft.targets[draft.targetIndex] ?? null : draft.currentTarget;
+}
+/** Read-only audition follows the cue's latest applied interval, regardless of text/assignments. */
+export function txtAuditionTarget(draft: TxtFillingDraft, document: AssDocument): Cue {
+  const target = txtCurrentTarget(draft);
+  if (!target) throw new FillingError('finished');
+  const cue = document.cues.find(cue => cue.id === target.cueId);
+  if (!cue) throw new FillingError('target');
+  return cue;
+}
+/** One target decision shared by command preparation and presentation. */
+export type TxtTargetDecision = { kind: 'fill' | 'replace'; cue: Cue } | { kind: 'blocked'; reason: FillingFailure };
+const cueSnapshot = (cue: Cue) => JSON.stringify(cue);
+const styleSnapshot = (document: AssDocument, cue: Cue) => JSON.stringify(document.styles.find(style => style.id === cue.style_id)) ?? '';
+function matchesProof(document: AssDocument, cue: Cue | undefined, part: TxtFragment): boolean {
+  const a = part.assignment!;
+  return Boolean(cue && a.proof && !a.proof.invalidated && cueSnapshot(cue) === a.proof.cue
+    && styleSnapshot(document, cue) === a.proof.style && txtAssociation(part, cue) === 'filled');
+}
+/** Called at ordinary edit boundaries, not undo/redo. A changed-then-restored
+ * value stays invalid until history restores the earlier complete edit state. */
+export function invalidateTxtAssignments(document: AssDocument | null, draft: TxtFillingDraft): TxtFillingDraft {
+  const cues = new Map(document?.cues.map(cue => [cue.id, cue]));
+  let changed = false;
+  const fragments = draft.fragments.map(part => {
+    const a = part.assignment;
+    if (!a?.proof || a.proof.invalidated || (document && matchesProof(document, cues.get(a.cueId), part))) return part;
+    changed = true;
+    return { ...part, assignment: { ...a, proof: { ...a.proof, invalidated: true as const } } };
+  });
+  return changed ? { ...draft, fragments } : draft;
+}
+export function txtTargetDecision(draft: TxtFillingDraft, document: AssDocument): TxtTargetDecision {
+  const target = txtCurrentTarget(draft);
+  if (!target) return { kind: 'blocked', reason: 'finished' };
+  const cue = document.cues.find(cue => cue.id === target.cueId);
+  if (!cue || cue.start_ms !== target.startMs || cue.end_ms !== target.endMs) return { kind: 'blocked', reason: 'target' };
+  const assigned = draft.fragments.filter(part => part.assignment?.cueId === cue.id);
+  if (assigned.length) {
+    if (!cue.text.trim()) return { kind: 'blocked', reason: 'linked-target' };
+    if (assigned.length !== 1 || assigned[0].assignment?.proof?.draftId !== draft.id) return { kind: 'blocked', reason: 'unproven' };
+    if (!matchesProof(document, cue, assigned[0])) return { kind: 'blocked', reason: 'modified' };
+    return { kind: 'replace', cue };
+  }
+  return cue.text.trim() ? { kind: 'blocked', reason: 'nonempty' } : { kind: 'fill', cue };
+}
+export function currentTxtTarget(draft: TxtFillingDraft, document: AssDocument): Cue {
+  const decision = txtTargetDecision(draft, document);
+  if (decision.kind === 'blocked') throw new FillingError(decision.reason);
+  return decision.cue;
+}
+/** Releasing one's old mark can join adjacent unfilled fragments. Preserve the
+ * first ID so unrelated source and viewport anchors remain stable. */
+function releaseTarget(draft: TxtFillingDraft, cueId: string): TxtFragment[] {
+  const parts: TxtFragment[] = [];
+  for (const part of draft.fragments) {
+    const next = part.assignment?.cueId === cueId ? { id: part.id, text: part.text } : part;
+    const previous = parts.at(-1);
+    if (previous && !previous.assignment && !next.assignment) parts[parts.length - 1] = { ...previous, text: previous.text + next.text };
+    else parts.push(next);
+  }
+  return parts;
+}
+function splitsSurrogate(text: string, offset: number) {
+  return offset > 0 && offset < text.length && /[\uD800-\uDBFF]/.test(text[offset - 1]) && /[\uDC00-\uDFFF]/.test(text[offset]);
+}
+/** Prepare one explicit text operation against an immutable document/draft pair. */
+export function prepareTxtFill(document: AssDocument, draft: TxtFillingDraft, start: number, end: number, id: () => string) {
+  const cue = currentTxtTarget(draft, document);
+  const text = draft.fragments.map(part => part.text).join('');
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > text.length || start >= end
+    || splitsSurrogate(text, start) || splitsSurrogate(text, end) || !text.slice(start, end).trim()) throw new FillingError('selection');
+  const chosen = text.slice(start, end);
+  if (/[\r\n]/.test(chosen)) throw new FillingError('paragraph');
+  const old = draft.fragments.find(part => part.assignment?.cueId === cue.id);
+  let oldStart = 0;
+  for (const part of draft.fragments) { if (part === old) break; oldStart += part.text.length; }
+  const unchanged = Boolean(old && oldStart === start && oldStart + old.text.length === end);
+  const updatedCue = chosen === cue.text ? cue : { ...cue, text: chosen };
+  const fragments: TxtFragment[] = [];
+  let offset = 0;
+  for (const part of releaseTarget(draft, cue.id)) {
+    const next = offset + part.text.length;
+    if (start < next && end > offset) {
+      if (part.assignment) throw new FillingError('assigned');
+      // All unassigned neighbours are kept separate only by filled fragments.
+      const from = Math.max(0, start - offset), to = Math.min(part.text.length, end - offset);
+      if (from > 0) fragments.push({ id: part.id, text: part.text.slice(0, from) });
+      fragments.push({ id: id(), text: part.text.slice(from, to), assignment: {
+        cueId: cue.id, proof: { draftId: draft.id, cue: cueSnapshot(updatedCue), style: styleSnapshot(document, updatedCue) }, text: chosen, styleId: cue.style_id, startMs: cue.start_ms, endMs: cue.end_ms,
+      } });
+      if (to < part.text.length) fragments.push({ id: id(), text: part.text.slice(to) });
+    } else fragments.push(part);
+    offset = next;
+  }
+  // Follow forward from this selection, never rewind over leftover punctuation.
+  let position = 0;
+  let reading: TxtFillingDraft['reading'] = null;
+  for (const part of fragments) {
+    if (!reading && !part.assignment && position + part.text.length > end) {
+      const from = Math.max(0, end - position);
+      const match = /[^\p{P}\p{Z}\s]/u.exec(part.text.slice(from));
+      if (match) reading = { fragmentId: part.id, offset: from + match.index };
+    }
+    position += part.text.length;
+  }
+  let nextDraft: TxtFillingDraft = { ...draft, fragments, targetIndex: draft.targetIndex + (old ? 0 : 1), reading, lastTargetId: cue.id };
+  if (draft.currentTarget !== undefined) {
+    const ordered = orderCues(document.cues);
+    const assignedIds = new Set(fragments.flatMap(part => part.assignment ? [part.assignment.cueId] : []));
+    const next = ordered.slice(ordered.findIndex(item => item.id === cue.id) + 1)
+      .find(item => !item.text.trim() && !assignedIds.has(item.id));
+    nextDraft = next ? retargetTxtFilling(document, nextDraft, next.id) : { ...nextDraft, currentTarget: null };
+  }
+  // Repeating the exact allocation is navigation only, preserving history/redo.
+  if (unchanged) nextDraft = { ...nextDraft, fragments: draft.fragments, reading: draft.reading };
+  return {
+    changed: !unchanged,
+    document: updatedCue === cue ? document : { ...document, cues: document.cues.map(item => item.id === cue.id ? updatedCue : item) },
+    draft: nextDraft,
+  };
+}
+export function editTxtFragment(draft: TxtFillingDraft, fragmentId: string, text: string): TxtFillingDraft {
+  const fragment = draft.fragments.find(part => part.id === fragmentId);
+  if (!fragment || fragment.assignment) throw new FillingError('assigned');
+  if (text === fragment.text) return draft;
+  return { ...draft, fragments: draft.fragments.map(part => part === fragment ? { ...part, text } : part),
+    reading: draft.reading?.fragmentId === fragmentId ? { fragmentId, offset: Math.min(draft.reading.offset, text.length) } : draft.reading };
+}
+export function txtAssociation(part: TxtFragment, cue: Cue | undefined): 'filled' | 'changed' | 'deleted' {
+  const a = part.assignment;
+  if (!a) return 'filled';
+  if (!cue || cue.id !== a.cueId) return 'deleted';
+  return !a.proof?.invalidated && cue.text === a.text && cue.style_id === a.styleId && cue.start_ms === a.startMs && cue.end_ms === a.endMs ? 'filled' : 'changed';
+}

@@ -1,3 +1,4 @@
+import type { TxtFillingDraft } from '../contracts/txt-filling';
 import type { AssDocument } from '../contracts/subtitles';
 
 export interface TimingDraft {
@@ -9,9 +10,10 @@ export interface TimingDraft {
 
 export interface DraftContent {
   document: AssDocument;
+  txtFilling?: TxtFillingDraft;
   timing: TimingDraft | null;
   baseRevision: number | null;
-  /** The local workspace's original blank document accompanies raw timing input. */
+  /** Unchanged local baseline accompanying raw timing or a personal TXT draft. */
   localTimingOnly?: true;
 }
 
@@ -29,7 +31,7 @@ export function draftScope(userId: number, organizationId?: number, projectId?: 
 }
 
 export function sameDraftContent(a: DraftContent | null, b: DraftContent | null): boolean {
-  return a === b || Boolean(a && b && a.document === b.document && a.baseRevision === b.baseRevision
+  return a === b || Boolean(a && b && a.document === b.document && a.txtFilling === b.txtFilling && a.baseRevision === b.baseRevision
     && a.localTimingOnly === b.localTimingOnly
     && a.timing?.cueId === b.timing?.cueId && a.timing?.startText === b.timing?.startText
     && a.timing?.endText === b.timing?.endText

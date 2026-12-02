@@ -8,6 +8,7 @@ interface Session { store: DraftStore; tabId: string; autosave: DraftAutosave; m
 
 /** Observe immutable editor snapshots. The editor continues to own all edit state. */
 export function useWorkspaceDraft(scope: string | undefined, content: DraftContent | null) {
+  const [retryGeneration, setRetryGeneration] = useState(0);
   const [status, setStatus] = useState<DraftStatus>('idle');
   const [candidates, setCandidates] = useState<WorkspaceDraft[]>([]);
   const session = useRef<Session | null>(null);
@@ -43,7 +44,7 @@ export function useWorkspaceDraft(scope: string | undefined, content: DraftConte
       window.removeEventListener('beforeunload', flush);
       window.document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [scope]);
+  }, [scope, retryGeneration]);
 
   async function accessCandidate(record: WorkspaceDraft, action: 'read' | 'restore' | 'discard') {
     const current = session.current;
@@ -62,6 +63,10 @@ export function useWorkspaceDraft(scope: string | undefined, content: DraftConte
 
   return {
     status, candidates, accessCandidate,
+    retry: () => {
+      if (session.current?.mounted) session.current.autosave.flush();
+      else setRetryGeneration(value => value + 1);
+    },
     flush: () => session.current?.autosave.flush(),
     discard: () => session.current?.autosave.discard(),
   };

@@ -1,6 +1,6 @@
 import type { AssDocument } from '../contracts/subtitles';
 import { withStyleSnapshot } from '../subtitle-model/style-snapshot';
-import { endGroup, type EditHistory, type EditState } from './edit-history';
+import { endGroup, protectTxtAssignments, type EditHistory, type EditState } from './edit-history';
 
 function documents(history: EditHistory) {
   const states = [history.present, ...history.past.flatMap(step => [step.before, step.after]),
@@ -18,7 +18,7 @@ export function adoptHistoryStyles(history: EditHistory, snapshot: AssDocument):
   const cache = new Map<AssDocument, AssDocument>();
   for (const document of documents(history)) cache.set(document, withStyleSnapshot(document, snapshot));
   const state = (value: EditState): EditState => !value.document || cache.get(value.document) === value.document
-    ? value : { ...value, document: cache.get(value.document)! };
+    ? value : protectTxtAssignments({ ...value, document: cache.get(value.document)! });
   const steps = (values: EditHistory['past']) => values.map(step => ({ ...step, before: state(step.before), after: state(step.after) }));
   return { ...endGroup(history), present: state(history.present), past: steps(history.past), future: steps(history.future) };
 }

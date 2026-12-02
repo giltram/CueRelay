@@ -127,3 +127,11 @@ DIAGNOSTICS_URL=http://127.0.0.1:58344 \
 ```
 
 测试按场景分别检查 Django 用户、浏览器 Cookie、客户端接纳结果、物理 owner/fence/事件和实际下载。测试只更新由当前 Chrome 上下文刚创建的测试会话到期时间，临时数据库和 Vite Origin 必须属于同一次运行。响应顺序由正文或真实 Django 最终响应的交付门控制。无头登录和退出使用真实 Django Cookie，仅在夹具中移除诊断头与标记，同时检查迟到正文和排队确认的共享 fence。另有原生 IndexedDB 写请求回滚与旧冻结通知对照。
+
+
+TXT 持续填轴：`TXT_FILLING_URL=http://127.0.0.1:5297 npm run test:txt-filling`（先在该端口启动 Vite）。默认实际 Chrome，可用 BROWSER_TEST_CHANNEL=bundled 选打包 Chromium；使用 ffmpeg 合成音视频、真实 Python ASS codec、IndexedDB/Web Locks/Web Audio，HTTP 身份与项目为隔离夹具，无业务数据库写入。覆盖三次鼠标拖选、源稿保护/Unicode/历史、刷新恢复、长文滚动、账号/标签页隔离、存储失败重试、显式项目保存、撤权/隐藏/取消迟到结果与宽窄截图。OS 原生文件选择器及真实中文输入法需另外手动检查；IME 回归在真实浏览器分发合成事件验证门禁。
+
+Tab 切换回归还覆盖：双击保持原生选词、文本区内 Tab/Esc 交接光标与反向选区、CRLF/emoji 偏移与返回后直接 G 填入、已填/跨片段保护、长按/IME 隔离、Shift+Tab 和工具栏原生导航、离焦不抢焦点、实际音频存在时编辑 Space/G 不触发业务命令，以及编辑阅读标记所在片段后保留手动滚动位置。
+
+
+G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩展/不重叠来源释放，重复分配只导航，恢复资格，普通改后改回及 undo/redo，其他稿/既有译文拒绝，跨其他分配拒绝，替换候选 ASS 失败及撤权/隐藏/取消迟到结果，宽窄替换状态截图。执行结果见 [安全覆盖记录](../../docs/plans/txt-filling-safe-replacement.md)。

@@ -118,4 +118,17 @@ describe('workspace draft autosave', () => {
     expect(status).toHaveBeenLastCalledWith('saved');
     expect(persisted?.document.cues[0].text).toBe('next edit');
   });
+  it('persists source-only changes and keeps personal TXT after the project revision is saved', async () => {
+    const { autosave, records, commit } = setup();
+    const snapshot = content('');
+    const txtFilling = { version: 1 as const, id: 'personal-source', originalText: 'original',
+      fragments: [{ id: 'fragment', text: 'rewritten 😀' }], targets: [{ cueId: 'line', startMs: 0, endMs: 1000 }], targetIndex: 0, reading: null };
+    autosave.update({ ...snapshot, txtFilling }); autosave.flush(); await commit();
+    const rewritten = { ...txtFilling, fragments: [{ id: 'fragment', text: 'second rewrite' }] };
+    autosave.update({ ...snapshot, txtFilling: rewritten }); autosave.flush(); await commit();
+    expect([...records.values()][0].txtFilling?.fragments[0].text).toBe('second rewrite');
+    autosave.update({ ...snapshot, txtFilling: rewritten, baseRevision: 2 }); await commit();
+    expect([...records.values()]).toMatchObject([{ baseRevision: 2, txtFilling: { originalText: 'original', targetIndex: 0 } }]);
+  });
+
 });
