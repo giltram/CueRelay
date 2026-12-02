@@ -110,8 +110,8 @@ async function selectText(page, text, drag = false) {
     let node; while ((node = walker.nextNode())) nodes.push(node);
     const all = nodes.map(n => n.textContent).join(''), start = all.indexOf(text);
     if (start < 0) throw new Error('Source text absent: ' + text);
-    const locate = offset => { for (const n of nodes) { if (offset <= n.length) return [n, offset]; offset -= n.length; } throw new Error('bad offset'); };
-    const [a, ao] = locate(start), [b, bo] = locate(start + text.length);
+    const locate = (offset, startBoundary = false) => { for (const n of nodes) { if (offset < n.length || (!startBoundary && offset === n.length)) return [n, offset]; offset -= n.length; } throw new Error('bad offset'); };
+    const [a, ao] = locate(start, true), [b, bo] = locate(start + text.length);
     const range = document.createRange(); range.setStart(a, ao); range.setEnd(b, bo);
     const before = range.cloneRange(); before.setEnd(a, ao + 1);
     const after = range.cloneRange(); after.setStart(b, bo - 1);
@@ -127,8 +127,8 @@ async function selectText(page, text, drag = false) {
       const nodes = [], walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let node; while ((node = walker.nextNode())) nodes.push(node);
       let start = nodes.map(n => n.textContent).join('').indexOf(text), end = start + text.length;
-      const locate = offset => { for (const n of nodes) { if (offset <= n.length) return [n, offset]; offset -= n.length; } };
-      const [a, ao] = locate(start), [b, bo] = locate(end);
+      const locate = (offset, startBoundary = false) => { for (const n of nodes) { if (offset < n.length || (!startBoundary && offset === n.length)) return [n, offset]; offset -= n.length; } };
+      const [a, ao] = locate(start, true), [b, bo] = locate(end);
       const range = document.createRange(); range.setStart(a, ao); range.setEnd(b, bo);
       getSelection().removeAllRanges(); getSelection().addRange(range);
     }, text);
@@ -163,11 +163,52 @@ try {
   await expect(area(page)).toHaveText(source);
   assert.deepEqual(f.conversions.at(-1), { ...f.document, cues: f.document.cues.map(cue => ({ ...cue, text: ids.includes(cue.id) ? pieces[ids.indexOf(cue.id)] : cue.text })) });
   await page.keyboard.press('g');
-  await expect(page.locator('.txt-filling')).toContainText('后面没有可填的空字幕');
+  await expect(page.locator('.txt-filling')).toContainText('当前无目标');
   await history(page); await expect(page.locator('.txt-filled')).toHaveCount(2);
   await expect(page.locator('[data-cue-id="new-late"] .cue-text')).toHaveText('（empty）');
   await history(page, true); await expect(page.locator('.txt-filled')).toHaveCount(3);
   await expect.poll(async () => (await readDrafts(page)).some(d => d.txtFilling?.targetIndex === 3)).toBe(true);
+  await rowButton(page, ids[1]).click();
+  const withdraw = button(page, '撤回填入');
+  const releaseMark = area(page).locator('[data-release-source]');
+  await expect(releaseMark).toHaveText(pieces[1]);
+  await selectText(page, pieces[0], true);
+  const scroll = await area(page).evaluate(el => el.scrollTop);
+  const audioStarts = await page.evaluate(() => window.__audio.starts);
+  await withdraw.hover();
+  await expect(releaseMark).toHaveCSS('outline-style', 'solid');
+  assert.equal(await page.evaluate(() => getSelection().toString()), pieces[0]);
+  assert.equal(await area(page).evaluate(el => el.scrollTop), scroll);
+  await page.mouse.move(0, 0);
+  await withdraw.focus();
+  await expect(releaseMark).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.txt-filled')).toHaveCount(2);
+  await expect(page.locator('.txt-filling-target')).toContainText('当前第 2 行');
+  assert.deepEqual(f.conversions.at(-1).cues, f.document.cues.map(cue => ({
+    ...cue, text: [ids[0], ids[2]].includes(cue.id) ? pieces[ids.indexOf(cue.id)] : cue.text })));
+  assert.equal(await page.evaluate(() => window.__audio.starts), audioStarts);
+  await expect(area(page)).toBeFocused();
+  assert.equal(await page.evaluate(() => getSelection().toString()), pieces[1]);
+  await history(page); await expect(page.locator('.txt-filled')).toHaveCount(3);
+  // A rejected withdrawal cannot consume the existing redo branch.
+  await page.route('**/api/ass/export', route => route.fulfill({ status: 422, json: { error: 'invalid_document' } }), { times: 1 });
+  await withdraw.click(); await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.locator('.txt-filled')).toHaveCount(3);
+  await expect(page.locator(`[data-cue-id="${ids[1]}"] .cue-text`)).toHaveText(pieces[1]);
+  await history(page, true); await expect(page.locator('.txt-filled')).toHaveCount(2);
+  await selectText(page, pieces[1]); await page.keyboard.press('Tab');
+  const releasedInput = page.getByLabel('编辑未填译文', { exact: true });
+  await expect(releasedInput).toBeFocused();
+  await page.keyboard.insertText('补写😀');
+  await releasedInput.press('Tab'); await selectText(page, '补写😀'); await page.keyboard.press('g');
+  await expect(page.locator(`[data-cue-id="${ids[1]}"] .cue-text`)).toHaveText('补写😀');
+  await expect(area(page)).toHaveText(source.replace(pieces[1], '补写😀'));
+  await history(page); await expect(page.locator('.txt-filled')).toHaveCount(2);
+  await history(page); await expect(area(page)).toHaveText(source);
+  await selectText(page, pieces[1]); await page.keyboard.press('g');
+  await expect(page.locator('.txt-filled')).toHaveCount(3);
+  await expect(area(page)).toHaveText(source);
   await button(page, '退出填轴模式').click();
   await expect(page.locator('.audio-stage')).toBeVisible();
   await page.getByLabel('字幕中文文本', { exact: true }).fill('正常工作区改写');
@@ -176,7 +217,7 @@ try {
   await expect(area(page)).toHaveText(source);
   for (const width of [1440, 800]) {
     await page.setViewportSize({ width, height: 760 });
-    await checkLayout(page, { name: `TXT filling ${width}`, surfaces: ['.txt-filling'], controls: [button(page, '退出填轴模式')] });
+    await checkLayout(page, { name: `TXT filling ${width}`, surfaces: ['.txt-filling'], controls: [button(page, '退出填轴模式'), button(page, '解除关联')] });
     await screenshotLayout(page, join(artifacts, `filling-${width}.png`));
   }
   await expect.poll(async () => (await readDrafts(page)).some(d => d.txtFilling?.targetIndex === 3 && d.document.cues.find(c => c.id === 'new-early').text === '正常工作区改写')).toBe(true);
@@ -185,6 +226,20 @@ try {
   await button(page, '填轴模式').click();
   await expect(area(page)).toHaveText(source);
   await expect(page.locator('.txt-filled')).toHaveCount(3);
+  await rowButton(page, 'new-early').click();
+  const beforeUnlink = f.conversions.length;
+  await button(page, '解除关联').click();
+  await expect(page.locator('.txt-filled')).toHaveCount(2);
+  await expect(page.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('正常工作区改写');
+  await page.keyboard.press('g'); await expect(page.getByRole('alert')).toContainText('已有文字');
+  assert.equal(f.conversions.length, beforeUnlink);
+  await history(page); await expect(page.locator('.txt-filled')).toHaveCount(3);
+  await history(page, true); await expect(page.locator('.txt-filled')).toHaveCount(2);
+  await expect.poll(async () => (await readDrafts(page))[0]?.txtFilling?.targetIndex).toBe(2);
+  await page.reload(); await button(page, '恢复草稿').click();
+  await rowButton(page, 'new-late').click(); await button(page, '填轴模式').click();
+  await button(page, '撤回填入').click(); await expect(page.locator('.txt-filled')).toHaveCount(1);
+  await history(page); await expect(page.locator('.txt-filled')).toHaveCount(2);
   // Switching identity cannot reveal the prior account's personal TXT or recovery actions.
   f.state.user = { ...f.state.user, id: 2, username: 'second-account' }; f.state.preferences[2] = 'zh-CN';
   await page.reload(); await expect(rows(page)).toHaveCount(4);
@@ -193,6 +248,51 @@ try {
   await expect(picker(page)).toBeVisible(); await expect(area(page)).toHaveCount(0);
   assert.deepEqual(f.errors, []);
   await f.context.close();
+
+  const orphan = await fixture(), op = orphan.page;
+  await enter(orphan, '原稿😀，第二句');
+  await selectText(op, '原稿😀'); await op.keyboard.press('Tab');
+  await op.getByLabel('编辑未填译文', { exact: true }).fill('改写😀，第二句');
+  await op.keyboard.press('Tab'); await selectText(op, '改写😀'); await op.keyboard.press('g');
+  await expect(op.locator('.txt-filled')).toHaveCount(1);
+  await selectText(op, '第二句'); await op.keyboard.press('g');
+  await expect(op.locator('.txt-filled')).toHaveCount(2);
+  await button(op, '退出填轴模式').click();
+  await rowButton(op, 'new-tied').click(); await op.getByLabel('字幕中文文本', { exact: true }).fill('');
+  await button(op, '填轴模式').click(); await button(op, '解除关联').click();
+  await expect(op.locator('.txt-filled')).toHaveCount(1);
+  await op.keyboard.press('g'); await expect(op.locator('.txt-filled')).toHaveCount(2);
+  await button(op, '退出填轴模式').click(); await rowButton(op, 'new-early').click();
+  await op.locator('main.editor-workbench').focus(); await op.keyboard.press('Control+Delete');
+  await expect(rowButton(op, 'new-early')).toHaveCount(0);
+  await button(op, '填轴模式').click();
+  await op.getByRole('combobox', { name: '选择已删除字幕的来源' }).selectOption('new-early');
+  await expect(op.locator('.txt-filling-target')).toContainText('对应字幕已删除');
+  await expect(area(op).locator('[data-release-source]')).toHaveText('改写😀');
+  await button(op, '解除关联').click();
+  await expect(op.locator('.txt-filling-target')).toContainText('当前无目标');
+  await expect(area(op)).toHaveText('改写😀，第二句');
+  assert.equal(await op.evaluate(() => getSelection().toString()), '改写😀');
+  await expect(rows(op)).toHaveCount(3);
+  await history(op); await expect(op.locator('.txt-deleted')).toHaveText('改写😀');
+  await history(op, true); await expect(op.locator('.txt-deleted')).toHaveCount(0);
+  await expect.poll(async () => (await readDrafts(op)).some(d => d.txtFilling?.targetIndex === 1
+    && d.txtFilling.currentTarget === null && !d.document.cues.some(c => c.id === 'new-early'))).toBe(true);
+  await button(op, '退出填轴模式').click();
+  for (const cueId of ['new-existing', 'new-late', 'new-tied']) {
+    await rowButton(op, cueId).click(); await op.locator('main.editor-workbench').focus();
+    await op.keyboard.press('Control+Delete');
+    await expect(rowButton(op, cueId)).toHaveCount(0);
+  }
+  await button(op, '填轴模式').click();
+  await op.getByRole('combobox', { name: '选择已删除字幕的来源' }).selectOption('new-tied');
+  await button(op, '解除关联').click();
+  await expect(rows(op)).toHaveCount(0);
+  await expect.poll(async () => (await readDrafts(op)).some(d => d.document.cues.length === 0
+    && d.txtFilling?.targets.length === 0 && d.txtFilling.targetIndex === 0)).toBe(true);
+  await op.reload(); await button(op, '恢复草稿').click(); await button(op, '填轴模式').click();
+  await expect(rows(op)).toHaveCount(0); await expect(area(op)).toHaveText('改写😀，第二句');
+  assert.deepEqual(orphan.errors, []); await orphan.context.close();
 
   const e = await fixture(); await enter(e, '甲😀，乙，丙\n另一段');
   await area(e.page).locator('.txt-unfilled').dblclick();
@@ -257,7 +357,9 @@ try {
   await selectText(e.page, '新甲😀，新乙'); await e.page.keyboard.press('g');
   await expect(e.page.getByRole('alert')).toContainText('已填内容');
   await selectText(e.page, '新乙，新丙\n另一段'); await e.page.keyboard.press('g');
-  await expect(e.page.getByRole('alert')).toContainText('同一段');
+  await expect(e.page.locator('.txt-filled')).toHaveCount(2);
+  await expect(e.page.locator('[data-cue-id="new-tied"] .cue-text')).toHaveText('新乙，新丙\\N另一段');
+  await history(e.page); await expect(e.page.locator('.txt-filled')).toHaveCount(1);
   await area(e.page).focus();
   await area(e.page).evaluate(el => el.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyG', key: 'g', repeat: true, bubbles: true })));
   await expect(e.page.locator('.txt-filled')).toHaveCount(1);
@@ -282,6 +384,19 @@ try {
   assert.equal(await area(windows.page).textContent(), '首段\r\n第二段😀\r\n末段');
   await windows.page.keyboard.press('g');
   await expect(windows.page.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('第二段😀');
+  await rowButton(windows.page, 'new-early').click();
+  await selectText(windows.page, '首段\r\n第二段😀\r\n末段'); await windows.page.keyboard.press('g');
+  await expect(windows.page.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('首段\\N第二段😀\\N末段');
+  await expect(windows.page.locator('.txt-filled')).toHaveCount(1);
+  assert.equal(await area(windows.page).textContent(), '首段\r\n第二段😀\r\n末段');
+  await expect.poll(async () => (await readDrafts(windows.page))[0]?.txtFilling?.fragments[0]?.assignment?.text)
+    .toBe('首段\\N第二段😀\\N末段');
+  await windows.page.reload(); await button(windows.page, '恢复草稿').click();
+  await rowButton(windows.page, 'new-early').click(); await button(windows.page, '填轴模式').click();
+  await expect(windows.page.locator('.txt-filled')).toHaveCount(1);
+  assert.equal(await area(windows.page).textContent(), '首段\r\n第二段😀\r\n末段');
+  await selectText(windows.page, '第二段😀\r\n末段'); await windows.page.keyboard.press('g');
+  await expect(windows.page.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('第二段😀\\N末段');
   assert.deepEqual(windows.errors, []); await windows.context.close();
 
   console.log('TXT filling: safe replacement');
@@ -429,7 +544,7 @@ try {
   await expect(np.locator('.txt-filling-hint')).toContainText('当前第 2 行');
   await rowButton(np, 'new-late').click(); await selectText(np, '末尾'); await np.keyboard.press('g');
   await expect(np.locator('[data-cue-id="new-late"] .cue-text')).toHaveText('末尾');
-  await expect(np.locator('.txt-filling-hint')).toContainText('后面没有可填的空字幕');
+  await expect(np.locator('.txt-filling-hint')).toContainText('当前无目标');
   await rowButton(np, 'new-existing').click(); await selectText(np, '开头'); await np.keyboard.press('g');
   await expect(np.getByRole('alert')).toContainText('已有文字');
   await expect(np.locator('[data-cue-id="new-existing"] .cue-text')).toHaveText('已有译文');
@@ -559,6 +674,35 @@ try {
   await expect(p.page.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('（empty）');
   assert.equal(await p.page.evaluate(() => getSelection().toString()), '项目乙');
   await p.page.evaluate(() => { delete document.visibilityState; document.dispatchEvent(new Event('visibilitychange')); });
+  for (const interruption of ['hidden', 'revoked', 'exit']) {
+    const pending = p.holdNext();
+    await button(p.page, '撤回填入').click();
+    const reply = await pending;
+    await expect(button(p.page, '撤回填入')).toBeDisabled();
+    await rowButton(p.page, 'new-early').click();
+    await expect(p.page.locator('.txt-filling-target')).toContainText('替换第 2 条');
+    if (interruption === 'hidden') {
+      await p.page.evaluate(() => {
+        Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+    } else if (interruption === 'revoked') {
+      p.state.project.effective_permissions = { edit_subtitles: false };
+      await p.page.evaluate(() => window.dispatchEvent(new Event('focus')));
+      await expect(p.page.getByText('当前成员无字幕编辑权限。本地稿件已保留，仍可浏览与导出。', { exact: true })).toBeVisible();
+    } else await button(p.page, '退出填轴模式').click();
+    await reply();
+    await expect(p.page.locator('[data-cue-id="new-tied"] .cue-text')).toHaveText('项目甲');
+    if (interruption === 'hidden') {
+      await p.page.evaluate(() => { delete document.visibilityState; document.dispatchEvent(new Event('visibilitychange')); });
+    } else if (interruption === 'revoked') {
+      p.state.project.effective_permissions = { edit_subtitles: true };
+      await p.page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    } else await button(p.page, '填轴模式').click();
+    await expect(button(p.page, '撤回填入')).toBeEnabled();
+    await expect(p.page.locator('.txt-filled')).toHaveText('项目甲');
+  }
+  assert.equal(p.saves.length, 1);
   assert.deepEqual(p.errors, []); await p.context.close();
 
   // A cancelled fill leaves both source and cue empty; codec rejection is also atomic.
@@ -569,6 +713,15 @@ try {
   await selectText(c.page, '正确译文'); const cancelled = c.holdNext(); await c.page.keyboard.press('g'); const releaseCancelled = await cancelled;
   await button(c.page, '退出填轴模式').click(); await releaseCancelled();
   await button(c.page, '填轴模式').click(); await expect(c.page.locator('.txt-filled')).toHaveCount(0);
+  await selectText(c.page, '正确译文'); await c.page.keyboard.press('g');
+  await expect(c.page.locator('.txt-filled')).toHaveCount(1);
+  await rowButton(c.page, 'new-early').click();
+  await expect.poll(async () => (await readDrafts(c.page))[0]?.txtFilling?.targetIndex).toBe(1);
+  const unmount = c.holdNext(); await button(c.page, '撤回填入').click(); const replyToOldPage = await unmount;
+  await c.page.reload(); await replyToOldPage(); await button(c.page, '恢复草稿').click();
+  await rowButton(c.page, 'new-early').click(); await button(c.page, '填轴模式').click();
+  await expect(c.page.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('正确译文');
+  await expect(c.page.locator('.txt-filled')).toHaveText('正确译文');
   assert.deepEqual(c.errors, []); await c.context.close();
 
   // Reading/scroll state is retained separately from missed body and assignment progress.
@@ -579,6 +732,10 @@ try {
   await long.page.keyboard.press('g');
   await expect(long.page.locator('.txt-filled')).toHaveCount(1);
   await expect.poll(() => area(long.page).evaluate(el => el.scrollTop)).toBeGreaterThan(100);
+  const filledTop = await area(long.page).evaluate(el => el.scrollTop);
+  await history(long.page); await expect(long.page.locator('.txt-filled')).toHaveCount(0);
+  await history(long.page, true); await expect(long.page.locator('.txt-filled')).toHaveCount(1);
+  await expect.poll(() => area(long.page).evaluate(el => el.scrollTop)).toBe(filledTop);
   const top = await area(long.page).evaluate(el => { el.scrollTop = 500; return el.scrollTop; });
   await selectText(long.page, '第30段正文');
   await long.page.keyboard.press('Tab');
@@ -599,7 +756,20 @@ try {
   await button(long.page, '退出填轴模式').click(); await button(long.page, '填轴模式').click();
   assert(Math.abs(await area(long.page).evaluate(el => el.scrollTop) - top) < 2);
   await expect(long.page.locator('.txt-filling')).toContainText('仍有未填正文');
+  await rowButton(long.page, 'new-early').click();
+  const oldTop = await area(long.page).evaluate(el => el.scrollTop);
+  await button(long.page, '撤回填入').hover();
+  assert.equal(await area(long.page).evaluate(el => el.scrollTop), oldTop);
+  await button(long.page, '撤回填入').click();
+  await expect(area(long.page)).toBeFocused();
+  assert.equal(await long.page.evaluate(() => getSelection().toString()), '第70段正文');
+  const releaseTop = await area(long.page).evaluate(el => el.scrollTop);
+  assert(releaseTop > oldTop + 100);
+  await history(long.page);
+  await expect.poll(() => area(long.page).evaluate(el => el.scrollTop)).toBe(oldTop);
+  await history(long.page, true);
+  await expect.poll(() => area(long.page).evaluate(el => el.scrollTop)).toBe(releaseTop);
   assert.deepEqual(long.errors, []); await long.context.close();
 
-  console.log(JSON.stringify({ artifacts, checks: ['three real mouse selections', 'punctuation and complete source retained', 'cue count/timing/metadata invariant', 'atomic undo/redo', 'normal edits flag source links', 'IndexedDB refresh recovery', 'protected segment rewrites and emoji', 'IME, input and repeat isolation', 'cross-paragraph and reused selection rejection', 'wide/narrow layout', 'real audio after hiding timeline and raw timing retained', 'Space auditions nonempty and assigned cues; trusted replacement is atomic', 'no auto-play on advance', 'account and live-tab isolation', 'visible local storage failure', 'explicit project save retains local TXT', 'revoked/hidden/cancelled late responses', 'codec rejection is atomic', 'reading viewport separate from missed body', 'legacy 0/1 draft starts at newly selected row', 'manual forward/backward table targets retain TXT', 'unproven/modified targets are never overwritten', 'own overlap/shrink/expand/disjoint replacement', 'no-op navigation keeps history', 'replacement restore/undo/redo/invalidation', 'replacement validation/permission/lifecycle rejection', 'target navigation survives undo/redo and refresh'] }));
+  console.log(JSON.stringify({ artifacts, checks: ['withdraw middle allocation and reassign', 'source-only unlink for modified, empty and deleted cues', 'fresh withdrawal after reload', 'failed withdrawal preserves redo', 'late withdrawal after hiding, revocation and exit', 'release scroll restored by history', 'three real mouse selections', 'punctuation and complete source retained', 'cue count/timing/metadata invariant', 'atomic undo/redo', 'normal edits flag source links', 'IndexedDB refresh recovery', 'protected segment rewrites and emoji', 'IME, input and repeat isolation', 'cross-line fill and replacement with recovery; reused selection rejection', 'wide/narrow layout', 'real audio after hiding timeline and raw timing retained', 'Space auditions nonempty and assigned cues; trusted replacement is atomic', 'no auto-play on advance', 'account and live-tab isolation', 'visible local storage failure', 'explicit project save retains local TXT', 'revoked/hidden/cancelled late responses', 'codec rejection is atomic', 'reading viewport separate from missed body', 'legacy 0/1 draft starts at newly selected row', 'manual forward/backward table targets retain TXT', 'unproven/modified targets are never overwritten', 'own overlap/shrink/expand/disjoint replacement', 'no-op navigation keeps history', 'replacement restore/undo/redo/invalidation', 'replacement validation/permission/lifecycle rejection', 'target navigation survives undo/redo and refresh'] }));
 } finally { await browser.close(); console.log('TXT filling: browser closed'); }

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import type { AssDocument, Cue } from '../contracts/subtitles';
 import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
-import { createTxtFilling, currentTxtTarget, editTxtFragment, hasBody, prepareTxtFill, txtAssociation, retargetTxtFilling, txtAuditionTarget, txtTargetDecision } from './txt-filling';
+import { createTxtFilling, currentTxtTarget, editTxtFragment, hasBody, prepareTxtFill, prepareTxtRelease, txtReleaseDecision, txtAssociation, retargetTxtFilling, txtAuditionTarget, txtTargetDecision } from './txt-filling';
 import { createHistory, record, undo, redo, navigate, type EditState } from '../workspace-ui/edit-history';
 import { isTxtFillingDraft } from '../workspace-drafts/txt-filling-validation';
 
@@ -48,9 +48,45 @@ it('protects filled fragment identity through edits before and after it, includi
   expect(draft.originalText).toBe('前😀，中😀，后😀');
 });
 
-it('rejects invalid, cross-paragraph, reused, deleted, changed and nonempty targets without advancing', () => {
+it.each(['\n', '\r\n', '\r'])('fills across %j preserving subtitle breaks, source, recovery and history', newline => {
+  const document = doc(), selected = `甲😀${newline}${newline}乙`;
+  const source = `前，${selected}，后`;
+  const draft = createTxtFilling(document, 'a', source, id);
+  const result = prepareTxtFill(document, draft, 2, 2 + selected.length, id);
+  const assigned = result.draft.fragments.find(part => part.assignment)!;
+  const filledCue = result.document.cues.find(cue => cue.id === 'a')!;
+  expect(filledCue).toEqual({ ...document.cues.find(cue => cue.id === 'a'), text: '甲😀\\N\\N乙' });
+  expect(result.document.cues.filter(cue => cue.id !== 'a')).toEqual(document.cues.filter(cue => cue.id !== 'a'));
+  expect(assigned.text).toBe(selected);
+  expect(assigned.assignment?.text).toBe(filledCue.text);
+  expect(txtAssociation(assigned, filledCue)).toBe('filled');
+  expect(result.draft.originalText).toBe(source);
+  expect(result.draft.fragments.map(part => part.text).join('')).toBe(source);
+  expect(result.draft.targetIndex).toBe(1);
+  expect(currentTxtTarget(result.draft, result.document).id).toBe('b');
+  expect(isTxtFillingDraft(structuredClone(result.draft))).toBe(true);
+  const invalid = structuredClone(result.draft);
+  invalid.fragments.find(part => part.assignment)!.assignment!.text = selected;
+  expect(isTxtFillingDraft(invalid)).toBe(false);
+  expect(() => prepareTxtFill(result.document, result.draft, 0, source.length, id))
+    .toThrow(expect.objectContaining({ reason: 'assigned' }));
+  const before: EditState = { document, txtFilling: draft, selectedId: 'a', startText: 'raw', endText: 'raw' };
+  const after = { ...before, document: result.document, txtFilling: result.draft };
+  const history = record(createHistory(before), after);
+  expect(undo(history).present).toBe(before);
+  expect(redo(undo(history)).present).toBe(after);
+  const back = retargetTxtFilling(result.document, structuredClone(result.draft), 'a');
+  expect(txtTargetDecision(back, result.document).kind).toBe('replace');
+  expect(prepareTxtFill(result.document, back, 2, 2 + selected.length, id).changed).toBe(false);
+  const replaced = prepareTxtFill(result.document, back, 0, source.length, id);
+  expect(replaced.document.cues.find(cue => cue.id === 'a')?.text).toBe('前，甲😀\\N\\N乙，后');
+  expect(replaced.draft.targetIndex).toBe(1);
+  expect(isTxtFillingDraft(replaced.draft)).toBe(true);
+});
+
+it('rejects invalid, reused, deleted, changed and nonempty targets without advancing', () => {
   const document = doc(), draft = createTxtFilling(document, 'a', '😀甲\r\n乙', id);
-  for (const [start, end, reason] of [[0, 0, 'selection'], [1, 2, 'selection'], [0, 99, 'selection'], [0, 6, 'paragraph']] as const) {
+  for (const [start, end, reason] of [[0, 0, 'selection'], [1, 2, 'selection'], [0, 99, 'selection'], [3, 5, 'selection']] as const) {
     expect(() => prepareTxtFill(document, draft, start, end, id)).toThrow(expect.objectContaining({ reason }));
   }
   const first = prepareTxtFill(document, draft, 0, 3, id);
@@ -313,4 +349,96 @@ it('invalidates native-history/new baseline and deletion states while rejecting 
     const invalid = { ...back, fragments: back.fragments.map(part => part.assignment ? { ...part, assignment: { ...part.assignment, proof } } : part) };
     expect(isTxtFillingDraft(invalid)).toBe(false);
   }
+});
+
+it('withdraws only #102 from restored work and maps the exact rewritten text into its merged neighbours', () => {
+  let document: AssDocument = { ...doc(), cues: [cue('101', 1000), cue('102', 2000), cue('103', 3000)] };
+  const rewrite = '甲，前😀：新的\r\n译文！后。丙';
+  let draft = createTxtFilling(document, '101', 'original', id);
+  draft = editTxtFragment(draft, draft.fragments[0].id, rewrite);
+  for (const piece of ['甲', '新的\r\n译文', '丙']) {
+    const start = rewrite.indexOf(piece);
+    const result = prepareTxtFill(document, draft, start, start + piece.length, id);
+    document = result.document;
+    draft = result.draft;
+  }
+  draft = retargetTxtFilling(document, structuredClone(draft), '102');
+  const decision = txtReleaseDecision(draft, document)!;
+  expect(decision.kind).toBe('withdraw');
+  const released = prepareTxtRelease(document, draft, decision);
+  expect(released.document.cues[0]).toBe(document.cues[0]);
+  expect(released.document.cues[2]).toBe(document.cues[2]);
+  expect(released.document.cues[1]).toEqual({ ...document.cues[1], text: '' });
+  expect(released.draft.fragments.map(part => part.text).join('')).toBe(rewrite);
+  expect(released.draft.fragments[0]).toBe(draft.fragments[0]);
+  expect(released.draft.fragments.at(-1)).toBe(draft.fragments.at(-1));
+  const middle = released.draft.fragments[1];
+  expect(middle.text).toBe('，前😀：新的\r\n译文！后。');
+  expect(released.draft).toMatchObject({ originalText: 'original', targetIndex: 2, lastTargetId: '103',
+    currentTarget: { cueId: '102' }, reading: { fragmentId: middle.id, offset: '，前😀：'.length } });
+  expect(txtReleaseDecision(released.draft, released.document)).toBeNull();
+  expect(() => prepareTxtRelease(released.document, released.draft, decision)).toThrow();
+  expect(isTxtFillingDraft(released.draft)).toBe(true);
+  const before = { document, txtFilling: draft, selectedId: '101', startText: 'raw', endText: 'raw' };
+  const after = { ...before, document: released.document, txtFilling: released.draft };
+  const history = record(createHistory(before), after);
+  const later = record(history, { ...after, document: { ...after.document, cues: after.document.cues.map(c => c.id === '103' ? { ...c, text: 'later' } : c) } });
+  expect(undo(later).present).toBe(after);
+  expect(undo(undo(later)).present).toBe(before);
+  expect(redo(undo(history)).present).toBe(after);
+});
+
+it.each(['body', 'timing', 'style', 'style definition', 'metadata', 'changed back', 'missing proof', 'foreign proof', 'cleared', 'deleted'])(
+  'unlinks %s without touching the document or transferring clear/overwrite authority', reason => {
+    const empty = doc(), first = prepareTxtFill(empty, createTxtFilling(empty, 'a', '甲😀乙', id), 0, 3, id);
+    let document = first.document, draft = retargetTxtFilling(document, first.draft, 'a');
+    const originalDecision = txtReleaseDecision(draft, document)!;
+    const change = (patch: Partial<Cue>) => ({ ...document, cues: document.cues.map(c => c.id === 'a' ? { ...c, ...patch } : c) });
+    switch (reason) {
+      case 'body': document = change({ text: 'manual' }); break;
+      case 'timing': document = change({ start_ms: 1200 }); break;
+      case 'style': document = change({ style_id: 'other' }); break;
+      case 'style definition': document = { ...document, styles: [testStyle('new')] }; break;
+      case 'metadata': document = change({ source_id: 'other' }); break;
+      case 'cleared': document = change({ text: '' }); break;
+      case 'deleted': document = { ...document, cues: document.cues.filter(c => c.id !== 'a') }; break;
+      case 'changed back': {
+        const state = { document, txtFilling: draft, selectedId: 'a', startText: '', endText: '' };
+        const modified = record(createHistory(state), { ...state, document: change({ text: 'modified' }) });
+        draft = record(modified, { ...modified.present, document }).present.txtFilling!;
+        break;
+      }
+      default:
+        draft = structuredClone(draft);
+        if (reason === 'foreign proof') draft.fragments[0].assignment!.proof!.draftId = 'another';
+        else delete draft.fragments[0].assignment!.proof;
+    }
+    expect(() => prepareTxtRelease(document, draft, originalDecision)).toThrow(); // Stale button intent.
+    const decision = txtReleaseDecision(draft, document)!;
+    expect(decision.kind).toBe('unlink');
+    const released = prepareTxtRelease(document, draft, decision);
+    expect(released.document).toBe(document);
+    expect(released.draft.fragments).toEqual([{ id: draft.fragments[0].id, text: '甲😀乙' }]);
+    expect(released.draft.targetIndex).toBe(0);
+    expect(released.draft.lastTargetId).toBeUndefined();
+    expect(isTxtFillingDraft(released.draft)).toBe(true);
+    if (reason === 'deleted') expect(released.draft.currentTarget).toBeNull();
+    else {
+      expect(released.draft.currentTarget).toMatchObject({ cueId: 'a', startMs: document.cues.find(c => c.id === 'a')!.start_ms });
+      if (reason === 'cleared') expect(prepareTxtFill(document, released.draft, 0, 3, id).document.cues.find(c => c.id === 'a')?.text).toBe('甲😀');
+      else expect(txtTargetDecision(released.draft, document)).toEqual({ kind: 'blocked', reason: 'nonempty' });
+    }
+  });
+
+it('recovers a source-only draft after releasing the last deleted legacy target', () => {
+  const document = { ...doc(), cues: [cue('only', 1000)] };
+  const filled = prepareTxtFill(document, createTxtFilling(document, 'only', '文字', id), 0, 2, id);
+  const { currentTarget: _target, lastTargetId: _last, ...legacy } = filled.draft;
+  const deleted = { ...document, cues: [] };
+  const linked = retargetTxtFilling(deleted, legacy, 'only');
+  expect(linked.lastTargetId).toBe('only');
+  const released = prepareTxtRelease(deleted, linked, txtReleaseDecision(linked, deleted)!);
+  expect(released.document).toBe(deleted);
+  expect(released.draft.targets).toEqual([]);
+  expect(isTxtFillingDraft(structuredClone(released.draft))).toBe(true);
 });

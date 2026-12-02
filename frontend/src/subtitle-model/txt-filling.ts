@@ -1,8 +1,9 @@
 import type { AssDocument, Cue } from '../contracts/subtitles';
 import type { TxtFillingDraft, TxtFragment, TxtTarget } from '../contracts/txt-filling';
+import { txtSourceToCueText } from '../contracts/txt-filling';
 import { orderCues } from './cue-order';
 
-export type FillingFailure = 'selection' | 'paragraph' | 'assigned' | 'finished' | 'target' | 'nonempty' | 'source' | 'linked-target' | 'unproven' | 'modified';
+export type FillingFailure = 'selection' | 'assigned' | 'finished' | 'target' | 'nonempty' | 'source' | 'linked-target' | 'unproven' | 'modified';
 export class FillingError extends Error {
   constructor(public readonly reason: FillingFailure) { super(reason); }
 }
@@ -10,12 +11,16 @@ export const hasBody = (text: string) => /[^\p{P}\p{Z}\s]/u.test(text);
 const cueTarget = (cue: Cue): TxtTarget => ({ cueId: cue.id, startMs: cue.start_ms, endMs: cue.end_ms });
 
 /** Retain assignment snapshots, including deleted cues; only navigation changes. */
-export function retargetTxtFilling(document: AssDocument, draft: TxtFillingDraft, cueId: string): TxtFillingDraft {
-  if (!document.cues.some(cue => cue.id === cueId)) throw new FillingError('target');
+export function retargetTxtFilling(document: AssDocument, draft: TxtFillingDraft, cueId: string | null): TxtFillingDraft {
   const assignedIds = new Set(draft.fragments.flatMap(part => part.assignment ? [part.assignment.cueId] : []));
   const assignedTargets = draft.targets.filter(target => assignedIds.has(target.cueId));
   const targets = [...assignedTargets, ...orderCues(document.cues).filter(cue => !assignedIds.has(cue.id)).map(cueTarget)];
-  return { ...draft, targets, currentTarget: targets.find(target => target.cueId === cueId)! };
+  const currentTarget = targets.find(target => target.cueId === cueId) ?? null;
+  if (cueId !== null && !currentTarget) throw new FillingError('target');
+  return { ...draft, targets, currentTarget, lastTargetId: txtLastTargetId(draft) };
+}
+export function txtLastTargetId(draft: TxtFillingDraft) {
+  return draft.lastTargetId ?? (draft.currentTarget === undefined ? draft.targets[draft.targetIndex - 1]?.cueId : undefined);
 }
 export function createTxtFilling(document: AssDocument, cueId: string | null, source: string, id: () => string): TxtFillingDraft {
   const cue = document.cues.find(cue => cue.id === cueId);
@@ -81,15 +86,58 @@ export function currentTxtTarget(draft: TxtFillingDraft, document: AssDocument):
 }
 /** Releasing one's old mark can join adjacent unfilled fragments. Preserve the
  * first ID so unrelated source and viewport anchors remain stable. */
-function releaseTarget(draft: TxtFillingDraft, cueId: string): TxtFragment[] {
+function releaseTarget(draft: TxtFillingDraft, cueId: string) {
+  let range: { fragmentId: string; start: number; end: number } | null = null;
   const parts: TxtFragment[] = [];
   for (const part of draft.fragments) {
-    const next = part.assignment?.cueId === cueId ? { id: part.id, text: part.text } : part;
+    let next = part;
     const previous = parts.at(-1);
+    if (part.assignment?.cueId === cueId) {
+      next = { id: part.id, text: part.text };
+      const left = previous && !previous.assignment ? previous : null;
+      const start = left?.text.length ?? 0;
+      range = { fragmentId: left?.id ?? part.id, start, end: start + part.text.length };
+    }
     if (previous && !previous.assignment && !next.assignment) parts[parts.length - 1] = { ...previous, text: previous.text + next.text };
     else parts.push(next);
   }
-  return parts;
+  return { fragments: parts, range };
+}
+
+/** Operate only on the current association. A deleted cue can be explicitly
+ * targeted through its retained snapshot. Clearing uses exactly G’s proof. */
+export interface TxtReleaseDecision {
+  kind: 'withdraw' | 'unlink';
+  draftId: string;
+  cueId: string;
+  fragmentId: string;
+}
+export function txtReleaseDecision(draft: TxtFillingDraft, document: AssDocument): TxtReleaseDecision | null {
+  const cueId = txtCurrentTarget(draft)?.cueId;
+  const part = cueId && draft.fragments.find(part => part.assignment?.cueId === cueId);
+  if (!part) return null;
+  const kind = txtTargetDecision(draft, document).kind === 'replace' ? 'withdraw' : 'unlink';
+  return { kind, draftId: draft.id, cueId, fragmentId: part.id };
+}
+export function checkTxtRelease(document: AssDocument, draft: TxtFillingDraft, expected: TxtReleaseDecision) {
+  const decision = txtReleaseDecision(draft, document);
+  if (!decision || decision.draftId !== expected.draftId || decision.kind !== expected.kind || decision.cueId !== expected.cueId || decision.fragmentId !== expected.fragmentId) {
+    throw new FillingError('target');
+  }
+}
+export function prepareTxtRelease(document: AssDocument, draft: TxtFillingDraft, decision: TxtReleaseDecision) {
+  checkTxtRelease(document, draft, decision);
+  const { cueId } = decision;
+  const nextDocument = decision.kind === 'withdraw'
+    ? { ...document, cues: document.cues.map(cue => cue.id === cueId ? { ...cue, text: '' } : cue) }
+    : document;
+  const { fragments, range } = releaseTarget(draft, cueId);
+  if (!range) throw new FillingError('target');
+  const last = txtLastTargetId(draft);
+  const nextDraft = { ...draft, fragments, reading: { fragmentId: range.fragmentId, offset: range.start }, targetIndex: draft.targetIndex - 1,
+    currentTarget: null, lastTargetId: last === cueId ? undefined : last };
+  const currentId = nextDocument.cues.some(cue => cue.id === cueId) ? cueId : null;
+  return { changed: true, document: nextDocument, draft: retargetTxtFilling(nextDocument, nextDraft, currentId), range };
 }
 function splitsSurrogate(text: string, offset: number) {
   return offset > 0 && offset < text.length && /[\uD800-\uDBFF]/.test(text[offset - 1]) && /[\uDC00-\uDFFF]/.test(text[offset]);
@@ -100,8 +148,7 @@ export function prepareTxtFill(document: AssDocument, draft: TxtFillingDraft, st
   const text = draft.fragments.map(part => part.text).join('');
   if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > text.length || start >= end
     || splitsSurrogate(text, start) || splitsSurrogate(text, end) || !text.slice(start, end).trim()) throw new FillingError('selection');
-  const chosen = text.slice(start, end);
-  if (/[\r\n]/.test(chosen)) throw new FillingError('paragraph');
+  const chosen = txtSourceToCueText(text.slice(start, end));
   const old = draft.fragments.find(part => part.assignment?.cueId === cue.id);
   let oldStart = 0;
   for (const part of draft.fragments) { if (part === old) break; oldStart += part.text.length; }
@@ -109,7 +156,7 @@ export function prepareTxtFill(document: AssDocument, draft: TxtFillingDraft, st
   const updatedCue = chosen === cue.text ? cue : { ...cue, text: chosen };
   const fragments: TxtFragment[] = [];
   let offset = 0;
-  for (const part of releaseTarget(draft, cue.id)) {
+  for (const part of releaseTarget(draft, cue.id).fragments) {
     const next = offset + part.text.length;
     if (start < next && end > offset) {
       if (part.assignment) throw new FillingError('assigned');

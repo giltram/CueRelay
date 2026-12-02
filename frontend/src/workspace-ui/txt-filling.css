@@ -11,3 +11,9 @@
 .txt-filled.txt-changed, .txt-filled.txt-deleted { text-decoration: underline dotted; text-underline-offset: 4px; }
 .txt-filling-source ::selection { background: #b6d3f3; color: #152536; }
 .txt-filling-warning { margin: 0; padding: 6px 12px; font-size: 13px; color: var(--danger, #9c362d); }
+
+.txt-filling-target { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.txt-filling-warning select { max-width: 100%; margin-inline-start: 4px; }
+.txt-filling:has(.txt-release:hover, .txt-release:focus) [data-release-source] {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}

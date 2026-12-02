@@ -3,13 +3,13 @@ import type { RefObject } from 'react';
 import type { Cue } from '../contracts/subtitles';
 import { exportAss } from '../project-data/ass-api';
 import { readTranslationFile } from '../project-data/subtitle-api';
-import { createTxtFilling, currentTxtTarget, editTxtFragment, FillingError, prepareTxtFill, retargetTxtFilling, txtAuditionTarget } from '../subtitle-model/txt-filling';
+import { checkTxtRelease, createTxtFilling, currentTxtTarget, editTxtFragment, FillingError, prepareTxtFill, prepareTxtRelease, retargetTxtFilling, txtAuditionTarget, type TxtReleaseDecision } from '../subtitle-model/txt-filling';
 import { msg } from '../i18n';
 import { useMessageState } from '../i18n/react';
 import type { EditState } from './edit-history';
 import { allowsShortcutFocus, isShortcutSuppressed } from '../media/playback';
 import { timingShortcut, type ShortcutOverrides } from './timing-shortcuts';
-import { txtSelectionOffsets } from './txt-filling-selection';
+import { txtReadingViewport, txtSelectionOffsets, type TxtFragmentSelection } from './txt-filling-selection';
 
 interface Options {
   current: () => EditState;
@@ -26,7 +26,7 @@ interface Options {
 }
 export const fillingErrorKeys = {
   unproven: 'workspaceUi.fillingUnproven', modified: 'workspaceUi.fillingModified',
-  selection: 'workspaceUi.fillingSelection', paragraph: 'workspaceUi.fillingParagraph', assigned: 'workspaceUi.fillingAssigned',
+  selection: 'workspaceUi.fillingSelection', assigned: 'workspaceUi.fillingAssigned',
   finished: 'workspaceUi.fillingFinished', 'linked-target': 'workspaceUi.fillingLinkedTarget', target: 'workspaceUi.fillingTarget', nonempty: 'workspaceUi.fillingNonempty', source: 'workspaceUi.fillingSource',
 } as const;
 
@@ -38,6 +38,8 @@ export function useTxtFilling(options: Options) {
   const [editing, setEditing] = useState<string | null>(null);
   const [error, setError] = useMessageState('');
   const root = useRef<HTMLDivElement>(null);
+  const historyTravel = useRef<'undo' | 'redo' | null>(null);
+  const releasedSelection = useRef<TxtFragmentSelection | null>(null);
   const opening = useRef<EditState | null>(null);
   const available = useRef(false);
   const controller = useRef<AbortController | null>(null);
@@ -65,14 +67,14 @@ export function useTxtFilling(options: Options) {
       const before = opts.current.current();
       if (!before.document) return;
       const cue = before.document.cues.find(cue => cue.id === before.selectedId);
-      if (!cue) throw new FillingError('target');
       if (!before.txtFilling || replace) {
+        if (!cue) throw new FillingError('target');
         if (cue.text.trim()) throw new FillingError('nonempty');
         opening.current = before;
       } else {
-        opts.current.navigate({ ...before, txtFilling: retargetTxtFilling(before.document, before.txtFilling, cue.id) });
+        opts.current.navigate({ ...before, txtFilling: retargetTxtFilling(before.document, before.txtFilling, cue?.id ?? null) });
       }
-      setStartCueId(cue.id);
+      setStartCueId(cue?.id ?? null);
       setChoosing(!before.txtFilling || replace);
       setError(''); setEnabled(true); setEditing(null); opts.current.finish(); opts.current.stop();
     } catch (error) { fail(error); }
@@ -93,30 +95,47 @@ export function useTxtFilling(options: Options) {
       setError('');
     } catch (error) { if (available.current && epoch === lifecycle.current) fail(error); }
   }
-  async function fill() {
+  async function applyAssignment(release?: TxtReleaseDecision) {
     if (!available.current || opts.current.blocked || opts.current.pending.current || editing || choosing) return;
     const before = opts.current.current(), epoch = lifecycle.current;
-    const offsets = txtSelectionOffsets(root.current, window.getSelection());
     const validation = new AbortController();
     try {
-      if (!before.document || !before.txtFilling) throw new FillingError('source');
-      currentTxtTarget(before.txtFilling, before.document);
-      if (!offsets) throw new FillingError('selection');
-      const operation = prepareTxtFill(before.document, before.txtFilling, offsets.start, offsets.end, () => crypto.randomUUID());
-      controller.current = validation;
-      opts.current.pending.current = true; opts.current.onBusy(true);
-      // Existing whole-ASS validation only receives the candidate subtitle document, never the TXT draft.
-      await exportAss(operation.document, validation.signal);
+      const { document, txtFilling } = before;
+      if (!document || !txtFilling) throw new FillingError('source');
+      let operation;
+      let selection: TxtFragmentSelection | null = null;
+      if (release) {
+        operation = prepareTxtRelease(document, txtFilling, release);
+        selection = { ...operation.range, direction: 'forward' };
+      } else {
+        currentTxtTarget(txtFilling, document);
+        const offsets = txtSelectionOffsets(root.current, window.getSelection());
+        if (!offsets) throw new FillingError('selection');
+        operation = prepareTxtFill(document, txtFilling, offsets.start, offsets.end, () => crypto.randomUUID());
+      }
+      // Source-only unlink has no ASS candidate. All G operations and withdrawals
+      // use the same validation and immutable-state/lifecycle acceptance boundary.
+      if (release?.kind !== 'unlink') {
+        controller.current = validation;
+        opts.current.pending.current = true; opts.current.onBusy(true);
+        await exportAss(operation.document, validation.signal);
+      }
       if (!available.current || !opts.current.active || epoch !== lifecycle.current || validation.signal.aborted || opts.current.current() !== before) return;
-      currentTxtTarget(before.txtFilling, before.document);
-      // Target navigation belongs to the TXT draft. Keep the original editor's
-      // selection and raw timing inputs paired, so exiting restores them exactly.
-      const next = { ...before, document: operation.document, txtFilling: operation.draft };
+      if (release) checkTxtRelease(document, txtFilling, release);
+      else currentTxtTarget(txtFilling, document);
+      // The release changes marks, but the source text and its offsets are
+      // identical. Capture the intended scroll for redo while the old mark exists.
+      const nextDraft = release && root.current ? { ...operation.draft,
+        viewportTop: txtReadingViewport(root.current, release.fragmentId, 0) } : operation.draft;
+      const next = { ...before, document: operation.document, txtFilling: nextDraft };
+      releasedSelection.current = selection;
       if (operation.changed) opts.current.edit(next);
       else opts.current.navigate(next);
-      window.getSelection()?.removeAllRanges(); opts.current.stop(); setError('');
-    } catch (error) { if (available.current && !validation.signal.aborted) fail(error); }
-    finally {
+      if (!selection) window.getSelection()?.removeAllRanges();
+      opts.current.stop(); setError('');
+    } catch (error) {
+      if (available.current && epoch === lifecycle.current && opts.current.current() === before && !validation.signal.aborted) fail(error);
+    } finally {
       if (controller.current === validation) { controller.current = null; opts.current.pending.current = false; opts.current.onBusy(false); }
     }
   }
@@ -129,12 +148,19 @@ export function useTxtFilling(options: Options) {
   function selectTarget(cueId: string) {
     if (!available.current || opts.current.blocked || opts.current.pending.current) return;
     const before = opts.current.current();
-    if (!before.document?.cues.some(cue => cue.id === cueId)) { fail(new FillingError('target')); return; }
+    if (!before.document) return;
+    const cueExists = before.document.cues.some(cue => cue.id === cueId);
     if (choosing || !before.txtFilling) {
+      if (!cueExists) return;
       opening.current = { ...before, selectedId: cueId };
       setStartCueId(cueId);
     } else {
-      opts.current.navigate({ ...before, txtFilling: retargetTxtFilling(before.document, before.txtFilling, cueId) });
+      try { opts.current.navigate({ ...before, txtFilling: retargetTxtFilling(before.document, before.txtFilling, cueId) }); }
+      catch (error) { fail(error); return; }
+      if (!cueExists && root.current) {
+        const source = before.txtFilling.fragments.find(part => part.assignment?.cueId === cueId);
+        if (source) root.current.scrollTop = txtReadingViewport(root.current, source.id, 0);
+      }
     }
     opts.current.stop(); setError(''); window.getSelection()?.removeAllRanges();
   }
@@ -158,7 +184,7 @@ export function useTxtFilling(options: Options) {
     const plain = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
     if (plain && (event.code === 'KeyG' || event.code === 'Space')) {
       event.preventDefault();
-      if (event.code === 'KeyG') void fill();
+      if (event.code === 'KeyG') void applyAssignment();
       else {
         const state = opts.current.current();
         try {
@@ -171,11 +197,17 @@ export function useTxtFilling(options: Options) {
       }
     } else {
       const command = timingShortcut(event, composing, overrides);
-      if (command === 'undo' || command === 'redo') { event.preventDefault(); opts.current.stop(); opts.current.travel(command); setError(''); }
+      if (command === 'undo' || command === 'redo') {
+        event.preventDefault(); opts.current.stop();
+        const previous = opts.current.current().txtFilling;
+        opts.current.travel(command);
+        if (previous !== opts.current.current().txtFilling) historyTravel.current = command;
+        setError('');
+      }
     }
     return true;
   }
-  return { enabled, choosing, startCueId, selectTarget, editing, error, root, enter, exit, open, fill, update, rememberViewport, endEditing, keydown,
+  return { enabled, choosing, startCueId, selectTarget, editing, error, root, enter, exit, open, applyAssignment, releasedSelection, historyTravel, update, rememberViewport, endEditing, keydown,
     beginEditing: (id: string) => {
       const part = opts.current.current().txtFilling?.fragments.find(part => part.id === id);
       if (available.current && !opts.current.blocked && !opts.current.pending.current && part && !part.assignment) {

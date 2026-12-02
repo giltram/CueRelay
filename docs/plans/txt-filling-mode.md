@@ -1,5 +1,7 @@
 # TXT 填轴模式执行记录
 
+单次撤回及已修改、已删除字幕的来源解绑见[撤回分配实施记录](txt-filling-release.md)。
+
 后续 G 规则已增量更新：本工作稿可信且未修改的已填字幕允许安全重新分配；旧节中的「一律不覆盖」是当时验证结果。当前契约与新证据见 [安全覆盖记录](txt-filling-safe-replacement.md)。
 
 首轮的固定多选范围已由末节「当前选行与手动切换目标」替代。当前行为：进入时采用当前选中行，成功后进入后续空行，模式内可点字幕表换目标，保留同一 TXT 和已填记录。
@@ -17,7 +19,7 @@
 
 ## 安全规则与取舍
 
-- 任意连续选区可填；不能跨 CR/LF 段落或已填片段。用户已确认本轮不做角色自动映射；不猜前缀、不自动改样式。
+- 任意连续选区可填；按后续用户要求已允许跨 CRLF/CR/LF，填入时保留为 ASS `\N` 字幕换行，不能跨其他字幕的已填片段。用户已确认本轮不做角色自动映射；不猜前缀、不自动改样式。
 - 点击或选中未填片段后 Tab 编辑该片段，保护已填片段身份；Tab/Esc/离焦结束，保留改写。双击仅进行原生文本选择。源编辑与填入是不同历史步骤。
 - 阅读定位只从本次选区末尾向后找正文，标点/空白不计遗漏；前面漏选正文仍单独显示。
 - 刷新后的恢复沿用现有草稿候选、revision 检查与认领流程，不绕过冲突保护。
@@ -80,3 +82,13 @@ TXT 写入失败时显示重试并纳入既有离页保护；正常退出模式�
 - `BROWSER_TEST_CHANNEL=bundled TXT_FILLING_URL=http://127.0.0.1:5297 npm run test:txt-filling --prefix frontend` 整体通过，浏览器退出码 0。新增实际键盘断言覆盖双击选词、Tab/Esc、反向/折叠选区、emoji、CRLF 文件保持原文且返回后直接 G、已填/跨片段保护、长按/IME 门禁、Shift+Tab/工具栏导航、离焦不抢焦点、真实音频存在时 Space/G 仅输入，以及编辑阅读标记所在片段后的手动滚动保持；保留全部填入/历史/恢复/试听/权限竞态回归。
 - 最终浏览器证据目录 `/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-txt-filling-FUmKVz`。宽窄布局检查通过，同文案的窄屏截图已查看，提示和退出按钮正常可见；未新增控件。真实 OS 中文输入法候选窗仍需人工验证，自动化只用 composition/keyboard 合成事件检查门禁。
 - `git diff --check` 通过；检查 192 个生产 TS/TSX 文件的相对导入，无循环。新依赖仅为面板到已有同层选区辅助文件，无模块边界变化，也未发现需要扩大范围的架构调整。
+
+
+## 跨 TXT 换行填入（2026-12-02）
+
+按用户要求移除一次填入的段落限制，并保留为字幕换行。CRLF/CR/LF 统一转为 ASS `\N`；原始来源、片段偏移与高亮保留原文。contracts/txt-filling 共享转换规则供纯模型和恢复验证使用，分配正文记录实际字幕正文；旧单行记录兼容，无新增字段。已填区保护、可信替换和一次历史接纳保持原规则，清理不再使用的段落错误及双语文案。
+
+验证：
+- 定向 Vitest：txt-filling、txt-filling-selection、autosave 共 3 个文件、35 项通过，覆盖三种换行、连续空行、emoji、原文/元数据保持、恢复结构、撤销重做、重复分配和跨行替换。
+- `npm run typecheck --prefix frontend` 与 i18n 校验通过；`git diff --check` 通过。新增依赖仅向下指向无依赖的 contracts，无循环或模块边界变化。
+- `BROWSER_TEST_CHANNEL=bundled TXT_FILLING_URL=http://127.0.0.1:5297 npm run test:txt-filling --prefix frontend` 退出 0：新增 LF 填入、CRLF 扩选替换、IndexedDB 刷新恢复后再替换，保留原有完整专项。使用真实 ASS codec；证据目录 `/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-txt-filling-kZdmXu`。

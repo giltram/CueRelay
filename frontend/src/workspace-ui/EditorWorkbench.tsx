@@ -191,7 +191,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && !txtImport.session && canEdit,
     stop: cancelAudition, play: cue => audioAudition.start(auditionRange('selection', cue.start_ms, cue.end_ms, duration)) });
   const fillingTargetId = filling.choosing || !edits.state.txtFilling ? filling.startCueId
-    : txtCurrentTarget(edits.state.txtFilling)?.cueId ?? edits.state.txtFilling.lastTargetId ?? null;
+    : txtCurrentTarget(edits.state.txtFilling)?.cueId ?? null;
 
   const canOpenTimeShift = !filling.enabled && controlsAvailable && canEdit && Boolean(document?.cues.length);
   const restoreTextCursor = useRef<number | null>(null);
@@ -738,7 +738,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
               event.target.value = '';
             }} />
           </label>}
-          <button disabled={filling.enabled || !controlsEnabled || !canEdit || !document || !selected}
+          <button disabled={filling.enabled || !controlsEnabled || !canEdit || !document || (!selected && !edits.state.txtFilling)}
             onClick={() => filling.enter()}>{t('workspaceUi.fillingMode')}</button>
           {edits.state.txtFilling && !filling.enabled && <button disabled={!controlsEnabled || !canEdit || !selected}
             onClick={() => filling.enter(true)}>{t('workspaceUi.fillingNew')}</button>}

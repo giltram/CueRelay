@@ -1,5 +1,9 @@
 # CueRelay 架构入口
 
+2026-12-02 TXT 单次撤回沿用 `workspace-ui → subtitle-model → contracts`。纯模型复用 G 的可信替换判定并返回合并后的来源范围。工作区只对清空正文的候选做 ASS 预检，两种动作均一次写入既有历史和本机草稿。已删除 cue 的快照可从异常提示定位与释放。行为、恢复与验证见[实施记录](plans/txt-filling-release.md)。
+
+2026-12-02 TXT 填轴允许一次选取跨换行的连续文字：`contracts/txt-filling.txtSourceToCueText` 统一将 CRLF/CR/LF 转为 ASS `\N`，由纯模型准备字幕和草稿恢复校验共同使用；来源片段/偏移仍保留原文，分配快照记录实际字幕正文。撤销、可信替换和本机恢复沿用同一状态，无新增存储字段或模块反向依赖。
+
 2026-12-02 TXT G 安全覆盖：`subtitle-model/txt-filling` 统一拥有 fill/replace/blocked 判定、工作稿/cue 结果证明、旧来源释放和新分配；`workspace-ui/edit-history` 在普通编辑与基线边界调用纯模型使已变分配失效，合法 undo/redo 恢复整份状态，`history-styles` 同步保护外部定义接纳。UI 共用同一判定，仅显示「替换第 X 条」或拒绝原因；一次异步 ASS 校验后以原 EditState/生命周期/权限接纳字幕与来源。proof 是既有个人 IndexedDB 记录的可选扩展，缺失时只恢复标记、禁止覆盖；无新服务器模型或反向依赖。限制与验证见 [安全覆盖执行记录](plans/txt-filling-safe-replacement.md)。
 
 2026-12-02 填轴编辑入口改为文本区内 Tab 切换：`TxtFillingPanel → txt-filling-selection` 负责片段内 DOM/textarea 光标、选区方向和滚动位置交接，`use-txt-filling` 继续拥有瞬时编辑状态及未填片段门禁。双击只选择文字，Tab/Esc 返回选择与 Space/G 命令；Shift+Tab/其它控件保留原生导航。无新存储字段、历史步骤或跨模块依赖。契约见 [工作区](../frontend/src/workspace-ui/README.md#txt-填轴模式2026-12-02)。

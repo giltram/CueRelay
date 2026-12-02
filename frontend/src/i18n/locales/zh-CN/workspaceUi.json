@@ -209,9 +209,8 @@
   "fillingAssignedLabel": "已填入字幕",
   "fillingChangedLabel": "对应字幕已修改或删除",
   "fillingSelection": "请在 TXT 工作稿中选择要填入的文字。",
-  "fillingParagraph": "一次只能选取同一段内的连续文字。",
   "fillingAssigned": "选区包含其他字幕的已填内容。请避开这些片段。",
-  "fillingFinished": "后面没有可填的空字幕。可点击下方字幕行选择目标。",
+  "fillingFinished": "当前无目标。可点击下方字幕行选择目标。",
   "fillingTarget": "目标字幕已删除或时间已变化。请退出并检查范围。",
   "fillingNonempty": "目标字幕已有文字，可按空格试听；G 不会覆盖。",
   "fillingSource": "TXT 中没有可填正文。",
@@ -220,8 +219,14 @@
   "fillingRetry": "重试本机保存",
   "fillingProgressCount": "已填 {{count}} 条",
   "fillingCurrentCue": "当前第 {{line}} 行",
-  "fillingLinkedTarget": "该字幕已有来源记录但正文已清空。G 不会填入，可回普通工作区检查。",
+  "fillingLinkedTarget": "该字幕已有来源记录但正文已清空。解除关联后可重新填入。",
   "fillingReplaceCue": "替换第 {{line}} 条",
   "fillingUnproven": "无法确认这是当前 TXT 工作稿填入的字幕。G 不会覆盖，可回普通工作区修改。",
-  "fillingModified": "该字幕填入后已被修改。G 不会覆盖，可回普通工作区修改。"
+  "fillingModified": "该字幕填入后已被修改。G 不会覆盖，可回普通工作区修改。",
+  "fillingWithdraw": "撤回填入",
+  "fillingUnlink": "解除关联",
+  "fillingUnlinkHint": "保留字幕内容，将来源文字恢复为未分配。",
+  "fillingUnlinkDeletedHint": "将来源文字恢复为未分配。",
+  "fillingDeletedCue": "对应字幕已删除",
+  "fillingDeletedSource": "选择已删除字幕的来源"
 }

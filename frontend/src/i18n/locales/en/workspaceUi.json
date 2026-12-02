@@ -215,9 +215,8 @@
   "fillingAssignedLabel": "Filled into a subtitle",
   "fillingChangedLabel": "Linked subtitle changed or deleted",
   "fillingSelection": "Select text inside the TXT working draft first.",
-  "fillingParagraph": "Select continuous text within a single paragraph.",
   "fillingAssigned": "The selection includes text assigned to another cue. Choose a range without those fragments.",
-  "fillingFinished": "No later empty cues. Click a subtitle row to choose another target.",
+  "fillingFinished": "No current target. Select a subtitle row to continue.",
   "fillingTarget": "The target was deleted or its timing changed. Exit and check the range.",
   "fillingNonempty": "This cue contains text. Space auditions it; G will not overwrite it.",
   "fillingSource": "The TXT contains no text to fill.",
@@ -226,8 +225,14 @@
   "fillingRetry": "Retry local save",
   "fillingProgressCount": "Filled {{count}} cues",
   "fillingCurrentCue": "Current row {{line}}",
-  "fillingLinkedTarget": "This cue has a source assignment but its text was cleared. G will not fill it; check it in the normal workspace.",
+  "fillingLinkedTarget": "This linked cue is empty. Unlink it to fill it again.",
   "fillingReplaceCue": "Replace row {{line}}",
   "fillingUnproven": "No verified assignment from this TXT draft. G will not overwrite; edit in the normal workspace.",
-  "fillingModified": "This cue was modified after filling. G will not overwrite; edit in the normal workspace."
+  "fillingModified": "This cue was modified after filling. G will not overwrite; edit in the normal workspace.",
+  "fillingWithdraw": "Withdraw fill",
+  "fillingUnlink": "Unlink",
+  "fillingUnlinkHint": "Keep the subtitle and release its source text.",
+  "fillingUnlinkDeletedHint": "Release the source text.",
+  "fillingDeletedCue": "Linked cue deleted",
+  "fillingDeletedSource": "Choose source text for a deleted cue"
 }

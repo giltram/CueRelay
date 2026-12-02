@@ -54,3 +54,16 @@ export function restoreTxtFragmentSelection(root: HTMLElement, saved: TxtFragmen
   root.ownerDocument.getSelection()?.setBaseAndExtent(text, saved.direction === 'backward' ? end : start,
     text, saved.direction === 'backward' ? start : end);
 }
+
+/** Keep the anchor in view with two lines of context; only scroll the TXT viewport. */
+export function txtReadingViewport(root: HTMLElement, fragmentId: string, offset: number): number {
+  const part = root.querySelector<HTMLElement>(`[data-fragment-id="${CSS.escape(fragmentId)}"]`);
+  const text = part?.firstChild;
+  if (!text || text.nodeType !== Node.TEXT_NODE) return root.scrollTop;
+  const range = root.ownerDocument.createRange(), length = text.textContent?.length ?? 0;
+  range.setStart(text, Math.min(offset, length));
+  range.setEnd(text, Math.min(offset + 1, length));
+  const rect = range.getBoundingClientRect(), viewport = root.getBoundingClientRect();
+  if (rect.top >= viewport.top && rect.bottom <= viewport.bottom) return root.scrollTop;
+  return Math.max(0, Math.min(root.scrollHeight - root.clientHeight, root.scrollTop + rect.top - viewport.top - 48));
+}
