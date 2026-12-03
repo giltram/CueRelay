@@ -1,3 +1,4 @@
+import { requestWorkspaceExit } from './workspace-exit.mjs';
 // Real Chrome + generated media + the real pure ASS codec; no database writes.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -84,6 +85,8 @@ try {
   const initialSizes = await upperSize();
   const tableHandle = await page.locator('.cue-list table').elementHandle();
   await qc.click(); await panel.locator('[data-qc-type="unsupported-ass"]').waitFor();
+  assert.equal(await panel.locator('[data-qc-type="default-style"]').count(), doc.cues.length);
+  assert.equal(await panel.locator('[data-qc-type="default-style"] .qc-severity').first().textContent(), '警告');
   const boxes = await Promise.all([page.locator('.cue-table-pane'), panel].map(el => el.boundingBox()));
   assert(Math.abs(boxes[0].y - boxes[1].y) < 1); assert(boxes[0].width >= 740);
   assert(boxes[1].width >= 320 && boxes[1].width <= 480);
@@ -118,6 +121,7 @@ try {
 
   await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   await panel.getByText('导出前检查', { exact: true }).waitFor();
+  assert.equal(await panel.locator('[data-qc-type="default-style"] .qc-severity').first().textContent(), '警告');
   assert.equal(await panel.locator('[data-qc-type="empty-text"] .qc-severity').textContent(), '警告');
   const downloaded = page.waitForEvent('download');
   await panel.getByRole('button', { name: '继续导出 ASS', exact: true }).click();
@@ -197,7 +201,7 @@ try {
   await projectPanel.locator('[data-qc-type="outside-video"]').waitFor();
   assert.equal(inspectedDocuments.at(-1).cues[0].text, '尚未保存的项目修改');
   assert(!requests.some(value => value.includes('/projects/7/document')));
-  await projectPage.getByRole('button', { name: '重新加载项目', exact: true }).click();
+  await requestWorkspaceExit(projectPage);
   const guard = projectPage.getByRole('dialog'); await guard.waitFor();
   const beforeBackup = inspectCount, backup = projectPage.waitForEvent('download');
   await guard.getByRole('button', { name: '导出 ASS', exact: true }).click();
@@ -215,7 +219,7 @@ try {
   await archived.close();
   checks.push('projects: QC works before video verification/when archived; uses unsaved in-memory edits without saving; guard backup download and cancel preserve the draft');
 
-  const clean = await context.newPage(), cleanDocument = uiDocument();
+  const clean = await context.newPage(), cleanDocument = uiDocument(['Dialogue']);
   cleanDocument.cues = [{ id: 'new-clean', start_ms: 1000, end_ms: 3000, text: '正常字幕', style_id: cleanDocument.styles[0].id }];
   await clean.route('**/api/ass/empty', route => route.fulfill({ json: { document: cleanDocument } }));
   await clean.goto(`${origin}/workspace/local`);
@@ -234,7 +238,7 @@ try {
     for (let run = 0; run < 5; run++) { const start = window.performance.now(); const issues = checkSubtitles(sample); durations.push(window.performance.now() - start); if (issues.length) throw Error('false positives'); }
     return durations;
   });
-  const large = await context.newPage(), largeDocument = uiDocument();
+  const large = await context.newPage(), largeDocument = uiDocument(['Dialogue']);
   largeDocument.cues = Array.from({ length: 5000 }, (_, index) => ({ id: `new-${index}`, start_ms: index * 2500,
     end_ms: index * 2500 + 2000, style_id: largeDocument.styles[0].id, text: '' }));
   await large.route('**/api/ass/empty', route => route.fulfill({ json: { document: largeDocument } }));

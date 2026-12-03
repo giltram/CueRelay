@@ -382,7 +382,6 @@ export default function App() {
         onSave={workspace.project ? workspaceState.save : undefined} onLeaveStateChange={setWorkbenchLeaveState}
         onSplit={workspace.project ? workspaceState.split : undefined}
         styleRequest={user ? api : undefined} styleOrganizationId={organization?.id} canCreateTemplate={Boolean(user && !busy && !transition) && permits(organization, 'create_style_template')} glossaryEditable={Boolean(user && !workspaceState.accessDenied && workspace.project?.status !== 'archived')}
-        onReload={workspace.project ? () => requestTransition(msg("app.reloadProject"), workspaceState.reload) : undefined}
         mouseSetsCueBoundary={settings.mouse_sets_cue_boundary} audioMode={settings.audio_display_mode} shortcutOverrides={settings.shortcut_overrides} shortcutsPaused={Boolean(!visible || panel || transition || handbookPromptOpen || !user)} /></div>}
     </> : <PageLayout className="login-shell" title={<HomeLink navigate={navigate} />}>
       {feedback}<div className="login-page"><p>{t("app.internalAccountsAreCreatedByTheSiteAdministrator")}</p>

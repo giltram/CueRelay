@@ -1,5 +1,12 @@
 # 字幕 QC 验证
 
+## Default 样式警告（2026-12-03）
+
+- 新增规则按当前样式名精确匹配 `Default`，编辑与导出均为 warning。单元测试覆盖独立样式 ID、改名后消失、来源名称不参与判断、未使用的 Default 不提示、缺失样式仍报 error，以及不修改输入文档。
+- `npm test -- --run src`：73 文件、698 项通过，包含 QC 规则和全前端相对导入无环检查。`npm run typecheck`、`npm run build`、`git diff --check` 通过；构建仍提示主包超过 500kB。
+- `npm run test:subtitle-qc`：真实 Chrome 回归通过；编辑与导出阶段的 Default 警告断言及实际继续下载 ASS 均通过。无浏览器异常或意外请求；报告目录 `/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-subtitle-qc-36p31J`。
+- 默认 `npm test -- --run` 的 708 项测试通过，但另外收集的三个 `platform-tests/*.spec.mjs` 套件因缺少 `CUERELAY_REGRESSION_FIXTURES` 在导入阶段失败，因此不宣称该命令整体通过。未修改平台测试配置。
+
 2026-11-07，macOS / Chrome 147.0.7727.101 / Node 26。浏览器使用合成 MP4、隔离 HTTP 夹具和真实 Python 纯 ASS codec；未写开发数据库、未提交或部署。
 
 ## 自动检查

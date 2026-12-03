@@ -21,7 +21,10 @@ checkSubtitles(document, { phase: 'editing' | 'export', videoDurationMs, thresho
 | text-long | 计数字符 >80 | warning |
 | repeated-text | 同样式相邻非空可见正文相同，间隔 0–1000ms | warning |
 | missing-style | style_id 不在当前样式定义中 | error |
+| default-style | 字幕引用的当前样式名称精确为 `Default`（按 style_id 查定义，不按 ID 或来源名称判断） | warning |
 | unsupported-ass | 由唯一后端 codec 检查，不在前端复制标签白名单 | error |
+
+`default-style` 在编辑与导出阶段均为 warning，允许继续导出；未被字幕使用的 Default 样式不提示，缺失的样式仅报 missing-style。提示复用现有问题定位和修改后重查流程。
 
 阈值集中在 `defaultQcThresholds`，可通过纯函数参数覆盖，没有用户规则设置页。CPS 和正文长度复用 `subtitle-model/text-statistics`：按 Unicode 字素计数，忽略 ASS 块、空白、N/n/h 转义和标点；不把 UTF-16 长度当作中文字符数。表格 CPS 继续向下取整显示，QC 比较保留实际精度。可见文本投影用于统计，不等于格式校验。
 

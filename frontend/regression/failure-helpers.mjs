@@ -1,3 +1,4 @@
+import { discardAndReopenWorkspace } from '../browser-tests/workspace-exit.mjs';
 import { expect, fixtures, rows, text, button } from './helpers.mjs';
 
 export const start = page => page.getByRole('textbox', { name: '入点', exact: true });
@@ -33,8 +34,7 @@ export async function retained(page, before, value, raw = '0:00:00.20') {
   expect(await selected(page)).toEqual(before.selection);
   expect(await drafts(page)).toEqual(before.records);
 }
-export async function reloadProject(page) {
-  await button(page, '重新加载项目').click();
-  await button(page.getByRole('dialog'), '明确放弃并继续').click();
+export async function discardAndReopenProject(page) {
+  await discardAndReopenWorkspace(page);
   await expect.poll(() => drafts(page)).toEqual([]);
 }

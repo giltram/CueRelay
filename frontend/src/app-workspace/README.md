@@ -1,5 +1,15 @@
 # 保留的工作区
 
+## 项目重载入口约定（2026-12-03）
+
+工作区顶栏不再常驻「重新加载项目」，也不为它增加菜单或快捷键。日常主动获取服务器最新项目使用浏览器刷新；按钮与刷新用途重叠，不值得占用日常编辑入口。本轮没有新增版本冲突等上下文入口。
+
+保留 `useWorkspace.reload` 公开能力：重新读取项目详情，通过既有 ReadOrder / 身份 / revision / status 检查后接纳服务器快照并递增 generation，重建编辑工作区（包括撤销历史和媒体组件）；它不是保留播放现场的字幕增量刷新。请求失败或返回 false 时保留原实例，不能据此删除本机草稿。浏览器刷新则重新初始化整个应用，本机草稿仍按既有恢复规则处理。
+
+未来确有版本冲突等恢复场景时，可在对应上下文接入 reload，但必须由 App 复用 `requestTransition` / `execute` 的未保存保护：允许取消、导出备份、保存后继续或明确放弃；未应用时间与忙碌门禁沿用现有规则，只有替换成功后才清理明确放弃的活跃草稿。不可直接从 UI 调用 reload 绕过保护，也不可由轮询自动接纳服务器正文。不要恢复常驻按钮来代替上下文设计。
+
+依赖方向仍为 App → app-workspace → project-data/contracts/request-state；EditorWorkbench 不再接收 onReload。底层重载由开发验证夹具覆盖，生产页面不提供该夹具入口。
+
 ## member权限观察（2026-11-22）
 
 项目detail的effective_permissions随status一起通过原ReadOrder接纳；focus/visibilitychange/30秒读取不更换实例、文档、revision或媒体。reload允许较新相同revision/status确认旧快照时，采用较新确认的权限与参考快照。参考独立按reference.version单调接纳（project-data/reference-snapshot.newestReference），较新cues=null是清除；相同版本保留对象以保护滚动/选字，缺少reference不覆盖已知快照。显式重载也合入本实例已接纳的最新参考，不改变正文版本/状态屏障。App只将字幕能力合入字幕readOnly，术语维护单独接收可访问状态与fork/edit权限，避免字幕只读影响术语。参见 [权限契约](../../../docs/member-permissions.md)。
@@ -11,7 +21,7 @@
 
 adoptCreated 通过 initialSelectedCueId 明确请求工作台初始选中返回文档的第一行；只在新实例初始化采用，不覆盖后续选择或草稿恢复。未附初始字幕的新项目由后端在创建时持久化默认空行；本模块不修改文档。普通路由打开与显式重载仍不预选行。
 
-路由进入项目时调用既有 projects-api.get，序号与 effect 清理隔离已过期响应。重返同组织同项目只更新归档状态，不替换内存文档或保存 revision；新标签页/刷新没有保留实例，加载服务器快照；media 按当前账号、组织、项目和媒体基准尝试恢复本机句柄，重新完整校验，失败则手动选片。轮询/焦点检查也只观察状态，不悄悄接受远端 revision；撤权/不存在时禁止继续编辑并保留导出。显式 reload 在 App 的导出/取消/明确放弃流程后读取新快照并更换挂载代号。
+路由进入项目时调用既有 projects-api.get，序号与 effect 清理隔离已过期响应。重返同组织同项目只更新归档状态，不替换内存文档或保存 revision；新标签页/刷新没有保留实例，加载服务器快照；media 按当前账号、组织、项目和媒体基准尝试恢复本机句柄，重新完整校验，失败则手动选片。轮询/焦点检查也只观察状态，不悄悄接受远端 revision；撤权/不存在时禁止继续编辑并保留导出。保留的显式 reload 能读取新快照并更换挂载代号；未来生产入口须先经 App 的未保存保护。
 
 同一账号/项目的路由读取、显式 reload 和后台状态观察共用 request-state/ReadOrder。成功状态及明确 permission_denied/not_found 按数据版本排序，暂时失败只影响反馈；路由恢复资格与通用反馈顺序分开：每次路由建立独立 RouteAttempt，同步记录读取版本及已恢复事实，LoadState 只负责展示加载/就绪/错误；较新成功恢复后，即使随后撤权，迟到的旧路由错误也不能隐藏已恢复的只读编辑器或带来过时的不存在提示。每次路由重试建立新的读取门槛。只有本次路由或已接纳的较新成功能建立 ready；较新轮询和路由都暂时失败时保留路由错误及重试入口。背景成功仍可接纳状态数据，但发起早于本次路由的隐藏轮询不能清除其加载/错误状态。发起晚于路由的有效成功能恢复访问及 ready，不替换文档。save/split 返回 project_archived 时，在响应确认时推进状态版本并清空快照确认信息；已经发出的 active 轮询不能解除归档，只允许确认后发出的成功检查恢复。两个写入路径复用 confirmArchived，且只作用于开始写入时的原状态上下文。
 
@@ -25,7 +35,7 @@ App 以登录会话启用工作区加载，请求由项目接口校验访问权�
 
 `split` 与 save 使用同一个 account request、显式 revision、updateSummary 与归档错误处理，经 projects-api.split 调用后端。只返回结果给 EditorWorkbench，由后者成功后替换自己的 document/savedRevision。请求期间编辑器冻结本次快照；失败继续保留当前内容。没有轮询采用远端文档或第二份字幕 store。项目拆分本身会保存完整工作快照（含当前时间草稿），详见 docs/editing-operations.md。
 
-项目样式保存由独立 ProjectSettingsPage 直接调用 projectApi.styles，本模块不再提供样式回调。设置页保存不直接修改保留工作区的文档或 revision。工作台显式保存发生明确冲突时，project-data/project-document-save 检查远端 cues 与已保存基准完全相同、source 不变、本地未修改定义且所有历史样式引用仍存在，才组合最新样式/脚本和本地 cues，以最新 revision 重试一次。成功返回实际保存的快照给 EditorWorkbench；失败不接纳版本，媒体/实例不替换。显式重载继续提供放弃草稿后完全接纳远端的路径。本地工作区保留样式管理，模板另存请求由 App 注入 JsonRequest / 当前组织 / 管理能力，不从编辑器读取账号内部状态。
+项目样式保存由独立 ProjectSettingsPage 直接调用 projectApi.styles，本模块不再提供样式回调。设置页保存不直接修改保留工作区的文档或 revision。工作台显式保存发生明确冲突时，project-data/project-document-save 检查远端 cues 与已保存基准完全相同、source 不变、本地未修改定义且所有历史样式引用仍存在，才组合最新样式/脚本和本地 cues，以最新 revision 重试一次。成功返回实际保存的快照给 EditorWorkbench；失败不接纳版本，媒体/实例不替换。保留的显式重载能力可供未来恢复入口在明确放弃后完全接纳远端；当前用户可通过离开确认明确放弃，再重新打开项目。本地工作区保留样式管理，模板另存请求由 App 注入 JsonRequest / 当前组织 / 管理能力，不从编辑器读取账号内部状态。
 
 工作区编辑历史由 workspace-ui/use-edit-history 拥有，不进入本模块。save/split 返回的最新 revision 和保存基准不随撤销回退；撤销拆分只恢复本地快照，不调用本模块持久接口。隐藏保留同一挂载实例和历史；reload/clear/adoptCreated 或跨项目/组织/账号替换通过挂载 generation 建立新历史。回归新增 browser-tests/workspace-history.mjs。
 

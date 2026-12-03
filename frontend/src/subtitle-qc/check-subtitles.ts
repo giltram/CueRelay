@@ -8,7 +8,7 @@ import { validateInterval } from '../subtitle-model/timing';
 export type QcPhase = 'editing' | 'export';
 export type QcSeverity = 'error' | 'warning' | 'info';
 export type QcIssueType = 'invalid-time' | 'duration-short' | 'duration-long' | 'overlap'
-  | 'outside-video' | 'empty-text' | 'high-cps' | 'text-long' | 'repeated-text' | 'missing-style' | 'unsupported-ass';
+  | 'outside-video' | 'empty-text' | 'high-cps' | 'text-long' | 'repeated-text' | 'missing-style' | 'default-style' | 'unsupported-ass';
 export interface QcIssue {
   id: string;
   type: QcIssueType;
@@ -44,7 +44,7 @@ export function checkSubtitles(document: AssDocument, options: QcOptions = {}): 
     if (ids.has(id)) return;
     ids.add(id); issues.push({ id, type, cueIds, severity, message, measurements });
   }
-  const styles = new Set(document.styles.map(style => style.id));
+  const styles = new Map(document.styles.map(style => [style.id, style]));
   const ordered = orderCues(document.cues);
   const texts = new Map<string, string>();
   const videoDuration = options.videoDurationMs;
@@ -67,6 +67,7 @@ export function checkSubtitles(document: AssDocument, options: QcOptions = {}): 
     if (!visible) add('empty-text', [cue], options.phase === 'export' ? 'warning' : 'info', options.phase === 'export' ? describe("subtitleQc.subtitleTextIsEmptyCheckWhetherThisEmpty", "字幕正文为空，请确认是否仍需导出这条空轴。") : describe("subtitleQc.thisTimedLineHasNoTextYetIt", "空轴尚未填写正文，可在翻译阶段补充。"));
     if (characters > thresholds.maximumCharacters) add('text-long', [cue], 'warning', describe("subtitleQc.textHasValueCountedCharactersExceedingValue", "正文共 {{v0}} 个计数字符，超过 {{v1}}。", { v0: characters, v1: thresholds.maximumCharacters }), { characters });
     if (!styles.has(cue.style_id)) add('missing-style', [cue], 'error', describe("subtitleQc.theSubtitleReferencesAMissingStyleSelectAnother", "字幕引用了不存在的样式，请重新选择样式。"));
+    if (styles.get(cue.style_id)?.name === 'Default') add('default-style', [cue], 'warning', describe('subtitleQc.defaultStyle', '字幕使用 Default 样式，请确认是否符合预期。'));
   }
   // Adjacent rows only: intentional multi-style overlays are not inferred to be defects.
   for (let index = 1; index < ordered.length; index++) {

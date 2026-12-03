@@ -56,8 +56,9 @@ async function fixture() {
   }
   const list = (name, total = 50) => ({ json: { projects: name ? [{ ...state.project, name }] : [],
     total, page: 1, has_more: total > 25 } });
-  async function workspace() {
-    await page.goto(origin + '/organizations/1/projects/7/workspace');
+  async function workspace(probe = false) {
+    await page.goto(origin + (probe ? '/experiments/workspace-reload.html' : '/organizations/1/projects/7/workspace'));
+    if (!probe) await expect(button(page, '重新加载项目')).toHaveCount(0);
     await page.getByLabel('导入本地视频', { exact: true }).setInputFiles(video);
     await button(page, '选择第 1 行').click();
     const text = page.getByLabel('字幕中文文本', { exact: true });
@@ -75,7 +76,10 @@ async function workspaceRevocation() {
   ]) {
     const f = await fixture();
     try {
-      const text = await f.workspace();
+      // Re-entry retains a clean instance; dirty navigation is covered by the
+      // App leave-guard suite and cannot silently leave the workspace.
+      if (source === 'reentry') f.state.project.document.cues[0].text = '保留的工作区草稿';
+      const text = await f.workspace(source === 'reload');
       const editor = await text.elementHandle();
       if (source === 'reload') await expect.poll(async () => (await storedDrafts(f.page))
         .some(draft => draft.text === '保留的工作区草稿')).toBe(true);
@@ -84,8 +88,7 @@ async function workspaceRevocation() {
         await f.page.getByRole('link', { name: 'CueRelay', exact: true }).click();
         await f.page.goBack();
       } else if (source === 'reload') {
-        await button(f.page, '重新加载项目').click();
-        await button(f.page, '明确放弃并继续').click();
+        await button(f.page, '验证项目重载').click();
       } else await f.observe();
       await expect.poll(() => f.control.details.length).toBe(1);
       await f.observe();
@@ -304,12 +307,11 @@ async function paginationCorrection() {
 async function reloadConfirmation() {
   const f = await fixture();
   try {
-    await f.workspace();
+    await f.workspace(true);
     await expect.poll(async () => (await storedDrafts(f.page)).some(draft => draft.text === '保留的工作区草稿')).toBe(true);
     const originalDraft = (await storedDrafts(f.page))[0].id;
     f.control.holdDetails = true;
-    await button(f.page, '重新加载项目').click();
-    await button(f.page, '明确放弃并继续').click();
+    await button(f.page, '验证项目重载').click();
     await expect.poll(() => f.control.details.length).toBe(1);
     await f.observe();
     await expect.poll(() => f.control.details.length).toBe(2);
@@ -321,7 +323,10 @@ async function reloadConfirmation() {
     await expect(f.page.getByRole('dialog')).toHaveCount(0);
     await button(f.page, '选择第 1 行').click();
     await expect(f.page.getByLabel('字幕中文文本', { exact: true })).toHaveValue('远端新字幕');
-    await expect.poll(async () => (await storedDrafts(f.page)).some(draft => draft.id === originalDraft)).toBe(false);
+    // The hook replaces the snapshot but does not own draft deletion. A future
+    // production caller must obtain an explicit discard decision through App.
+    assert((await storedDrafts(f.page)).some(draft => draft.id === originalDraft));
+    await expect(f.page.locator('[data-reload-result]')).toHaveAttribute('data-reload-result', 'replaced');
     await expect(f.page.getByRole('alert')).toHaveCount(0);
     assert.deepEqual(f.errors, []);
     console.log('PASS reload: a newer equal-revision status confirmation allows the explicitly authorized document replacement');

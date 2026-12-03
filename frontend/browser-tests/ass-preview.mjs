@@ -270,16 +270,14 @@ try {
   assert.deepEqual(outside, []); assert.deepEqual(errors, []);
   const result = { browser: browser.version(), isolated: await page.evaluate(() => crossOriginIsolated), artifacts, overlap, finalWorkers, exports: exports.length,
     latestText: exports.at(-1).cues[0].text, rapidLatencyMs, rapidConversions, outside, errors, expectedWorkerFailures };
-  // A project observes remote commits only via its existing explicit reload.
+  // A project adopts remote body commits after an explicit browser refresh.
   // Do not bypass that contract with preview-specific polling or a new store.
   page.on('dialog', dialog => dialog.accept());
   await page.goto(`${base}/organizations/1/projects/1/workspace`);
   await page.getByLabel('导入本地视频').setInputFiles(file); await ready(); await seek(2.8);
   await eventually(p => p.white > 200 && p.yellow > 200);
   remoteProject = { ...remoteProject, revision: 2, document: { ...initial, cues: initial.cues.slice(1) } };
-  await page.getByRole('button', { name: '重新加载项目', exact: true }).click();
-  const discard = page.getByRole('button', { name: /明确放弃/ });
-  if (await discard.isVisible()) await discard.click();
+  await page.reload();
   await page.waitForFunction(() => document.querySelectorAll('.cue-list tbody tr').length === 1 && !document.querySelector('video').getAttribute('src'));
   await page.getByLabel('导入本地视频').setInputFiles(file); await ready(); await seek(2.8);
   await eventually(p => p.white === 0 && p.yellow > 200);

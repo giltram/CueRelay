@@ -65,10 +65,10 @@ async function fixture() {
 async function reloadReference(clear) {
   const f = await fixture();
   try {
-    await f.page.goto(origin + '/organizations/1/projects/7/workspace');
+    await f.page.goto(origin + '/experiments/workspace-reload.html');
     await expect(f.page.getByText('reference v1', { exact: true })).toBeVisible();
     const held = f.holdNext('GET');
-    await button(f.page, '重新加载项目').click();
+    await button(f.page, '验证项目重载').click();
     const oldReload = await held;
     f.state.project.reference = { version: 2, cues: clear ? null : [cue('newest reference v2')] };
     f.state.project.effective_permissions = { edit_subtitles: false };
@@ -95,12 +95,12 @@ async function reloadReference(clear) {
 async function reloadRevision() {
   const f = await fixture();
   try {
-    await f.page.goto(origin + '/organizations/1/projects/7/workspace');
+    await f.page.goto(origin + '/experiments/workspace-reload.html');
     await button(f.page, '选择第 1 行').click();
     const text = f.page.getByLabel('字幕中文文本', { exact: true });
     const editor = await text.elementHandle();
     const held = f.holdNext('GET');
-    await button(f.page, '重新加载项目').click();
+    await button(f.page, '验证项目重载').click();
     const oldReload = await held;
     f.state.project.revision++;
     f.state.project.document.cues[0].text = 'new revision body';
@@ -110,7 +110,7 @@ async function reloadRevision() {
     await expect(text).toHaveValue('用户内容 User content');
     assert(await editor.evaluate(node => node.isConnected), 'newer body revision must block the old reload');
     await expect(f.page.getByText('newest reference v2', { exact: true })).toBeVisible();
-    await button(f.page, '重新加载项目').click();
+    await button(f.page, '验证项目重载').click();
     await button(f.page, '选择第 1 行').click();
     await expect(text).toHaveValue('new revision body');
     assert.deepEqual(f.errors, []);

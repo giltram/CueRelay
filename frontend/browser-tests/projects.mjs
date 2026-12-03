@@ -1,3 +1,4 @@
+import { requestWorkspaceExit, discardAndReopenWorkspace } from './workspace-exit.mjs';
 import { sameTab } from './link-navigation.mjs';
 // Real project browser flows. Prepare backend/browser_tests/seed_projects.py first.
 import { chromium } from 'playwright';
@@ -119,15 +120,14 @@ try {
   await page.getByRole('button', { name: '保存项目', exact: true }).click();
   await shown(page.getByRole('alert').filter({ hasText: '项目已被其他操作更新' }));
   assert.equal(await page.getByLabel('字幕中文文本').inputValue(), '尚未保存的本地修改');
-  await page.getByRole('button', { name: '重新加载项目', exact: true }).click();
-  await shown(modal('重新加载项目'));
+  await requestWorkspaceExit(page);
+  await shown(modal('离开工作区'));
   const download = page.waitForEvent('download');
-  await modal('重新加载项目').getByRole('button', { name: '导出 ASS', exact: true }).click();
+  await modal('离开工作区').getByRole('button', { name: '导出 ASS', exact: true }).click();
   assert(readFileSync(await (await download).path(), 'utf8').includes('尚未保存的本地修改'));
-  await modal('重新加载项目').getByRole('button', { name: '取消', exact: true }).click();
-  await page.getByRole('button', { name: '重新加载项目', exact: true }).click();
-  await modal('重新加载项目').getByRole('button', { name: '明确放弃并继续', exact: true }).click();
-  await hidden(modal('重新加载项目'));
+  await modal('离开工作区').getByRole('button', { name: '取消', exact: true }).click();
+  await discardAndReopenWorkspace(page);
+  await hidden(modal('离开工作区'));
   await page.getByLabel('导入本地视频', { exact: true }).setInputFiles(join(artifacts, 'wrong.mp4'));
   await shown(page.getByRole('alert').filter({ hasText: /片源/ }));
   assert(await page.getByLabel('字幕中文文本').isDisabled());

@@ -1,3 +1,4 @@
+import { requestWorkspaceExit, discardAndReopenWorkspace } from '../browser-tests/workspace-exit.mjs';
 import { readFile } from 'node:fs/promises';
 import { test as base, expect } from 'playwright/test';
 
@@ -91,7 +92,7 @@ async function organizerRequest(page, request) {
 }
 
 async function backupAndCancel(page, original, value) {
-  await button(page, '重新加载项目').click();
+  await requestWorkspaceExit(page);
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('保存和导出都不会包含它们');
@@ -208,8 +209,7 @@ test('workspace lost save response preserves draft and recovers explicitly', asy
   ]);
   expect(await project(page.request)).toEqual(saved);
 
-  await button(page, '重新加载项目').click();
-  await button(page.getByRole('dialog'), '明确放弃并继续').click();
+  await discardAndReopenWorkspace(page);
   await expect(button(page, fixtures.committedText)).toBeVisible();
   await verifyVideo(page);
   await expect(text(page)).toHaveValue(fixtures.committedText);

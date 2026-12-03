@@ -1,5 +1,5 @@
 import { test, expect, fixtures, button, text, rows, openWorkspace, readProject, verifyVideo, saveDocument, settingsPath } from './helpers.mjs';
-import { drafts, writes, localDraft, retained, reloadProject } from './failure-helpers.mjs';
+import { drafts, writes, localDraft, retained, discardAndReopenProject } from './failure-helpers.mjs';
 
 // Fault injection affects delivery only. Every successful write reaches real HTTP/PostgreSQL.
 async function loseCommittedResponse(page, suffix, readFrom) {
@@ -44,7 +44,7 @@ test('split committed response loss retains local baseline and explicitly reload
   await retained(page, before, value);
   expect(observed.map(body => body.revision)).toEqual([1, 1]);
   expect(await readProject(page)).toEqual(stored);
-  await reloadProject(page); await verifyVideo(page);
+  await discardAndReopenProject(page); await verifyVideo(page);
   await expect(rows(page)).toHaveCount(2);
   await text(page).fill('拆分恢复后保存');
   const recovered = await saveDocument(page, 2);

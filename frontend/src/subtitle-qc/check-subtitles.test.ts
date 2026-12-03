@@ -4,11 +4,28 @@ import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
 import { subtitleCharacterCount, visibleSubtitleText } from '../subtitle-model/text-statistics';
 import { checkSubtitles } from './check-subtitles';
 
-const cue = (patch: Partial<Cue> = {}): Cue => ({ id: 'new-one', start_ms: 1000, end_ms: 3000, text: '正常字幕', style_id: 'Default', ...patch });
-const document = (...cues: Cue[]): AssDocument => ({ schema_version: 2, source: '', styles: ['Default', 'Other'].map(testStyle), script: testScript, cues });
+const cue = (patch: Partial<Cue> = {}): Cue => ({ id: 'new-one', start_ms: 1000, end_ms: 3000, text: '正常字幕', style_id: 'Dialogue', ...patch });
+const document = (...cues: Cue[]): AssDocument => ({ schema_version: 2, source: '', styles: ['Default', 'Dialogue', 'Other'].map(testStyle), script: testScript, cues });
 const types = (doc: AssDocument) => checkSubtitles(doc).map(issue => issue.type);
 
 describe('subtitle QC', () => {
+  it.each(['editing', 'export'] as const)('warns about the current Default style name during %s', phase => {
+    const doc = document(cue({ style_id: 'style-uuid' }));
+    doc.styles = [{ ...testStyle('Default'), id: 'style-uuid' }];
+    const before = structuredClone(doc);
+    expect(checkSubtitles(doc, { phase })).toMatchObject([
+      { type: 'default-style', severity: 'warning', cueIds: ['new-one'] },
+    ]);
+    expect(doc).toEqual(before);
+    expect(checkSubtitles({ ...doc, styles: [{ ...doc.styles[0], name: 'Dialogue' }] }, { phase })).toEqual([]);
+  });
+  it('uses the assigned style name rather than its ID, source name, or an unused Default style', () => {
+    expect(checkSubtitles(document(cue()))).toEqual([]);
+    const doc = document(cue({ style_id: 'Default' }));
+    doc.styles = [{ ...testStyle('Default'), name: 'Dialogue' }];
+    expect(checkSubtitles(doc)).toEqual([]);
+    expect(types({ ...doc, styles: [] })).toEqual(['missing-style']);
+  });
   it('counts transparent text while ignoring static override parameters', () => {
     const text = '{\\an7\\pos(20,30)\\c&HFF&\\alpha&HFF&}甲乙{\\r}丙丁';
     expect(visibleSubtitleText(text)).toBe('甲乙丙丁');

@@ -8,6 +8,7 @@
   "thisTimedLineHasNoTextYetIt": "空轴尚未填写正文，可在翻译阶段补充。",
   "textHasValueCountedCharactersExceedingValue": "正文共 {{v0}} 个计数字符，超过 {{v1}}。",
   "theSubtitleReferencesAMissingStyleSelectAnother": "字幕引用了不存在的样式，请重新选择样式。",
+  "defaultStyle": "字幕使用 Default 样式，请确认是否符合预期。",
   "adjacentLinesWithTheSameStyleOverlapBy": "同样式相邻字幕重叠 {{v0}}ms，占较短行的 {{v1}}%；请人工确认是否需要叠字。",
   "adjacentLinesHaveIdenticalTextWithAValue": "相邻字幕正文相同，间隔 {{v0}}ms；请确认是否为连续重复。"
 }

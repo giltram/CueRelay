@@ -8,6 +8,7 @@
   "thisTimedLineHasNoTextYetIt": "This timed line has no text yet. It can be added during translation.",
   "textHasValueCountedCharactersExceedingValue": "Text has {{v0}} counted characters, exceeding {{v1}}.",
   "theSubtitleReferencesAMissingStyleSelectAnother": "The subtitle references a missing style. Select another style.",
+  "defaultStyle": "The subtitle uses the Default style. Check whether this is intended.",
   "adjacentLinesWithTheSameStyleOverlapBy": "Adjacent lines with the same style overlap by {{v0}}ms ({{v1}}% of the shorter line). Check whether simultaneous text is intended.",
   "adjacentLinesHaveIdenticalTextWithAValue": "Adjacent lines have identical text with a {{v0}}ms gap. Check whether repetition is intended."
 }

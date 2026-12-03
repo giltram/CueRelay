@@ -1,5 +1,7 @@
 # 工作区编辑状态与历史
 
+顶栏不再提供常驻「重新加载项目」，EditorWorkbench 不接收 onReload；底层 `useWorkspace.reload` 保留在 app-workspace，入口与未保存保护约定见 [项目重载入口约定](../app-workspace/README.md#项目重载入口约定2026-12-03)。
+
 ## 已保存项目的 TXT 恢复（2026-12-03）
 
 项目保存继续保留个人 TXT。`workspace-changes.isSavedTxtDraft` 要求存在 TXT、无时间草稿、baseRevision 和完整字幕均与已加载服务器基准一致。`use-workspace-draft` 初始化时仅对唯一可恢复候选重新查询 revision，并通过既有来源标签页锁和 IndexedDB 精确认领；EditorWorkbench 只向未修改、可访问且可见的项目提供接纳接口。等待期间保持 autosave 工作，新编辑/选行/隐藏/权限变化阻止迟到接纳。成功只为当前 EditState 添加 TXT 并建立恢复基线，不修改字幕、选行或时间，不打开模式，也不重复新建记录。用户再进入填轴时，普通选行优先；没有选行则沿用仍存在的 TXT 当前目标，不要求刷新后再手动定位一次。

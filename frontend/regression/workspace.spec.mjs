@@ -1,3 +1,4 @@
+import { requestWorkspaceExit, discardAndReopenWorkspace } from '../browser-tests/workspace-exit.mjs';
 import { readFile } from 'node:fs/promises';
 import { test as base, expect } from 'playwright/test';
 
@@ -316,8 +317,8 @@ test('conflict preserves local edits', async ({ page, context }) => {
   await expect(start(page)).toHaveValue('0:00:');
   expect(await savedProject(page)).toEqual(remote);
 
-  // The existing leave/reload protection exports applied content without saving.
-  await button(page, '重新加载项目').click();
+  // The existing leave protection exports applied content without saving.
+  await requestWorkspaceExit(page);
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
@@ -334,9 +335,8 @@ test('conflict preserves local edits', async ({ page, context }) => {
   await expect(start(page)).toHaveValue('0:00:');
   await save(page, 1, 409); // Failed save must not silently accept remote revision.
 
-  await button(page, '重新加载项目').click();
-  await button(page.getByRole('dialog'), '明确放弃并继续').click();
-  // Reload replaces the entire instance asynchronously. Select media only after
+  await discardAndReopenWorkspace(page);
+  // Discard and re-entry replace the instance. Select media only after
   // the new document is visible, so it cannot be sent to the outgoing player.
   await expect(button(page, '远端已保存')).toBeVisible();
   await verifyVideo(page);

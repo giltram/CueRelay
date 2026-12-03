@@ -1,3 +1,4 @@
+import { discardAndReopenWorkspace } from '../browser-tests/workspace-exit.mjs';
 import { readFile } from 'node:fs/promises';
 import { test, expect } from 'playwright/test';
 
@@ -180,8 +181,7 @@ test('workspace draft project restores without video and tracks save acknowledge
   await restore(page).click();
   await expect(text(page)).toHaveValue('确认之后的新编辑');
   expect((await serverProject(page)).document.cues[0].text).toBe('服务器还没有这行');
-  await button(page, '重新加载项目').click();
-  await button(page, '明确放弃并继续').click();
+  await discardAndReopenWorkspace(page);
   await expect(page.getByRole('row').filter({ hasText: '服务器还没有这行' })).toBeVisible();
   await expect.poll(() => records(page)).toHaveLength(0);
 });

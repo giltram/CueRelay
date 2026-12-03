@@ -1,5 +1,7 @@
 # CueRelay 架构入口
 
+2026-12-03 QC 增加 `default-style`：纯检查按 `cue.style_id` 查当前样式名称，精确为 `Default` 时在编辑与导出阶段均返回 warning，沿用现有问题定位、重查及允许继续导出路径。无新增依赖、后端接口或持久化字段；规则契约见 [QC 核心](../frontend/src/subtitle-qc/README.md)。
+
 2026-12-03 审查修复：`subtitle-model/txt-filling → snapshot-equality` 解析既有 cue/样式证明并按 JSON 结构比较，忽略 JSONB 键序；真实差异、畸形证明和既有 invalidated 仍拒绝。`EditorWorkbench → ReferencePanel` 在填轴时传当前目标的已应用区间，手动点目标复用参考定位请求，普通选行/时间草稿保持。无存储格式、HTTP 或依赖方向变化。见 [验证与修复记录](plans/review-fixes-2026-12-03.md)。
 
 2026-12-03 已保存项目的 TXT 静默恢复：`workspace-ui/{EditorWorkbench,use-workspace-draft,workspace-changes} → workspace-drafts` 在唯一候选、无时间草稿、完整字幕相同且 revision 重新确认时，沿用既有 Web Lock/IndexedDB 认领，仅恢复个人 TXT。服务器字幕、选行与模式状态保持；新操作或生命周期变化阻止迟到接纳。未保存修改、多候选、冲突和失败保留显式恢复入口，并按用途展示提示。无新存储字段、HTTP 接口或模块反向依赖。见 [工作区契约](../frontend/src/workspace-ui/README.md#已保存项目的-txt-恢复2026-12-03) 和 [实施记录](plans/saved-txt-recovery.md)。
@@ -361,6 +363,8 @@ Alpha 期间保留项目全部业务历史与成功命令回执，不截断审�
 EditorWorkbench 的保护状态同时服务 beforeunload 与 WorkbenchHandle.leaveState：实际未保存的文档/时间输入、忙碌和待确认导入受保护；项目或媒体存在本身不触发保护。默认首行只用于本地空文档/空 ASS 导入，打开项目不隐式改写已保存快照。集成状态与验证见 [执行记录](plans/main-audio-integration.md)。
 
 ## 前端导航与工作区生命周期
+
+2026-12-03 顶栏移除常驻「重新加载项目」及 App → EditorWorkbench 的 onReload 参数；保留 app-workspace.useWorkspace.reload，供未来有明确需求的上下文恢复流程复用。当前主动获取服务器正文使用浏览器刷新，未新增菜单/快捷键/冲突入口；后续接入必须沿用 App 未保存保护、成功替换后才清理明确放弃的草稿，轮询仍不得接纳远端正文。设计理由、接口与失败语义见 [项目重载入口约定](../frontend/src/app-workspace/README.md#项目重载入口约定2026-12-03)。
 
 2026-11-21 离开确认：`workspace-ui/workspace-changes` 统一按保存快照内容和原始时间输入投影未保存状态；`app-workspace/navigation-transition` 只计算路由的离开/替换边界，App 通过工作台显式接口保存、放弃或取消。保存失败不跳转，未应用时间必须返回处理或明确放弃；新标签页仍独立。无新增持久字段/API/反向依赖。契约与本轮验证限制见 [离开确认记录](plans/workspace-navigation-guard.md)。
 

@@ -1,3 +1,4 @@
+import { discardAndReopenWorkspace } from './workspace-exit.mjs';
 // Real Chrome + codec + JASSUB; isolated HTTP identity/CAS fixtures, no dev DB writes.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -318,8 +319,7 @@ try {
   assert.equal(await workspace.getByRole('textbox', { name: '出点', exact: true }).inputValue(), '0:00:03.00');
   assert.equal(project.document.cues[0].text, '人物 0');
   // Accepting remote styles requires the existing explicit discard/reload path.
-  await workspace.getByRole('button', { name: '重新加载项目', exact: true }).click();
-  await workspace.getByRole('button', { name: '明确放弃并继续', exact: true }).click();
+  await discardAndReopenWorkspace(workspace);
   await workspace.getByRole('button', { name: '选择第 1 行', exact: true }).click();
   await workspace.getByLabel('字幕中文文本').waitFor();
   assert.equal(await workspace.getByLabel('字幕中文文本').inputValue(), '人物 0');

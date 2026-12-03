@@ -21,7 +21,7 @@ TXT 审查回归：运行隔离 Vite 后，`TXT_FILLING_URL=http://127.0.0.1:529
 
 ## 项目资源响应竞态
 
-启动默认 5173 Vite 后运行 `npm run test:resource-response-races`（`RESOURCE_RACES_URL` 可覆盖）。真实 Chromium、8 秒 FFmpeg 合成视频、Python ASS codec、IndexedDB 与可控 HTTP，不写应用数据库。十六组可单独传 `workspace` / `authentication` / `completion` / `pagination` / `reload` / `reentry` / `archive` / `settled` / `recovery` / `isolation` / `denial` / `attempt` / `reselect` / `feedback` / `cancellation` / `search`：验证轮询/重返/显式重载的旧成功不能解除较新 403/404 只读、较新成功可恢复且编辑器/内存及持久草稿保留；迟到 401 静默且首次工作区/项目列表取消后自动重读；已恢复路由迟到取消不增加请求、不隐藏原编辑器/内存及持久草稿，并保留后续撤权状态；组织持续 503 时当前列表独立恢复/直接重试；旧总数不提前回退有效第二页，所有读取结束后采用有效总数校正，覆盖较新 503 先/后返回且保留其反馈；相同新 revision 的焦点成功不取消显式重载，成功替换后清理已放弃草稿；旧路由拒绝不隐藏新成功确认的编辑器，当前路由错误可由新检查恢复；双 503 保留路由错误及直接重试，隐藏期间旧轮询成功不能恢复新路由，原编辑节点/内存及 IndexedDB 草稿保留；用户切换状态/搜索/页码隔离旧错误与在途重试，同查询重试仍保留反馈；已恢复路由在后续撤权时保持只读编辑器，旧路由 404 不重现；路由重试建立新恢复门槛；重选任一当前状态标签回首页清除旧页错误；搜索在防抖期间改回已生效的空/非空查询时，保留第 2 页、错误、重试入口和请求数，真正改变查询仍回首页并隔离旧反馈；成功项目检查只清除项目反馈，保留组织错误和用户导出失败；保存和拆分确认归档后旧 active 不解除只读，真正较新恢复仍生效。脚本结束关闭浏览器并删除合成媒体临时目录。
+启动默认 5173 Vite 后运行 `npm run test:resource-response-races`（`RESOURCE_RACES_URL` 可覆盖）。真实 Chromium、8 秒 FFmpeg 合成视频、Python ASS codec、IndexedDB 与可控 HTTP，不写应用数据库。十六组可单独传 `workspace` / `authentication` / `completion` / `pagination` / `reload` / `reentry` / `archive` / `settled` / `recovery` / `isolation` / `denial` / `attempt` / `reselect` / `feedback` / `cancellation` / `search`：验证轮询/重返/底层重载的旧成功不能解除较新 403/404 只读、较新成功可恢复且编辑器/内存及持久草稿保留；迟到 401 静默且首次工作区/项目列表取消后自动重读；已恢复路由迟到取消不增加请求、不隐藏原编辑器/内存及持久草稿，并保留后续撤权状态；组织持续 503 时当前列表独立恢复/直接重试；旧总数不提前回退有效第二页，所有读取结束后采用有效总数校正，覆盖较新 503 先/后返回且保留其反馈；相同新 revision 的焦点成功不取消显式重载，底层成功替换不自行清理草稿；旧路由拒绝不隐藏新成功确认的编辑器，当前路由错误可由新检查恢复；双 503 保留路由错误及直接重试，隐藏期间旧轮询成功不能恢复新路由，原编辑节点/内存及 IndexedDB 草稿保留；用户切换状态/搜索/页码隔离旧错误与在途重试，同查询重试仍保留反馈；已恢复路由在后续撤权时保持只读编辑器，旧路由 404 不重现；路由重试建立新恢复门槛；重选任一当前状态标签回首页清除旧页错误；搜索在防抖期间改回已生效的空/非空查询时，保留第 2 页、错误、重试入口和请求数，真正改变查询仍回首页并隔离旧反馈；成功项目检查只清除项目反馈，保留组织错误和用户导出失败；保存和拆分确认归档后旧 active 不解除只读，真正较新恢复仍生效。脚本结束关闭浏览器并删除合成媒体临时目录。
 
 ## ASS 独立引擎兼容性
 
@@ -107,7 +107,7 @@ Chrome 使用 `--disable-audio-output` 保持本机无音频设备时的原生�
 
 ## 参考字幕响应竞态
 
-`REFERENCE_RACES_URL=http://127.0.0.1:5291 npm run test:reference-response-races`，需先启动对应 Vite 开发/生产预览。真实 Chromium 与可控 HTTP 夹具，不使用业务数据库；ASS 夹具来自 Python codec，预览明确禁用。六组（七个场景）可单独传 `reload` / `reload-clear` / `settings` / `settings-clear` / `lifetime` / `revision`：相同正文 revision/status 的旧显式重载不得覆盖较新观察参考或复活已清除内容，观察不接纳远端正文，较新权限不会被旧重载恢复，较新正文 revision 阻止旧重载且仅新显式重载接纳正文；已提交 PUT v2 迟于刷新 GET v3 时，完成提示/候选清理但保留 v3（包括清除），下一次清除/上传须用 v3 并成功；会话禁用或同页切换到独立版本的另一项目后，迟到写不能改变快照、候选或反馈。原保存、撤权、草稿和真实媒体保留另由资源响应竞态套件覆盖。每组关闭独立 context，结束关闭浏览器。
+`REFERENCE_RACES_URL=http://127.0.0.1:5291 npm run test:reference-response-races`，需先启动对应 Vite 开发/生产预览。真实 Chromium 与可控 HTTP 夹具，不使用业务数据库；ASS 夹具来自 Python codec，预览明确禁用。六组（七个场景）可单独传 `reload` / `reload-clear` / `settings` / `settings-clear` / `lifetime` / `revision`：相同正文 revision/status 的旧底层重载不得覆盖较新观察参考或复活已清除内容，观察不接纳远端正文，较新权限不会被旧重载恢复，较新正文 revision 阻止旧重载且仅新显式重载接纳正文；已提交 PUT v2 迟于刷新 GET v3 时，完成提示/候选清理但保留 v3（包括清除），下一次清除/上传须用 v3 并成功；会话禁用或同页切换到独立版本的另一项目后，迟到写不能改变快照、候选或反馈。原保存、撤权、草稿和真实媒体保留另由资源响应竞态套件覆盖。每组关闭独立 context，结束关闭浏览器。
 
 批量安全专项（独立 Chrome，需本地 Vite，工作区专项使用真实 ASS API）：
 
@@ -138,3 +138,11 @@ Tab 切换回归还覆盖：工作区背景/按钮焦点下直接编辑、无原
 
 
 G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩展/不重叠来源释放，重复分配只导航，恢复资格，普通改后改回及 undo/redo，其他稿/既有译文拒绝，跨其他分配拒绝，替换候选 ASS 失败及撤权/隐藏/取消迟到结果，宽窄替换状态截图。执行结果见 [安全覆盖记录](../../docs/plans/txt-filling-safe-replacement.md)。
+
+## 保留的项目重载能力（2026-12-03）
+
+生产顶栏不提供常驻重载按钮。资源响应竞态的 reload 分支和参考响应竞态的 reload/reload-clear/revision 分支改用开发夹具 `experiments/workspace-reload.html`，直接组合真实 useWorkspace 与 EditorWorkbench，验证保留的 reload API、乱序屏障、权限/参考接纳及原实例/草稿保护。该夹具不经过 App 未保存确认，不用于验证生产放弃流程，也不应作为用户入口。App 的备份、取消、明确放弃和重新进入由其余浏览器/真库回归通过 CueRelay 首页链接触发；干净项目的远端正文接纳可用浏览器刷新。
+
+本轮实测通过：`npm run typecheck`、`npm run i18n:check`、`npm run build`；隔离 Vite 下的 `resource-response-races.mjs workspace` / `reload`、完整 `reference-response-races.mjs` 和 `workspace-navigation.mjs`。另以真实 App、隔离 HTTP、合成视频验证顶栏无重载按钮，保存/填轴/导出仍可见，取消保留原编辑节点和草稿，`workspace-exit.mjs` 的明确放弃后重进会创建新实例、采用服务器正文且不留下恢复候选。
+
+未将旧专项失败记为通过：`workspace-history.mjs` 到达 `workspace-history-projects.mjs` 原有的隐藏实例场景时，未保存内容触发离开确认，脚本却直接等待工作区隐藏，未到达本次迁移的放弃/重进断言；`style-management.mjs` 的旧设置页夹具缺少 speaker-rules 响应，在到达本次迁移路径前失败。这些旧场景未在本轮扩展修复。真库 regression 场景已迁移入口，本轮未执行 PostgreSQL 端到端回归。

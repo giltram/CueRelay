@@ -1,3 +1,4 @@
+import { requestWorkspaceExit } from './workspace-exit.mjs';
 import assert from 'node:assert/strict';
 import { unavailableAssPreview } from './ass-preview-fixture.mjs';
 
@@ -86,10 +87,13 @@ export async function checkHistoryProjects(browser, file, { createHash, readFile
     await undo(); assert.equal(await start.inputValue(), '0:00:01.00');
     assert.equal(await page.locator('video').evaluate(el => el.currentTime), oldVideo);
     await redo(); assert.equal(await start.inputValue(), '0:00:01.50');
-    // Reload uses the existing paused discard dialog and destroys history.
-    await page.getByRole('button', { name: '重新加载项目', exact: true }).click();
+    // Leaving with explicit discard destroys history; historical re-entry loads the server.
+    await requestWorkspaceExit(page);
     await page.getByRole('dialog').waitFor(); await page.keyboard.press('Control+z'); assert.equal(await start.inputValue(), '0:00:01.50');
     await page.getByRole('button', { name: '明确放弃并继续', exact: true }).click();
+    await main.waitFor({ state: 'detached' });
+    await page.goBack();
+    await main.waitFor({ state: 'visible' });
     await page.waitForFunction(() => !document.querySelector('video')?.dataset.historyInstance);
     await verify(); await select(); await undo(); assert.equal(await text.inputValue(), '甲'); assert.equal(await start.inputValue(), '0:00:01.00');
     // Replacing the project cannot carry old local snapshots across instances.

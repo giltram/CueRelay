@@ -107,13 +107,12 @@ interface Props {
   styleRequest?: JsonRequest;
   styleOrganizationId?: number;
   canCreateTemplate?: boolean;
-  onReload?: () => void;
   draftScope?: string;
   onCheckDraftRevision?: () => Promise<number | null>;
   onLeaveStateChange?: (state: WorkbenchLeaveState | null) => void;
 }
 
-export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, onReload, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
+export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
   useLocale();
   const initialCue = project?.document.cues.find(cue => cue.id === initialSelectedCueId);
   const edits = useEditHistory({
@@ -741,7 +740,6 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
         <div className="file-actions" aria-label={t("workspaceUi.subtitleFileActions")}>
           {project && <>
             <span className="workspace-project-name">{project.name}{readOnly ? project.status === 'archived' ? t("workspaceUi.archivedState") : project.effective_permissions?.edit_subtitles === false ? t('workspaceUi.subtitleReadOnlyState') : t("workspaceUi.unavailableState") : ''}</span>
-            <button onClick={onReload} disabled={busy}>{t("workspaceUi.reloadProject")}</button>
             {!readOnly && <button className="primary" disabled={busy || !canEdit || !documentChanged} onClick={() => run(async () => { await saveProject(); })}>{t("workspaceUi.saveProject")}</button>}
           </>}
           {!project && <button disabled={filling.enabled || busy || !document || Boolean(pendingImport)} onClick={() => { video?.pause(); cancelAudition(); setStylesOpen(true); }}>{t("workspaceUi.manageStyles")}</button>}
