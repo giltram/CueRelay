@@ -18,7 +18,7 @@ IndexedDB 中的草稿只供恢复编辑。当前字幕仍由 `workspace-ui/use-
 
 可选 `DraftContent.txtFilling` 使用 contracts/txt-filling 的版本 1 契约，仍在原记录/事务里保存，不另建数据库或全局 store。`txt-filling-validation` 对恢复材料的片段 ID、目标 ID、分配引用、位置及版本校验，旧无 TXT 记录保持兼容。原始文字、改写后的片段及分配时的 cue 字段只存本机。source-only 改写也触发 autosave，项目显式保存后的新 revision 继续保留 TXT；本地 `localTimingOnly` 也可描述仅有个人 TXT、字幕仍与原本地基准相同的记录。`sameDraftContent` 同时观察 TXT 不可变引用。
 
-失败保留内存和最后磁盘版本，工作台显示失败/重试并保护保存失败的 TXT。`use-workspace-draft.retry` 对写入失败 flush 原记录，对尚未建好连接的读取失败重新初始化当前 scope；不绕过账号/标签页/候选认领。刷新后仍须从已有恢复入口认领并校验服务器 revision；不能将冲突源稿悄悄接到新服务器文档。恢复不持久化撤销栈，成功恢复后建立新历史基线。清理站点数据及未完成的异步事务仍可能丢失恢复材料。
+失败保留内存和最后磁盘版本，工作台显示失败/重试并保护保存失败的 TXT。`use-workspace-draft.retry` 对写入失败 flush 原记录，对尚未建好连接的读取失败重新初始化当前 scope；不绕过账号/标签页/候选认领。项目刷新后，唯一可恢复记录包含 TXT、无时间草稿、完整字幕与已加载服务器快照一致且 revision 经重新查询确认时，工作台静默认领并仅恢复 TXT，不打开填轴或改变选行。多个候选、未保存修改、冲突、只读或查询失败继续使用显式恢复入口；等待期间的新操作阻止迟到接纳，不能将冲突源稿悄悄接到新服务器文档。恢复不持久化撤销栈，成功恢复后建立新历史基线。清理站点数据及未完成的异步事务仍可能丢失恢复材料。验证见 `npm run test:saved-txt-recovery`。
 
 当前目标单独保存在可选 currentTarget 中（null 表示没有后续目标），完成数量仍用 targetIndex；新记录分配无需是 targets 的连续前缀，targets 是当前行及关联的 cue 时间快照。旧缺少 currentTarget 的记录保留原连续前缀校验并可读取，进入模式按当前普通选行重建目标快照，原文和分配不变；已关联但被删除的行快照保留。lastTargetId 只用于最近填入标记/末尾高亮，不决定下一次目标。
 

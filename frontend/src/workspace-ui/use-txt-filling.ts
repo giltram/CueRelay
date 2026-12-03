@@ -5,7 +5,7 @@ import type { RefObject } from 'react';
 import type { Cue } from '../contracts/subtitles';
 import { exportAss } from '../project-data/ass-api';
 import { readTranslationFile } from '../project-data/subtitle-api';
-import { checkTxtRelease, createTxtFilling, currentTxtTarget, editTxtFragment, FillingError, prepareTxtFill, prepareTxtRelease, retargetTxtFilling, txtAuditionTarget, type TxtReleaseDecision } from '../subtitle-model/txt-filling';
+import { checkTxtRelease, createTxtFilling, currentTxtTarget, editTxtFragment, FillingError, prepareTxtFill, prepareTxtRelease, retargetTxtFilling, txtAuditionTarget, txtCurrentTarget, type TxtReleaseDecision } from '../subtitle-model/txt-filling';
 import { msg } from '../i18n';
 import { useMessageState } from '../i18n/react';
 import type { EditState } from './edit-history';
@@ -75,7 +75,11 @@ export function useTxtFilling(options: Options) {
         if (cue.text.trim()) throw new FillingError('nonempty');
         opening.current = before;
       } else {
-        opts.current.navigate({ ...before, txtFilling: retargetTxtFilling(before.document, before.txtFilling, cue?.id ?? null) });
+        // Refresh leaves ordinary selection empty. Resume the saved TXT destination until
+        // the user explicitly selects another row; deleted destinations remain unselected.
+        const previousTarget = txtCurrentTarget(before.txtFilling);
+        const target = cue ?? before.document.cues.find(cue => cue.id === previousTarget?.cueId);
+        opts.current.navigate({ ...before, txtFilling: retargetTxtFilling(before.document, before.txtFilling, target?.id ?? null) });
       }
       setStartCueId(cue?.id ?? null);
       setChoosing(!before.txtFilling || replace);

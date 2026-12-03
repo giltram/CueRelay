@@ -1,13 +1,41 @@
 import { describe, expect, it } from 'vitest';
 import type { AssDocument } from '../contracts/subtitles';
 import { createHistory, record, redo, undo, type EditState } from './edit-history';
-import { workspaceChanges } from './workspace-changes';
+import { isSavedTxtDraft, workspaceChanges } from './workspace-changes';
+import type { WorkspaceDraft } from '../workspace-drafts/model';
 
 const saved = { schema_version: 2, source: '', script: {}, styles: [{ id: 'style' }], cues: [
   { id: 'a', text: 'saved', style_id: 'style', start_ms: 0, end_ms: 2000 },
 ] } as AssDocument;
 const initial: EditState = { document: saved, selectedId: 'a', startText: '0:00:00.00', endText: '0:00:02.00' };
 const changed = { ...saved, cues: [{ ...saved.cues[0], text: 'edited' }] };
+
+describe('saved TXT recovery eligibility', () => {
+  const draft: WorkspaceDraft = { id: 'draft', scope: '[1,2,3]', tabId: 'tab', version: 'write', schemaVersion: 1,
+    updatedAt: 1, baseRevision: 2, timing: null, document: structuredClone(saved),
+    txtFilling: { version: 1, id: 'txt', originalText: 'source', fragments: [{ id: 'part', text: 'source' }],
+      targets: [{ cueId: 'a', startMs: 0, endMs: 2000 }], targetIndex: 0, reading: null } };
+
+  it('recognizes saved subtitles with personal TXT, independent of object key order', () => {
+    expect(isSavedTxtDraft(draft, saved, 2)).toBe(true);
+    expect(isSavedTxtDraft({ ...draft, document: Object.fromEntries(Object.entries(saved).reverse()) as unknown as AssDocument }, saved, 2)).toBe(true);
+  });
+
+  it('requires a matching project revision, TXT and no unapplied time inputs', () => {
+    expect(isSavedTxtDraft(draft, saved, 3)).toBe(false);
+    expect(isSavedTxtDraft({ ...draft, baseRevision: null }, saved, 2)).toBe(false);
+    expect(isSavedTxtDraft({ ...draft, txtFilling: undefined }, saved, 2)).toBe(false);
+    expect(isSavedTxtDraft({ ...draft, timing: { cueId: 'a', startText: '0:', endText: '0:00:02.00' } }, saved, 2)).toBe(false);
+  });
+
+  it('refuses any document difference, including cues, source, styles and script settings', () => {
+    for (const document of [changed, { ...saved, source: 'different' }, { ...saved, styles: [] },
+      { ...saved, script: { ...saved.script, play_res_x: 1920 } },
+      { ...saved, cues: [{ ...saved.cues[0], start_ms: 100 }] }]) {
+      expect(isSavedTxtDraft({ ...draft, document }, saved, 2)).toBe(false);
+    }
+  });
+});
 
 describe('workspace unsaved changes', () => {
   it('treats saved content as clean even when loaded or reverted in a different object', () => {

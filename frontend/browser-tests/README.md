@@ -130,6 +130,8 @@ DIAGNOSTICS_URL=http://127.0.0.1:58344 \
 
 TXT 持续填轴：`TXT_FILLING_URL=http://127.0.0.1:5297 npm run test:txt-filling`（先在该端口启动 Vite）。默认实际 Chrome，可用 BROWSER_TEST_CHANNEL=bundled 选打包 Chromium；使用 ffmpeg 合成音视频、真实 Python ASS codec、IndexedDB/Web Locks/Web Audio，HTTP 身份与项目为隔离夹具，无业务数据库写入。覆盖三次鼠标拖选、源稿保护/Unicode/历史、刷新恢复、长文滚动、账号/标签页隔离、存储失败重试、显式项目保存、撤权/隐藏/取消迟到结果与宽窄截图。OS 原生文件选择器及真实中文输入法需另外手动检查；IME 回归在真实浏览器分发合成事件验证门禁。
 
+已保存 TXT 恢复：相同环境运行 `npm run test:saved-txt-recovery`。与填轴专项共享 `txt-filling-fixture.mjs`，检查退出/保存/重复刷新后静默继续且无重复记录、普通保存、未保存正文/时间、版本及快照差异、多候选、只读、活动/已关闭标签页、失败和迟到 revision 查询。使用隔离项目接口，不写开发数据库。
+
 Tab 切换回归还覆盖：工作区背景/按钮焦点下直接编辑、无原生选区时的默认目标、G 后直接编辑下一段、真实点击未填文字后跨字幕表焦点记忆、已填/跨片段选区只编辑未填目标、undo/redo 后目标有效性、全部填完明确提示，以及原生 select、测试注入的输入框/contenteditable/dialog 和 IME/Shift+Tab 门禁。继续覆盖双击原生选词、Tab/Esc 光标及反向选区交接、CRLF/emoji 偏移、长按、离焦不抢焦点、实际音频存在时编辑 Space/G 不触发业务命令、手动滚动保持。
 
 

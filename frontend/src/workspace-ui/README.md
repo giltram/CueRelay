@@ -1,5 +1,11 @@
 # 工作区编辑状态与历史
 
+## 已保存项目的 TXT 恢复（2026-12-03）
+
+项目保存继续保留个人 TXT。`workspace-changes.isSavedTxtDraft` 要求存在 TXT、无时间草稿、baseRevision 和完整字幕均与已加载服务器基准一致。`use-workspace-draft` 初始化时仅对唯一可恢复候选重新查询 revision，并通过既有来源标签页锁和 IndexedDB 精确认领；EditorWorkbench 只向未修改、可访问且可见的项目提供接纳接口。等待期间保持 autosave 工作，新编辑/选行/隐藏/权限变化阻止迟到接纳。成功只为当前 EditState 添加 TXT 并建立恢复基线，不修改字幕、选行或时间，不打开模式，也不重复新建记录。用户再进入填轴时，普通选行优先；没有选行则沿用仍存在的 TXT 当前目标，不要求刷新后再手动定位一次。
+
+未保存修改、版本冲突、多个候选、查询失败与本地工作区仍使用显式恢复入口；提示区区分未保存修改、本机填轴进度及冲突草稿。没有新增控件、存储字段或服务器接口。浏览器回归 `npm run test:saved-txt-recovery` 与原填轴专项共享 `browser-tests/txt-filling-fixture.mjs` 的实际 App/codec/媒体/IndexedDB 夹具。边界和验证见 [实施记录](../../../docs/plans/saved-txt-recovery.md)。
+
 ## 新项目默认行（2026-11-30）
 
 未附初始字幕的新项目由 projects.create_project 原子保存一条 0–2 秒空字幕，样式为项目第一项。app-workspace.adoptCreated → App → EditorWorkbench 仅通过 initialSelectedCueId 请求初始选中第一行，并同步单选/锚点/时间输入；默认行属于服务器保存基准，不增加编辑历史、不产生未保存标记或本机草稿。初始化参数仅用于新实例，后续选择与草稿恢复仍归 use-edit-history。

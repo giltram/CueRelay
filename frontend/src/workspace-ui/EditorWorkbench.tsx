@@ -54,7 +54,7 @@ import { useTermInsertion } from './use-term-insertion';
 import { SubtitleQcPanel } from './SubtitleQcPanel';
 import { WorkspaceDraftNotice } from './WorkspaceDraftNotice';
 import type { DraftContent, WorkspaceDraft } from '../workspace-drafts/model';
-import { useWorkspaceDraft } from './use-workspace-draft';
+import { useWorkspaceDraft, type SavedTxtRecovery } from './use-workspace-draft';
 import { unappliedTiming, workspaceChanges } from './workspace-changes';
 import { sameSnapshotValue } from '../subtitle-model/snapshot-equality';
 import { shiftCueTimes } from '../subtitle-model/time-shift';
@@ -158,7 +158,6 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     return { document, txtFilling: edits.state.txtFilling, timing: timingDraft, baseRevision: isProject ? savedRevision : null,
       localTimingOnly: !isProject && !documentChanged ? true : undefined };
   }, [draftScope, document, isProject, documentChanged, unsaved, savedRevision, timingDraft, edits.state.txtFilling]);
-  const draft = useWorkspaceDraft(draftScope, draftContent);
   const [mediaVerified, setMediaVerified] = useState(false);
   const [saveMessage, setSaveMessage] = useMessageState('');
   useEffect(() => { setSaveMessage(''); }, [document]);
@@ -181,6 +180,20 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const pasteOver = lineCommands.over;
   const controlsAvailable = visible && !shortcutsPaused && !busy && !pendingImport && !stylesOpen && !pasteOver;
   const controlsEnabled = controlsAvailable && !timeShiftOpen;
+  const savedTxtRecovery = useMemo<SavedTxtRecovery | undefined>(() => {
+    if (!isProject || !savedDocument || !onCheckDraftRevision || unsaved || edits.state.txtFilling
+      || readOnly || !controlsEnabled) return undefined;
+    const state = edits.state;
+    return { document: savedDocument, revision: savedRevision, checkRevision: onCheckDraftRevision,
+      revisionChecked: setCheckedRevision,
+      restore: candidate => {
+        if (edits.current() !== state) return false;
+        // Keep the loaded server document, selection and raw timing untouched; only add personal TXT.
+        edits.baseline({ ...state, txtFilling: candidate.txtFilling });
+        return true;
+      } };
+  }, [isProject, savedDocument, savedRevision, onCheckDraftRevision, unsaved, edits.state, readOnly, controlsEnabled]);
+  const draft = useWorkspaceDraft(draftScope, draftContent, savedTxtRecovery);
   const filling = useTxtFilling({ speakerRules: project?.speaker_rules, current: edits.current, edit: edits.edit, navigate: edits.navigate, blocked: !controlsEnabled,
     finish: edits.finish, travel: edits.travel, pending: transforming, onBusy: setBusy,
     active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && canEdit,
@@ -758,6 +771,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
         </div>
       }>
       <WorkspaceDraftNotice status={draft.status} candidates={draft.candidates} revision={project ? savedRevision : null}
+        savedDocument={savedDocument}
         revisionChanged={checkedRevision !== null && checkedRevision !== savedRevision}
         canRestore={!draftContent && !readOnly} disabled={!controlsEnabled}
         onRestore={restoreDraft} onExport={record => draftAction(async () => {

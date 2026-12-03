@@ -1,5 +1,7 @@
 # CueRelay 架构入口
 
+2026-12-03 已保存项目的 TXT 静默恢复：`workspace-ui/{EditorWorkbench,use-workspace-draft,workspace-changes} → workspace-drafts` 在唯一候选、无时间草稿、完整字幕相同且 revision 重新确认时，沿用既有 Web Lock/IndexedDB 认领，仅恢复个人 TXT。服务器字幕、选行与模式状态保持；新操作或生命周期变化阻止迟到接纳。未保存修改、多候选、冲突和失败保留显式恢复入口，并按用途展示提示。无新存储字段、HTTP 接口或模块反向依赖。见 [工作区契约](../frontend/src/workspace-ui/README.md#已保存项目的-txt-恢复2026-12-03) 和 [实施记录](plans/saved-txt-recovery.md)。
+
 2026-12-03 移除旧「导入 TXT 译文」的批量映射入口、弹窗和专用解析/编排。TXT 填轴模式继续使用 `project-data/subtitle-api.readTranslationFile` 在本机解码，不依赖已移除的批量导入流程。
 
 设置页布局由 `styles.css` 统一拥有：个人、组织和项目设置通过 `.settings-content` / `.settings-sections` 保持主要分组间 24px，组内 `.account-form` 保持 12px；业务面板不叠加外部间距。组合和契约见 [账号界面](../frontend/src/account-ui/README.md#设置页间距)，无业务依赖变化。
