@@ -1,6 +1,5 @@
 # 浏览器验证
 
-TXT 译文专项：先运行 `npm run dev -- --port 5297 --strictPort`，再运行 `TXT_TRANSLATIONS_URL=http://127.0.0.1:5297 npm run test:txt-translations`。使用独立 Chromium、真实纯 ASS codec、合成视频和 IndexedDB，无业务数据库写入。覆盖精确时间排序映射、空白/不匹配/已有文字/编码/大小/格式拒绝、原始时间与多选/元数据保留、单步撤销重做/草稿、取消/撤权迟到结果、媒体校验和手动保存，以及中英文/伪本地化 1440/800px 弹窗。截图输出新的临时目录；真实 OS 文件选择及数据库持久化由其它验收覆盖。
 
 首轮接入真实 Django/PostgreSQL 的自动回归位于相邻 `regression/`，由 Django LiveServerTestCase 启动，不依赖本目录的 HTTP fixture 或外部服务。新克隆运行命令和 CI 范围见 [测试运行手册](../../docs/testing.md)。本目录旧脚本继续作为专项检查保留，未全部纳入 CI。
 
@@ -131,7 +130,7 @@ DIAGNOSTICS_URL=http://127.0.0.1:58344 \
 
 TXT 持续填轴：`TXT_FILLING_URL=http://127.0.0.1:5297 npm run test:txt-filling`（先在该端口启动 Vite）。默认实际 Chrome，可用 BROWSER_TEST_CHANNEL=bundled 选打包 Chromium；使用 ffmpeg 合成音视频、真实 Python ASS codec、IndexedDB/Web Locks/Web Audio，HTTP 身份与项目为隔离夹具，无业务数据库写入。覆盖三次鼠标拖选、源稿保护/Unicode/历史、刷新恢复、长文滚动、账号/标签页隔离、存储失败重试、显式项目保存、撤权/隐藏/取消迟到结果与宽窄截图。OS 原生文件选择器及真实中文输入法需另外手动检查；IME 回归在真实浏览器分发合成事件验证门禁。
 
-Tab 切换回归还覆盖：双击保持原生选词、文本区内 Tab/Esc 交接光标与反向选区、CRLF/emoji 偏移与返回后直接 G 填入、已填/跨片段保护、长按/IME 隔离、Shift+Tab 和工具栏原生导航、离焦不抢焦点、实际音频存在时编辑 Space/G 不触发业务命令，以及编辑阅读标记所在片段后保留手动滚动位置。
+Tab 切换回归还覆盖：工作区背景/按钮焦点下直接编辑、无原生选区时的默认目标、G 后直接编辑下一段、真实点击未填文字后跨字幕表焦点记忆、已填/跨片段选区只编辑未填目标、undo/redo 后目标有效性、全部填完明确提示，以及原生 select、测试注入的输入框/contenteditable/dialog 和 IME/Shift+Tab 门禁。继续覆盖双击原生选词、Tab/Esc 光标及反向选区交接、CRLF/emoji 偏移、长按、离焦不抢焦点、实际音频存在时编辑 Space/G 不触发业务命令、手动滚动保持。
 
 
 G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩展/不重叠来源释放，重复分配只导航，恢复资格，普通改后改回及 undo/redo，其他稿/既有译文拒绝，跨其他分配拒绝，替换候选 ASS 失败及撤权/隐藏/取消迟到结果，宽窄替换状态截图。执行结果见 [安全覆盖记录](../../docs/plans/txt-filling-safe-replacement.md)。

@@ -9,6 +9,8 @@
 
 ProjectsPanel 负责组织项目列表（进行中/过去、搜索、分页、管理入口）；ProjectForm 负责名称/说明、媒体/字幕初始化及可选版本化组织模板/脚本设置；ProjectSettingsPage 负责独立设置页的加载、名称/说明编辑、项目样式管理和冲突后的显式版本刷新。App 拥有当前组织和切换保护，app-workspace 拥有单个保留工作区，面板不读取 EditorWorkbench 内部状态。
 
+列表布局由 `styles.css` 拥有：表头与数据行使用相同列定义并预留相同滚动条宽度，仅 `tbody` 纵向滚动，滚动条从表头下方开始；窄窗口沿用整页纵向浏览，表格容器提供横向滚动。
+
 公开输入是 Organization、localOrganizationId、localScopeReady、contracts/http.JsonRequest、navigate、创建前保护/创建成功和生命周期回调。localOrganizationId 由 App 的路由/选择 ID 提供，已知显式组织时本地工作区链接不等待 Organization 返回；默认组织尚未确定时，localScopeReady=false 使同一入口禁用，成功确定组织或确认没有组织后才开放，避免入口范围随首次加载变化而找不到旧稿。项目 API 仍只使用已解析的 Organization。项目名称、项目设置、本地工作区使用 navigation.RouteLink 的真实 href；路径解析/生成不属于面板。所有 HTTP 契约封装在 project-data/projects-api.ts，DTO 在 contracts/projects.ts。media/media-manifest.ts 只负责本地媒体元数据与 Worker 完整 SHA-256，不依赖 UI/账号。
 
 App 在接纳组织列表后通过其 `readVersion` 作为 `refreshVersion` 显式通知列表更新，不等待个人设置；列表不依赖 Organization 对象引用变化触发请求。首次进入或切换状态/搜索/页码，没有当前查询数据时显示加载提示；后台更新同一查询时保留表格和分页交互。同查询的重试/后台刷新共用一个 request-state/ReadOrder，不因新请求开始而作废旧请求，成功响应按数据版本接纳；暂时失败只更新反馈，不能遮蔽较早的有效列表或权限拒绝。明确的权限/资源失效错误按权威数据版本清除旧列表，较新成功结果阻止旧拒绝清空新数据。切组织/查询/可用性或卸载时换掉 ReadOrder，隔离旧生命周期的成功和失败；组织移除及账号切换继续沿用 App 的挂载边界。后台更新不重置搜索、状态或页码。搜索经 250ms 防抖后，仅在最终输入与已生效查询不同时提交查询并重置到第 1 页；防抖期间改回原查询保留当前页、反馈和请求数。回归：`npm run test:projects-refresh`（真实 Chrome、内存 HTTP 夹具，不写开发数据库）；组织慢响应、早打开本地工作区和退出组织后慢设置见 `npm run test:context-refresh`。

@@ -3,7 +3,6 @@
 共享的无 React / DOM / HTTP / 存储函数；只向下依赖 contracts，不导入消费者。
 
 - `cue-order.ts`：稳定时间排序，不修改文档 cues 的 ASS 导出顺序。
-- `txt-translations.ts`：`parseTxtTranslations` 保留 TXT 非空行原文/原行号并统计跳过的空白行；`fillTxtTranslations` 按 cue-order 将等量译文填入明确选中的空行，只替换 text，保留文档事件顺序、元数据及其它行引用。选择无效、数量不匹配、空文件/超 5000 行、目标有文字则整批拒绝。文件解码归 project-data，完整 ASS 校验和历史接纳归 workspace-ui；测试见 `txt-translations.test.ts`。
 - `cue-merge.ts`：`mergeCueLines(document, ids)` 按 ASS 事件顺序合并至少两个有效 ID，保留首条的入点、身份、样式和 ASS 元数据，出点取最大值，正文以空格拼接。验证输入时间并返回不可变候选文档和幸存行；调用者通过原 ASS 序列化器预检完整文档后才写入历史。回归见 `cue-merge.test.ts`。
 - `style-snapshot.ts`：withStyleSnapshot 只替换权威 source/styles/script，保留 cues 引用；由 project-data 保存合并和 workspace-ui 历史适配共用。是否允许合并由保存策略校验，纯函数不访问服务器或历史。
 - `snapshot-equality.ts`：JSON 快照内容比较忽略对象键序，保留数组顺序、字段存在性与标量类型；避免 PostgreSQL JSONB 对象键序变化导致保存策略误报冲突。

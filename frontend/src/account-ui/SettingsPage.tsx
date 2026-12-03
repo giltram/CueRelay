@@ -37,8 +37,8 @@ export function SettingsPage({ user, organization, section, header, organization
       <section className="settings-content" aria-label={section === 'personal' ? t("accountUi.personalSettings") : t("accountUi.organizationSettings")}>
         <h2>{section === 'personal' ? t("accountUi.personalSettings") : t("accountUi.organizationSettings")}</h2>
         {section === 'personal' && <fieldset disabled={!enabled}><LanguageSelector control={language} /></fieldset>}
-        {!ready ? <HeaderNotice>{t("accountUi.loadingSettings")}</HeaderNotice> : <fieldset disabled={!enabled}>
-          {section === 'personal' ? <div className="account-form">
+        {!ready ? <HeaderNotice>{t("accountUi.loadingSettings")}</HeaderNotice> : <fieldset className="settings-sections" disabled={!enabled}>
+          {section === 'personal' ? <div className="settings-sections">
             <div className="controls"><span>{user.username}{user.is_dev ? ' · dev' : ''}</span>
               {user.is_dev && <a className="button-link" href="/admin/" target="_blank" rel="noreferrer">Django Admin</a>}
               <button onClick={onExit}>{t("accountUi.signOut")}</button>

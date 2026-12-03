@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useImperativeHandle, useLayoutEffect, useMemo, useRef, type Ref } from 'react';
 import type { AssDocument } from '../contracts/subtitles';
 import type { TxtFillingDraft, TxtFragment } from '../contracts/txt-filling';
 import { txtRemainingFragments, txtAssociation, txtCurrentTarget, txtLastTargetId, txtReleaseDecision, txtTargetDecision } from '../subtitle-model/txt-filling';
@@ -6,22 +6,26 @@ import { t } from '../i18n';
 import { orderCues } from '../subtitle-model/cue-order';
 import { formatTime } from '../media/playback';
 import { fillingErrorKeys, type useTxtFilling } from './use-txt-filling';
-import { restoreTxtFragmentSelection, txtFragmentSelection, txtReadingViewport, txtSourceOffset, txtTextareaOffset, type TxtFragmentSelection } from './txt-filling-selection';
+import { restoreTxtFragmentSelection, txtReadingViewport } from './txt-filling-selection';
+import { useTxtFillingEditor } from './use-txt-filling-editor';
 import './txt-filling.css';
 
+export interface TxtFillingPanelHandle { keydown: (event: KeyboardEvent, composing: boolean) => boolean }
+
 interface Props {
+  ref?: Ref<TxtFillingPanelHandle>;
   session: ReturnType<typeof useTxtFilling>;
   draft?: TxtFillingDraft;
   document: AssDocument;
   disabled: boolean;
   audition: { phase: string; message: string };
 }
-export function TxtFillingPanel({ session, draft, document, disabled, audition }: Props) {
+export function TxtFillingPanel({ ref, session, draft, document, disabled, audition }: Props) {
   const cuesById = useMemo(() => new Map(document.cues.map(cue => [cue.id, cue])), [document.cues]);
   const association = (part: TxtFragment) => txtAssociation(part, cuesById.get(part.assignment?.cueId ?? ''));
-  const composing = useRef(false);
-  const editor = useRef<HTMLTextAreaElement>(null);
-  const focusTransfer = useRef<{ selection: TxtFragmentSelection; scrollTop: number } | null>(null);
+  const sourceEditor = useTxtFillingEditor({ draft, root: session.root, editing: session.editing,
+    disabled: disabled || session.choosing, beginEditing: session.beginEditing, endEditing: session.endEditing });
+  useImperativeHandle(ref, () => ({ keydown: sourceEditor.keydown }));
   const lastReading = useRef(draft?.reading);
   useLayoutEffect(() => { if (session.root.current) session.root.current.scrollTop = draft?.viewportTop ?? 0; }, [draft?.id, session.root]);
   useLayoutEffect(() => {
@@ -36,20 +40,6 @@ export function TxtFillingPanel({ session, draft, document, disabled, audition }
   const target = draft ? txtCurrentTarget(draft) : null;
   const cue = cuesById.get(target?.cueId ?? '');
   const targetLine = useMemo(() => orderCues(document.cues).findIndex(item => item.id === target?.cueId) + 1, [document.cues, target?.cueId]);
-  useLayoutEffect(() => {
-    const root = session.root.current, transfer = focusTransfer.current;
-    if (!root || !transfer) return;
-    focusTransfer.current = null;
-    if (session.editing && editor.current) {
-      editor.current.focus({ preventScroll: true });
-      const text = draft?.fragments.find(part => part.id === session.editing)?.text ?? '';
-      editor.current.setSelectionRange(txtTextareaOffset(text, transfer.selection.start), txtTextareaOffset(text, transfer.selection.end), transfer.selection.direction);
-    } else {
-      root.focus({ preventScroll: true });
-      restoreTxtFragmentSelection(root, transfer.selection);
-    }
-    root.scrollTop = transfer.scrollTop;
-  }, [session.editing, session.root, draft]);
   useLayoutEffect(() => {
     const reading = draft?.reading;
     if (reading === lastReading.current) return;
@@ -111,35 +101,12 @@ export function TxtFillingPanel({ session, draft, document, disabled, audition }
       </div>}
       <div ref={session.root} className={`txt-filling-source${session.editing ? ' is-editing' : ''}`} tabIndex={0}
         aria-label={t('workspaceUi.fillingSourceLabel')} aria-disabled={disabled}
-        onKeyDown={event => {
-          const plainTab = event.key === 'Tab' && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey;
-          const escape = event.key === 'Escape' && Boolean(session.editing);
-          if ((!plainTab && !escape) || event.defaultPrevented || composing.current
-            || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
-          if (event.target !== event.currentTarget && event.target !== editor.current) return;
-          event.preventDefault(); event.stopPropagation();
-          if (event.repeat || disabled) return;
-          const input = editor.current;
-          if (session.editing && input) {
-            const text = draft.fragments.find(part => part.id === session.editing)?.text ?? '';
-            focusTransfer.current = { scrollTop: event.currentTarget.scrollTop, selection: {
-              fragmentId: session.editing, start: txtSourceOffset(text, input.selectionStart), end: txtSourceOffset(text, input.selectionEnd),
-              direction: input.selectionDirection === 'backward' ? 'backward' : 'forward',
-            } };
-            session.endEditing();
-          } else {
-            const selection = txtFragmentSelection(event.currentTarget, window.getSelection());
-            if (!selection || !draft.fragments.some(part => part.id === selection.fragmentId && !part.assignment)) return;
-            focusTransfer.current = { selection, scrollTop: event.currentTarget.scrollTop };
-            if (!session.beginEditing(selection.fragmentId)) focusTransfer.current = null;
-          }
-        }}
+        onPointerUp={event => sourceEditor.rememberSelection(event.target)}
         onScroll={event => session.rememberViewport(event.currentTarget.scrollTop)}>
-        {draft.fragments.map(part => session.editing === part.id ? <textarea key={part.id} ref={editor}
+        {draft.fragments.map(part => session.editing === part.id ? <textarea key={part.id} ref={sourceEditor.editor}
           aria-label={t('workspaceUi.fillingEditLabel')} value={part.text} disabled={disabled} spellCheck={false}
-          onCompositionStart={() => { composing.current = true; }} onCompositionEnd={() => { composing.current = false; }}
           onChange={event => session.update(part.id, event.target.value)}
-          onBlur={session.endEditing} /> : <span key={part.id} data-fragment-id={part.id}
+          onBlur={sourceEditor.blur} /> : <span key={part.id} data-fragment-id={part.id}
           data-release-source={part.id === release?.fragmentId || undefined}
           data-recent={Boolean(part.assignment && part.assignment.cueId === txtLastTargetId(draft)) || undefined}
           className={part.assignment ? `txt-filled txt-${association(part)}` : 'txt-unfilled'}
@@ -147,6 +114,7 @@ export function TxtFillingPanel({ session, draft, document, disabled, audition }
       </div>
     </>}
     {(audition.phase === 'error' || audition.phase === 'preparing') && <p className="txt-filling-warning" role="status">{audition.message}</p>}
+    {sourceEditor.unavailable && <p className="txt-filling-warning" role="status">{t('workspaceUi.fillingNothingToEdit')}</p>}
     {session.error && <p className="txt-filling-warning" role="alert">{session.error}</p>}
   </section>;
 }

@@ -1,5 +1,11 @@
 # CueRelay 架构入口
 
+2026-12-03 移除旧「导入 TXT 译文」的批量映射入口、弹窗和专用解析/编排。TXT 填轴模式继续使用 `project-data/subtitle-api.readTranslationFile` 在本机解码，不依赖已移除的批量导入流程。
+
+设置页布局由 `styles.css` 统一拥有：个人、组织和项目设置通过 `.settings-content` / `.settings-sections` 保持主要分组间 24px，组内 `.account-form` 保持 12px；业务面板不叠加外部间距。组合和契约见 [账号界面](../frontend/src/account-ui/README.md#设置页间距)，无业务依赖变化。
+
+组织映射样式提示由 `speaker-rules-ui/use-organization-style-names → project-data/styles-api` 读取组织模板名称，在目标输入失焦后精确匹配，仅作提示、不影响规则保存。查询失败及过期结果不判定缺失；项目设置仍只依赖自身样式。具体行为见 [映射设置模块](../frontend/src/speaker-rules-ui/README.md)。
+
 2026-12-03 TXT 角色样式映射：组织规则由 organizations/speaker_rules 拥有，项目创建时复制到独立项目规则，后续由 projects/speaker_rules 以独立 CAS 维护，不参与字幕 revision。组织仅 organizer/dev 写，活动项目所有成员可写。`speaker-rules-ui → {project-data, contracts}` 由 App 插槽与 ProjectSettingsPage 组合；既有 app-workspace 项目观察单调接纳 speaker_rules.version，不替换正文/媒体。`workspace-ui → subtitle-model/txt-speakers → contracts` 按完整来源行识别别名与角色，目标按项目样式名精确匹配，无前缀用 Default；未知前缀/缺失样式/跨角色拒绝。来源原文不变，赋值保存被移除前缀范围，恢复时验证相同投影。正文/样式/来源共用一次历史，配置不追溯已填行。范围、迁移与验证见 [实施记录](plans/txt-speaker-rules.md)。
 
 2026-12-02 TXT 单次撤回沿用 `workspace-ui → subtitle-model → contracts`。纯模型复用 G 的可信替换判定并返回合并后的来源范围。工作区只对清空正文的候选做 ASS 预检，两种动作均一次写入既有历史和本机草稿。已删除 cue 的快照可从异常提示定位与释放。行为、恢复与验证见[实施记录](plans/txt-filling-release.md)。
@@ -8,14 +14,12 @@
 
 2026-12-02 TXT G 安全覆盖：`subtitle-model/txt-filling` 统一拥有 fill/replace/blocked 判定、工作稿/cue 结果证明、旧来源释放和新分配；`workspace-ui/edit-history` 在普通编辑与基线边界调用纯模型使已变分配失效，合法 undo/redo 恢复整份状态，`history-styles` 同步保护外部定义接纳。UI 共用同一判定，仅显示「替换第 X 条」或拒绝原因；一次异步 ASS 校验后以原 EditState/生命周期/权限接纳字幕与来源。proof 是既有个人 IndexedDB 记录的可选扩展，缺失时只恢复标记、禁止覆盖；无新服务器模型或反向依赖。限制与验证见 [安全覆盖执行记录](plans/txt-filling-safe-replacement.md)。
 
-2026-12-02 填轴编辑入口改为文本区内 Tab 切换：`TxtFillingPanel → txt-filling-selection` 负责片段内 DOM/textarea 光标、选区方向和滚动位置交接，`use-txt-filling` 继续拥有瞬时编辑状态及未填片段门禁。双击只选择文字，Tab/Esc 返回选择与 Space/G 命令；Shift+Tab/其它控件保留原生导航。无新存储字段、历史步骤或跨模块依赖。契约见 [工作区](../frontend/src/workspace-ui/README.md#txt-填轴模式2026-12-02)。
+2026-12-03 填轴 Tab 改为工作区级切换：`EditorWorkbench → TxtFillingPanelHandle.keydown → use-txt-filling-editor → txt-filling-selection → contracts`。最近点击的未填文字、G 后的 reading、首次第一段依次确定编辑目标，不再要求 TXT 焦点/原生选区；其他输入控件、弹窗、IME 和 Shift+Tab 保留原行为。模式状态/权限门禁仍归 use-txt-filling，DOM 交接与瞬时目标归独立 UI hook；没有新增持久字段、历史步骤、全局监听器或反向依赖。契约和验证见 [工作区](../frontend/src/workspace-ui/README.md#txt-填轴模式2026-12-02) 与 [实施记录](plans/txt-filling-tab-workspace.md)。
 
 2026-12-02 TXT 填轴模式：`workspace-ui/{use-txt-filling,TxtFillingPanel} → subtitle-model/txt-filling → contracts/txt-filling`。个人 TXT 原文、可编辑片段、cue ID 关联和目标/阅读进度纳入同一 EditState/IndexedDB 草稿；按用户追加要求，进入时从当前选中行开始，模式内可直接点字幕表换目标，currentTarget 与完成数量分离，旧单行范围不再限制后续填入。单次正文填入与来源标记共用一次历史。服务器只收到选中文字产生的字幕候选/显式项目保存，不接收 TXT 工作稿；保存后仍保留个人恢复材料。音频试听仍由 media 独立拥有，图形替换不关闭试听资源。无新增服务器模型、全轴锁、租约或自动合并。详情与证据见 [填轴执行记录](plans/txt-filling-mode.md) 和 [工作区契约](../frontend/src/workspace-ui/README.md#txt-填轴模式2026-12-02)。
 
 
 2026-11-30 新项目默认字幕：projects.create_project 对 source=null 的创建在样式导入后补一条 0–2 秒空字幕并原子持久化，格式空文档与显式导入保持原样。app-workspace.adoptCreated 经 App 的 initialSelectedCueId 显式交给 EditorWorkbench，只初始化选行/时间，不改服务器基准、编辑历史或 G/Enter 连续提交规则。无新模型/协议或反向依赖，契约见 [工作区](../frontend/src/workspace-ui/README.md#新项目默认行2026-11-30) 和 [项目](../backend/projects/README.md)。
-
-2026-11-29 TXT 译文填入：用户确认仅填入已有选中空字幕行，跳过空白行。`workspace-ui/use-txt-import → {project-data/subtitle-api, project-data/ass-api, subtitle-model/txt-translations}` 分别负责快照/生命周期、UTF-8 本机读取、现有完整 ASS 预检及纯解析/按表顺序精确映射。数量不匹配或目标有文字时整批拒绝，预览保留完整非空原文和 TXT 行号。成功仅通过原文字覆盖接口提交一次历史，时间草稿、多选、样式/元数据、草稿/手动保存及媒体权限边界不变；取消/隐藏/撤权隔离迟到结果。无新后端协议、持久模型、行创建或反向依赖。契约见 [工作区模块](../frontend/src/workspace-ui/README.md#txt-译文填入2026-11-29)，范围和实测见 [执行记录](plans/txt-translations.md)。
 
 2026-11-29 项目视频分栏记忆：`workspace-ui/EditorWorkbench → workbench-layout-storage → contracts/projects` 构造账号/组织/项目/视频 SHA-256 与大小隔离的 localStorage key，显式传给 ResizableWorkbench。仅持久化用户请求的宽度比例，拖动结束/键盘调整保存、双击删除；初始化及标识变化恢复，屏幕/参考区约束不回写，高度仍由现有布局公式推导。存储不可用/内容损坏回退默认，不进入字幕、草稿、历史或项目 revision；普通本地工作区仍只保留内存布局。无新增后端协议、模块反向依赖或控件。契约及回归见 [工作区模块](../frontend/src/workspace-ui/README.md#项目视频分栏记忆2026-11-29)。
 

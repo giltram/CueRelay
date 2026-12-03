@@ -18,6 +18,7 @@ const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNE
 const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 960 } });
 context.setDefaultTimeout(10000);
 const { state, errors } = await installI18nFixtures(context, readFileSync(videoFile));
+state.template.name = 'BBH';
 await context.route('**/api/organizations/1/member-permissions', route => route.fulfill({ json: { revision: 1, permissions: JSON.parse(readFileSync(new URL('../../shared/member-permissions.json', import.meta.url), 'utf8')) } }));
 let heldExport = null;
 await context.route('**/api/ass/export', async route => {
@@ -45,7 +46,7 @@ const select = async (page, text) => {
   }, text);
 };
 async function addRule(page, index, aliases, style, project = true) {
-  await button(mappings(page), '添加角色').click();
+  await button(mappings(page), '添加映射规则').click();
   await page.getByLabel(`角色 ${index} 的别名`, { exact: true }).fill(aliases);
   const target = page.getByLabel(`角色 ${index} 的样式`, { exact: true });
   if (project) await target.selectOption({ label: style }); else await target.fill(style);
@@ -55,26 +56,99 @@ const page = await context.newPage();
 try {
   console.log('speaker rules: organization settings');
   await settings.goto(origin + '/organizations/1/settings/organization');
-  await expect(button(mappings(settings), '添加角色')).toBeEnabled();
+  await expect(button(mappings(settings), '添加映射规则')).toBeEnabled();
+  await button(mappings(settings), '添加映射规则').click();
+  await button(mappings(settings), '保存映射规则').click();
+  await expect(mappings(settings).getByRole('status')).toContainText('已保存');
+  assert.deepEqual(state.organizationSpeakerRules.rules, []);
+  await expect(mappings(settings).locator('.speaker-rule-row')).toHaveCount(0);
   await addRule(settings, 1, 'b, bbh, badboyhalo', 'BBH', false);
+  const organizationStyle = settings.getByLabel('角色 1 的样式', { exact: true });
+  const styleWarning = mappings(settings).locator('.speaker-style-warning');
+  const blurStyle = async () => {
+    await organizationStyle.focus();
+    await Promise.all([settings.waitForResponse(response => response.url().endsWith('/style-templates')), organizationStyle.press('Tab')]);
+  };
+  // Check only completed input; target names remain case-sensitive.
+  await organizationStyle.fill('bbh');
+  await expect(styleWarning).toHaveCount(0);
+  await blurStyle();
+  await expect(styleWarning).toContainText('未找到「bbh」');
+  await expect(organizationStyle).toHaveAccessibleDescription(/未找到「bbh」/);
+  await expect(button(mappings(settings), '保存映射规则')).toBeEnabled();
+  await organizationStyle.fill(' BBH ');
+  await blurStyle();
+  await expect(styleWarning).toHaveCount(0);
+  // A newly added/renamed organization template is observed on the next blur.
+  state.template.name = 'Renamed';
+  await blurStyle();
+  await expect(styleWarning).toContainText('未找到「BBH」');
+  state.template.name = 'BBH';
+  await blurStyle();
+  await expect(styleWarning).toHaveCount(0);
+  // A failed optional lookup must not claim the style is missing or block saving.
+  const templatePath = '**/api/organizations/1/style-templates';
+  const unavailableTemplates = route => route.fulfill({ status: 503, json: { error: { message: 'Temporarily unavailable' } } });
+  await settings.route(templatePath, unavailableTemplates);
+  await organizationStyle.fill('BBH');
+  await blurStyle();
+  await expect(styleWarning).toHaveCount(0);
+  await expect(button(mappings(settings), '保存映射规则')).toBeEnabled();
+  await settings.unroute(templatePath, unavailableTemplates);
   await addRule(settings, 2, 's，skeppy', 'Skeppy', false);
+  await addRule(settings, 3, '   ', '   ', false);
   await button(mappings(settings), '保存映射规则').click();
   await expect(mappings(settings).getByRole('status')).toContainText('已保存');
   assert.equal(state.organizationSpeakerRules.rules.length, 2);
+  assert.equal(state.organizationSpeakerRules.rules[1].style_name, 'Skeppy');
+  await expect(styleWarning).toContainText('未找到「Skeppy」');
+  await expect(mappings(settings).locator('.speaker-rule-row')).toHaveCount(2);
   assert.deepEqual(state.project.speaker_rules.rules, []);
+  for (const width of [1440, 390]) {
+    await settings.setViewportSize({ width, height: 960 });
+    await checkLayout(settings, { name: `Organization speaker mappings ${width}`, surfaces: ['.speaker-rules-settings'],
+      controls: [settings.getByLabel('角色 1 的别名', { exact: true }), settings.getByLabel('角色 1 的样式', { exact: true }), button(mappings(settings), '保存映射规则')] });
+    await mappings(settings).screenshot({ path: join(artifacts, `organization-settings-${width}.png`) });
+  }
+  await settings.setViewportSize({ width: 1440, height: 960 });
   state.org = { ...state.org, role: 'member', can_manage: false, effective_permissions: { edit_project: false } };
   await settings.reload();
   await expect(settings.getByLabel('角色 1 的别名', { exact: true })).toBeDisabled();
-  await expect(button(mappings(settings), '添加角色')).toHaveCount(0);
+  await expect(button(mappings(settings), '添加映射规则')).toHaveCount(0);
 
   console.log('speaker rules: project settings');
   await settings.goto(origin + '/organizations/1/projects/7/settings');
-  await expect(button(mappings(settings), '添加角色')).toBeEnabled();
+  await expect(button(mappings(settings), '添加映射规则')).toBeEnabled();
+  await expect(mappings(settings).locator('.speaker-style-warning')).toHaveCount(0);
   await addRule(settings, 1, 'b, bbh, badboyhalo', 'BBH');
   await addRule(settings, 2, 's, skeppy', 'Skeppy');
+  await button(mappings(settings), '添加映射规则').click();
   await button(mappings(settings), '保存映射规则').click();
   await expect(mappings(settings).getByRole('status')).toContainText('已保存');
+  assert.equal(state.project.speaker_rules.rules.length, 2);
+  await expect(mappings(settings).locator('.speaker-rule-row')).toHaveCount(2);
   assert.equal(state.project.revision, 1);
+  // Incomplete rows must reach server validation and remain editable on failure.
+  const rejectedWrites = [];
+  const rulesPath = '**/api/organizations/1/projects/7/speaker-rules';
+  const rejectIncomplete = async route => {
+    rejectedWrites.push(route.request().postDataJSON());
+    await route.fulfill({ status: 400, json: { error: { code: 'invalid_request', reason: 'speakerRules.invalid',
+      message: '规则须包含不重复的角色别名和有效样式名称。', params: {} } } });
+  };
+  await settings.route(rulesPath, rejectIncomplete);
+  for (const [aliases, style] of [['guest', ''], ['', 'BBH']]) {
+    await button(mappings(settings), '添加映射规则').click();
+    await settings.getByLabel('角色 3 的别名', { exact: true }).fill(aliases);
+    if (style) await settings.getByLabel('角色 3 的样式', { exact: true }).selectOption({ label: style });
+    await button(mappings(settings), '保存映射规则').click();
+    await expect(mappings(settings).getByRole('alert')).toContainText('规则须包含');
+    assert.deepEqual(rejectedWrites.at(-1).rules.at(-1), { aliases: aliases ? [aliases] : [], style_name: style });
+    await expect(settings.getByLabel('角色 3 的别名', { exact: true })).toHaveValue(aliases);
+    await expect(settings.getByLabel('角色 3 的样式', { exact: true })).toHaveValue(style);
+    await settings.getByRole('button', { name: '删除角色 3', exact: true }).click();
+  }
+  await settings.unroute(rulesPath, rejectIncomplete);
   const rules = structuredClone(state.project.speaker_rules.rules);
   await settings.getByLabel('角色 1 的别名', { exact: true }).fill('b, edited');
   state.project.speaker_rules = { version: 3, rules };
@@ -85,8 +159,9 @@ try {
   await expect(settings.getByLabel('角色 1 的别名', { exact: true })).toHaveValue('b, bbh, badboyhalo');
   for (const width of [1440, 390]) {
     await settings.setViewportSize({ width, height: 960 });
-    await checkLayout(settings, { name: `Speaker mappings ${width}`, surfaces: ['.speaker-rules-settings'], controls: [button(mappings(settings), '保存映射规则')] });
-    await settings.screenshot({ path: join(artifacts, `settings-${width}.png`), fullPage: true });
+    await checkLayout(settings, { name: `Speaker mappings ${width}`, surfaces: ['.speaker-rules-settings'],
+      controls: [settings.getByLabel('角色 1 的别名', { exact: true }), settings.getByLabel('角色 1 的样式', { exact: true }), button(mappings(settings), '保存映射规则')] });
+    await mappings(settings).screenshot({ path: join(artifacts, `settings-${width}.png`) });
   }
   await settings.setViewportSize({ width: 1440, height: 960 });
 

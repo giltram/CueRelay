@@ -30,7 +30,7 @@ export function MembersPanel({ request: api, currentUserId, isDev, organization,
     try { await action(); await load(); onChanged(); } catch (reason) { reportFailure('account-ui', 'handled_error', reason, origin); setError(reason as Error); }
     finally { setBusy(false); }
   }
-  return <div className="account-form">
+  return <div className="settings-sections">
     <p>{t("common.accountRole", { organization: organization.name, role: roleName(organization.role) })}</p>
     {permits(organization, 'rename_organization') && <>
       <form className="member-form" onSubmit={event => { event.preventDefault(); void run(() => api(base, 'PATCH', { name })); }}>
@@ -38,27 +38,29 @@ export function MembersPanel({ request: api, currentUserId, isDev, organization,
         <button disabled={busy}>{t("accountUi.saveName")}</button>
       </form>
     </>}
-    {organization.can_manage && <>
-      <form className="member-form" onSubmit={event => { event.preventDefault(); void run(async () => {
-        await api(`${base}/members`, 'POST', { username }); setUsername('');
-      }); }}>
-        <label>{t("accountUi.addMember")}<input value={username} placeholder={t("accountUi.enterAUsername")} required onChange={event => setUsername(event.target.value)} /></label>
-        <button disabled={busy}>{t("accountUi.add")}</button>
-      </form>
-    </>}
-    <table><thead><tr><th>{t("accountUi.account")}</th><th>{t("accountUi.role")}</th><th>{t("accountUi.action")}</th></tr></thead><tbody>
-      {members.map(member => <tr key={member.id}>
-        <td>{member.username}{!member.is_active && t("accountUi.deactivated")}</td>
-        <td>{canManageMember(member) ? <select aria-label={t("accountUi.valueRole", { v0: member.username })} disabled={busy} value={member.role} onChange={event => {
-          void run(() => api(`${base}/members/${member.id}`, 'PATCH', { role: event.target.value }));
-        }}><option value="organizer">{roleName('organizer')}</option><option value="member">{roleName('member')}</option></select> : roleName(member.role)}</td>
-        <td>{canManageMember(member) && <button disabled={busy} onClick={() => {
-          if (member.user_id === currentUserId) onLeave();
-          else { setError(''); setRemoving(member); }
-        }}>{t("accountUi.remove")}</button>}</td>
-      </tr>)}
-    </tbody></table>
-    {organization.role && <button disabled={busy} onClick={onLeave}>{t("accountUi.leaveThisOrganization")}</button>}
+    <div className="account-form">
+      {organization.can_manage && <>
+        <form className="member-form" onSubmit={event => { event.preventDefault(); void run(async () => {
+          await api(`${base}/members`, 'POST', { username }); setUsername('');
+        }); }}>
+          <label>{t("accountUi.addMember")}<input value={username} placeholder={t("accountUi.enterAUsername")} required onChange={event => setUsername(event.target.value)} /></label>
+          <button disabled={busy}>{t("accountUi.add")}</button>
+        </form>
+      </>}
+      <table><thead><tr><th>{t("accountUi.account")}</th><th>{t("accountUi.role")}</th><th>{t("accountUi.action")}</th></tr></thead><tbody>
+        {members.map(member => <tr key={member.id}>
+          <td>{member.username}{!member.is_active && t("accountUi.deactivated")}</td>
+          <td>{canManageMember(member) ? <select aria-label={t("accountUi.valueRole", { v0: member.username })} disabled={busy} value={member.role} onChange={event => {
+            void run(() => api(`${base}/members/${member.id}`, 'PATCH', { role: event.target.value }));
+          }}><option value="organizer">{roleName('organizer')}</option><option value="member">{roleName('member')}</option></select> : roleName(member.role)}</td>
+          <td>{canManageMember(member) && <button disabled={busy} onClick={() => {
+            if (member.user_id === currentUserId) onLeave();
+            else { setError(''); setRemoving(member); }
+          }}>{t("accountUi.remove")}</button>}</td>
+        </tr>)}
+      </tbody></table>
+      {organization.role && <button disabled={busy} onClick={onLeave}>{t("accountUi.leaveThisOrganization")}</button>}
+    </div>
     {error && !removing && <HeaderNotice className="header-error" role="alert">{error}</HeaderNotice>}
     {removing && <Modal title={t("accountUi.removeMember")} onClose={() => { if (!busy) setRemoving(null); }}>
       <div className="account-form">

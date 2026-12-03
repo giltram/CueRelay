@@ -1,5 +1,9 @@
 # 账号界面
 
+## 设置页间距
+
+个人、组织和项目设置共用 `styles.css` 的布局规则：`.settings-content` / `.settings-sections` 用 24px gap 分隔主要设置分组，`.account-form` 用 12px gap 排列组内标题、说明、字段和操作。标题放在所属分组内；模块不另加外部 margin、padding 或分隔线撑大组间距。权限 fieldset 保留禁用语义，嵌套布局不额外叠加边距。
+
 ## 组织member权限（2026-11-22）
 
 SettingsPage仅对can_manage组合MemberPermissionsPanel，按账号/组织挂载；14项分组复选框、明确保存、全量CAS、冲突保留选择，明确重新加载才替换草稿。MembersPanel名称表单使用rename_organization，添加/移除/角色控制仍用can_manage。Organization.effective_permissions只表示当前操作者能力；共享contracts/permissions读取固定默认，不能提升身份权限。资源/API见 [权限契约](../../../docs/member-permissions.md)。

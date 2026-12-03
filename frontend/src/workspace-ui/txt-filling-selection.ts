@@ -1,3 +1,5 @@
+import type { TxtFillingDraft } from '../contracts/txt-filling';
+
 /** DOM Range offsets are UTF-16, matching draft fragment offsets (including emoji).
  * Range.toString handles text nodes inside marks without counting UI chrome. */
 export function txtSelectionOffsets(root: HTMLElement | null, selection: Selection | null): { start: number; end: number } | null {
@@ -66,4 +68,17 @@ export function txtReadingViewport(root: HTMLElement, fragmentId: string, offset
   const rect = range.getBoundingClientRect(), viewport = root.getBoundingClientRect();
   if (rect.top >= viewport.top && rect.bottom <= viewport.bottom) return root.scrollTop;
   return Math.max(0, Math.min(root.scrollHeight - root.clientHeight, root.scrollTop + rect.top - viewport.top - 48));
+}
+
+/** Selection is optional: prefer the remembered unfilled block, then G's reading anchor, then the first free block. */
+export function txtEditingSelection(draft: TxtFillingDraft, remembered: TxtFragmentSelection | null): TxtFragmentSelection | null {
+  const saved = remembered && draft.fragments.find(part => part.id === remembered.fragmentId && !part.assignment);
+  if (saved) return { ...remembered, fragmentId: saved.id,
+    start: Math.min(remembered.start, saved.text.length), end: Math.min(remembered.end, saved.text.length) };
+  const anchor = draft.reading;
+  const reading = anchor && draft.fragments.find(part => part.id === anchor.fragmentId && !part.assignment);
+  const part = reading || draft.fragments.find(part => !part.assignment);
+  if (!part) return null;
+  const offset = reading && anchor ? Math.min(anchor.offset, part.text.length) : 0;
+  return { fragmentId: part.id, start: offset, end: offset, direction: 'forward' };
 }

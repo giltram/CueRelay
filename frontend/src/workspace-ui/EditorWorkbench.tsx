@@ -35,10 +35,8 @@ import { useLineCommands } from './use-line-commands';
 import type { PasteField } from '../project-data/ass-api';
 import { PasteOverDialog } from './PasteOverDialog';
 import { TimeShiftDialog, type TimeShiftScope } from './TimeShiftDialog';
-import { TxtImportDialog } from './TxtImportDialog';
-import { useTxtImport } from './use-txt-import';
 import { useTxtFilling } from './use-txt-filling';
-import { TxtFillingPanel } from './TxtFillingPanel';
+import { TxtFillingPanel, type TxtFillingPanelHandle } from './TxtFillingPanel';
 import { txtCurrentTarget } from '../subtitle-model/txt-filling';
 import { DEFAULT_CUE_DURATION_MS, initializeDocument } from './cue-defaults';
 import { AudioTimeline } from './audio-timeline/AudioTimeline';
@@ -173,22 +171,19 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const composing = useRef(false);
   const workbench = useRef<HTMLElement>(null);
   const textEditor = useRef<HTMLTextAreaElement>(null);
+  const txtFillingPanel = useRef<TxtFillingPanelHandle>(null);
   const textEditorId = useId();
   const styleSelectId = useId();
   const transforming = useRef(false);
-  const txtImport = useTxtImport({ current: edits.current,
-    apply: (before, document) => overwriteLineFields(before, document, ['text']),
-    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !timeShiftOpen,
-    editable: canEdit, pending: transforming, onBusy: setBusy });
   const lineCommands = useLineCommands({ current: edits.current, apply: applyLineEdit, overwrite: overwriteLineFields,
-    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !timeShiftOpen && !txtImport.session, editable: canEdit,
+    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !timeShiftOpen, editable: canEdit,
     pending: transforming, composing, onBusy: setBusy, file: mediaFile, video, duration });
   const pasteOver = lineCommands.over;
-  const controlsAvailable = visible && !shortcutsPaused && !busy && !pendingImport && !stylesOpen && !pasteOver && !txtImport.session;
+  const controlsAvailable = visible && !shortcutsPaused && !busy && !pendingImport && !stylesOpen && !pasteOver;
   const controlsEnabled = controlsAvailable && !timeShiftOpen;
   const filling = useTxtFilling({ speakerRules: project?.speaker_rules, current: edits.current, edit: edits.edit, navigate: edits.navigate, blocked: !controlsEnabled,
     finish: edits.finish, travel: edits.travel, pending: transforming, onBusy: setBusy,
-    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && !txtImport.session && canEdit,
+    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && canEdit,
     stop: cancelAudition, play: cue => audioAudition.start(auditionRange('selection', cue.start_ms, cue.end_ms, duration)) });
   const fillingTargetId = filling.choosing || !edits.state.txtFilling ? filling.startCueId
     : txtCurrentTarget(edits.state.txtFilling)?.cueId ?? null;
@@ -210,7 +205,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const selectedIds = selectedLineIds(edits.state);
   const selectedStyleId = document ? selectedLineStyle(document, selectedIds) : '';
   // Inspection/export operates on the retained document, even after session expiry.
-  const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && !txtImport.session;
+  const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen;
   const glossaryEnabled = qcEnabled && !shortcutsPaused && !filling.enabled;
   const qc = useSubtitleQc(document, project?.media.duration_ms ?? (duration > 0 ? duration : null), qcEnabled);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
@@ -263,9 +258,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const txtRecoveryFailed = Boolean(edits.state.txtFilling && draft.status === 'failed');
   const leaveState = useMemo<WorkbenchLeaveState>(() => ({
     unsaved: unsaved || txtRecoveryFailed, pendingTiming,
-    canSave: Boolean(!txtRecoveryFailed && project && onSave && canEdit && documentChanged && !pendingTiming && !busy && !pendingImport && !txtImport.session),
-    busy: Boolean(busy || pendingImport || txtImport.session),
-  }), [unsaved, txtRecoveryFailed, pendingTiming, project, onSave, canEdit, documentChanged, busy, pendingImport, txtImport.session]);
+    canSave: Boolean(!txtRecoveryFailed && project && onSave && canEdit && documentChanged && !pendingTiming && !busy && !pendingImport),
+    busy: Boolean(busy || pendingImport),
+  }), [unsaved, txtRecoveryFailed, pendingTiming, project, onSave, canEdit, documentChanged, busy, pendingImport]);
   useEffect(() => { onLeaveStateChange?.(leaveState); }, [onLeaveStateChange, leaveState]);
   useEffect(() => () => onLeaveStateChange?.(null), [onLeaveStateChange]);
   const hasProtectedContent = leaveState.unsaved || leaveState.busy;
@@ -354,7 +349,11 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
 
   function selectCueFromTable(cue: Cue, modifiers: SelectionModifiers = {}) {
     if (transforming.current || !controlsEnabled || composing.current) return;
-    if (filling.enabled) { filling.selectTarget(cue.id); return; }
+    if (filling.enabled) {
+      filling.selectTarget(cue.id);
+      filling.root.current?.focus({ preventScroll: true });
+      return;
+    }
     run(() => {
       const state = edits.current();
       const selection = lineSelection(state, cue.id, orderCues(state.document?.cues ?? []).map(item => item.id), modifiers);
@@ -562,6 +561,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     const end = () => { composing.current = false; };
     const blur = () => edits.finish();
     const keydown = (event: KeyboardEvent) => {
+      if (filling.enabled && controlsEnabled && canEdit && !transforming.current && !window.document.fullscreenElement
+        && (event.target === window.document.body || event.target instanceof Node && workbench.current?.contains(event.target))
+        && txtFillingPanel.current?.keydown(event, composing.current)) return;
       if (filling.keydown(event, composing.current, shortcutOverrides)) return;
       if (event.target instanceof Element && event.target.closest('[data-cue-qc], [data-glossary], [data-reference-subtitles], [data-reference-toggle], [data-workspace-drafts]')) return;
       const candidate = !event.repeat && timingActions.find(action => effectiveBindings(action, shortcutOverrides).includes(bindingFor(event)));
@@ -718,7 +720,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       const button = target.closest('button');
       const control = target.closest('input, textarea, select, label, a, summary, video, [tabindex], [contenteditable]');
       if (button ? button.getAttribute('role') !== 'slider' : !control || control === event.currentTarget) {
-        event.currentTarget.focus({ preventScroll: true });
+        (filling.enabled ? filling.root.current : event.currentTarget)?.focus({ preventScroll: true });
       }
     }} actions={
         <div className="file-actions" aria-label={t("workspaceUi.subtitleFileActions")}>
@@ -742,15 +744,6 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
             onClick={() => filling.enter()}>{t('workspaceUi.fillingMode')}</button>
           {edits.state.txtFilling && !filling.enabled && <button disabled={!controlsEnabled || !canEdit || !selected}
             onClick={() => filling.enter(true)}>{t('workspaceUi.fillingNew')}</button>}
-          <label className="file-picker">
-            {t('workspaceUi.txtImport')}<input aria-label={t('workspaceUi.txtImport')} type="file" accept=".txt"
-              disabled={filling.enabled || !controlsEnabled || !canEdit || !document || !selectedIds.length}
-              onChange={event => {
-                const file = event.currentTarget.files?.[0];
-                event.currentTarget.value = '';
-                if (file) { video?.pause(); cancelAudition(); void txtImport.open(file); }
-              }} />
-          </label>
           <select className="subtitle-export primary" aria-label={t('workspaceUi.export')} value=""
             disabled={busy || !document || qc.checking} onKeyDown={event => event.stopPropagation()}
             onChange={event => {
@@ -850,7 +843,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       } mediaFooter={referenceCues ? <ReferencePanel id={referencePanelId} collapsed={referenceCollapsed} cues={referenceCues} selected={selected}
           video={video} currentTime={currentTime} auditionPlaying={audioAudition.state.phase === 'playing'}
           getAuditionPosition={audioAudition.getPosition} visible={visible} locateRequest={referenceLocateRequest} /> : undefined} editor={<>
-          {filling.enabled && document && <TxtFillingPanel session={filling} draft={edits.state.txtFilling} document={document} audition={audioAudition.state} disabled={!controlsEnabled || !canEdit} />}
+          {filling.enabled && document && <TxtFillingPanel ref={txtFillingPanel} session={filling} draft={edits.state.txtFilling} document={document} audition={audioAudition.state} disabled={!controlsEnabled || !canEdit} />}
           {!filling.enabled && <AudioTimeline visible={visible} file={mediaFile} video={video} duration={duration} currentTime={currentTime} audition={audioAudition.state} getAuditionPosition={audioAudition.getPosition} mode={audioMode} mouseSetsCueBoundary={mouseSetsCueBoundary}
             historyEpoch={edits.epoch} selectionId={selectedId} selection={audioSelection} cues={document?.cues || []}
             onBoundaryChange={canEdit && controlsEnabled && document ? (point, time) => {
@@ -893,10 +886,6 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       </>} />
 
       {pasteOver && <PasteOverDialog busy={busy} error={error} onClose={() => lineCommands.close()} onApply={fields => run(() => lineCommands.applyOver(fields))} />}
-      {txtImport.session?.before.document && <TxtImportDialog document={txtImport.session.before.document}
-        ids={selectedLineIds(txtImport.session.before)} parsed={txtImport.session.parsed}
-        working={txtImport.session.working} error={txtImport.session.error}
-        onClose={txtImport.close} onApply={() => void txtImport.confirm()} />}
       {timeShiftOpen && canOpenTimeShift && <TimeShiftDialog selectedCount={selectedIds.length} totalCount={document?.cues.length ?? 0}
         pendingTiming={pendingTiming} onClose={() => setTimeShiftOpen(false)} onApply={applyTimeShift} />}
       {!project && stylesOpen && document && <ProjectStyleManager document={document} cueRows={cueRows} selectedCueId={selectedId} editable={canEdit}

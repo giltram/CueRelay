@@ -10,7 +10,6 @@
 .glossary-form { border-top: 1px solid var(--border); padding-top: 12px; }
 .glossary-browser input, .glossary-browser textarea, .glossary-association input, .glossary-association select { width: 100%; min-width: 0; }
 .glossary-table-scroll { overflow-x: auto; }
-.organization-glossary { margin-top: 16px; }
 .glossary-table-scroll th:first-child, .glossary-table-scroll td:first-child { width: 25%; }
 .glossary-table-scroll td { white-space: pre-wrap; vertical-align: top; }
 .glossary-association { display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }

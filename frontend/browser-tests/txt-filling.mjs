@@ -294,6 +294,67 @@ try {
   await expect(rows(op)).toHaveCount(0); await expect(area(op)).toHaveText('改写😀，第二句');
   assert.deepEqual(orphan.errors, []); await orphan.context.close();
 
+  const tab = await fixture(); await enter(tab, '前段，中段，后段');
+  const tabPage = tab.page, tabInput = tabPage.getByLabel('编辑未填译文', { exact: true });
+  const main = tabPage.locator('main.editor-workbench');
+  await main.focus(); await tabPage.keyboard.press('Tab');
+  await expect(tabInput).toBeFocused(); await expect(tabInput).toHaveValue('前段，中段，后段');
+  await tabInput.press('Escape');
+  await area(tabPage).evaluate(el => el.blur());
+  assert.equal(await tabPage.evaluate(() => document.activeElement === document.body), true);
+  await tabPage.keyboard.press('Tab'); await expect(tabInput).toBeFocused(); await tabInput.press('Escape');
+  await selectText(tabPage, '中段'); await tabPage.keyboard.press('g');
+  await expect(tabPage.locator('.txt-filled')).toHaveText('中段');
+  assert.equal(await tabPage.evaluate(() => getSelection().rangeCount), 0);
+  await tabPage.keyboard.press('Tab');
+  await expect(tabInput).toBeFocused(); await expect(tabInput).toHaveValue('，后段');
+  await tabInput.press('Tab');
+  await area(tabPage).locator('.txt-unfilled').first().click();
+  await main.focus(); await tabPage.evaluate(() => getSelection().removeAllRanges());
+  await tabPage.keyboard.press('Tab');
+  await expect(tabInput).toBeFocused(); await expect(tabInput).toHaveValue('前段，');
+  await tabInput.press('Escape');
+  await rowButton(tabPage, 'new-tied').click(); await expect(area(tabPage)).toBeFocused();
+  await tabPage.keyboard.press('Tab'); await expect(tabInput).toHaveValue('前段，');
+  await tabInput.press('Escape');
+  // Filled text does not replace the last clicked free block.
+  await tabPage.locator('.txt-filled').click(); await tabPage.keyboard.press('Tab');
+  await expect(tabInput).toHaveValue('前段，'); await tabInput.press('Escape');
+  await button(tabPage, '退出填轴模式').focus(); await tabPage.keyboard.press('Tab');
+  await expect(tabInput).toBeFocused(); await tabInput.press('Escape');
+  await tabPage.getByLabel('导出', { exact: true }).focus(); await tabPage.keyboard.press('Tab');
+  await expect(tabInput).toHaveCount(0); // Native select navigation is retained.
+  await main.focus(); await tabPage.keyboard.press('Shift+Tab'); await expect(tabInput).toHaveCount(0);
+  // Test-owned controls verify that input, contenteditable and dialog focus are not hijacked.
+  await main.evaluate(root => {
+    const host = document.createElement('div'); host.dataset.tabGuardFixture = '';
+    host.innerHTML = '<input aria-label="Tab guard input"><div contenteditable="true" aria-label="Tab guard content"></div><div role="dialog"><button>Tab guard dialog</button></div>';
+    root.append(host);
+  });
+  for (const label of ['Tab guard input', 'Tab guard content']) {
+    await tabPage.getByLabel(label).focus(); await tabPage.keyboard.press('Tab'); await expect(tabInput).toHaveCount(0);
+  }
+  await button(tabPage, 'Tab guard dialog').focus(); await tabPage.keyboard.press('Tab'); await expect(tabInput).toHaveCount(0);
+  await tabPage.locator('[data-tab-guard-fixture]').evaluate(el => el.remove());
+  await main.focus();
+  await main.evaluate(el => {
+    el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', code: 'Tab', bubbles: true, cancelable: true }));
+  });
+  await expect(tabInput).toHaveCount(0);
+  await main.evaluate(el => el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true })));
+  await tabPage.keyboard.press('Tab'); await expect(tabInput).toBeFocused(); await tabInput.press('Escape');
+  // Switching has no history step, and undo/redo cannot leave a stale editable target.
+  await history(tabPage); await expect(tabPage.locator('.txt-filled')).toHaveCount(0);
+  await tabPage.keyboard.press('Tab'); await expect(tabInput).toHaveValue('前段，中段，后段'); await tabInput.press('Escape');
+  await history(tabPage, true); await expect(tabPage.locator('.txt-filled')).toHaveCount(1);
+  await tabPage.keyboard.press('Tab'); await expect(tabInput).toHaveValue('，后段'); await tabInput.press('Escape');
+  await selectText(tabPage, '前段，'); await tabPage.keyboard.press('g'); await expect(tabPage.locator('.txt-filled')).toHaveCount(2);
+  await selectText(tabPage, '，后段'); await tabPage.keyboard.press('g'); await expect(tabPage.locator('.txt-unfilled')).toHaveCount(0);
+  await tabPage.keyboard.press('Tab'); await expect(tabInput).toHaveCount(0);
+  await expect(tabPage.getByText('没有可编辑的未填文字。', { exact: true })).toBeVisible();
+  assert.deepEqual(tab.errors, []); await tab.context.close();
+
   const e = await fixture(); await enter(e, '甲😀，乙，丙\n另一段');
   await area(e.page).locator('.txt-unfilled').dblclick();
   const input = e.page.getByLabel('编辑未填译文', { exact: true });
@@ -331,9 +392,12 @@ try {
   await selectText(e.page, '新甲😀'); await e.page.keyboard.press('g');
   await expect(e.page.locator('.txt-filled')).toHaveCount(1);
   await selectText(e.page, '新甲😀'); await e.page.keyboard.press('Tab');
-  await expect(input).toHaveCount(0); // Filled text cannot become editable.
+  await expect(input).toBeFocused(); await expect(input).toHaveValue('，新乙，新丙\n另一段g \n');
+  await expect(e.page.locator('.txt-filled')).toHaveText('新甲😀'); // Tab edits a free block, never the filled source.
+  await input.press('Escape');
   await selectText(e.page, '新甲😀，新乙'); await e.page.keyboard.press('Tab');
-  await expect(input).toHaveCount(0); // Neither can a selection crossing the protected fragment.
+  await expect(input).toBeFocused(); await expect(input).toHaveValue('，新乙，新丙\n另一段g \n');
+  await input.press('Escape'); // Cross-block selection no longer blocks editing the remembered free text.
   await selectText(e.page, '新乙'); await e.page.keyboard.press('Tab');
   const freeInput = e.page.getByLabel('编辑未填译文', { exact: true });
   await expect(freeInput).toBeFocused();
@@ -350,8 +414,8 @@ try {
   await selectText(e.page, '新乙'); await e.page.keyboard.press('Tab');
   await button(e.page, '退出填轴模式').focus(); await expect(freeInput).toHaveCount(0);
   await expect(button(e.page, '退出填轴模式')).toBeFocused();
-  await e.page.keyboard.press('Tab'); await expect(area(e.page)).toBeFocused();
-  await expect(freeInput).toHaveCount(0); // A toolbar button retains native Tab navigation.
+  await e.page.keyboard.press('Tab'); await expect(freeInput).toBeFocused();
+  await freeInput.press('Escape'); // Toolbar focus also supports the filling-mode toggle.
   await selectText(e.page, '新甲😀'); await e.page.keyboard.press('g');
   await expect(e.page.getByRole('alert')).toContainText('已填内容');
   await selectText(e.page, '新甲😀，新乙'); await e.page.keyboard.press('g');
@@ -771,5 +835,5 @@ try {
   await expect.poll(() => area(long.page).evaluate(el => el.scrollTop)).toBe(releaseTop);
   assert.deepEqual(long.errors, []); await long.context.close();
 
-  console.log(JSON.stringify({ artifacts, checks: ['withdraw middle allocation and reassign', 'source-only unlink for modified, empty and deleted cues', 'fresh withdrawal after reload', 'failed withdrawal preserves redo', 'late withdrawal after hiding, revocation and exit', 'release scroll restored by history', 'three real mouse selections', 'punctuation and complete source retained', 'cue count/timing/metadata invariant', 'atomic undo/redo', 'normal edits flag source links', 'IndexedDB refresh recovery', 'protected segment rewrites and emoji', 'IME, input and repeat isolation', 'cross-line fill and replacement with recovery; reused selection rejection', 'wide/narrow layout', 'real audio after hiding timeline and raw timing retained', 'Space auditions nonempty and assigned cues; trusted replacement is atomic', 'no auto-play on advance', 'account and live-tab isolation', 'visible local storage failure', 'explicit project save retains local TXT', 'revoked/hidden/cancelled late responses', 'codec rejection is atomic', 'reading viewport separate from missed body', 'legacy 0/1 draft starts at newly selected row', 'manual forward/backward table targets retain TXT', 'unproven/modified targets are never overwritten', 'own overlap/shrink/expand/disjoint replacement', 'no-op navigation keeps history', 'replacement restore/undo/redo/invalidation', 'replacement validation/permission/lifecycle rejection', 'target navigation survives undo/redo and refresh'] }));
+  console.log(JSON.stringify({ artifacts, checks: ['workspace Tab without source focus or native selection', 'last clicked unfilled text persists across table focus', 'G and undo/redo resolve a valid unfilled edit target', 'native input/select/contenteditable/dialog/IME and Shift+Tab guards', 'all-filled Tab feedback', 'withdraw middle allocation and reassign', 'source-only unlink for modified, empty and deleted cues', 'fresh withdrawal after reload', 'failed withdrawal preserves redo', 'late withdrawal after hiding, revocation and exit', 'release scroll restored by history', 'three real mouse selections', 'punctuation and complete source retained', 'cue count/timing/metadata invariant', 'atomic undo/redo', 'normal edits flag source links', 'IndexedDB refresh recovery', 'protected segment rewrites and emoji', 'IME, input and repeat isolation', 'cross-line fill and replacement with recovery; reused selection rejection', 'wide/narrow layout', 'real audio after hiding timeline and raw timing retained', 'Space auditions nonempty and assigned cues; trusted replacement is atomic', 'no auto-play on advance', 'account and live-tab isolation', 'visible local storage failure', 'explicit project save retains local TXT', 'revoked/hidden/cancelled late responses', 'codec rejection is atomic', 'reading viewport separate from missed body', 'legacy 0/1 draft starts at newly selected row', 'manual forward/backward table targets retain TXT', 'unproven/modified targets are never overwritten', 'own overlap/shrink/expand/disjoint replacement', 'no-op navigation keeps history', 'replacement restore/undo/redo/invalidation', 'replacement validation/permission/lifecycle rejection', 'target navigation survives undo/redo and refresh'] }));
 } finally { await browser.close(); console.log('TXT filling: browser closed'); }

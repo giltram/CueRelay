@@ -1,4 +1,13 @@
-.speaker-rule-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; }
-.speaker-rule-row label { min-width: 0; }
-.speaker-rule-row button { margin-bottom: 0; }
-@media (max-width: 600px) { .speaker-rule-row { grid-template-columns: minmax(0, 1fr); } .speaker-rule-row button { justify-self: start; } }
+.speaker-rules-table { table-layout: fixed; font: inherit; }
+.speaker-rules-table thead { position: static; background: transparent; }
+.speaker-rules-table th, .speaker-rules-table td { width: auto; padding: 0 12px 8px 0; border: 0; vertical-align: top; }
+.speaker-rules-table th:first-child, .speaker-rules-table td:first-child,
+.speaker-rules-table th:last-child, .speaker-rules-table td:last-child { width: auto; }
+.speaker-rules-table th { font-size: 13px; white-space: normal; }
+.speaker-rules-table th:last-child, .speaker-rules-table td:last-child { padding-right: 0; }
+.speaker-rules-actions { width: 68px; }
+.speaker-rules-table button { white-space: nowrap; }
+.speaker-style-warning { margin-top: 4px; color: #806528; font-size: 13px; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .speaker-rules-table th, .speaker-rules-table td { padding-right: 8px; }
+}
