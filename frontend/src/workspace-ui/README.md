@@ -70,6 +70,8 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 
 证明只覆盖本客户端观察到的完整状态与编辑边界；不声称检测从未接纳到本机、在外部已改回的中间版本。项目恢复仍依赖服务器 revision 门禁，无新增服务器版本系统。
 
+参考字幕在普通模式匹配普通选行的已应用区间，填轴时由 `EditorWorkbench` 将 `fillingTargetId` 投影为当前 document 的 cue（没有现存目标则交给既有媒体位置回退）。手动换目标与重复点击均推进参考定位请求，G 自动推进更新匹配区间；试听结束回到填轴目标，退出恢复普通选择对应的参考。普通选行与未应用时间草稿不变；reference-subtitles 不依赖填轴状态。浏览器回归：`npm run test:txt-filling-reference`。
+
 真实 Chrome 回归入口 `npm run test:txt-filling`；纯规则/历史/恢复结构见 `subtitle-model/txt-filling.test.ts` 与 `workspace-drafts/autosave.test.ts`。当前项目仍整文档快照 + revision 显式保存，未实现行级租约或不同段落自动合并，未来局部协作应替换一次 fill 的验证/接纳边界，不能复用旧整文档快照覆盖他人操作。
 
 ## 字幕 QC

@@ -4,6 +4,7 @@ import type { AssDocument, Cue } from '../contracts/subtitles';
 import type { TxtFillingDraft, TxtFragment, TxtTarget } from '../contracts/txt-filling';
 import { txtSourceToCueText } from '../contracts/txt-filling';
 import { orderCues } from './cue-order';
+import { sameSnapshotValue } from './snapshot-equality';
 
 export type FillingFailure = 'selection' | 'assigned' | 'finished' | 'target' | 'nonempty' | 'source' | 'linked-target' | 'unproven' | 'modified';
 export class FillingError extends Error {
@@ -49,10 +50,16 @@ export function txtAuditionTarget(draft: TxtFillingDraft, document: AssDocument)
 export type TxtTargetDecision = { kind: 'fill' | 'replace'; cue: Cue } | { kind: 'blocked'; reason: FillingFailure };
 const cueSnapshot = (cue: Cue) => JSON.stringify(cue);
 const styleSnapshot = (document: AssDocument, cue: Cue) => JSON.stringify(document.styles.find(style => style.id === cue.style_id)) ?? '';
+/** Keep existing serialized proofs readable across JSONB object key reordering. */
+function sameProofSnapshot(before: string, after: string): boolean {
+  if (before === '' || after === '') return before === after; // Existing missing-style snapshot.
+  try { return sameSnapshotValue(JSON.parse(before), JSON.parse(after)); }
+  catch { return false; }
+}
 function matchesProof(document: AssDocument, cue: Cue | undefined, part: TxtFragment): boolean {
   const a = part.assignment!;
-  return Boolean(cue && a.proof && !a.proof.invalidated && cueSnapshot(cue) === a.proof.cue
-    && styleSnapshot(document, cue) === a.proof.style && txtAssociation(part, cue) === 'filled');
+  return Boolean(cue && a.proof && !a.proof.invalidated && sameProofSnapshot(a.proof.cue, cueSnapshot(cue))
+    && sameProofSnapshot(a.proof.style, styleSnapshot(document, cue)) && txtAssociation(part, cue) === 'filled');
 }
 /** Called at ordinary edit boundaries, not undo/redo. A changed-then-restored
  * value stays invalid until history restores the earlier complete edit state. */

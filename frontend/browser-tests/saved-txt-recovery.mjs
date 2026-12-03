@@ -81,6 +81,25 @@ try {
   assert.equal(p.saves.length, 1); // Resuming never saves automatically.
   await close(p, 'saved TXT resumes without a prompt, duplicate records or selection changes');
 
+  const reordered = await savedProject(), rp = reordered.page;
+  const saved = reordered.state.project.document;
+  reordered.state.project.document = JSON.parse(JSON.stringify(saved, (_key, value) => value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b))) : value));
+  assert.deepEqual(reordered.state.project.document, saved);
+  assert.notEqual(JSON.stringify(reordered.state.project.document), JSON.stringify(saved));
+  await rp.reload(); await expect(restored(rp)).toBeVisible();
+  await rp.getByLabel('导入本地视频', { exact: true }).setInputFiles(videoFile);
+  await rowButton(rp, 'new-early').click(); await button(rp, '填轴模式').click();
+  await expect(button(rp, '撤回填入')).toBeVisible();
+  await selectText(rp, '继续填入'); await rp.keyboard.press('g');
+  await expect(rp.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('继续填入');
+  await expect(rp.locator('.txt-filled')).toHaveCount(1);
+  await rowButton(rp, 'new-early').click(); await button(rp, '撤回填入').click();
+  await expect(rp.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('（empty）');
+  await expect(rp.locator('.txt-filled')).toHaveCount(0);
+  assert.equal(reordered.saves.length, 1);
+  await close(reordered, 'JSONB key reordering preserves saved TXT replacement and withdrawal after reload');
+
   const normal = await savedProject(false); await normal.page.reload();
   await expect(rows(normal.page)).toHaveCount(4);
   await expect(notice(normal.page)).toHaveCount(0);

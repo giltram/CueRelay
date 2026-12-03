@@ -4,6 +4,7 @@ import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
 import { createTxtFilling, currentTxtTarget, editTxtFragment, hasBody, prepareTxtFill, prepareTxtRelease, txtReleaseDecision, txtAssociation, retargetTxtFilling, txtAuditionTarget, txtTargetDecision } from './txt-filling';
 import { createHistory, record, undo, redo, navigate, type EditState } from '../workspace-ui/edit-history';
 import { isTxtFillingDraft } from '../workspace-drafts/txt-filling-validation';
+import { sameSnapshotValue } from './snapshot-equality';
 
 let sequence = 0;
 const id = () => String(++sequence);
@@ -295,6 +296,39 @@ it('requires current draft proof after recovery and checks actual cue/style snap
   expect(txtTargetDecision(back, changed({ start_ms: 2000 }))).toEqual({ kind: 'blocked', reason: 'target' });
   expect(txtTargetDecision(back, { ...first.document, cues: [] })).toEqual({ kind: 'blocked', reason: 'target' });
   expect(txtTargetDecision({ ...back, id: 'new-draft' }, first.document)).toEqual({ kind: 'blocked', reason: 'unproven' });
+});
+
+it.each(['default', 'inserted'])('keeps replacement and withdrawal proof after %s cue JSONB key reordering and recovery', kind => {
+  const document = doc();
+  const target = { id: `new-${kind}`, start_ms: 0, end_ms: 1000, text: '', style_id: 'Default',
+    ass_fields: { Layer: '0', Name: 'speaker', MarginL: '0010', MarginR: '0020', MarginV: '0030' } };
+  document.cues = kind === 'default' ? [target] : [...document.cues, target];
+  const filled = prepareTxtFill(document, createTxtFilling(document, target.id, '甲乙', id), 0, 1, id);
+  // JSONB changes object key order, including nested cue metadata and style definitions.
+  const reordered = JSON.parse(JSON.stringify(filled.document, (_key, value) => value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b))) : value));
+  expect(JSON.stringify(reordered)).not.toBe(JSON.stringify(filled.document));
+  expect(sameSnapshotValue(filled.document, reordered)).toBe(true);
+  const recovered = createHistory({ document: reordered, txtFilling: structuredClone(filled.draft),
+    selectedId: null, startText: '0', endText: '1' }).present;
+  const back = retargetTxtFilling(reordered, recovered.txtFilling!, target.id);
+  expect(isTxtFillingDraft(back)).toBe(true);
+  expect(back.fragments[0].assignment!.proof!.invalidated).toBeUndefined();
+  expect(txtTargetDecision(back, reordered).kind).toBe('replace');
+  expect(prepareTxtFill(reordered, back, 1, 2, id).document.cues.find(cue => cue.id === target.id)?.text).toBe('乙');
+  const release = txtReleaseDecision(back, reordered);
+  expect(release?.kind).toBe('withdraw');
+  expect(prepareTxtRelease(reordered, back, release!).document.cues.find(cue => cue.id === target.id)?.text).toBe('');
+});
+
+it.each(['cue', 'style'] as const)('rejects malformed serialized %s proof without throwing', key => {
+  const document = doc(), filled = prepareTxtFill(document, createTxtFilling(document, 'a', '甲乙', id), 0, 1, id);
+  const back = retargetTxtFilling(filled.document, structuredClone(filled.draft), 'a');
+  back.fragments[0].assignment!.proof![key] = '{invalid JSON';
+  expect(isTxtFillingDraft(back)).toBe(true); // Stored proof strings are intentionally opaque to storage.
+  expect(txtTargetDecision(back, filled.document)).toEqual({ kind: 'blocked', reason: 'modified' });
+  const recovered = createHistory({ document: filled.document, txtFilling: back, selectedId: 'a', startText: '0', endText: '1' }).present;
+  expect(recovered.txtFilling!.fragments[0].assignment!.proof!.invalidated).toBe(true);
 });
 
 it('invalidates ordinary edits even when changed back, persists invalidation and restores eligibility only with undo', () => {

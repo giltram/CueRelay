@@ -200,6 +200,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     stop: cancelAudition, play: cue => audioAudition.start(auditionRange('selection', cue.start_ms, cue.end_ms, duration)) });
   const fillingTargetId = filling.choosing || !edits.state.txtFilling ? filling.startCueId
     : txtCurrentTarget(edits.state.txtFilling)?.cueId ?? null;
+  const referenceCue = filling.enabled ? document?.cues.find(cue => cue.id === fillingTargetId) : selected;
 
   const canOpenTimeShift = !filling.enabled && controlsAvailable && canEdit && Boolean(document?.cues.length);
   const restoreTextCursor = useRef<number | null>(null);
@@ -364,6 +365,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     if (transforming.current || !controlsEnabled || composing.current) return;
     if (filling.enabled) {
       filling.selectTarget(cue.id);
+      setReferenceLocateRequest(value => value + 1);
       filling.root.current?.focus({ preventScroll: true });
       return;
     }
@@ -854,7 +856,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
             </>}
             subtitleToggle={<button type="button" aria-label={t("workspaceUi.showSubtitles")} aria-pressed={subtitles.enabled}
               onClick={() => subtitles.setEnabled(value => !value)}>{subtitles.enabled ? t("workspaceUi.hideSubtitles") : t("workspaceUi.showSubtitles")}</button>} />
-      } mediaFooter={referenceCues ? <ReferencePanel id={referencePanelId} collapsed={referenceCollapsed} cues={referenceCues} selected={selected}
+      } mediaFooter={referenceCues ? <ReferencePanel id={referencePanelId} collapsed={referenceCollapsed} cues={referenceCues} selected={referenceCue}
           video={video} currentTime={currentTime} auditionPlaying={audioAudition.state.phase === 'playing'}
           getAuditionPosition={audioAudition.getPosition} visible={visible} locateRequest={referenceLocateRequest} /> : undefined} editor={<>
           {filling.enabled && document && <TxtFillingPanel ref={txtFillingPanel} session={filling} draft={edits.state.txtFilling} document={document} audition={audioAudition.state} disabled={!controlsEnabled || !canEdit} />}

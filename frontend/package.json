@@ -40,6 +40,7 @@
     "test:subtitle-search": "node browser-tests/subtitle-search.mjs",
     "test:txt-speaker-rules": "node browser-tests/txt-speaker-rules.mjs",
     "test:txt-filling": "node browser-tests/txt-filling.mjs",
+    "test:txt-filling-reference": "node browser-tests/txt-filling-reference.mjs",
     "test:saved-txt-recovery": "node browser-tests/saved-txt-recovery.mjs",
     "test:subtitle-qc": "node browser-tests/subtitle-qc.mjs",
     "test:compact-layout": "node browser-tests/compact-layout.mjs",

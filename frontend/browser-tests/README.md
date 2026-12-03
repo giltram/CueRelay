@@ -1,5 +1,7 @@
 # 浏览器验证
 
+TXT 审查回归：运行隔离 Vite 后，`TXT_FILLING_URL=http://127.0.0.1:5297 BROWSER_TEST_CHANNEL=bundled npm run test:txt-filling-reference` 验证手动换目标、重复参考定位、真实 Web Audio 试听完成、G 推进及退出恢复普通选行/时间草稿。同环境 `npm run test:saved-txt-recovery` 包含服务器对象键重排后刷新、静默恢复、替换和撤回。均复用 `txt-filling-fixture.mjs` 的实际 App/codec/合成视频/IndexedDB 与隔离 HTTP，不写业务数据库。
+
 
 首轮接入真实 Django/PostgreSQL 的自动回归位于相邻 `regression/`，由 Django LiveServerTestCase 启动，不依赖本目录的 HTTP fixture 或外部服务。新克隆运行命令和 CI 范围见 [测试运行手册](../../docs/testing.md)。本目录旧脚本继续作为专项检查保留，未全部纳入 CI。
 

@@ -20,6 +20,8 @@
 
 G 安全覆盖：`txtTargetDecision` 是 UI 与命令共用的 fill/replace/blocked 判定；稳定 cue ID、当前工作稿 ID、完整 cue 结果与样式定义快照均须匹配且证明未失效。`prepareTxtFill` 仅释放当前 cue 自己的来源，再切分/建立唯一新分配；拒绝占用别人的片段。相同来源分配返回 changed=false，仅由调用方导航。`invalidateTxtAssignments` 在普通编辑/新基线边界永久标记该状态下的不匹配证明；undo/redo 恢复完整状态而不是重新推断归属。旧记录无 proof 可保留关联，不能取得覆盖权。模型无服务器版本或外部编辑日志，未观察的中间版本无法检测。
 
+证明保留既有 JSON 字符串格式，校验时解析并复用 `sameSnapshotValue` 比较 cue/样式，忽略 JSONB 对象键序，保留数组顺序、字段与标量差异。无法解析的证明保守拒绝，已持久化的 `invalidated` 不会被重新推断为可信；缺失样式仍兼容旧空字符串快照。回归包含新默认行/插入行的键重排、恢复后替换/撤回及畸形证明。
+
 `txtReleaseDecision` 只为当前工作稿关联返回动作，直接复用 `txtTargetDecision` 的 replace 资格决定能否清空正文。`prepareTxtRelease` 核对调用方看到的动作、稿件、cue 与片段 ID，一次返回候选文档、工作稿和合并后准确的 UTF-16 来源范围。仍存在的行按最新时间重建目标。已删除的行可用关联快照定位，释放后目标为空。解除关联复用传入的文档引用，清除最近一次分配时不推测其它片段的先后顺序。
 
 `txt-speakers.ts` 只依赖 contracts，接受完整来源文本、UTF-16 选区、别名组与当前文档，按来源行判断角色；同一行拆句沿用角色，无前缀行用 Default。大小写/空白/中英文冒号兼容；样式名称精确匹配，未知/缺失/跨角色/不完整前缀拒绝。前缀删除范围只改变字幕投影，不改变来源偏移；contracts/txt-filling 同时供恢复校验使用。已填相同范围为导航，不重套配置。剩余正文与阅读锚点忽略角色前缀。测试：txt-speakers.test.ts。
