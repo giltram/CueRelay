@@ -1,5 +1,7 @@
 # CueRelay 架构入口
 
+2026-12-03 TXT 角色样式映射：组织规则由 organizations/speaker_rules 拥有，项目创建时复制到独立项目规则，后续由 projects/speaker_rules 以独立 CAS 维护，不参与字幕 revision。组织仅 organizer/dev 写，活动项目所有成员可写。`speaker-rules-ui → {project-data, contracts}` 由 App 插槽与 ProjectSettingsPage 组合；既有 app-workspace 项目观察单调接纳 speaker_rules.version，不替换正文/媒体。`workspace-ui → subtitle-model/txt-speakers → contracts` 按完整来源行识别别名与角色，目标按项目样式名精确匹配，无前缀用 Default；未知前缀/缺失样式/跨角色拒绝。来源原文不变，赋值保存被移除前缀范围，恢复时验证相同投影。正文/样式/来源共用一次历史，配置不追溯已填行。范围、迁移与验证见 [实施记录](plans/txt-speaker-rules.md)。
+
 2026-12-02 TXT 单次撤回沿用 `workspace-ui → subtitle-model → contracts`。纯模型复用 G 的可信替换判定并返回合并后的来源范围。工作区只对清空正文的候选做 ASS 预检，两种动作均一次写入既有历史和本机草稿。已删除 cue 的快照可从异常提示定位与释放。行为、恢复与验证见[实施记录](plans/txt-filling-release.md)。
 
 2026-12-02 TXT 填轴允许一次选取跨换行的连续文字：`contracts/txt-filling.txtSourceToCueText` 统一将 CRLF/CR/LF 转为 ASS `\N`，由纯模型准备字幕和草稿恢复校验共同使用；来源片段/偏移仍保留原文，分配快照记录实际字幕正文。撤销、可信替换和本机恢复沿用同一状态，无新增存储字段或模块反向依赖。

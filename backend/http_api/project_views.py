@@ -4,6 +4,7 @@ from functools import wraps
 from django.core.exceptions import ValidationError
 from ass_format import AssError
 from srt_format import SrtError
+from organizations.speaker_rules import rules_data
 from projects.reference_services import reference_data, replace_reference
 from projects import services
 from projects.models import Project
@@ -45,7 +46,7 @@ def project_data(project, detail=False):
         'archived_by': person(project.archived_by),
     }
     if detail:
-        data.update(media=project.media, document=project.document, reference=reference_data(project))
+        data.update(media=project.media, document=project.document, reference=reference_data(project), speaker_rules=rules_data(project))
     return data
 
 

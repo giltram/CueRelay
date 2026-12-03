@@ -39,6 +39,7 @@ await context.route('**/api/**', async route => {
   if (method === 'POST' && path === '/auth/login') { authenticated = true; return reply({ user }); }
   if (method === 'GET' && path === '/organizations') return reply({ organizations: [organization] });
   if (method === 'GET' && path === '/me/settings') return reply({ shortcut_overrides: {}, audio_display_mode: 'spectrum' });
+  if (method === 'GET' && path === `${listPath}/5/speaker-rules`) return reply({ speaker_rules: { version: 1, rules: [] } });
   if (method === 'GET' && path === `${listPath}/5/glossary`) return reply({ association_version: 1, table: null, uses_organization_default: true, archived: project.status === 'archived', entries: [], total: 0, page: 1, has_more: false, empty: true });
   if (method === 'GET' && path === listPath) return reply({ projects: url.searchParams.get('status') === project.status ? [project] : [], total: 1, page: 1, has_more: false });
   if (method === 'GET' && path === `${listPath}/5`) {

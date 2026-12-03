@@ -18,6 +18,7 @@ import type projectUi from './locales/en/projectUi.json';
 import type reference from './locales/en/reference.json';
 import type server from './locales/en/server.json';
 import type shortcuts from './locales/en/shortcuts.json';
+import type speakerRules from './locales/en/speakerRules.json';
 import type srt from './locales/en/srt.json';
 import type styleUi from './locales/en/styleUi.json';
 import type subtitleModel from './locales/en/subtitleModel.json';
@@ -43,6 +44,7 @@ export interface TranslationResources {
   reference: typeof reference;
   server: typeof server;
   shortcuts: typeof shortcuts;
+  speakerRules: typeof speakerRules;
   srt: typeof srt;
   styleUi: typeof styleUi;
   subtitleModel: typeof subtitleModel;

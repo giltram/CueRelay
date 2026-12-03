@@ -13,11 +13,11 @@ import { RouteLink } from '../navigation/RouteLink';
 import type { Route } from '../navigation/routes';
 
 /** Page layout only; App owns session, organization selection and guarded actions. */
-export function SettingsPage({ user, organization, section, header, organizationStyles, organizationGlossary, enabled, ready, request, settings, language, navigate,
+export function SettingsPage({ user, organization, section, header, organizationStyles, organizationGlossary, organizationSpeakerRules, enabled, ready, request, settings, language, navigate,
   onSettings, onExit, onChanged, onLeave, onRetry }: {
   user: User; organization?: Organization; section: 'personal' | 'organization'; header: ReactNode;
   enabled: boolean; ready: boolean; request: AccountRequest; settings: Settings; language: LanguageControl;
-  organizationStyles?: ReactNode; organizationGlossary?: ReactNode;
+  organizationSpeakerRules?: ReactNode; organizationStyles?: ReactNode; organizationGlossary?: ReactNode;
   navigate: (route: Route) => void; onSettings: (changes: Partial<Settings>) => void;
   onExit: () => void; onChanged: () => void; onLeave: () => void; onRetry: () => void;
 }) {
@@ -54,7 +54,7 @@ export function SettingsPage({ user, organization, section, header, organization
             ? <><MembersPanel key={organization.id} currentUserId={user.id} isDev={user.is_dev} request={request}
               organization={organization} onChanged={onChanged} onLeave={onLeave} />
               {organization.can_manage && <MemberPermissionsPanel key={`permissions:${user.id}:${organization.id}`} request={request} organizationId={organization.id} onChanged={onChanged} />}
-              {organizationGlossary}{organizationStyles}</>
+              {organizationGlossary}{organizationStyles}{organizationSpeakerRules}</>
             : <div className="account-form"><HeaderNotice role="alert">{t("accountUi.organizationNotFoundOrAccessDenied")}</HeaderNotice><button onClick={onRetry}>{t("accountUi.reloadOrganizations")}</button></div>}
         </fieldset>}
         {section === 'personal' && ready && !organization && <p>{t("accountUi.noOrganizationsAvailableAskAnAdministratorToAdd")}</p>}

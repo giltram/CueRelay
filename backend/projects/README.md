@@ -70,3 +70,7 @@ migrations/0001_initial.py 增量建表，保留既有数据。tests.py 使用 P
 PUT `/api/organizations/:org/projects/:id/reference` 接受 `{version, source}`，返回 `{reference: {version, cues}}`；GET 项目 detail 含相同 reference。沿用 Session/CSRF/账号一致性边界。reference_conflict 为409，格式错误422且保留 SRT issue/reason/line/block，归档拒绝写入；成员有项目访问权即可读取。
 
 更新仅 save reference_cues/reference_version 两列，不改字幕 revision/document/media/updated_at/updated_by。普通保存持锁后取新 Project，故并发字幕保存与参考维护可同时成功且互不覆盖。独立 CAS 防同参考覆盖；归档/撤权共用现有组织锁串行，无实时推送。迁移0005只增可空字段/default1/正版本约束。测试 test_reference.py / test_reference_migration.py，部署和实际结果见 docs/plans/project-reference-subtitles.md。
+
+## TXT 角色映射
+
+`speaker_rules.replace_rules` 是项目规则的公开写入口，所有活动成员/dev 可写，不依赖可配置的 edit_project 或 edit_subtitles 能力；User → Organization → Project 锁内重查访问及归档状态。创建时在组织锁内深复制组织规则；旧项目迁移得到独立空列表，不回填后来配置。独立 speaker_rules_version CAS，保存不写 document/revision/updated_at，不影响字幕或样式事务。GET/PUT `/api/organizations/{org}/projects/{project}/speaker-rules`，项目 detail 附带 `{speaker_rules: {version, rules}}`。按当前项目样式名匹配由填轴纯模型执行；配置允许保留缺失目标，填入时明确提示配置，不自动创建/导入样式。测试：test_speaker_rules.py（含竞争和迁移）。

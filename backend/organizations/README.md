@@ -32,3 +32,7 @@ PostgreSQL 竞争测试：tests.py（多线程独立连接，同时降级/移除
 校验失败通过 message_contracts.localized 附带具体 reason/params，原中文字符串/异常类型/权限与事务边界继续兼容。HTTP 展示语言不进入组织或样式模板服务。完整维护/语言验收流程见 [国际化文档](../../docs/internationalization.md)。
 
 `edit_project` 的配置展示包含项目名称、说明与参考字幕；参考创建跟随 create_project，后续管理跟随 edit_project。没有新增固定能力、默认值或身份管理授权。
+
+## TXT 角色映射
+
+`speaker_rules.py` 公开 validate_rules/rules_data/read_rules/replace_rules/check_version 与 SpeakerRulesConflict。Organization 保存别名组→精确样式名及独立 speaker_rules_version；所有成员/dev 可读，仅 organizer/dev 可写，User → Organization 锁内重查权限和 CAS。规则至多100组、每组100个唯一别名，每个别名/样式名至多100字符。别名支持 Unicode 字母/标记/数字、下划线和连字符，归一为小写；冒号、空格、正则表达式不可作为别名。projects 通过公开校验契约使用规则，不产生 organizations → projects 反向依赖。创建项目只复制当时规则，此后互不传播。接口 `/api/organizations/{org}/speaker-rules` GET/PUT；测试见 projects/test_speaker_rules.py。

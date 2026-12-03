@@ -1,5 +1,5 @@
 import type { TxtFillingDraft } from '../contracts/txt-filling';
-import { txtSourceToCueText } from '../contracts/txt-filling';
+import { txtSourceToCueText, validTxtPrefixes } from '../contracts/txt-filling';
 
 /** Treat IndexedDB as untrusted recovery input. IDs/offsets must remain unambiguous. */
 export function isTxtFillingDraft(value: unknown): value is TxtFillingDraft {
@@ -23,7 +23,8 @@ export function isTxtFillingDraft(value: unknown): value is TxtFillingDraft {
     const a = part.assignment;
     if (a) {
       const target = draft.targets.find(target => target.cueId === a.cueId);
-      if (!target || target.startMs !== a.startMs || target.endMs !== a.endMs || assigned.has(a.cueId) || a.text !== txtSourceToCueText(part.text) || typeof a.styleId !== 'string'
+      if (a.removedPrefixes !== undefined && !validTxtPrefixes(part.text, a.removedPrefixes)) return false;
+      if (!target || target.startMs !== a.startMs || target.endMs !== a.endMs || assigned.has(a.cueId) || a.text !== txtSourceToCueText(part.text, a.removedPrefixes) || typeof a.styleId !== 'string'
         || !Number.isSafeInteger(a.startMs) || !Number.isSafeInteger(a.endMs)) return false;
       if (a.proof !== undefined && (!a.proof || typeof a.proof !== 'object' || typeof a.proof.draftId !== 'string' || typeof a.proof.cue !== 'string' || typeof a.proof.style !== 'string'
         || (a.proof.invalidated !== undefined && a.proof.invalidated !== true))) return false;

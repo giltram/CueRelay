@@ -18,6 +18,8 @@ export async function installI18nFixtures(context, bytes) {
   const table = { id: '00000000-0000-4000-8000-000000000008', name: '组织术语表', project_count: 2, revision: 1 };
   state.template = { id: '00000000-0000-4000-8000-000000000009', name: '用户模板 User template', fields: source.styles[0].fields,
     reference: source.script, source_label: 'fixture.ass', revision: 1, created_at: timestamp, updated_at: timestamp, updated_by: state.user };
+  state.organizationSpeakerRules = { version: 1, rules: [] };
+  state.project.speaker_rules = { version: 1, rules: [] };
   const errors = [];
   context.on('page', page => page.on('pageerror', error => errors.push(String(error))));
   await context.route('**/api/**', async route => {
@@ -41,6 +43,17 @@ export async function installI18nFixtures(context, bytes) {
     if (path === '/api/auth/password') return reject('invalid_request', '旧密码不正确。', 'server.theCurrentPasswordIsIncorrect');
     if (path === '/api/organizations/1') return reply({ organization: state.org });
     if (path === '/api/organizations/1/members') return reply({ members: [{ id: 1, user_id: 1, username: state.user.username, is_active: true, role: 'organizer' }, { id: 2, user_id: 2, username: 'another-member', is_active: true, role: 'member' }] });
+    if (path.endsWith('/speaker-rules')) {
+      const key = path.includes('/projects/') ? 'project' : null;
+      if (method === 'PUT') {
+        const current = key ? state.project.speaker_rules : state.organizationSpeakerRules;
+        if (data.version !== current.version) return route.fulfill({ status: 409, json: { error: { code: 'speaker_rules_conflict', message: '映射规则已变化。', reason: 'speakerRules.conflict', params: {} } } });
+        const next = { version: current.version + 1, rules: data.rules };
+        if (key) state.project.speaker_rules = next; else state.organizationSpeakerRules = next;
+        state.writes.push({ path, data });
+      }
+      return reply({ speaker_rules: key ? state.project.speaker_rules : state.organizationSpeakerRules });
+    }
     if (path === '/api/organizations/1/style-templates') return reply({ templates: [state.template] });
     if (path.endsWith('/glossary')) return reply({ association_version: 1, table, uses_organization_default: true,
       archived: false, entries: [{ id: 'term-one', original: '用户原词', translation: 'User translation', note: 'User note', revision: 1 }], total: 1, page: 1, has_more: false, empty: false });

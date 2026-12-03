@@ -1,0 +1,6 @@
+{
+  "nodes": 67,
+  "edges": 110,
+  "cycles": [],
+  "limitations": "Static Python Import/ImportFrom only; no Django model registry or dynamic imports; excludes tests/migrations/browser fixture."
+}

@@ -5,9 +5,12 @@ from http_api import identity_views as identity
 from http_api import project_views as projects
 from http_api import style_views as styles
 from http_api import glossary_views as glossary
+from http_api import speaker_rule_views as speaker_rules
 from http_api.srt_views import import_srt, export_srt
 
 urlpatterns = [
+    path('api/organizations/<int:organization_id>/speaker-rules', speaker_rules.organization_rules),
+    path('api/organizations/<int:organization_id>/projects/<int:project_id>/speaker-rules', speaker_rules.project_rules),
     path('api/organizations/<int:organization_id>/projects/<int:project_id>/reference', projects.reference),
     path('api/srt/import', import_srt),
     path('api/srt/export', export_srt),

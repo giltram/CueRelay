@@ -1,0 +1,15 @@
+[
+  {
+    "command": [
+      "/private/tmp/cuerelay-review-20261203-qrd_n9ur/snapshot/.venv/bin/python",
+      "/private/tmp/cuerelay-review-20261203-qrd_n9ur/snapshot/backend/manage.py",
+      "test",
+      "projects.test_review_roundtrip",
+      "--noinput",
+      "-v",
+      "2",
+      "--settings=application.test_settings"
+    ],
+    "exit": 0
+  }
+]

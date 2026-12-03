@@ -1,0 +1,31 @@
+{
+  "semantic_equality": true,
+  "before_cue_keys": [
+    "id",
+    "start_ms",
+    "end_ms",
+    "text",
+    "style_id"
+  ],
+  "after_cue_keys": [
+    "id",
+    "text",
+    "end_ms",
+    "start_ms",
+    "style_id"
+  ],
+  "before_style_keys": [
+    "id",
+    "name",
+    "fields",
+    "source_name",
+    "origin"
+  ],
+  "after_style_keys": [
+    "id",
+    "name",
+    "fields",
+    "origin",
+    "source_name"
+  ]
+}

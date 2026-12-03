@@ -1,0 +1,38 @@
+[
+  {
+    "command": [
+      "/private/tmp/cuerelay-review-20261203-qrd_n9ur/snapshot/.venv/bin/python",
+      "/private/tmp/cuerelay-review-20261203-qrd_n9ur/snapshot/backend/manage.py",
+      "check",
+      "--settings=application.test_settings"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "/private/tmp/cuerelay-review-20261203-qrd_n9ur/snapshot/.venv/bin/python",
+      "/private/tmp/cuerelay-review-20261203-qrd_n9ur/snapshot/backend/manage.py",
+      "makemigrations",
+      "--check",
+      "--dry-run",
+      "--settings=application.test_settings"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "/private/tmp/cuerelay-review-20261203-qrd_n9ur/snapshot/.venv/bin/python",
+      "/private/tmp/cuerelay-review-20261203-qrd_n9ur/snapshot/backend/manage.py",
+      "test",
+      "projects",
+      "organizations",
+      "http_api.test_identity",
+      "diagnostics",
+      "--noinput",
+      "-v",
+      "2",
+      "--settings=application.test_settings"
+    ],
+    "exit": 0
+  }
+]

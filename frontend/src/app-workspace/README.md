@@ -40,3 +40,8 @@ statusIssue 以 contracts/messages.MessageValue 保留当前项目检查错误�
 项目detail的reference按已有ReadOrder/身份/项目生命周期随路由读取及focus/visibility/30秒观察刷新。保留实例只接纳status/effective_permissions/reference，不采纳远端document/revision；参考修改不触发reload或generation变化。同一参考版本保留原对象/数组引用，不因状态轮询重排或重置滚动；仅更高版本接纳内容（含清除）。独立服务版本不参与正文保存冲突。拒绝项目访问后上层不给mediaOwnerId，EditorWorkbench立即隐藏参考；身份/项目替换沿用原代次，迟到旧请求无法回显旧参考。无新增轮询/实时协作。
 
 参考乱序回归：`npm run test:reference-response-races`，覆盖相同正文 revision/status 的旧 reload 迟于参考替换/清除观察；观察不接纳正文，重载合入最新参考。
+
+
+## TXT 角色样式映射（2026-12-03）
+
+项目 detail 的 speaker_rules 使用既有路由/focus/visibility/30秒观察通道，按独立 version 单调接纳；相同版本保留对象引用。显式 reload 也合入已接纳的最新规则，拒绝旧响应降低版本。配置更新不替换字幕、revision、媒体或 EditState；正在 ASS 校验的填入检测规则对象变化后拒绝迟到接纳。

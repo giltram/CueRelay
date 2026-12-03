@@ -1,6 +1,10 @@
+import { speakerPrefix } from './speaker-rules';
 /** Personal local recovery data. Never part of the server ASS document DTO. */
 export interface TxtTarget { cueId: string; startMs: number; endMs: number }
+export interface TxtPrefixRange { start: number; end: number }
 export interface TxtAssignment {
+  /** Exact source ranges omitted from the resulting body; absent in legacy drafts. */
+  removedPrefixes?: TxtPrefixRange[];
   cueId: string;
   /** Absent in legacy records: those keep their marks but cannot overwrite. */
   proof?: { draftId: string; cue: string; style: string; invalidated?: true };
@@ -12,8 +16,22 @@ export interface TxtAssignment {
 }
 export interface TxtFragment { id: string; text: string; assignment?: TxtAssignment }
 /** Shared by fill preparation and local recovery validation. */
-export function txtSourceToCueText(text: string): string {
-  return text.replace(/\r\n|\r|\n/g, '\\N');
+export function validTxtPrefixes(text: string, ranges: unknown): ranges is TxtPrefixRange[] {
+  if (!Array.isArray(ranges) || ranges.length > 5000) return false;
+  let previousEnd = 0;
+  return ranges.every(range => {
+    if (!range || !Number.isInteger(range.start) || !Number.isInteger(range.end) || range.start < previousEnd
+      || range.start < 0 || range.end <= range.start || range.end > text.length
+      || range.start > 0 && !/[\r\n]/.test(text[range.start - 1])) return false;
+    const match = speakerPrefix.exec(text.slice(range.start));
+    previousEnd = range.end;
+    return Boolean(match && range.start + match[0].length === range.end);
+  });
+}
+export function txtSourceToCueText(text: string, ranges: readonly TxtPrefixRange[] = []): string {
+  let body = '', offset = 0;
+  for (const range of ranges) { body += text.slice(offset, range.start); offset = range.end; }
+  return (body + text.slice(offset)).replace(/\r\n|\r|\n/g, '\\N');
 }
 export interface TxtFillingDraft {
   version: 1;

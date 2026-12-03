@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import type { AssDocument } from '../contracts/subtitles';
 import type { TxtFillingDraft, TxtFragment } from '../contracts/txt-filling';
-import { hasBody, txtAssociation, txtCurrentTarget, txtLastTargetId, txtReleaseDecision, txtTargetDecision } from '../subtitle-model/txt-filling';
+import { txtRemainingFragments, txtAssociation, txtCurrentTarget, txtLastTargetId, txtReleaseDecision, txtTargetDecision } from '../subtitle-model/txt-filling';
 import { t } from '../i18n';
 import { orderCues } from '../subtitle-model/cue-order';
 import { formatTime } from '../media/playback';
@@ -70,7 +70,7 @@ export function TxtFillingPanel({ session, draft, document, disabled, audition }
   const targetWarning = decision?.kind === 'blocked' ? t(fillingErrorKeys[decision.reason]) : '';
   const changes = draft?.fragments.filter(part => part.assignment && association(part) !== 'filled') ?? [];
   const deleted = changes.filter(part => association(part) === 'deleted');
-  const remaining = draft?.fragments.filter(part => !part.assignment && hasBody(part.text)).length ?? 0;
+  const remaining = draft ? txtRemainingFragments(draft, session.speakerRules !== undefined) : 0;
   return <section className="txt-filling" aria-label={t('workspaceUi.fillingMode')} data-txt-filling data-audition-phase={audition.phase}>
     <div className="txt-filling-toolbar">
       <strong>{t('workspaceUi.fillingMode')}</strong>

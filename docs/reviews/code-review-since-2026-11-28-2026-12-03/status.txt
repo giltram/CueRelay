@@ -1,0 +1,46 @@
+ M backend/application/urls.py
+ M backend/http_api/project_views.py
+ M backend/organizations/README.md
+ M backend/organizations/models.py
+ M backend/projects/README.md
+ M backend/projects/models.py
+ M backend/projects/services.py
+ M docs/architecture.md
+ M docs/plans/txt-filling-mode.md
+ M frontend/browser-tests/i18n-fixtures.mjs
+ M frontend/browser-tests/project-settings.mjs
+ M frontend/package.json
+ M frontend/src/App.tsx
+ M frontend/src/account-ui/README.md
+ M frontend/src/account-ui/SettingsPage.tsx
+ M frontend/src/app-workspace/README.md
+ M frontend/src/app-workspace/use-workspace.ts
+ M frontend/src/contracts/message-keys.ts
+ M frontend/src/contracts/projects.ts
+ M frontend/src/contracts/txt-filling.ts
+ M frontend/src/i18n/resource-types.ts
+ M frontend/src/project-ui/ProjectSettingsPage.tsx
+ M frontend/src/project-ui/README.md
+ M frontend/src/subtitle-model/README.md
+ M frontend/src/subtitle-model/txt-filling.ts
+ M frontend/src/workspace-drafts/README.md
+ M frontend/src/workspace-drafts/txt-filling-validation.ts
+ M frontend/src/workspace-ui/EditorWorkbench.tsx
+ M frontend/src/workspace-ui/README.md
+ M frontend/src/workspace-ui/TxtFillingPanel.tsx
+ M frontend/src/workspace-ui/use-txt-filling.ts
+?? backend/http_api/speaker_rule_views.py
+?? backend/organizations/migrations/0004_organization_speaker_rules_and_more.py
+?? backend/organizations/speaker_rules.py
+?? backend/projects/migrations/0006_project_speaker_rules_project_speaker_rules_version.py
+?? backend/projects/speaker_rules.py
+?? backend/projects/test_speaker_rules.py
+?? docs/plans/txt-speaker-rules.md
+?? frontend/browser-tests/txt-speaker-rules.mjs
+?? frontend/src/contracts/speaker-rules.ts
+?? frontend/src/i18n/locales/en/speakerRules.json
+?? frontend/src/i18n/locales/zh-CN/speakerRules.json
+?? frontend/src/project-data/speaker-rules-api.ts
+?? frontend/src/speaker-rules-ui/
+?? frontend/src/subtitle-model/txt-speakers.test.ts
+?? frontend/src/subtitle-model/txt-speakers.ts

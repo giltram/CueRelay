@@ -5,6 +5,7 @@ with project changes. Media and the original ASS template cannot be replaced.
 """
 from message_contracts import localized
 import re
+from copy import deepcopy
 from uuid import uuid4
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -106,7 +107,7 @@ def create_project(actor, organization_id, *, name, description, media, source, 
                              'text': '', 'style_id': document['styles'][0]['id']}]
     serialize_ass(document)
     return Project.objects.create(organization=org, name=name, description=description, media=media, document=document,
-                                  created_by=actor, updated_by=actor, reference_cues=reference_cues)
+                                  created_by=actor, updated_by=actor, reference_cues=reference_cues, speaker_rules=deepcopy(org.speaker_rules))
 
 
 @transaction.atomic

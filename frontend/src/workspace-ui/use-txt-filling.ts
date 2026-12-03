@@ -1,3 +1,5 @@
+import type { SpeakerRules } from '../contracts/speaker-rules';
+import { SpeakerSelectionError } from '../subtitle-model/txt-speakers';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { Cue } from '../contracts/subtitles';
@@ -12,6 +14,7 @@ import { timingShortcut, type ShortcutOverrides } from './timing-shortcuts';
 import { txtReadingViewport, txtSelectionOffsets, type TxtFragmentSelection } from './txt-filling-selection';
 
 interface Options {
+  speakerRules?: SpeakerRules;
   current: () => EditState;
   edit: (state: EditState, inputKey?: string) => void;
   navigate: (state: EditState) => void;
@@ -60,7 +63,7 @@ export function useTxtFilling(options: Options) {
     return () => window.document.removeEventListener('visibilitychange', changed);
   }, [enabled]);
   useEffect(() => () => { controller.current?.abort(); }, []);
-  function fail(error: unknown) { setError(error instanceof FillingError ? msg(fillingErrorKeys[error.reason]) : error instanceof Error ? error : msg('workspaceUi.fillingFailed')); }
+  function fail(error: unknown) { setError(error instanceof SpeakerSelectionError ? msg(`speakerRules.${error.reason}`, error.params) : error instanceof FillingError ? msg(fillingErrorKeys[error.reason]) : error instanceof Error ? error : msg('workspaceUi.fillingFailed')); }
   function enter(replace = false) {
     if (!opts.current.active || opts.current.blocked || opts.current.pending.current) return;
     try {
@@ -99,6 +102,7 @@ export function useTxtFilling(options: Options) {
     if (!available.current || opts.current.blocked || opts.current.pending.current || editing || choosing) return;
     const before = opts.current.current(), epoch = lifecycle.current;
     const validation = new AbortController();
+    const rules = opts.current.speakerRules;
     try {
       const { document, txtFilling } = before;
       if (!document || !txtFilling) throw new FillingError('source');
@@ -111,7 +115,7 @@ export function useTxtFilling(options: Options) {
         currentTxtTarget(txtFilling, document);
         const offsets = txtSelectionOffsets(root.current, window.getSelection());
         if (!offsets) throw new FillingError('selection');
-        operation = prepareTxtFill(document, txtFilling, offsets.start, offsets.end, () => crypto.randomUUID());
+        operation = prepareTxtFill(document, txtFilling, offsets.start, offsets.end, () => crypto.randomUUID(), rules?.rules);
       }
       // Source-only unlink has no ASS candidate. All G operations and withdrawals
       // use the same validation and immutable-state/lifecycle acceptance boundary.
@@ -121,6 +125,7 @@ export function useTxtFilling(options: Options) {
         await exportAss(operation.document, validation.signal);
       }
       if (!available.current || !opts.current.active || epoch !== lifecycle.current || validation.signal.aborted || opts.current.current() !== before) return;
+      if (!release && opts.current.speakerRules !== rules) { setError(msg('speakerRules.rulesChanged')); return; }
       if (release) checkTxtRelease(document, txtFilling, release);
       else currentTxtTarget(txtFilling, document);
       // The release changes marks, but the source text and its offsets are
@@ -207,7 +212,7 @@ export function useTxtFilling(options: Options) {
     }
     return true;
   }
-  return { enabled, choosing, startCueId, selectTarget, editing, error, root, enter, exit, open, applyAssignment, releasedSelection, historyTravel, update, rememberViewport, endEditing, keydown,
+  return { speakerRules: options.speakerRules, enabled, choosing, startCueId, selectTarget, editing, error, root, enter, exit, open, applyAssignment, releasedSelection, historyTravel, update, rememberViewport, endEditing, keydown,
     beginEditing: (id: string) => {
       const part = opts.current.current().txtFilling?.fragments.find(part => part.id === id);
       if (available.current && !opts.current.blocked && !opts.current.pending.current && part && !part.assignment) {

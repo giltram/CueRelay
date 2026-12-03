@@ -1,3 +1,5 @@
+import type { SpeakerRule } from '../contracts/speaker-rules';
+import { resolveTxtSpeaker, txtSpeakerBodySource } from './txt-speakers';
 import type { AssDocument, Cue } from '../contracts/subtitles';
 import type { TxtFillingDraft, TxtFragment, TxtTarget } from '../contracts/txt-filling';
 import { txtSourceToCueText } from '../contracts/txt-filling';
@@ -143,17 +145,20 @@ function splitsSurrogate(text: string, offset: number) {
   return offset > 0 && offset < text.length && /[\uD800-\uDBFF]/.test(text[offset - 1]) && /[\uDC00-\uDFFF]/.test(text[offset]);
 }
 /** Prepare one explicit text operation against an immutable document/draft pair. */
-export function prepareTxtFill(document: AssDocument, draft: TxtFillingDraft, start: number, end: number, id: () => string) {
+export function prepareTxtFill(document: AssDocument, draft: TxtFillingDraft, start: number, end: number, id: () => string, rules?: readonly SpeakerRule[]) {
   const cue = currentTxtTarget(draft, document);
   const text = draft.fragments.map(part => part.text).join('');
   if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > text.length || start >= end
     || splitsSurrogate(text, start) || splitsSurrogate(text, end) || !text.slice(start, end).trim()) throw new FillingError('selection');
-  const chosen = txtSourceToCueText(text.slice(start, end));
   const old = draft.fragments.find(part => part.assignment?.cueId === cue.id);
   let oldStart = 0;
   for (const part of draft.fragments) { if (part === old) break; oldStart += part.text.length; }
   const unchanged = Boolean(old && oldStart === start && oldStart + old.text.length === end);
-  const updatedCue = chosen === cue.text ? cue : { ...cue, text: chosen };
+  const projection = rules !== undefined && !unchanged ? resolveTxtSpeaker(text, start, end, rules, document)
+    : { text: unchanged ? old!.assignment!.text : txtSourceToCueText(text.slice(start, end)), styleId: cue.style_id, removedPrefixes: undefined };
+  const chosen = projection.text;
+  if (!chosen.trim()) throw new FillingError('selection');
+  const updatedCue = chosen === cue.text && projection.styleId === cue.style_id ? cue : { ...cue, text: chosen, style_id: projection.styleId };
   const fragments: TxtFragment[] = [];
   let offset = 0;
   for (const part of releaseTarget(draft, cue.id).fragments) {
@@ -164,19 +169,21 @@ export function prepareTxtFill(document: AssDocument, draft: TxtFillingDraft, st
       const from = Math.max(0, start - offset), to = Math.min(part.text.length, end - offset);
       if (from > 0) fragments.push({ id: part.id, text: part.text.slice(0, from) });
       fragments.push({ id: id(), text: part.text.slice(from, to), assignment: {
-        cueId: cue.id, proof: { draftId: draft.id, cue: cueSnapshot(updatedCue), style: styleSnapshot(document, updatedCue) }, text: chosen, styleId: cue.style_id, startMs: cue.start_ms, endMs: cue.end_ms,
+        ...(projection.removedPrefixes?.length ? { removedPrefixes: projection.removedPrefixes } : {}),
+        cueId: cue.id, proof: { draftId: draft.id, cue: cueSnapshot(updatedCue), style: styleSnapshot(document, updatedCue) }, text: chosen, styleId: updatedCue.style_id, startMs: cue.start_ms, endMs: cue.end_ms,
       } });
       if (to < part.text.length) fragments.push({ id: id(), text: part.text.slice(to) });
     } else fragments.push(part);
     offset = next;
   }
   // Follow forward from this selection, never rewind over leftover punctuation.
+  const bodySource = rules === undefined ? text : txtSpeakerBodySource(text);
   let position = 0;
   let reading: TxtFillingDraft['reading'] = null;
   for (const part of fragments) {
     if (!reading && !part.assignment && position + part.text.length > end) {
       const from = Math.max(0, end - position);
-      const match = /[^\p{P}\p{Z}\s]/u.exec(part.text.slice(from));
+      const match = /[^\p{P}\p{Z}\s]/u.exec(bodySource.slice(position + from, position + part.text.length));
       if (match) reading = { fragmentId: part.id, offset: from + match.index };
     }
     position += part.text.length;
@@ -209,4 +216,16 @@ export function txtAssociation(part: TxtFragment, cue: Cue | undefined): 'filled
   if (!a) return 'filled';
   if (!cue || cue.id !== a.cueId) return 'deleted';
   return !a.proof?.invalidated && cue.text === a.text && cue.style_id === a.styleId && cue.start_ms === a.startMs && cue.end_ms === a.endMs ? 'filled' : 'changed';
+}
+
+/** Count actual unfilled content, excluding role markers left outside body selections. */
+export function txtRemainingFragments(draft: TxtFillingDraft, recognizeSpeakers = false) {
+  const source = draft.fragments.map(part => part.text).join('');
+  const body = recognizeSpeakers ? txtSpeakerBodySource(source) : source;
+  let offset = 0, count = 0;
+  for (const part of draft.fragments) {
+    if (!part.assignment && hasBody(body.slice(offset, offset + part.text.length))) count++;
+    offset += part.text.length;
+  }
+  return count;
 }

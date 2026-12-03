@@ -186,7 +186,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const pasteOver = lineCommands.over;
   const controlsAvailable = visible && !shortcutsPaused && !busy && !pendingImport && !stylesOpen && !pasteOver && !txtImport.session;
   const controlsEnabled = controlsAvailable && !timeShiftOpen;
-  const filling = useTxtFilling({ current: edits.current, edit: edits.edit, navigate: edits.navigate, blocked: !controlsEnabled,
+  const filling = useTxtFilling({ speakerRules: project?.speaker_rules, current: edits.current, edit: edits.edit, navigate: edits.navigate, blocked: !controlsEnabled,
     finish: edits.finish, travel: edits.travel, pending: transforming, onBusy: setBusy,
     active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && !txtImport.session && canEdit,
     stop: cancelAudition, play: cue => audioAudition.start(auditionRange('selection', cue.start_ms, cue.end_ms, duration)) });

@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-03T02:43:10.422922+08:00",
+  "head": "710d32092e75187b7267fd0702edbbf2f93b1c52",
+  "source_files_checked": 953,
+  "changed_existing_files": [],
+  "added_status": [
+    "?? docs/reviews/code-review-since-2026-11-28-2026-12-03.md",
+    "?? docs/reviews/code-review-since-2026-11-28-2026-12-03/"
+  ],
+  "removed_status": [],
+  "diff_check_exit": 0,
+  "diff_check_output": ""
+}

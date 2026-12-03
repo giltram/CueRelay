@@ -1,3 +1,4 @@
+import { SpeakerRulesSettings } from '../speaker-rules-ui/SpeakerRulesSettings';
 import { ProjectReferenceSettings } from './ProjectReferenceSettings';
 import { useMessageState, useLocale } from '../i18n/react';
 import { describe, MessageError } from "../contracts/messages";
@@ -136,6 +137,8 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
             {project.status === 'archived' && <p className="hint">{t("projectUi.thisProjectIsArchivedStylesAreReadOnly")}</p>}
             <div className="controls"><button disabled={!enabled || busy} onClick={() => void openStyles()}>{t("projectUi.manageProjectStyles")}</button></div>
           </section>
+          <SpeakerRulesSettings request={request} organizationId={organizationId} projectId={projectId} styles={project.document.styles}
+            enabled={enabled} editable={project.status === 'active'} />
           <ProjectReferenceSettings key={`${organizationId}:${projectId}`} api={api} projectId={projectId} reference={project.reference}
             enabled={enabled} editable={project.status === 'active' && permits(organization, 'edit_project')} />
           <GlossarySettings request={request} organizationId={organizationId} projectId={projectId}

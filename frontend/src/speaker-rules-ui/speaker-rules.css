@@ -1,0 +1,4 @@
+.speaker-rule-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.speaker-rule-row label { min-width: 0; }
+.speaker-rule-row button { margin-bottom: 0; }
+@media (max-width: 600px) { .speaker-rule-row { grid-template-columns: minmax(0, 1fr); } .speaker-rule-row button { justify-self: start; } }

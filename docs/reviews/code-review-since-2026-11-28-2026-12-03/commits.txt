@@ -1,0 +1,7 @@
+710d32092e75187b7267fd0702edbbf2f93b1c52 2026-12-03T01:01:47+08:00 highlight filled TXT fragments
+913efa6577b4026de7ebb1e89e7b42d6b9291ec0 2026-12-03T00:56:46+08:00 improve TXT filling recovery
+ae72a2ccaaf2bf5e8ad4d7a1c9da8e43e36679ad 2026-12-02T12:07:06+08:00 add TXT filling mode
+65e4fadb27bb72afb51c80e33c9b1106c6db044b 2026-11-30T00:25:31+08:00 add TXT translation import
+102c254349deaebf1c00b4e0ce5436fab95f05c7 2026-11-29T23:47:18+08:00 tighten reference subtitle layout
+6685ac4ebfd12f05efe79d110e532c880f1f1c6e 2026-11-29T23:32:46+08:00 combine subtitle export options
+68fa387fe894094cac68c8a4afb7f51ad32022ce 2026-11-29T23:22:40+08:00 improve fullscreen playback and remember layout
