@@ -8,7 +8,7 @@
 3. 受控标记、既有吸附入口；保持 10ms 草稿与历史契约。
 4. 真实媒体/纯函数/API/迁移/浏览器回归和架构文档。
 
-资源边界：Blob 分块缓存 1MiB；任务取消立即 terminate Worker，结果按 File 隔离。长片读取不存 packet 数据；高密度标记按屏幕像素合并绘制，不创建逐帧 DOM。解析失败仅停用辅助标记，不影响播放和字幕。
+资源边界（按 F1 修正）：单次读取最多 1MiB，每任务累计实际读取最多 64MiB，单段缓存最多 1MiB；任务取消立即 terminate Worker，结果按 File 隔离。metadataOnly 不能保证底层不读取/保留编码载荷，超限整次停用索引；高密度标记按屏幕像素合并绘制，不创建逐帧 DOM。解析失败仅停用辅助标记，不影响播放和字幕。
 
 ## 完成的契约与上游依据
 
@@ -16,7 +16,7 @@
 - 关闭显示同时取消关键帧吸附。核对了 [Aegisub 上游 audio_marker.cpp](https://github.com/TypesettingTools/Aegisub/blob/master/src/audio_marker.cpp)：`AudioMarkerProviderKeyframes::Update` 在 enabled=false 时清空 markers，`GetMarkers` 仅返回此集合；[经典对话定时 SnapMarkers](https://github.com/Aegisub/Aegisub/blob/master/src/audio_timing_dialogue.cpp) 从同一 provider 取吸附候选，因此隐藏后没有该类吸附目标。本实现将空索引交给音频显示和原吸附入口；后续新增的视频进度条开关独立控制另一处显示。
 - `accounts.0008` 新增 show_keyframes=true；无行账号的只读 GET 返回 true，旧行迁移保留其他值和 updated_at。HTTP 白名单与服务均接受严格 bool 的部分更新。
 - 设置保存沿用原字段版本、账号隔离和返回工作区刷新机制。显示开关不重建 video、不改变草稿、历史或服务器文档。中英文手册已同步。
-- 原始字节缓存 1MiB，发布索引最多 1,000,000 个 Float64（8,000,000 字节）；超限整次失败。容器元数据/临时数组额外占内存，详见媒体 README。任务完成/失败 finally dispose，取消则 terminate 整个 Worker；不保留旧 File。Canvas 密集索引按物理像素去重。
+- 分配前读取预算与上游兼容边界见 [F1 修复记录](keyframe-read-budget-fix.md)，发布索引最多 1,000,000 个 Float64（8,000,000 字节）；超限整次失败。容器元数据/临时数组额外占内存，详见媒体 README。任务完成/失败 finally dispose，取消则 terminate 整个 Worker；不保留旧 File。Canvas 密集索引按物理像素去重。
 
 ## 实际验证
 

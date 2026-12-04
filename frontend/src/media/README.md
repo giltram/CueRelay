@@ -57,14 +57,16 @@ onError 与资源钩子的 notice 使用 contracts/messages.MessageValue；Local
 
 ## 编码关键帧（2026-12-04）
 
-`use-video-keyframes.ts` 由 EditorWorkbench 调用，拥有当前 File 的独立 `keyframes.worker.ts`。`video-keyframes.ts/readVideoKeyframes` 仅遍历主视频轨道的容器 key packet 元数据，将 mediabunny 已应用 composition time / edit offset 的 PTS 转成毫秒；不减首帧时间，不按 FPS 推算，不解码画面，不读取音轨。关键帧是编码随机访问标记，并不保证切镜。索引不上传、不持久化、不修改字幕。
+`use-video-keyframes.ts` 由 EditorWorkbench 调用，拥有当前 File 的独立 `keyframes.worker.ts`。`video-keyframes.ts/readVideoKeyframes` 仅遍历主视频轨道的容器 key packet 信息，将 mediabunny 已应用 composition time / edit offset 的 PTS 转成毫秒；不减首帧时间，不按 FPS 推算，不解码画面，不遍历音轨；解复用整簇时仍可能读取音视频编码载荷。关键帧是编码随机访问标记，并不保证切镜。索引不上传、不持久化、不修改字幕。
 
 File 更换/移除、未完成时两个显示开关都关闭或隐藏工作区、卸载均 terminate Worker。任务回调有 active 门禁，返回值另以 File 身份校验；旧任务不能污染新媒体。已完成索引只保留当前 File，在隐藏/显示偏好往返时复用；旧 File 立即释放。失败仅记录无媒体内容的诊断事件并停用辅助标记，原播放/编辑继续。
 
-BlobSource 原始字节缓存上限 1MiB，metadataOnly 不复制编码包载荷；结果最多 1,000,000 个 Float64 毫秒值（8,000,000 字节），超过时整次放弃，不发布部分索引。容器解析器自身的 sample table / fragment 索引及临时排序内存随媒体元数据增长，1MiB 并非整个任务内存上限；大文件仍在独立 Worker 内，可立即终止。不按完整文件大小分配 ArrayBuffer。
+`keyframe-blob-source.ts` 在任何 Blob 切片缓冲分配前限制单次请求最多 1MiB、每任务累计实际读取最多 64MiB（含预取、重复读取），仅保留一段最多 1MiB 的缓存；小请求向前预取最多 64KiB。mediabunny 1.62.0 的 metadataOnly 仅使返回包不带载荷，WebM/Matroska 仍可能整簇读入编码数据。超大簇、累计载荷或大型元数据触及预算时整次停用辅助索引，不发布部分结果。该预算约束输入字节和单次缓冲，不是整个 Worker RSS 上限；解析对象、容器索引和排序仍额外占内存，任务可立即 terminate。结果仍最多 1,000,000 个 Float64 毫秒值（8,000,000 字节）。
+
+读取适配直接实现 Source 的 `_getFileSize/_read/_dispose`，不经过会在 CustomSource.read 回调前分配连续缓冲的 ReadOrchestrator。这三个实现方法上游标为 internal，兼容范围明确固定于当前依赖版本；升级时必须运行真实解复用和预算测试，不向其他媒体调用方暴露这些接口。取舍与执行证据见 [F1 修复记录](../../../docs/plans/keyframe-read-budget-fix.md)。
 
 `keyframe-index.ts` 是排序/去重后的只读 Float64Array 及二分范围查询契约，不导入解复用器。`KeyframeMarkers.tsx` 只接收索引与可见毫秒范围，以 Canvas 投影，只绘制真实范围内标记，每个物理像素至多一条线、无逐帧 DOM。音频使用既有视窗，视频使用 0–duration，进度条两端扣除半个原生滑块宽度；pointer-events:none 保留所有原生操作。普通/全屏共用原进度条的受控组合。
 
 依赖保持 `{workspace-ui, LocalVideoPlayer} → {media keyframe hook/overlay/index}`、`Worker → reader → mediabunny`，媒体层不读取设置 API、历史或字幕端点。两个公开设置值由 App → EditorWorkbench 显式传递：任一显示开关开启且工作区可见时 enabled=true，共用一个索引任务；show_keyframes 关闭仅向音频渲染/吸附传空索引，show_video_keyframes 关闭仅向普通/全屏视频进度条传空索引。视频开关不参与吸附判定。
 
-验证：`video-keyframes-budget.test.ts` 验证超限整次拒绝/输入释放/不读包载荷；`video-keyframes.test.ts` 用 ffprobe 比对真实无音轨 MP4/WebM 的 VFR、B 帧及非零 offset；`npm run test:video-keyframes`（Vite 默认 5251，KEYFRAMES_URL 可覆盖）覆盖真实 Chrome 显示坐标、点击/左右键拖动、Shift/8px、最近字幕端点、草稿历史、设置刷新/复用、隐藏无吸附、Waveform、全屏、无音轨，以及显式保留的迟到 Worker 回调在替换/取消/卸载后不能发布、百万密集索引绘制预算。测试用 `browser-tests/keyframe-hook-fixture.tsx` 仅由 Vite 测试地址加载，不进入产品入口/构建。验证结果见 [实施记录](../../../docs/plans/video-keyframes.md)。
+验证：`keyframe-blob-source.test.ts` 验证分配前请求预算、累计实际读取、缓存及释放；`video-keyframes-budget.test.ts` 验证索引超限整次拒绝/输入释放/metadataOnly 请求；`video-keyframes.test.ts` 用 ffprobe 比对真实无音轨 MP4/WebM 的 VFR、B 帧及非零 offset，并用真实约 7MB 单簇 WebM 验证未整簇分配/读取；`npm run test:video-keyframes`（Vite 默认 5251，KEYFRAMES_URL 可覆盖）覆盖真实大簇 WebM 在实际 Worker 中超限后仍可播放/编辑，以及真实 Chrome 显示坐标、点击/左右键拖动、Shift/8px、最近字幕端点、草稿历史、设置刷新/复用、隐藏无吸附、Waveform、全屏、无音轨，以及显式保留的迟到 Worker 回调在替换/取消/卸载后不能发布、百万密集索引绘制预算。测试用 `browser-tests/keyframe-hook-fixture.tsx` 仅由 Vite 测试地址加载，不进入产品入口/构建。验证结果见 [实施记录](../../../docs/plans/video-keyframes.md)。

@@ -1,9 +1,9 @@
 import { expect, it, vi } from 'vitest';
 
-const observed = vi.hoisted(() => ({ packets: 0, disposed: false, cacheBytes: 0 }));
+const observed = vi.hoisted(() => ({ packets: 0, disposed: false }));
+vi.mock('./keyframe-blob-source', () => ({ KeyframeBlobSource: class {} }));
 vi.mock('mediabunny', () => ({
   ALL_FORMATS: [],
-  BlobSource: class { constructor(_file: Blob, options: { maxCacheSize: number }) { observed.cacheBytes = options.maxCacheSize; } },
   Input: class {
     async getPrimaryVideoTrack() { return {}; }
     dispose() { observed.disposed = true; }
@@ -19,9 +19,8 @@ vi.mock('mediabunny', () => ({
 }));
 import { readVideoKeyframes } from './video-keyframes';
 
-it('rejects oversized indexes as a whole and disposes the input without reading payloads', async () => {
+it('rejects oversized indexes as a whole, requests packet metadata and disposes the input', async () => {
   await expect(readVideoKeyframes(new Blob())).rejects.toThrow('exceeds budget');
   expect(observed.packets).toBe(1_000_001);
   expect(observed.disposed).toBe(true);
-  expect(observed.cacheBytes).toBe(1024 * 1024);
 });

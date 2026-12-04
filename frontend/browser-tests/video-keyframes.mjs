@@ -11,6 +11,11 @@ import { unavailableAssPreview } from './ass-preview-fixture.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'cuerelay-keyframes-browser-'));
 const file = join(dir, 'keyframes.mp4'), silent = join(dir, 'silent.mp4');
+const largeCluster = join(dir, 'large-cluster.webm');
+execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i',
+  'testsrc2=s=1280x720:r=30:d=4', '-an', '-c:v', 'libvpx-vp9', '-lossless', '1',
+  '-deadline', 'realtime', '-cpu-used', '8', '-g', '120', '-cluster_time_limit', '30000',
+  '-cluster_size_limit', '100000000', largeCluster]);
 for (const [path, audio] of [[file, true], [silent, false]]) {
   execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=160x90:r=24:d=20',
     ...(audio ? ['-f', 'lavfi', '-i', 'sine=frequency=1000:sample_rate=48000:duration=20'] : []),
@@ -168,6 +173,21 @@ try {
   assert(await ink(silentPage, '.audio-keyframes') > 0);
   assert(await silentPage.evaluate(() => window.__keyframeTasks.every(task => task.terminated)));
   await silentPage.close();
+  // Real large-cluster WebM hits the byte budget in the actual Worker. Index
+  // failure must leave the playable video and subtitle editor usable.
+  const budgetPage = await context.newPage();
+  await budgetPage.goto((process.env.KEYFRAMES_URL || 'http://127.0.0.1:5251') + '/workspace/local');
+  await budgetPage.getByLabel('导入本地视频').setInputFiles(largeCluster);
+  await budgetPage.waitForFunction(() => window.__keyframeTasks.length === 1 && window.__keyframeTasks[0].terminated);
+  assert.equal(await ink(budgetPage, '.video-keyframes'), 0);
+  await budgetPage.locator('video').evaluate(async video => { await video.play(); });
+  await budgetPage.waitForFunction(() => document.querySelector('video').currentTime > 0.1);
+  await budgetPage.locator('video').evaluate(video => video.pause());
+  await budgetPage.getByLabel('导入 ASS / SRT 字幕').setInputFiles({ name: 'budget.ass', mimeType: 'text/plain', buffer: Buffer.from('fixture') });
+  await budgetPage.getByRole('button', { name: '选择第 2 行', exact: true }).click();
+  await budgetPage.getByRole('textbox', { name: '字幕中文文本', exact: true }).fill('budget fallback still editable');
+  await expect(budgetPage.getByRole('textbox', { name: '字幕中文文本', exact: true })).toHaveValue('budget fallback still editable');
+  await budgetPage.close();
   // Explicitly cancel A, replace it with B, and deliver A's queued response late.
   const lifecycle = await context.newPage();
   await lifecycle.goto((process.env.KEYFRAMES_URL || 'http://127.0.0.1:5251') + '/settings');
@@ -221,7 +241,7 @@ try {
   await lifecycle.close();
   assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
   console.log(JSON.stringify({ browser: browser.version(), clicks: true, drags: true, shift: true, nearest: true, history: true, commitUndoRedo: true,
-    settings: true, independentVideoSetting: true, fourSettingCombinations: true, hiddenNoSnap: true, waveform: true, fullscreen: true, videoOnly: true, staleFileReplies: true, canceledWorkers: true, denseIndex: true, artifacts: dir }));
+    settings: true, independentVideoSetting: true, fourSettingCombinations: true, hiddenNoSnap: true, waveform: true, fullscreen: true, videoOnly: true, readBudgetFallback: true, staleFileReplies: true, canceledWorkers: true, denseIndex: true, artifacts: dir }));
 } catch (error) {
   await page.screenshot({ path: join(dir, 'failure.png'), fullPage: true });
   console.error(JSON.stringify({ artifacts: dir, start: await start.inputValue(), end: await end.inputValue(), view: await readView(), errors, unexpected }));

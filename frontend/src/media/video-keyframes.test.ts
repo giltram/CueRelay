@@ -2,10 +2,44 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { readVideoKeyframes } from './video-keyframes';
 import { keyframesBetween } from './keyframe-index';
 import { snapBoundaryTime } from '../workspace-ui/audio-timeline/boundary-snap';
+
+it('rejects a real large WebM cluster without a cluster-sized allocation or read', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cuerelay-keyframe-cluster-'));
+  try {
+    const path = join(dir, 'single-cluster.webm');
+    execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i',
+      'testsrc2=s=1280x720:r=30:d=4', '-an', '-c:v', 'libvpx-vp9', '-lossless', '1',
+      '-deadline', 'realtime', '-cpu-used', '8', '-g', '120', '-cluster_time_limit', '30000',
+      '-cluster_size_limit', '100000000', path]);
+    const file = new Blob([readFileSync(path)]);
+    expect(file.size).toBeGreaterThan(7_000_000);
+    const slice = vi.spyOn(file, 'slice');
+    // Observe allocations as well as Blob I/O: CustomSource.read alone is too late.
+    const Native = Uint8Array;
+    let largestAllocation = 0;
+    vi.stubGlobal('Uint8Array', new Proxy(Native, {
+      construct(target, args) {
+        if (typeof args[0] === 'number') largestAllocation = Math.max(largestAllocation, args[0]);
+        return Reflect.construct(target, args);
+      },
+    }));
+    vi.stubGlobal('ArrayBuffer', new Proxy(ArrayBuffer, {
+      construct(target, args) {
+        largestAllocation = Math.max(largestAllocation, Number(args[0]));
+        return Reflect.construct(target, args);
+      },
+    }));
+    try {
+      await expect(readVideoKeyframes(file)).rejects.toThrow('exceeds budget');
+      expect(largestAllocation).toBeLessThanOrEqual(1024 * 1024);
+      expect(Math.max(...slice.mock.calls.map(([start, end]) => end! - start!))).toBeLessThanOrEqual(1024 * 1024);
+    } finally { vi.unstubAllGlobals(); slice.mockRestore(); }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}, 30000);
 
 it('reads container keyframe PTS for video-only B-frame/VFR and offset media, matching ffprobe', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'cuerelay-keyframes-'));

@@ -1,5 +1,7 @@
 # CueRelay 架构入口
 
+2026-12-04 增量审查 F1 修复：`media/video-keyframes → keyframe-blob-source → mediabunny.Source` 在分配前限制每次读取 1MiB、每任务累计实际读取 64MiB，单段缓存最多 1MiB；不将 metadataOnly 视为零载荷保证。超限沿用 Worker 失败路径，播放/编辑继续。Source 实现方法的上游 internal 兼容约束、真实大簇 WebM 回归及取舍见 [修复记录](plans/keyframe-read-budget-fix.md)。无上层业务依赖变化。
+
 2026-12-04 编码关键帧：`accounts.PersonalSettings.{show_keyframes,show_video_keyframes}` 分别控制音频标记/吸附与视频进度条标记，均默认开启，0008/0009 迁移/API 部分更新沿用账号边界；`App → EditorWorkbench → media/use-video-keyframes → Worker → mediabunny` 读取视频主轨容器 key packet 的真实呈现时间，不依赖音轨、不做切镜分析。只读索引显式传给 AudioTimeline 和 LocalVideoPlayer 的 Canvas 标记，前者在原 8 CSS px / Shift / 最近目标 / 10ms 草稿契约内吸附。音频显示关闭时清空关键帧吸附目标，视频进度条显示独立开关；两者共用一个按需读取任务。没有批量自动对齐、外部导入或字幕自动修改。媒体取消、资源预算、Aegisub 源码依据与验证见 [实施记录](plans/video-keyframes.md) 和 [媒体契约](../frontend/src/media/README.md#编码关键帧2026-12-04)。
 
 
