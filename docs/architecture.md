@@ -1,5 +1,7 @@
 # CueRelay 架构入口
 
+2026-12-04 项目工作位置：`EditorWorkbench → {project-position-storage, use-project-position}` 在当前浏览器的 localStorage 按账号/组织/项目/视频摘要和大小保存活动 cue ID 与视频毫秒位置，独立于服务器字幕 revision、草稿和历史。新实例以现存 ID 初始化既有选择/时间输入并通过 CueTable reveal 显示；视频校验/元数据就绪后，`use-project-position → media/playback` 一次恢复独立播放位置并暂停。媒体仍唯一拥有视频节点，位置记录不进入媒体句柄数据库；缺失行不猜测，未加载零时钟不覆盖，失去身份/访问或隐藏后停止记录。无新增 UI、HTTP 或运行时依赖，方向保持向下。边界、写入节奏及验证见[工作区契约](../frontend/src/workspace-ui/README.md#项目工作位置恢复2026-12-04)。
+
 2026-12-04 QC设置布局：`qc-rules-ui` 每条规则以细线分组，勾选项在上、参数和说明在下方缩进；数字输入收窄，同组字段随可用宽度换行。组织与项目共用 `styles.css` 中的布局，无接口、状态或模块依赖变化；`qc-rules-ui → navigation/routes`仅生成新标签页手册章节链接；检查范围与例外由`handbook-ui`双语Markdown拥有，设置只保留简短提示；重载入口仅在读取失败或保存冲突时显示，入口附带丢弃未保存修改的说明。当前展示契约见 [QC规则设置](../frontend/src/qc-rules-ui/README.md)。
 
 2026-12-04 QC加权长度：`shared/qc-rules.json` 在既有thresholds中增加全/半角权重（默认1/0.5），`qc-rules-ui` 在长度规则下方编辑。`subtitle-qc → subtitle-model/text-statistics → {contracts, east-asian-width}` 按显式行累计完整字素，含标点/空格，固定Unicode17.0分类，报告超限行及近似长度；CPS保留原独立统计。organizations/qc_rules拥有严格验证及旧PUT在锁内保留缺失权重，projects复用公开接口；0007/0009仅补缺失值、不改配置version或字幕revision。系统默认上限16（2026-12-04校准），已有组织/项目快照保留原值，无新运行时包或反向依赖。分类、许可、迁移及验证见[长度配置](plans/qc-weighted-length.md)。

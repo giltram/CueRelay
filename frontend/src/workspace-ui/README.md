@@ -2,6 +2,18 @@
 
 顶栏不再提供常驻「重新加载项目」，EditorWorkbench 不接收 onReload；底层 `useWorkspace.reload` 保留在 app-workspace，入口与未保存保护约定见 [项目重载入口约定](../app-workspace/README.md#项目重载入口约定2026-12-03)。
 
+## 项目工作位置恢复（2026-12-04）
+
+`EditorWorkbench → {project-position-storage, use-project-position}` 记住当前浏览器的个人工作位置，key 按账号、组织、项目、视频 SHA-256 和大小隔离。localStorage 仅保存活动行稳定 ID（或明确无选择）与视频毫秒位置，不依赖字幕 revision，不进入字幕 DTO、草稿、撤销栈或服务器保存。普通本地工作区不持久化；不同标签页不主动同步，最后写入的位置供下次打开使用。存储不可用时不阻断本次工作，清理站点数据会清除记忆。
+
+新实例同步读取位置，以现存 cue 初始化既有编辑状态、单选/锚点及已应用时间输入，并通过 CueTable 原有 reveal 接口显示目标。原行已删除则清空选择，不按行号猜测；没有记录时保留新项目 initialSelectedCueId 约定。TXT 模式记住当前可见目标，但重新打开仍是普通模式，不自动进入填轴。选行初始化不执行表格点击操作，因此不会把播放位置改成行入点。初始化本身不产生未保存修改或撤销步骤。
+
+`use-project-position → {project-position-storage, media/playback, React}` 只编排持久化和一次定位；选行仍归 use-edit-history，播放器仍归 media。视频通过完整校验且元数据就绪后，以实际时长限制保存的位置、定位并保持暂停；授权/选片等待期间保留原位置，不用未加载的零时钟覆盖。选行即时写入，播放更新每秒最多一次，暂停/定位完成、隐藏页面、离页和实例销毁时尽力立即写入；媒体清理后的零时钟不回写。异常退出可能丢失最后一秒尚未写入的进度。身份或访问失效后停止记录，不把旧状态写到其他范围。
+
+验证：`project-position-storage.test.ts` 覆盖范围隔离、损坏/越界数据及存储拒绝；`npm run test:video-restore` 组合 `browser-tests/project-position-checks.mjs`，使用真实 Chrome、300 行窗口化表格、合成视频与隔离 HTTP，覆盖授权前恢复选行、独立播放时钟、播放中刷新后暂停、版本/排序变化、项目隔离、返回、行删除、实际时长限制、无选择及损坏记录。
+
+2026-12-04 实测：`npm test -- --run --exclude 'platform-tests/**'` 的 82 文件 / 761 测试、`npm run build`（含类型及双语资源检查）、完整 `npm run test:video-restore` 均通过；浏览器还检查恢复不产生未保存确认、QC 开关不重新执行初始滚动。对变更入口可达的 154 个前端模块检查静态相对导入，无循环，新增模块依赖符合上述方向。默认 `npm test -- --run` 仍会误收集 3 个需要 Django 夹具的 platform-tests 文件，实际单元命令沿用 [测试运行手册](../../../docs/testing.md) 的排除方式，未修改无关配置。
+
 ## 已保存项目的 TXT 恢复（2026-12-03）
 
 项目保存继续保留个人 TXT。`workspace-changes.isSavedTxtDraft` 要求存在 TXT、无时间草稿、baseRevision 和完整字幕均与已加载服务器基准一致。`use-workspace-draft` 初始化时仅对唯一可恢复候选重新查询 revision，并通过既有来源标签页锁和 IndexedDB 精确认领；EditorWorkbench 只向未修改、可访问且可见的项目提供接纳接口。等待期间保持 autosave 工作，新编辑/选行/隐藏/权限变化阻止迟到接纳。成功只为当前 EditState 添加 TXT 并建立恢复基线，不修改字幕、选行或时间，不打开模式，也不重复新建记录。用户再进入填轴时，普通选行优先；没有选行则沿用仍存在的 TXT 当前目标，不要求刷新后再手动定位一次。

@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 import { uiDocument } from './ass-codec.mjs';
 import { unavailableAssPreview } from './ass-preview-fixture.mjs';
+import { checkProjectPosition } from './project-position-checks.mjs';
 
 const artifacts = mkdtempSync(join(tmpdir(), 'cuerelay-video-restore-'));
 const file = join(artifacts, 'video.mp4');
@@ -135,6 +136,8 @@ try {
   assert.equal(await page.evaluate(() => window.__hashes), 1);
   assert(await page.locator('video').evaluate(video => video.paused));
   checks.push('picker cancellation preserves state; successful import stores a real handle; refresh hashes again and restores paused video/editing');
+
+  await checkProjectPosition({ page, project, open, checks });
 
   await page.evaluate(() => sessionStorage.setItem('permission', 'prompt'));
   await page.reload(); await empty();

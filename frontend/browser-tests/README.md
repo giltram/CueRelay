@@ -1,5 +1,7 @@
 # 浏览器验证
 
+项目工作位置恢复沿用 `npm run test:video-restore`（Vite 默认 5204，`VIDEO_RESTORE_URL` 可覆盖）。`project-position-checks.mjs` 复用其真实 Chrome/IndexedDB/合成媒体及隔离 HTTP，覆盖 300 行窗口化选行定位、视频延迟授权、独立时钟、播放中刷新后暂停、服务器 revision/排序变化、项目隔离、删除行、时长边界、空选择及损坏记录，不写业务数据库。
+
 TXT 审查回归：运行隔离 Vite 后，`TXT_FILLING_URL=http://127.0.0.1:5297 BROWSER_TEST_CHANNEL=bundled npm run test:txt-filling-reference` 验证手动换目标、重复参考定位、真实 Web Audio 试听完成、G 推进及退出恢复普通选行/时间草稿。同环境 `npm run test:saved-txt-recovery` 包含服务器对象键重排后刷新、静默恢复、替换和撤回。均复用 `txt-filling-fixture.mjs` 的实际 App/codec/合成视频/IndexedDB 与隔离 HTTP，不写业务数据库。
 
 

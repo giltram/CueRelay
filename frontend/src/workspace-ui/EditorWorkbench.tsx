@@ -25,6 +25,8 @@ import { CueTable } from './CueTable';
 import { TimePointControl } from './TimePointControl';
 import { ResizableWorkbench } from './ResizableWorkbench';
 import { workbenchLayoutKey } from './workbench-layout-storage';
+import { projectPositionKey, readProjectPosition } from './project-position-storage';
+import { useProjectPosition } from './use-project-position';
 import { bindingFor, timingActions, effectiveBindings, isEditingShortcut, timingShortcut, type ShortcutOverrides } from './timing-shortcuts';
 import { handleSubtitleFocusShortcut } from './subtitle-focus';
 import { commitTiming } from './commit-timing';
@@ -119,7 +121,10 @@ interface Props {
 
 export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', showKeyframes = true, showVideoKeyframes = true, mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
   useLocale();
-  const initialCue = project?.document.cues.find(cue => cue.id === initialSelectedCueId);
+  const positionKey = project && mediaOwnerId !== undefined
+    ? projectPositionKey(mediaOwnerId, project.organization_id, project.id, project.media) : undefined;
+  const [initialPosition] = useState(() => readProjectPosition(positionKey));
+  const initialCue = project?.document.cues.find(cue => cue.id === (initialPosition ? initialPosition.selectedCueId : initialSelectedCueId));
   const edits = useEditHistory({
     document: project?.document ?? null, selectedId: initialCue?.id ?? null,
     selectedIds: initialCue ? [initialCue.id] : [], selectionAnchorId: initialCue?.id ?? null,
@@ -205,6 +210,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     stop: cancelAudition, play: cue => audioAudition.start(auditionRange('selection', cue.start_ms, cue.end_ms, duration)) });
   const fillingTargetId = filling.choosing || !edits.state.txtFilling ? filling.startCueId
     : txtCurrentTarget(edits.state.txtFilling)?.cueId ?? null;
+  useProjectPosition({ storageKey: positionKey, initialPosition,
+    selectedCueId: filling.enabled ? fillingTargetId ?? null : selectedId,
+    video, verified: mediaVerified, visible, onTime: setCurrentTime });
   const referenceCue = filling.enabled ? document?.cues.find(cue => cue.id === fillingTargetId) : selected;
 
   const canOpenTimeShift = !filling.enabled && controlsAvailable && canEdit && Boolean(document?.cues.length);
@@ -825,7 +833,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           editable={canEdit && !filling.enabled} hasVideo={Boolean(video && mediaFile && duration)} shortcutOverrides={shortcutOverrides}
           workspace={workbench} searchEnabled={controlsEnabled && !filling.enabled} searchEpoch={edits.epoch} onReplace={applyCueReplacement}
           timeShiftEnabled={canOpenTimeShift} onTimeShift={() => setTimeShiftOpen(true)}
-          revealCueId={qcReveal}
+          initialRevealCueId={initialCue?.id} revealCueId={qcReveal}
           glossary={project && styleRequest && mediaOwnerId !== undefined ? { open: glossaryOpen,
             onToggle: () => { qc.close(); setGlossaryOpen(value => !value); }, onClose: () => setGlossaryOpen(false),
             panel: <GlossaryPanel key={`${mediaOwnerId}:${project.organization_id}:${project.id}`} request={styleRequest}

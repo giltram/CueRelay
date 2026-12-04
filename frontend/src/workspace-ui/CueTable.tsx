@@ -36,11 +36,12 @@ interface Props {
   qc?: { open: boolean; label: string; panel: ReactNode; onToggle: () => void; onClose: () => void };
   glossary?: { open: boolean; panel: ReactNode; onToggle: () => void; onClose: () => void };
   revealCueId?: { id: string; request: number } | null;
+  initialRevealCueId?: string;
 }
 
 export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, onSelect, onContextSelect, onAction,
   editable, hasVideo, shortcutOverrides, searchEnabled, searchEpoch, onReplace, timeShiftEnabled, onTimeShift, workspace,
-  qc, glossary, revealCueId }: Props) {
+  qc, glossary, revealCueId, initialRevealCueId }: Props) {
   useLocale();
   const [menu, setMenu] = useState<{ x: number; y: number; cueId: string; keyboard: boolean } | null>(null);
   const menuCue = menu ? cues.find(cue => cue.id === menu.cueId) : undefined;
@@ -53,6 +54,8 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
   const pane = useRef<HTMLDivElement>(null);
   const rowWindow = useCueWindow(rows, scroll, JSON.stringify(widths));
   const reveal = rowWindow.reveal;
+  // Initial project restoration must not replay when the QC panel toggles later.
+  useEffect(() => { if (initialRevealCueId) reveal(initialRevealCueId); }, []);
   useEffect(() => { if (revealCueId) reveal(revealCueId.id); }, [revealCueId, qc?.open]);
   const search = useCueSearch({ cues, selectedId, epoch: searchEpoch, enabled: searchEnabled, editable, workspace, onSelect, onReveal: reveal, onReplace,
     onShow() { if (pane.current && !pane.current.getClientRects().length) { qc?.onClose(); glossary?.onClose(); } } });
