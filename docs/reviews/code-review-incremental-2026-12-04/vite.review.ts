@@ -1,0 +1,2 @@
+import config from './vite.config.ts';
+export default {...config, envFile:false, cacheDir:"/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-review-20261204-p3a8zwo5/vite-cache", server:{...config.server, proxy:{}, fs:{allow:["/private/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-review-20261204-p3a8zwo5/snapshot","/Users/wezy/Documents/code/CueRelay/frontend/node_modules"]}}, test:{...config.test, cacheDir:"/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-review-20261204-p3a8zwo5/vitest-cache"}};

@@ -14,7 +14,7 @@ password_validation.MaximumLengthValidator 与 Django 验证器共同拥有 15�
 
 test_migrations.py 验证 0002 旧账号升级后密码、会话、设置、成员与项目关联保留；旧显示名不会恢复或迁移成第二个名称字段。
 
-PersonalSettings.audio_display_mode 是账号级显示偏好，默认 spectrum，仅接受 waveform/spectrum，choices 与数据库检查约束共同限定；迁移 0004 给旧记录补默认值，不改快捷键及 updated_at。settings_for 没有记录时返回默认值且不隐式创建。save_settings(user, changes) 接受两个设置字段的非空子集，先验证整份输入，再由 update_or_create 仅更新所提交字段；音频显示与快捷键不会互相覆盖。HTTP 继续检查身份、CSRF 和账号一致性，GET 返回完整设置，旧的 shortcut_overrides PATCH 保持兼容。回归包括 http_api/test_identity.py 的部分更新/失败原子性/账号隔离和 test_migrations.py 的旧设置保留。
+PersonalSettings.audio_display_mode 是账号级显示偏好，默认 spectrum，仅接受 waveform/spectrum，choices 与数据库检查约束共同限定；迁移 0004 给旧记录补默认值，不改快捷键及 updated_at。settings_for 没有记录时返回默认值且不隐式创建。save_settings(user, changes) 接受公开设置字段的非空子集，先验证整份输入，再由 update_or_create 仅更新所提交字段；音频显示与快捷键不会互相覆盖。HTTP 继续检查身份、CSRF 和账号一致性，GET 返回完整设置，旧的 shortcut_overrides PATCH 保持兼容。回归包括 http_api/test_identity.py 的部分更新/失败原子性/账号隔离和 test_migrations.py 的旧设置保留。
 
 undo/redo 默认与标签均由 shared/timing-shortcuts.json 声明，允许既有编辑动作的修饰组合格式。effective_bindings 在未显式覆盖 undo/redo 时过滤已被个人显式覆盖占用的新增默认键；保留旧配置，不自动改写已存覆盖。显式冲突继续拒绝，前端使用同样规则；无模型/迁移变更。测试：accounts.test_shortcuts。
 
@@ -23,3 +23,7 @@ toggle-text-focus 默认 Tab；shared JSON 的 allowed_bindings 限定为 Tab / 
 ## 中英文展示边界（2026-11-15）
 
 PersonalSettings.language_preference 由迁移 0007 添加，默认 system；语言清单从 shared/languages.json 派生，不复制到业务分支。GET 保持无行不创建，PATCH 验证整份变更后仅更新提交字段，拒绝不支持值和 en-XA。账号一致性/CSRF/部分更新保持原边界。回归：test_language.py、http_api/test_i18n.py。完整维护/语言验收流程见 [国际化文档](../../docs/internationalization.md)。
+
+关键帧显示（2026-12-04）：PersonalSettings.show_keyframes 为 BooleanField(default=True)，迁移 0008 给已有设置行补 true、保留 updated_at 与其他字段，不为无设置账号创建行。settings_for 无行时返回 true；save_settings 仅接受严格 bool，全部验证通过后按提交字段部分更新。GET/PATCH /api/me/settings 沿用 HTTP 白名单、Session/CSRF/账号一致性保护。测试：accounts.test_migrations.KeyframeDisplayMigrationTests、http_api.test_identity 的 keyframe_display_preference。
+
+视频进度条独立偏好（2026-12-04）：0009 新增 show_video_keyframes=true，原 show_keyframes 仅拥有音频显示与吸附。迁移不复制原开关：已有音频关闭的账号仍默认开启视频标记，并保留音频值、updated_at 与其他偏好。两字段都接受严格 bool 的独立部分 PATCH，任一非法值阻止整份更新；无行 GET 仍不创建记录。验证见 VideoKeyframeDisplayMigrationTests 和 HTTP video_keyframe_preference 测试。

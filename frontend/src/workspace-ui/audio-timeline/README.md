@@ -14,7 +14,7 @@ Spectrum 将 Worker 已有 -80..0dBFS 对应的归一化能量 `e` 映射为 `e 
 
 Spectrum 本体（22px 标尺以下）左键单击设置入点草稿，右键按下设置出点草稿并阻止原生右键菜单；坐标复用 timeAtX，经过下述标记吸附后由 boundaryTime 限定到既有 10ms 网格。右键使用 PointerEvent 的小数坐标，contextmenu 仅负责阻止菜单，避免该 MouseEvent 坐标取整引起一格偏差。左键移动超过 3px 仍为平移，不会顺带设置入点。播放头 / 入点边界的左键拖动优先，出点边界仅右键拖动，标尺与 Waveform 仍单击定位视频。
 
-鼠标定时及边界拖动共用 `boundary-snap.ts`：默认吸附到 8 CSS px 范围内最近的可见标记，距离相同取较早者，Shift 临时取消。目标包含其他字幕的真实入出点、当前时间草稿另一端，以及显示播放头的实时位置（试听 getter 优先，否则 video.currentTime）。当前行的已应用旧边界不作为目标；视窗截断边缘不产生虚假标记，视窗外 / 超过媒体与 ASS 上限的目标被排除。目标距离按原始指针时间计算，最终仍限定到 10ms / 媒体范围；不改变非法区间校验、方向键 10/100ms 微调、草稿提交或历史分组。`AudioTimeline` 按 cues / selectionId 缓存其他行端点，目标可见性按指针手势的视窗快照判断，仅通过显式 pointerTime 回调把规则交给 AudioBoundary；不向下传字幕文档或历史状态。没有新增偏好或全局状态，依赖仍仅向 contracts / viewport。没有关键帧数据，暂不支持关键帧吸附。
+鼠标定时及边界拖动共用 `boundary-snap.ts`：默认吸附到 8 CSS px 范围内最近的可见标记，距离相同取较早者，Shift 临时取消。目标包含其他字幕的真实入出点、当前时间草稿另一端，以及显示播放头的实时位置（试听 getter 优先，否则 video.currentTime）。当前行的已应用旧边界不作为目标；视窗截断边缘不产生虚假标记，视窗外 / 超过媒体与 ASS 上限的目标被排除。目标距离按原始指针时间计算，最终仍限定到 10ms / 媒体范围；不改变非法区间校验、方向键 10/100ms 微调、草稿提交或历史分组。`AudioTimeline` 按 cues / selectionId 缓存其他行端点，目标可见性按指针手势的视窗快照判断，仅通过显式 pointerTime 回调把规则交给 AudioBoundary；不向下传字幕文档或历史状态。关键帧由上层媒体 hook 通过只读 Float64Array 显式传入，二分选取手势视窗内目标，与其他标记一起按原始时间竞争最近者；最终仍走同一 10ms 网格。关闭个人「显示音频关键帧并吸附」时传入空索引，因此没有不可见关键帧吸附。时间轴不读取账号 API 或索引任务；标记 Canvas 共用 media 的只读覆盖组件，位于 22px 标尺以下，Waveform/Spectrum 都显示。编码关键帧不保证切镜，索引读取和资源边界见 [媒体模块](../../media/README.md#编码关键帧2026-12-04)。
 
 规则参考 Aegisub 的 [默认 Snap Distance/Enable](https://github.com/Aegisub/Aegisub/blob/master/src/libresrc/default_config.json)、[Shift 与像素距离换算](https://github.com/Aegisub/Aegisub/blob/master/src/audio_display.cpp) 和 [SnapMarkers 最近标记选择](https://github.com/Aegisub/Aegisub/blob/master/src/audio_timing_dialogue.cpp)。纯函数回归见 `boundary-snap.test.ts`；真实 Chrome 回归为 `npm run test:boundary-snap`（默认 5173，可用 BOUNDARY_SNAP_URL 覆盖，FFmpeg + 隔离 HTTP fixture，无开发数据库写入）。实际检查与限制见 [吸附验证记录](../../../../docs/experiments/boundary-snap.md)。
 
@@ -92,3 +92,5 @@ Canvas 采用 getBoundingClientRect 的小数 CSS 尺寸，与 DOM 覆盖线一�
 字幕历史属于上层 workspace-ui。onBoundaryChange 报告一次单击；onBoundaryGesture 返回工作区发放的 change/end 句柄，AudioBoundary 只保留指针/键盘生命周期。pointerdown 前 begin，pointerup/cancel/lostpointercapture/blur 后 end；方向键同键 repeat 到 keyup/blur 合并一次。取消保留已经发生的草稿修改。historyEpoch 在工作区恢复时终止 capture/旧按键，工作区令牌同步失效，迟到事件不能覆盖撤销。回调撤除（隐藏、忙碌、弹窗、无权限等）同样结束手势。时间轴不拥有字幕历史、文档副本或保存状态。
 
 恢复 epoch 改变时跳过基于 selectionId 的 revealInterval，因此撤销/重做不主动移动视窗；媒体位置/缩放/视窗不进历史。完整契约和真实浏览器回归见 [工作区模块](../README.md)。
+
+视频进度条的「显示视频进度条关键帧」偏好与本模块独立，关闭它不会改变音频标记或吸附。两个开关都关闭时上层取消未完成的索引任务，任一开启时共用同一份索引。

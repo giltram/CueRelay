@@ -1,0 +1,13 @@
+{
+  "finished_utc": "2026-12-03T22:27:03.634601+00:00",
+  "head": "70fb77db9d2d0ff896f4d15905246c9c1b84cf19",
+  "branch": "main",
+  "original_files_checked": 994,
+  "changed_original_files": [],
+  "git_diff_check_exit": 0,
+  "status": " M backend/accounts/README.md\n M backend/accounts/models.py\n M backend/accounts/services.py\n M backend/accounts/test_migrations.py\n M backend/http_api/identity_views.py\n M backend/http_api/test_identity.py\n M docs/architecture.md\n M frontend/package.json\n M frontend/src/App.tsx\n M frontend/src/account-ui/PersonalPanel.tsx\n M frontend/src/account-ui/README.md\n M frontend/src/account-ui/api.ts\n M frontend/src/contracts/message-keys.ts\n M frontend/src/handbook-ui/handbook.en.md\n M frontend/src/handbook-ui/handbook.md\n M frontend/src/i18n/locales/en/accountUi.json\n M frontend/src/i18n/locales/en/server.json\n M frontend/src/i18n/locales/zh-CN/accountUi.json\n M frontend/src/i18n/locales/zh-CN/server.json\n M frontend/src/media/LocalVideoPlayer.tsx\n M frontend/src/media/README.md\n M frontend/src/styles.css\n M frontend/src/workspace-ui/EditorWorkbench.tsx\n M frontend/src/workspace-ui/README.md\n M frontend/src/workspace-ui/audio-timeline/AudioTimeline.tsx\n M frontend/src/workspace-ui/audio-timeline/README.md\n M frontend/src/workspace-ui/audio-timeline/audio-timeline.css\n?? backend/accounts/migrations/0008_personalsettings_show_keyframes.py\n?? docs/plans/video-keyframes.md\n?? docs/reviews/code-review-incremental-2026-12-04.md\n?? docs/reviews/code-review-incremental-2026-12-04/\n?? frontend/browser-tests/keyframe-hook-fixture.tsx\n?? frontend/browser-tests/video-keyframes.mjs\n?? frontend/src/media/KeyframeMarkers.tsx\n?? frontend/src/media/keyframe-index.ts\n?? frontend/src/media/keyframes.worker.ts\n?? frontend/src/media/use-video-keyframes.ts\n?? frontend/src/media/video-keyframes-budget.test.ts\n?? frontend/src/media/video-keyframes.test.ts\n?? frontend/src/media/video-keyframes.ts\n",
+  "allowed_new_paths": [
+    "docs/reviews/code-review-incremental-2026-12-04.md",
+    "docs/reviews/code-review-incremental-2026-12-04"
+  ]
+}

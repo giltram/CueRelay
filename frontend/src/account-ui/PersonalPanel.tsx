@@ -27,6 +27,8 @@ export function PersonalPanel({ request: api, settings, onSettings }: {
   const [newPassword, setNewPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [shortcutDrafts, setShortcutDrafts] = useState<ShortcutDrafts>(() => formatShortcutDrafts(settings.shortcut_overrides));
+  const [showVideoKeyframes, setShowVideoKeyframes] = useState(settings.show_video_keyframes);
+  const [showKeyframes, setShowKeyframes] = useState(settings.show_keyframes);
   const [audioMode, setAudioMode] = useState(settings.audio_display_mode);
   const [mouseBoundary, setMouseBoundary] = useState(settings.mouse_sets_cue_boundary);
   const [recording, setRecording] = useState<TimingShortcut | null>(null);
@@ -50,13 +52,16 @@ export function PersonalPanel({ request: api, settings, onSettings }: {
       <button disabled={busy}>{t("accountUi.changePassword")}</button>
     </form>
     <form className="account-form" onSubmit={event => { event.preventDefault(); void run(async () => {
-      const result = await api<Settings>('/me/settings', 'PATCH', { audio_display_mode: audioMode });
-      setAudioMode(result.audio_display_mode); onSettings({ audio_display_mode: result.audio_display_mode });
+      const result = await api<Settings>('/me/settings', 'PATCH', { audio_display_mode: audioMode, show_keyframes: showKeyframes, show_video_keyframes: showVideoKeyframes });
+      setAudioMode(result.audio_display_mode); setShowKeyframes(result.show_keyframes); setShowVideoKeyframes(result.show_video_keyframes);
+      onSettings({ audio_display_mode: result.audio_display_mode, show_keyframes: result.show_keyframes, show_video_keyframes: result.show_video_keyframes });
     }); }}>
-      <h2>{t("accountUi.audioDisplay")}</h2>
+      <h2>{t("accountUi.displaySettings")}</h2>
       <label>{t("accountUi.audioDisplayMode")}<select aria-label={t("accountUi.audioDisplayMode")} value={audioMode} disabled={busy} onChange={event => setAudioMode(event.target.value as Settings['audio_display_mode'])}>
         <option value="spectrum">{t("accountUi.spectrum")}</option><option value="waveform">{t("accountUi.waveform")}</option>
       </select></label>
+      <label className="personal-checkbox"><input type="checkbox" checked={showKeyframes} disabled={busy} onChange={event => setShowKeyframes(event.target.checked)} />{t("accountUi.showKeyframes")}</label>
+      <label className="personal-checkbox"><input type="checkbox" checked={showVideoKeyframes} disabled={busy} onChange={event => setShowVideoKeyframes(event.target.checked)} />{t("accountUi.showVideoKeyframes")}</label>
       <p>{t("accountUi.afterSavingReturnToTheWorkspaceToApply")}</p>
       <button disabled={busy}>{t("accountUi.saveDisplaySettings")}</button>
     </form>

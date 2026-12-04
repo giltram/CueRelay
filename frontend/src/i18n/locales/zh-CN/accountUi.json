@@ -31,7 +31,6 @@
   "confirmNewPassword": "确认新密码",
   "enterTheNewPasswordAgain": "再次输入新密码",
   "changePassword": "修改密码",
-  "audioDisplay": "音频显示",
   "audioDisplayMode": "音频显示模式",
   "spectrum": "Spectrum（频谱）",
   "waveform": "Waveform（波形）",
@@ -87,5 +86,8 @@
   "permission_create_style_template": "创建组织样式模板",
   "permission_edit_style_template": "修改组织样式模板",
   "permission_delete_style_template": "删除组织样式模板",
-  "permission_rename_organization": "修改组织名称"
+  "permission_rename_organization": "修改组织名称",
+  "showKeyframes": "显示音频关键帧并吸附",
+  "displaySettings": "显示设置",
+  "showVideoKeyframes": "显示视频进度条关键帧"
 }

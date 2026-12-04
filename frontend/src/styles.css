@@ -134,7 +134,7 @@ main { display: flex; flex-direction: column; gap: 12px; height: 100dvh; min-hei
 .video-stage:fullscreen video { flex: 1; min-height: 0; }
 .video-fullscreen-progress { --accent: #8db69f; --border: #46514b; --text-muted: #a4b4aa; display: flex; flex: none; align-items: center; gap: 12px; padding: 8px 16px; background: #17231f; color: #dce8df; color-scheme: dark; }
 .video-fullscreen-playback { display: flex; flex: none; align-items: center; gap: 8px; }
-.video-fullscreen-progress .video-progress { flex: 1; width: auto; }
+.video-fullscreen-progress .video-progress-track { flex: 1; }
 .video-fullscreen-progress :is(button, select) { flex: none; min-height: 28px; color: inherit; background: transparent; border-color: var(--border); }
 .video-fullscreen-progress button:hover { background: #25382f; border-color: var(--accent); }
 .video-fullscreen-progress .video-playback-speed { width: auto; padding: 2px 6px; font-size: 12px; }
@@ -169,8 +169,12 @@ main { display: flex; flex-direction: column; gap: 12px; height: 100dvh; min-hei
 }
 @media (max-width: 600px) {
   .video-fullscreen-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 8px; }
-  .video-fullscreen-progress .video-progress { grid-column: 1 / -1; order: 1; width: 100%; }
+  .video-fullscreen-progress .video-progress-track { grid-column: 1 / -1; order: 1; width: 100%; }
 }
+.video-progress-track { position: relative; flex: none; height: 20px; min-width: 0; }
+.video-progress-track .video-progress { display: block; width: 100%; }
+.video-keyframes { position: absolute; top: 4px; left: calc(var(--slider-thumb-size) / 2); width: calc(100% - var(--slider-thumb-size)); height: 12px; pointer-events: none; color: var(--text-muted); }
+
 input.video-progress { appearance: none; flex: none; height: 20px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
 .video-progress::-webkit-slider-runnable-track { height: var(--slider-track-size); border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--video-progress), var(--border) var(--video-progress)); }
 .video-progress::-webkit-slider-thumb { appearance: none; width: var(--slider-thumb-size); height: var(--slider-thumb-size); margin-top: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2); border: 0; border-radius: 50%; background: var(--accent); }

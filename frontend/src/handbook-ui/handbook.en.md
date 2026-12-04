@@ -24,7 +24,7 @@ Long text scrolls inside the panel and can be selected and copied normally. Refe
 
 **Adjust boundaries:** Drag start with the left mouse button and end with the right mouse button. With a boundary focused, arrow keys adjust by 10ms; hold Shift for 100ms. You can also edit Start and End directly. Start must not be after end; press `G` / `Enter` to apply your inputs. A zero-duration line is allowed and is reported by QC as short.
 
-Mouse timing and boundary dragging snap to another subtitle boundary, the opposite boundary or the playhead within 8px. Hold Shift to bypass snapping while keeping 10ms precision. The time represented by 8px depends on zoom; keyframes are not included.
+Mouse timing and boundary dragging snap to another subtitle boundary, the opposite boundary, the playhead or a visible keyframe within 8px. Hold Shift to bypass snapping while keeping 10ms precision. The time represented by 8px depends on zoom. Encoded keyframes are read automatically after selecting a video and marked on the waveform/spectrum and video progress bar. They do not necessarily indicate scene cuts. Personal settings provide two independent switches, both enabled by default: “Show audio keyframes and enable snapping” controls waveform/spectrum markers and keyframe snapping; “Show keyframes on the video progress bar” controls only the video progress markers.
 
 **Adjust the audio view:** Scroll to pan, or Shift+scroll to zoom around the pointer. You can also drag the canvas or the horizontal scrollbar. The vertical slider adjusts spectrum intensity or waveform amplitude; double-click it to reset.
 

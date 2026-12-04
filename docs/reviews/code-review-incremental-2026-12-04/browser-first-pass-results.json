@@ -1,0 +1,42 @@
+[
+  {
+    "suite": "saved-txt-recovery",
+    "exit": 1,
+    "seconds": 11.1
+  },
+  {
+    "suite": "txt-filling-reference",
+    "exit": 1,
+    "seconds": 10.9
+  },
+  {
+    "suite": "txt-filling",
+    "exit": 0,
+    "seconds": 38.3
+  },
+  {
+    "suite": "txt-speaker-rules",
+    "exit": 0,
+    "seconds": 4.8
+  },
+  {
+    "suite": "subtitle-qc",
+    "exit": 0,
+    "seconds": 6.0
+  },
+  {
+    "suite": "boundary-snap",
+    "exit": 0,
+    "seconds": 2.4
+  },
+  {
+    "suite": "video-progress",
+    "exit": 0,
+    "seconds": 3.0
+  },
+  {
+    "suite": "fullscreen-playback",
+    "exit": 0,
+    "seconds": 10.0
+  }
+]

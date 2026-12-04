@@ -1,0 +1,13 @@
+{
+  "package": "mediabunny",
+  "version": "1.62.0",
+  "files": {
+    "frontend/node_modules/mediabunny/src/matroska/matroska-demuxer.ts": "5a336ac0081092b392c063a5467befcdd90ba26d0b4cbcc8e5f77d8bf1e32b99",
+    "frontend/node_modules/mediabunny/src/source.ts": "748d3c191c6945195e51b0b03544b975871e210df7023b4e9978f843d340e2dc"
+  },
+  "locations": {
+    "readCluster": "matroska-demuxer.ts:667-725; reads entire cluster at lines 700-702",
+    "readBlocks": "matroska-demuxer.ts:1653-1688; retains encoded block data",
+    "metadataOnly": "matroska-demuxer.ts:2383-2447; replaces output packet data only after cluster exists"
+  }
+}

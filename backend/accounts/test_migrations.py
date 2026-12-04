@@ -123,3 +123,62 @@ class LanguagePreferenceMigrationTests(TransactionTestCase):
         self.assertEqual(after.updated_at, updated_at)
         self.assertFalse(PersonalSettings.objects.filter(user_id=missing.pk).exists())
         self.assertEqual(User.objects.get(pk=existing.pk).password, 'retained-hash')
+
+
+class KeyframeDisplayMigrationTests(TransactionTestCase):
+    def test_upgrade_defaults_on_preserves_settings_and_missing_rows(self):
+        executor = MigrationExecutor(connection)
+        latest = executor.loader.graph.leaf_nodes()
+        before = [('accounts', '0007_personalsettings_language_preference')]
+        try:
+            executor.migrate(before)
+            apps = executor.loader.project_state(before).apps
+            OldUser = apps.get_model('accounts', 'User')
+            OldSettings = apps.get_model('accounts', 'PersonalSettings')
+            existing = OldUser.objects.create(username='keyframe-upgrade', password='retained-hash')
+            missing = OldUser.objects.create(username='keyframe-no-settings')
+            row = OldSettings.objects.create(user_id=existing.pk, audio_display_mode='waveform',
+                mouse_sets_cue_boundary=False, language_preference='en', shortcut_overrides={'commit': ['Shift+KeyT']})
+            MigrationExecutor(connection).migrate(latest)
+            from accounts.models import PersonalSettings
+            after = PersonalSettings.objects.get(user_id=existing.pk)
+            self.assertTrue(after.show_keyframes)
+            self.assertEqual(after.updated_at, row.updated_at)
+            self.assertEqual(after.shortcut_overrides, row.shortcut_overrides)
+            self.assertEqual(after.audio_display_mode, 'waveform')
+            self.assertEqual(after.language_preference, 'en')
+            self.assertFalse(after.mouse_sets_cue_boundary)
+            self.assertFalse(PersonalSettings.objects.filter(user_id=missing.pk).exists())
+            self.assertEqual(User.objects.get(pk=existing.pk).password, 'retained-hash')
+        finally:
+            MigrationExecutor(connection).migrate(latest)
+
+
+class VideoKeyframeDisplayMigrationTests(TransactionTestCase):
+    def test_upgrade_defaults_video_on_preserves_audio_off_and_missing_rows(self):
+        executor = MigrationExecutor(connection)
+        latest = executor.loader.graph.leaf_nodes()
+        before = [('accounts', '0008_personalsettings_show_keyframes')]
+        try:
+            executor.migrate(before)
+            apps = executor.loader.project_state(before).apps
+            OldUser = apps.get_model('accounts', 'User')
+            OldSettings = apps.get_model('accounts', 'PersonalSettings')
+            existing = OldUser.objects.create(username='video-keyframe-upgrade', password='retained-hash')
+            missing = OldUser.objects.create(username='video-keyframe-no-settings')
+            row = OldSettings.objects.create(user_id=existing.pk, show_keyframes=False,
+                audio_display_mode='waveform', mouse_sets_cue_boundary=False,
+                language_preference='en', shortcut_overrides={'commit': ['Shift+KeyT']})
+            MigrationExecutor(connection).migrate(latest)
+            from accounts.models import PersonalSettings
+            after = PersonalSettings.objects.get(user_id=existing.pk)
+            self.assertTrue(after.show_video_keyframes)
+            self.assertFalse(after.show_keyframes)
+            self.assertEqual(after.updated_at, row.updated_at)
+            self.assertEqual(after.shortcut_overrides, row.shortcut_overrides)
+            self.assertEqual(after.audio_display_mode, row.audio_display_mode)
+            self.assertEqual(after.language_preference, row.language_preference)
+            self.assertEqual(after.mouse_sets_cue_boundary, row.mouse_sets_cue_boundary)
+            self.assertFalse(PersonalSettings.objects.filter(user_id=missing.pk).exists())
+        finally:
+            MigrationExecutor(connection).migrate(latest)

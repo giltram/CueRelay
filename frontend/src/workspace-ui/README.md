@@ -275,3 +275,5 @@ EditorWorkbench通过ResizableWorkbench的可选mediaFooter在左列视频及播
 ## TXT 角色样式映射（2026-12-03）
 
 TXT 填轴项目模式接收 project.speaker_rules，将完整来源行与选区交给 subtitle-model/txt-speakers；本地工作区无项目配置时保持既有原文填入。正文和 style_id 同一 EditState 原子接纳、撤销与恢复。前缀删除范围保留于个人分配快照，原始 TXT 不发送服务器；规则由独立设置接口持久化。未知角色/缺失样式提示项目设置，跨角色要求分开选择。
+
+2026-12-04 关键帧：EditorWorkbench 显式接收 showKeyframes / showVideoKeyframes（均默认 true），任一显示开关开启时用当前 mediaFile 调用 media/useVideoKeyframes，分别按对应开关把只读索引或空索引传给音频时间轴和播放器；隐藏时取消未完成读取，完成的当前 File 索引复用。字幕、草稿、历史的所有权保持；无自动字幕改写。详见 [媒体关键帧](../media/README.md#编码关键帧2026-12-04)。

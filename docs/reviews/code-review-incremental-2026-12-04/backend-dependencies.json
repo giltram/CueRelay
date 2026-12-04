@@ -1,0 +1,6 @@
+{
+  "production_files": 68,
+  "edges": 165,
+  "cycles": [],
+  "scope": "static Python imports; excludes tests/migrations/browser fixtures"
+}

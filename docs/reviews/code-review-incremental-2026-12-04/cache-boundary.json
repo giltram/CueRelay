@@ -1,0 +1,4 @@
+{
+  "initial_vite_generated_configs_still_present": [],
+  "note": "Initial failed startup used dependency-directory symlink; Vite bundled temporary config under original node_modules/.vite-temp, then removed it. Afterwards node_modules is a local directory with package symlinks and all Vite caches/config outputs are under the temporary snapshot."
+}

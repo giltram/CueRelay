@@ -12,11 +12,14 @@ import type { AudioDisplayMode } from '../../media/audio/analysis-types';
 import type { SpectrumImageCache } from './draw-spectrum';
 import { AudioBoundary, type BoundaryGesture } from './AudioBoundary';
 import { AudioCueIntervals } from './AudioCueIntervals';
+import { KeyframeMarkers } from '../../media/KeyframeMarkers';
+import { EMPTY_KEYFRAMES, keyframesBetween } from '../../media/keyframe-index';
 import { AudioScrollbar } from './AudioScrollbar';
 import type { Cue } from '../../contracts/subtitles';
 
 interface Props {
   visible?: boolean;
+  keyframes?: Float64Array;
   historyEpoch?: number;
   onBoundaryGesture?: () => BoundaryGesture;
   file: File | null;
@@ -39,7 +42,7 @@ type TimelineDrag = { pointerId: number; view: AudioViewport } & (
   | { kind: 'seek'; grabOffset: number }
 );
 
-export function AudioTimeline({ visible = true, file, video, duration, currentTime, audition, getAuditionPosition, mode, mouseSetsCueBoundary = true, selectionId, selection, cues, onSeek, onBoundaryChange, onBoundaryGesture, historyEpoch }: Props) {
+export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, file, video, duration, currentTime, audition, getAuditionPosition, mode, mouseSetsCueBoundary = true, selectionId, selection, cues, onSeek, onBoundaryChange, onBoundaryGesture, historyEpoch }: Props) {
   useLocale();
   const auditionTime = audition?.position ?? null;
   const seconds = duration / 1000;
@@ -64,7 +67,7 @@ export function AudioTimeline({ visible = true, file, video, duration, currentTi
     const opposite = selection?.[point === 'start' ? 'end' : 'start'];
     const position = audioPosition.current?.() ?? (video ? video.currentTime * 1000 : currentTime);
     return snapBoundaryTime(time, duration, pointerView, width,
-      [...boundaryMarkers, ...(opposite === undefined ? [] : [opposite]), position], shiftKey);
+      [...boundaryMarkers, ...keyframesBetween(keyframes, pointerView.start * 1000, Math.min(duration, (pointerView.start + pointerView.span) * 1000)), ...(opposite === undefined ? [] : [opposite]), position], shiftKey);
   }
 
   useEffect(() => { setViewport({ start: 0, span: 10 }); follow.current = true; drag.current = null; }, [file]);
@@ -252,6 +255,7 @@ export function AudioTimeline({ visible = true, file, video, duration, currentTi
       {analysis.status === 'opening' && <p className="audio-message" role="status">{t("workspaceUi.readingLocalAudioTrack")}</p>}
       {analysis.status === 'error' && <p className="audio-message audio-error" role="status">{formatMessage(analysis.message)}</p>}
       {audition?.message && <p className={`audio-message${audition.phase === 'error' ? ' audio-error' : ''}`} role="status">{formatMessage(audition.message)}</p>}
+      <KeyframeMarkers className="audio-keyframes" times={keyframes} start={view.start * 1000} end={(view.start + view.span) * 1000} />
     </div>
     <label className="audio-vertical-zoom" title={t("workspaceUi.verticalZoomValueMoveUpToAmplifyDouble", { v0: verticalZoom.toFixed(2) })}>
       <input type="range" aria-label={t("workspaceUi.verticalZoom")} aria-orientation="vertical" min="0.5" max="4" step="0.01"

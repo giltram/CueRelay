@@ -54,3 +54,17 @@ onError 与资源钩子的 notice 使用 contracts/messages.MessageValue；Local
 视频下方的项目参考字幕由上层 EditorWorkbench → ResizableWorkbench.mediaFooter 组合。LocalVideoPlayer 通过通用可选 additionalActions 插槽在预览字幕开关旁展示上层注入的动作；不读取动作业务状态。播放器只拥有 video/进度/播放控制；不导入 reference-subtitles 或读取参考状态。CSS 在媒体列预留 footer 的展开/收起空间，必要时缩小16:9画面，媒体节点和生命周期保持不变。
 
 播放器的 `.video-stage` / `.transport` 是工作区使用的公开布局测量节点：ResizableWorkbench 只读取两者边界和尺寸变化，计算进度/播放控制的实际高度，不读取媒体业务状态。隐藏或全屏导致无法测量正常布局时沿用当前预算。
+
+## 编码关键帧（2026-12-04）
+
+`use-video-keyframes.ts` 由 EditorWorkbench 调用，拥有当前 File 的独立 `keyframes.worker.ts`。`video-keyframes.ts/readVideoKeyframes` 仅遍历主视频轨道的容器 key packet 元数据，将 mediabunny 已应用 composition time / edit offset 的 PTS 转成毫秒；不减首帧时间，不按 FPS 推算，不解码画面，不读取音轨。关键帧是编码随机访问标记，并不保证切镜。索引不上传、不持久化、不修改字幕。
+
+File 更换/移除、未完成时两个显示开关都关闭或隐藏工作区、卸载均 terminate Worker。任务回调有 active 门禁，返回值另以 File 身份校验；旧任务不能污染新媒体。已完成索引只保留当前 File，在隐藏/显示偏好往返时复用；旧 File 立即释放。失败仅记录无媒体内容的诊断事件并停用辅助标记，原播放/编辑继续。
+
+BlobSource 原始字节缓存上限 1MiB，metadataOnly 不复制编码包载荷；结果最多 1,000,000 个 Float64 毫秒值（8,000,000 字节），超过时整次放弃，不发布部分索引。容器解析器自身的 sample table / fragment 索引及临时排序内存随媒体元数据增长，1MiB 并非整个任务内存上限；大文件仍在独立 Worker 内，可立即终止。不按完整文件大小分配 ArrayBuffer。
+
+`keyframe-index.ts` 是排序/去重后的只读 Float64Array 及二分范围查询契约，不导入解复用器。`KeyframeMarkers.tsx` 只接收索引与可见毫秒范围，以 Canvas 投影，只绘制真实范围内标记，每个物理像素至多一条线、无逐帧 DOM。音频使用既有视窗，视频使用 0–duration，进度条两端扣除半个原生滑块宽度；pointer-events:none 保留所有原生操作。普通/全屏共用原进度条的受控组合。
+
+依赖保持 `{workspace-ui, LocalVideoPlayer} → {media keyframe hook/overlay/index}`、`Worker → reader → mediabunny`，媒体层不读取设置 API、历史或字幕端点。两个公开设置值由 App → EditorWorkbench 显式传递：任一显示开关开启且工作区可见时 enabled=true，共用一个索引任务；show_keyframes 关闭仅向音频渲染/吸附传空索引，show_video_keyframes 关闭仅向普通/全屏视频进度条传空索引。视频开关不参与吸附判定。
+
+验证：`video-keyframes-budget.test.ts` 验证超限整次拒绝/输入释放/不读包载荷；`video-keyframes.test.ts` 用 ffprobe 比对真实无音轨 MP4/WebM 的 VFR、B 帧及非零 offset；`npm run test:video-keyframes`（Vite 默认 5251，KEYFRAMES_URL 可覆盖）覆盖真实 Chrome 显示坐标、点击/左右键拖动、Shift/8px、最近字幕端点、草稿历史、设置刷新/复用、隐藏无吸附、Waveform、全屏、无音轨，以及显式保留的迟到 Worker 回调在替换/取消/卸载后不能发布、百万密集索引绘制预算。测试用 `browser-tests/keyframe-hook-fixture.tsx` 仅由 Vite 测试地址加载，不进入产品入口/构建。验证结果见 [实施记录](../../../docs/plans/video-keyframes.md)。

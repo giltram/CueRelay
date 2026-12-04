@@ -15,6 +15,8 @@ import { localStyleOperation } from '../project-data/styles-api';
 import { ProjectStyleManager } from '../style-ui/ProjectStyleManager';
 import '../style-ui/style-management.css';
 import { videoStorageKey, type InitialVideo } from '../media/video-file-access';
+import { EMPTY_KEYFRAMES } from '../media/keyframe-index';
+import { useVideoKeyframes } from '../media/use-video-keyframes';
 import { LocalVideoPlayer } from '../media/LocalVideoPlayer';
 import { auditionRange, formatTime, isFullscreenPlaybackShortcut, parseTime, seekVideo, snapTime, type AuditionMode } from '../media/playback';
 import { downloadFile, exportAss, loadEmptyDocument, splitAss } from '../project-data/ass-api';
@@ -95,6 +97,8 @@ interface Props {
   shortcutOverrides?: ShortcutOverrides;
   audioMode?: AudioDisplayMode;
   mouseSetsCueBoundary?: boolean;
+  showKeyframes?: boolean;
+  showVideoKeyframes?: boolean;
   project?: ProjectDetail;
   initialSelectedCueId?: string;
   initialMedia?: InitialVideo;
@@ -112,7 +116,7 @@ interface Props {
   onLeaveStateChange?: (state: WorkbenchLeaveState | null) => void;
 }
 
-export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
+export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', showKeyframes = true, showVideoKeyframes = true, mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
   useLocale();
   const initialCue = project?.document.cues.find(cue => cue.id === initialSelectedCueId);
   const edits = useEditHistory({
@@ -132,6 +136,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const [referenceLocateRequest, setReferenceLocateRequest] = useState(0);
   useEffect(() => { if (!referenceCues) setReferenceCollapsed(false); }, [referenceCues]);
   const [duration, setDuration] = useState(0);
+  const keyframes = useVideoKeyframes(mediaFile, (showKeyframes || showVideoKeyframes) && visible);
   const audioAudition = useAudioAudition(mediaFile, video, visible);
   const cancelAudition = audioAudition.stop;
   const [error, setErrorState] = useMessageState('');
@@ -837,7 +842,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       } media={
           <LocalVideoPlayer persistenceKey={project && mediaOwnerId !== undefined ? videoStorageKey(mediaOwnerId, project.organization_id, project.id, project.media) : undefined}
             enabled={visible && (!project || mediaOwnerId !== undefined)} expectedMedia={project?.media} initialMedia={initialMedia} onVerifiedChange={onVerifiedChange} onVideo={onVideo} onFile={setMediaFile} onTime={setCurrentTime} onDuration={setDuration} onError={setError}
-            currentTime={currentTime} duration={duration} onSeek={seekPlayback}
+            keyframes={showVideoKeyframes ? keyframes : EMPTY_KEYFRAMES} currentTime={currentTime} duration={duration} onSeek={seekPlayback}
             onTogglePlayback={() => {
               if (controlsEnabled && !transforming.current && duration) run(togglePlayback);
             }}
@@ -858,7 +863,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           video={video} currentTime={currentTime} auditionPlaying={audioAudition.state.phase === 'playing'}
           getAuditionPosition={audioAudition.getPosition} visible={visible} locateRequest={referenceLocateRequest} /> : undefined} editor={<>
           {filling.enabled && document && <TxtFillingPanel ref={txtFillingPanel} session={filling} draft={edits.state.txtFilling} document={document} audition={audioAudition.state} disabled={!controlsEnabled || !canEdit} />}
-          {!filling.enabled && <AudioTimeline visible={visible} file={mediaFile} video={video} duration={duration} currentTime={currentTime} audition={audioAudition.state} getAuditionPosition={audioAudition.getPosition} mode={audioMode} mouseSetsCueBoundary={mouseSetsCueBoundary}
+          {!filling.enabled && <AudioTimeline keyframes={showKeyframes ? keyframes : EMPTY_KEYFRAMES} visible={visible} file={mediaFile} video={video} duration={duration} currentTime={currentTime} audition={audioAudition.state} getAuditionPosition={audioAudition.getPosition} mode={audioMode} mouseSetsCueBoundary={mouseSetsCueBoundary}
             historyEpoch={edits.epoch} selectionId={selectedId} selection={audioSelection} cues={document?.cues || []}
             onBoundaryChange={canEdit && controlsEnabled && document ? (point, time) => {
               edits.edit({ ...edits.current(), [point === 'start' ? 'startText' : 'endText']: formatTime(time) });

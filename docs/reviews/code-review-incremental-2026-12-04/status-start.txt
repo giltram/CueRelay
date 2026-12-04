@@ -1,0 +1,38 @@
+ M backend/accounts/README.md
+ M backend/accounts/models.py
+ M backend/accounts/services.py
+ M backend/accounts/test_migrations.py
+ M backend/http_api/identity_views.py
+ M backend/http_api/test_identity.py
+ M docs/architecture.md
+ M frontend/package.json
+ M frontend/src/App.tsx
+ M frontend/src/account-ui/PersonalPanel.tsx
+ M frontend/src/account-ui/README.md
+ M frontend/src/account-ui/api.ts
+ M frontend/src/contracts/message-keys.ts
+ M frontend/src/handbook-ui/handbook.en.md
+ M frontend/src/handbook-ui/handbook.md
+ M frontend/src/i18n/locales/en/accountUi.json
+ M frontend/src/i18n/locales/en/server.json
+ M frontend/src/i18n/locales/zh-CN/accountUi.json
+ M frontend/src/i18n/locales/zh-CN/server.json
+ M frontend/src/media/LocalVideoPlayer.tsx
+ M frontend/src/media/README.md
+ M frontend/src/styles.css
+ M frontend/src/workspace-ui/EditorWorkbench.tsx
+ M frontend/src/workspace-ui/README.md
+ M frontend/src/workspace-ui/audio-timeline/AudioTimeline.tsx
+ M frontend/src/workspace-ui/audio-timeline/README.md
+ M frontend/src/workspace-ui/audio-timeline/audio-timeline.css
+?? backend/accounts/migrations/0008_personalsettings_show_keyframes.py
+?? docs/plans/video-keyframes.md
+?? frontend/browser-tests/keyframe-hook-fixture.tsx
+?? frontend/browser-tests/video-keyframes.mjs
+?? frontend/src/media/KeyframeMarkers.tsx
+?? frontend/src/media/keyframe-index.ts
+?? frontend/src/media/keyframes.worker.ts
+?? frontend/src/media/use-video-keyframes.ts
+?? frontend/src/media/video-keyframes-budget.test.ts
+?? frontend/src/media/video-keyframes.test.ts
+?? frontend/src/media/video-keyframes.ts

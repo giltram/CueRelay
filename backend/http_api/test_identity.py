@@ -305,6 +305,54 @@ class IdentityTests(TestCase):
         self.client.force_login(self.user)
         self.assertIs(self.client.get('/api/me/settings').json()['mouse_sets_cue_boundary'], False)
 
+    def test_keyframe_display_preference_is_partial_boolean_and_personal(self):
+        self.client.force_login(self.user)
+        self.assertIs(self.client.get('/api/me/settings').json()['show_keyframes'], True)
+        self.assertFalse(PersonalSettings.objects.filter(user=self.user).exists())
+        changed = self.send('/me/settings', {'show_keyframes': False}, 'PATCH')
+        self.assertEqual(changed.status_code, 200)
+        self.assertIs(changed.json()['show_keyframes'], False)
+        self.assertIs(self.send('/me/settings', {'shortcut_overrides': {}}, 'PATCH').json()['show_keyframes'], False)
+        for invalid in [None, 0, 1, 'false', [], {}]:
+            self.assertEqual(self.send('/me/settings', {'show_keyframes': invalid, 'audio_display_mode': 'waveform'}, 'PATCH').status_code, 400)
+        self.assertIs(self.client.get('/api/me/settings').json()['show_keyframes'], False)
+        self.assertEqual(self.client.get('/api/me/settings').json()['audio_display_mode'], 'spectrum')
+        self.client.force_login(self.other)
+        self.assertIs(self.client.get('/api/me/settings').json()['show_keyframes'], True)
+        self.client.force_login(self.user)
+        self.assertIs(self.client.get('/api/me/settings').json()['show_keyframes'], False)
+
+    def test_video_keyframe_preference_is_independent_partial_boolean_and_personal(self):
+        self.client.force_login(self.user)
+        initial = self.client.get('/api/me/settings').json()
+        self.assertTrue(initial['show_keyframes'])
+        self.assertTrue(initial['show_video_keyframes'])
+        self.assertFalse(PersonalSettings.objects.filter(user=self.user).exists())
+        for changes, audio, video in [
+            ({'show_keyframes': False}, False, True),
+            ({'show_video_keyframes': False}, False, False),
+            ({'show_keyframes': True}, True, False),
+            ({'show_video_keyframes': True}, True, True),
+        ]:
+            response = self.send('/me/settings', changes, 'PATCH')
+            self.assertEqual(response.status_code, 200)
+            self.assertIs(response.json()['show_keyframes'], audio)
+            self.assertIs(response.json()['show_video_keyframes'], video)
+        for invalid in [None, 0, 1, 'false', [], {}]:
+            response = self.send('/me/settings', {'show_video_keyframes': invalid, 'show_keyframes': False}, 'PATCH')
+            self.assertEqual(response.status_code, 400)
+            current = self.client.get('/api/me/settings').json()
+            self.assertTrue(current['show_keyframes'])
+            self.assertTrue(current['show_video_keyframes'])
+        self.send('/me/settings', {'show_keyframes': False, 'show_video_keyframes': False}, 'PATCH')
+        retained = self.send('/me/settings', {'shortcut_overrides': {}}, 'PATCH').json()
+        self.assertFalse(retained['show_keyframes'])
+        self.assertFalse(retained['show_video_keyframes'])
+        self.client.force_login(self.other)
+        self.assertTrue(self.client.get('/api/me/settings').json()['show_video_keyframes'])
+        self.client.force_login(self.user)
+        self.assertFalse(self.client.get('/api/me/settings').json()['show_video_keyframes'])
+
     def test_editing_shortcuts_default_to_unbound_and_validate_conflicts(self):
         self.client.force_login(self.user)
         initial = self.client.get('/api/me/settings').json()

@@ -1,5 +1,8 @@
 # CueRelay 架构入口
 
+2026-12-04 编码关键帧：`accounts.PersonalSettings.{show_keyframes,show_video_keyframes}` 分别控制音频标记/吸附与视频进度条标记，均默认开启，0008/0009 迁移/API 部分更新沿用账号边界；`App → EditorWorkbench → media/use-video-keyframes → Worker → mediabunny` 读取视频主轨容器 key packet 的真实呈现时间，不依赖音轨、不做切镜分析。只读索引显式传给 AudioTimeline 和 LocalVideoPlayer 的 Canvas 标记，前者在原 8 CSS px / Shift / 最近目标 / 10ms 草稿契约内吸附。音频显示关闭时清空关键帧吸附目标，视频进度条显示独立开关；两者共用一个按需读取任务。没有批量自动对齐、外部导入或字幕自动修改。媒体取消、资源预算、Aegisub 源码依据与验证见 [实施记录](plans/video-keyframes.md) 和 [媒体契约](../frontend/src/media/README.md#编码关键帧2026-12-04)。
+
+
 2026-12-03 QC 增加 `default-style`：纯检查按 `cue.style_id` 查当前样式名称，精确为 `Default` 时在编辑与导出阶段均返回 warning，沿用现有问题定位、重查及允许继续导出路径。无新增依赖、后端接口或持久化字段；规则契约见 [QC 核心](../frontend/src/subtitle-qc/README.md)。
 
 2026-12-03 审查修复：`subtitle-model/txt-filling → snapshot-equality` 解析既有 cue/样式证明并按 JSON 结构比较，忽略 JSONB 键序；真实差异、畸形证明和既有 invalidated 仍拒绝。`EditorWorkbench → ReferencePanel` 在填轴时传当前目标的已应用区间，手动点目标复用参考定位请求，普通选行/时间草稿保持。无存储格式、HTTP 或依赖方向变化。见 [验证与修复记录](plans/review-fixes-2026-12-03.md)。
@@ -110,7 +113,7 @@ Planning Review 已结束，已确认默认见 [产品决策](product.md) 与 [D
 
 2026-11-07 开源发布材料：自有代码 GPL-3.0-only；`licenses/` 唯一持有第三方版本、声明、资产与上游源码哈希，`scripts/prepare_open_source.py` 验证并生成应用/依赖源码与许可静态目录，Vite 的 `build/open-source-plugin.ts` 仅作构建/开发适配。手册普通链接访问 `/open-source/`，无业务 API 或新运行时依赖；nginx 为该目录隔离 SPA 回退。源码归档使用显式目录/文件类型且不遍历符号链接，排除环境、数据库、片源和构建输出。维护、WASM 固定提交与替换方法见 [许可材料](../licenses/README.md)。
 
-2026-11-07 鼠标定时吸附：`workspace-ui/audio-timeline/boundary-snap.ts` 统一点击 / 拖动的最近标记选择，沿用 Aegisub 默认 8 CSS px、Shift 临时取消，最后保留 10ms 精度。AudioTimeline 从只读 cues、当前草稿另一端和实时播放头派生目标，通过显式 pointerTime 回调交给 AudioBoundary；不引入偏好、文档 / 历史副本或反向依赖。当前未提取关键帧，不实现关键帧吸附。契约、源码依据及回归见 [时间轴模块](../frontend/src/workspace-ui/audio-timeline/README.md)。
+2026-11-07 鼠标定时吸附：`workspace-ui/audio-timeline/boundary-snap.ts` 统一点击 / 拖动的最近标记选择，沿用 Aegisub 默认 8 CSS px、Shift 临时取消，最后保留 10ms 精度。AudioTimeline 从只读 cues、当前草稿另一端和实时播放头派生目标，通过显式 pointerTime 回调交给 AudioBoundary；不引入偏好、文档 / 历史副本或反向依赖。2026-12-04 扩展接收媒体关键帧索引，显示关闭时同时排除该类吸附目标。契约、源码依据及回归见 [时间轴模块](../frontend/src/workspace-ui/audio-timeline/README.md)。
 
 2026-11-07 选区试听实时出点：EditorWorkbench 将音频时间轴的出点修改显式交给 `useAudioAudition.updateEnd`；控制器保持同一音频时钟，用会话 GainNode 排程新截止，延长时预取后续分段，新出点落在播放头后方立即停止。准备阶段同样接受更新，完成后不自动重播；固定 500ms 试听保留原行为。无新增模块依赖或历史状态，契约与回归见 [音频模块](../frontend/src/media/audio/README.md) 和 [时间轴模块](../frontend/src/workspace-ui/audio-timeline/README.md)。
 

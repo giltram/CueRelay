@@ -31,7 +31,6 @@
   "confirmNewPassword": "Confirm new password",
   "enterTheNewPasswordAgain": "Enter the new password again",
   "changePassword": "Change password",
-  "audioDisplay": "Audio display",
   "audioDisplayMode": "Audio display mode",
   "spectrum": "Spectrum",
   "waveform": "Waveform",
@@ -87,5 +86,8 @@
   "permission_create_style_template": "Create organization style templates",
   "permission_edit_style_template": "Edit organization style templates",
   "permission_delete_style_template": "Delete organization style templates",
-  "permission_rename_organization": "Rename the organization"
+  "permission_rename_organization": "Rename the organization",
+  "showKeyframes": "Show audio keyframes and enable snapping",
+  "displaySettings": "Display settings",
+  "showVideoKeyframes": "Show keyframes on the video progress bar"
 }

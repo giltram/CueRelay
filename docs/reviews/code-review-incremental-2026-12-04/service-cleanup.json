@@ -1,0 +1,14 @@
+{
+  "vite_pid": 72222,
+  "vite_session_exit": 143,
+  "port": 5298,
+  "container": "cuerelay-review-20261204-p3a8zwo5",
+  "database_test_name": "test_cuerelay_72270",
+  "databases_before_container_stop": [
+    "cuerelay_test",
+    "postgres",
+    "template0",
+    "template1"
+  ],
+  "container_stop_exit": 0
+}

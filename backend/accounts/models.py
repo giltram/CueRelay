@@ -21,6 +21,8 @@ class PersonalSettings(models.Model):
     audio_display_mode = models.CharField(max_length=8, choices=AudioDisplayMode, default=AudioDisplayMode.SPECTRUM)
     language_preference = models.CharField(max_length=16, default='system')
     mouse_sets_cue_boundary = models.BooleanField(default=True)
+    show_keyframes = models.BooleanField(default=True)
+    show_video_keyframes = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

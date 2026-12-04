@@ -25,6 +25,8 @@ def settings_for(user):
             'shortcut_overrides': row.shortcut_overrides if row else {},
             'audio_display_mode': row.audio_display_mode if row else AudioDisplayMode.SPECTRUM,
             'mouse_sets_cue_boundary': row.mouse_sets_cue_boundary if row else True,
+            'show_keyframes': row.show_keyframes if row else True,
+            'show_video_keyframes': row.show_video_keyframes if row else True,
             'defaults': DEFAULTS}
 
 
@@ -34,7 +36,7 @@ def acknowledge_handbook(user):
 
 
 def save_settings(user, changes):
-    if not isinstance(changes, dict) or not changes or set(changes) - {'shortcut_overrides', 'audio_display_mode', 'mouse_sets_cue_boundary', 'language_preference'}:
+    if not isinstance(changes, dict) or not changes or set(changes) - {'shortcut_overrides', 'audio_display_mode', 'mouse_sets_cue_boundary', 'language_preference', 'show_keyframes', 'show_video_keyframes'}:
         raise ValidationError(localized('server.onlyShortcutAudioDisplayMouseBoundaryAndLanguageSettings', '仅接受快捷键、音频显示或鼠标边界设置。', {}))
     updates = {}
     if 'language_preference' in changes:
@@ -53,6 +55,11 @@ def save_settings(user, changes):
         if type(changes['mouse_sets_cue_boundary']) is not bool:
             raise ValidationError(localized('server.theMouseBoundarySettingMustBeABoolean', '鼠标边界设置必须是布尔值。', {}))
         updates['mouse_sets_cue_boundary'] = changes['mouse_sets_cue_boundary']
+    for field in ('show_keyframes', 'show_video_keyframes'):
+        if field in changes:
+            if type(changes[field]) is not bool:
+                raise ValidationError(localized('server.keyframeSettingMustBeBoolean', '关键帧显示设置必须是布尔值。'))
+            updates[field] = changes[field]
     PersonalSettings.objects.update_or_create(user=user, defaults=updates)
     return settings_for(user)
 

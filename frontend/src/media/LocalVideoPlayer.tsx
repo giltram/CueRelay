@@ -8,6 +8,8 @@ import type { MediaManifest } from '../contracts/projects';
 import { VideoFilePicker } from './VideoFilePicker';
 import { useVideoSource } from './use-video-source';
 import type { InitialVideo } from './video-file-access';
+import { KeyframeMarkers } from './KeyframeMarkers';
+import { EMPTY_KEYFRAMES } from './keyframe-index';
 import { formatTime } from './playback';
 
 interface Props {
@@ -16,6 +18,7 @@ interface Props {
   onDuration: (milliseconds: number) => void;
   onError: (message: MessageValue) => void;
   onFile: (file: File | null) => void;
+  keyframes?: Float64Array;
   currentTime: number;
   duration: number;
   onSeek: (milliseconds: number) => void;
@@ -30,7 +33,7 @@ interface Props {
   onVerifiedChange?: (verified: boolean) => void;
 }
 
-export function LocalVideoPlayer({ onVideo, onTime, onDuration, onError, onFile, currentTime, duration, onSeek, onTogglePlayback, playbackControls, subtitleToggle, additionalActions, expectedMedia, initialMedia, persistenceKey, enabled = true, onVerifiedChange }: Props) {
+export function LocalVideoPlayer({ keyframes = EMPTY_KEYFRAMES, onVideo, onTime, onDuration, onError, onFile, currentTime, duration, onSeek, onTogglePlayback, playbackControls, subtitleToggle, additionalActions, expectedMedia, initialMedia, persistenceKey, enabled = true, onVerifiedChange }: Props) {
   useLocale();
   const ref = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -75,7 +78,7 @@ export function LocalVideoPlayer({ onVideo, onTime, onDuration, onError, onFile,
     });
   }
 
-  const progressSlider = <input className="video-progress" type="range" aria-label={t("media.videoPosition")}
+  const progressSlider = <div className="video-progress-track"><input className="video-progress" type="range" aria-label={t("media.videoPosition")}
     min={0} max={duration || 1} step="any" value={Math.min(currentTime, duration)}
     style={{ '--video-progress': `${duration ? Math.max(0, Math.min(1, currentTime / duration)) * 100 : 0}%` } as CSSProperties}
     aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
@@ -84,7 +87,9 @@ export function LocalVideoPlayer({ onVideo, onTime, onDuration, onError, onFile,
         stage.current?.focus({ preventScroll: true });
       }
     }}
-    disabled={!duration} onChange={event => onSeek(event.currentTarget.valueAsNumber)} />;
+    disabled={!duration} onChange={event => onSeek(event.currentTarget.valueAsNumber)} />
+    <KeyframeMarkers className="video-keyframes" times={keyframes} start={0} end={duration} />
+  </div>;
 
   return <section className="player-section">
     <div className="video-stage" ref={stage} tabIndex={-1}>
