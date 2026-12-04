@@ -18,3 +18,9 @@
 ## 中英文展示边界（2026-11-15）
 
 错误采用无语言状态的 message_contracts metadata，保留原异常/冲突 code 与中文 message。术语正文和表名不因界面翻译改写；组织默认标题只在前端按 uses_organization_default 作为固定界面标题显示。完整维护/语言验收流程见 [国际化文档](../../docs/internationalization.md)。
+
+## 明确非推荐写法（2026-12-04）
+
+Entry.non_recommended 为字面字符串列表，归glossary拥有；公开entry_data/save_entry/save_organization_entry包含该字段。最多100项、每项200码点，去首尾空白/空项/重复，禁止与推荐translation相同；仍沿用词条revision CAS。旧写请求省略字段时保留已有值，旧词条迁移为空列表；显式空列表清空，HTTP null拒绝。组织fork完整复制此字段。qc_entries是项目编排调用的公开全量投影，调用方持有组织锁保证一致性；不反向依赖projects或QC。
+
+非推荐写法每项不得包含控制字符（含换行/Tab）；多行输入只用于分隔列表项。

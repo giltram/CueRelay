@@ -1,0 +1,101 @@
+{
+  "enabled": {
+    "duration-short": true,
+    "duration-long": true,
+    "overlap": true,
+    "outside-video": true,
+    "empty-text": true,
+    "high-cps": true,
+    "text-long": true,
+    "repeated-text": true,
+    "default-style": true,
+    "edge-space": false,
+    "repeated-space": false,
+    "tab": false,
+    "invisible-character": false,
+    "unpaired-punctuation": false,
+    "mixed-punctuation": false,
+    "short-gap": false,
+    "terminology": false,
+    "leftover": false
+  },
+  "thresholds": {
+    "minimumDurationMs": 500,
+    "maximumDurationMs": 7000,
+    "maximumCps": 20,
+    "maximumCharacters": 16,
+    "minimumOverlapMs": 100,
+    "minimumOverlapRatio": 0.25,
+    "maximumRepeatGapMs": 1000,
+    "minimumGapMs": 100,
+    "fullWidthCharacterWeight": 1,
+    "halfWidthCharacterWeight": 0.5
+  },
+  "punctuationPairs": [
+    "()",
+    "[]",
+    "（）",
+    "【】",
+    "「」",
+    "『』",
+    "“”",
+    "\"\""
+  ],
+  "leftoverKeywords": [
+    "TODO",
+    "待确认",
+    "听不清"
+  ],
+  "bounds": {
+    "minimumDurationMs": [
+      0,
+      3600000,
+      10
+    ],
+    "maximumDurationMs": [
+      0,
+      3600000,
+      10
+    ],
+    "maximumCps": [
+      1,
+      1000,
+      1
+    ],
+    "maximumCharacters": [
+      1,
+      10000,
+      1
+    ],
+    "minimumOverlapMs": [
+      0,
+      3600000,
+      10
+    ],
+    "minimumOverlapRatio": [
+      0,
+      1,
+      0.01
+    ],
+    "maximumRepeatGapMs": [
+      0,
+      3600000,
+      10
+    ],
+    "minimumGapMs": [
+      0,
+      3600000,
+      10
+    ],
+    "fullWidthCharacterWeight": [
+      0.01,
+      100,
+      0.01
+    ],
+    "halfWidthCharacterWeight": [
+      0.01,
+      100,
+      0.01
+    ]
+  }
+}

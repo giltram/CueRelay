@@ -1,10 +1,13 @@
 from django.conf import settings
 from django.db import models
+from organizations.qc_defaults import default_rules
 from uuid import uuid4
 
 
 class Organization(models.Model):
     name = models.CharField(max_length=100)
+    qc_rules = models.JSONField(default=default_rules)
+    qc_rules_version = models.PositiveBigIntegerField(default=1)
     speaker_rules = models.JSONField(default=list)
     speaker_rules_version = models.PositiveBigIntegerField(default=1)
     member_permissions = models.JSONField(default=dict)

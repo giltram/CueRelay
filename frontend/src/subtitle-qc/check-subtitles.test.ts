@@ -1,8 +1,10 @@
+import { defaultQcRules } from '../contracts/qc-rules';
 import { describe, expect, it } from 'vitest';
 import type { AssDocument, Cue } from '../contracts/subtitles';
 import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
 import { subtitleCharacterCount, visibleSubtitleText } from '../subtitle-model/text-statistics';
 import { checkSubtitles } from './check-subtitles';
+import { applyLanguage, formatMessage } from '../i18n';
 
 const cue = (patch: Partial<Cue> = {}): Cue => ({ id: 'new-one', start_ms: 1000, end_ms: 3000, text: '正常字幕', style_id: 'Dialogue', ...patch });
 const document = (...cues: Cue[]): AssDocument => ({ schema_version: 2, source: '', styles: ['Default', 'Dialogue', 'Other'].map(testStyle), script: testScript, cues });
@@ -90,8 +92,18 @@ describe('subtitle QC', () => {
     expect(visibleSubtitleText('a\\Nb\\nc\\hd')).toBe('a b c d');
   });
   it('flags long text at a centralized configurable threshold', () => {
-    expect(types(document(cue({ text: '字'.repeat(81), end_ms: 6000 })))).toContain('text-long');
-    expect(checkSubtitles(document(cue({ text: '字'.repeat(26) })), { thresholds: { maximumCharacters: 25 } })).toMatchObject([{ type: 'text-long', measurements: { characters: 26 } }]);
+    expect(types(document(cue({ text: '字'.repeat(17) })))).toContain('text-long');
+    expect(checkSubtitles(document(cue({ text: '字'.repeat(26) })), { thresholds: { maximumCharacters: 25 } })).toMatchObject([{ type: 'text-long', measurements: { weightedLength: 26, lineNumber: 1 } }]);
+  });
+  it.each(['editing', 'export'] as const)('uses the default weighted limit of 16 per explicit line during %s', phase => {
+    for (const text of ['字'.repeat(16), 'A'.repeat(32), '字'.repeat(16) + '\\N' + 'A'.repeat(32)]) {
+      expect(checkSubtitles(document(cue({ text })), { phase }).some(issue => issue.type === 'text-long')).toBe(false);
+    }
+    for (const [text, weightedLength] of [['字'.repeat(17), 17], ['A'.repeat(33), 16.5]] as const) {
+      expect(checkSubtitles(document(cue({ text })), { phase }).find(issue => issue.type === 'text-long')).toMatchObject({
+        severity: 'warning', measurements: { weightedLength, lineNumber: 1 },
+      });
+    }
   });
   it('only warns about nearby exact visible repeats with the same style', () => {
     const first = cue({ text: '{\\i1}你好{\\i0}\\N世界' });
@@ -121,4 +133,69 @@ describe('subtitle QC', () => {
     expect(checkSubtitles(doc)).toEqual([]);
     expect(doc.cues[0]).toBe(first);
   });
+});
+
+it.each(['editing', 'export'] as const)('checks each explicit line with configured weights during %s without changing CPS', phase => {
+  const rules = structuredClone(defaultQcRules);
+  rules.thresholds.maximumCharacters = 3;
+  const doc = document(cue({ text: '中AAA\\NABCD\\n中文AA！' }));
+  const before = structuredClone(doc);
+  const issue = checkSubtitles(doc, { rules, phase }).find(issue => issue.type === 'text-long');
+  expect(issue).toMatchObject({ severity: 'warning', measurements: { weightedLength: 4, lineNumber: 3, fullWidthCharacters: 3, halfWidthCharacters: 2, overlongLines: 1 } });
+  applyLanguage('zh-CN');
+  expect(formatMessage(issue?.message)).toContain('第 3 行 4');
+  expect(formatMessage(issue?.message)).not.toContain('第 1 行');
+  expect(checkSubtitles(document(cue({ text: 'ABCDEF\\NABCDEF' })), { rules, phase }).some(issue => issue.type === 'text-long')).toBe(false);
+  rules.thresholds.halfWidthCharacterWeight = 1;
+  const changed = checkSubtitles(doc, { rules, phase }).find(issue => issue.type === 'text-long');
+  expect(changed?.id).toBe(issue?.id);
+  expect(changed?.measurements.overlongLines).toBe(3);
+  applyLanguage('en');
+  expect(formatMessage(changed?.message)).toContain('Text line 1: 4');
+  expect(formatMessage(changed?.message)).toContain('Text line 2: 4');
+  applyLanguage('zh-CN');
+  rules.thresholds.maximumCps = 1;
+  const cps = checkSubtitles(doc, { rules }).find(issue => issue.type === 'high-cps')?.measurements.cps;
+  rules.thresholds.fullWidthCharacterWeight = 100; rules.thresholds.halfWidthCharacterWeight = 100;
+  expect(checkSubtitles(doc, { rules }).find(issue => issue.type === 'high-cps')?.measurements.cps).toBe(cps);
+  rules.enabled['text-long'] = false;
+  expect(checkSubtitles(doc, { rules }).some(issue => issue.type === 'text-long')).toBe(false);
+  expect(doc).toEqual(before);
+});
+
+it('applies project advisory switches and thresholds without disabling invariants', () => {
+  const rules = structuredClone(defaultQcRules);
+  for (const key of Object.keys(rules.enabled) as (keyof typeof rules.enabled)[]) rules.enabled[key] = false;
+  const doc = document(cue({ start_ms: 1, style_id: 'missing', text: '' }));
+  expect(checkSubtitles(doc, { rules }).map(issue => issue.type)).toEqual(['invalid-time', 'missing-style']);
+  expect(checkSubtitles(document(cue()), { rules, formatIssues: [{ code: 'bad', type: 'unsupported-ass', message: 'bad' }] }).map(issue => issue.type)).toEqual(['unsupported-ass']);
+  rules.enabled['duration-short'] = true; rules.thresholds.minimumDurationMs = 2500;
+  expect(checkSubtitles(document(cue()), { rules }).map(issue => issue.type)).toEqual(['duration-short']);
+});
+it('uses default weights for an older in-memory rules snapshot', () => {
+  const rules = structuredClone(defaultQcRules);
+  const thresholds: Partial<typeof rules.thresholds> = rules.thresholds;
+  delete thresholds.fullWidthCharacterWeight;
+  delete thresholds.halfWidthCharacterWeight;
+  rules.thresholds.maximumCharacters = 3;
+  expect(checkSubtitles(document(cue({ text: '中AAAAA' })), { rules })).toMatchObject([
+    { type: 'text-long', measurements: { weightedLength: 3.5 } },
+  ]);
+});
+it('checks positive sub-threshold gaps only for globally adjacent same-style valid cues', () => {
+  const rules = structuredClone(defaultQcRules); rules.enabled['short-gap'] = true;
+  for (const gap of [-200, 0, 10, 90, 100, 110]) {
+    const next = cue({ id: 'two', start_ms: 3000 + gap, end_ms: 5000 + gap, text: '第二行' });
+    const issues = checkSubtitles(document(next, cue()), { rules });
+    expect(issues.some(issue => issue.type === 'short-gap')).toBe(gap > 0 && gap < 100);
+  }
+  expect(checkSubtitles(document(cue(), cue({ id: 'other', style_id: 'Other', start_ms: 3010 }), cue({ id: 'three', start_ms: 3050 })), { rules }).some(issue => issue.type === 'short-gap')).toBe(false);
+  expect(checkSubtitles(document(cue(), cue({ id: 'two', start_ms: 3011 })), { rules }).some(issue => issue.type === 'short-gap')).toBe(false);
+});
+it.each(['editing', 'export'] as const)('shares new text rules and original evidence during %s', phase => {
+  const rules = structuredClone(defaultQcRules); rules.enabled.terminology = true;
+  const doc = document(cue({ text: '{\\i1}艾倫{\\i0}' }));
+  const before = structuredClone(doc);
+  expect(checkSubtitles(doc, { rules, phase, terms: [{ translation: '艾伦', non_recommended: ['艾倫'] }] })).toMatchObject([{ type: 'terminology', severity: 'warning', evidence: [{ start: 5, evidence: '艾倫', recommendation: '艾伦' }] }]);
+  expect(doc).toEqual(before);
 });

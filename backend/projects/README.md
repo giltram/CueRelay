@@ -74,3 +74,13 @@ PUT `/api/organizations/:org/projects/:id/reference` 接受 `{version, source}`�
 ## TXT 角色映射
 
 `speaker_rules.replace_rules` 是项目规则的公开写入口，所有活动成员/dev 可写，不依赖可配置的 edit_project 或 edit_subtitles 能力；User → Organization → Project 锁内重查访问及归档状态。创建时在组织锁内深复制组织规则；旧项目迁移得到独立空列表，不回填后来配置。独立 speaker_rules_version CAS，保存不写 document/revision/updated_at，不影响字幕或样式事务。GET/PUT `/api/organizations/{org}/projects/{project}/speaker-rules`，项目 detail 附带 `{speaker_rules: {version, rules}}`。按当前项目样式名匹配由填轴纯模型执行；配置允许保留缺失目标，填入时明确提示配置，不自动创建/导入样式。测试：test_speaker_rules.py（含竞争和迁移）。
+
+## QC 独立配置
+
+qc_rules.replace_rules 复用 organizations/qc_rules 公开校验，所有活动成员/dev可写；User → Organization → Project 锁内重查访问与归档。create_project在组织锁事务内深复制当前组织QC配置，失败整体回滚；以后双向隔离。保存仅写 qc_rules/qc_rules_version，不touch字幕document/revision/更新时间。GET/PUT /api/organizations/{org}/projects/{project}/qc-rules；detail附带qc_rules:{version,rules}。409 qc_rules_conflict，失败保留输入。
+
+`punctuationPairs` 随组织QC创建快照独立复制；0008补齐已有项目的原配对范围，不改变配置version、字幕revision或其他规则。旧PUT省略时在项目锁内保留当前值，不回退自定义配对。格式限制归organizations/qc_rules所有。
+
+长度权重 `fullWidthCharacterWeight/halfWidthCharacterWeight` 同样属于独立QC快照。0009只补缺失权重，不改其他阈值、配置version、字幕revision/document或更新时间；旧PUT省略任一权重时调用organizations的公开 `retain_optional_fields` 在项目锁内保留当前值。系统默认长度上限16，已有组织/项目快照保持原值，CPS独立；契约和验证见 [长度配置](../../docs/plans/qc-weighted-length.md)。
+
+glossary_services.qc_snapshot 在组织锁内解析当前有效术语表及完整词条，调用 glossary公开qc_entries，返回association_version/table_id/entries（id/revision/translation/non_recommended）。所有组织/项目词条写入和fork共享组织锁，所以无分页窗口或跨版本拼接；不改变字幕状态，归档可读，撤权拒绝。GET /api/organizations/{org}/projects/{project}/glossary/qc-snapshot。测试：test_qc_rules.py（配置/权限/CAS/并发/迁移/快照完整性）。

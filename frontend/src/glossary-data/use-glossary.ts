@@ -4,7 +4,7 @@ import type { JsonRequest } from '../contracts/http';
 import type { GlossaryAssociation, GlossaryEntry, GlossaryPage } from '../contracts/glossary';
 import { glossaryApi } from './api';
 
-export function useGlossary(request: JsonRequest, organizationId: number, projectId: number | undefined, enabled: boolean) {
+export function useGlossary(request: JsonRequest, organizationId: number, projectId: number | undefined, enabled: boolean, onChanged?: () => void) {
   const api = useMemo(() => glossaryApi(request, organizationId, projectId), [request, organizationId, projectId]);
   const [data, setData] = useState<GlossaryPage | null>(null);
   const [search, setSearchValue] = useState('');
@@ -51,6 +51,7 @@ export function useGlossary(request: JsonRequest, organizationId: number, projec
     try {
       const value = await operation();
       if (!mounted.current || generation !== context.current.generation || !context.current.enabled || context.current.api !== api) throw new MessageError(describe("glossaryData.theGlossaryContextChangedPleaseReopenIt", "术语表上下文已变化，请重新打开。"));
+      onChanged?.();
       // Only resource state is accepted; there is no subtitle revision/document here.
       if (data?.table?.id !== value.table?.id) setPage(1);
       setData(previous => {

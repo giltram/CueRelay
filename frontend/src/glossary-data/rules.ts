@@ -10,5 +10,9 @@ export function validateEntry(values: EntryValues): MessageValue {
     if ([...value].length > limits[field]) return describe("glossaryData.valueMustBeAtMostValueCharacters", "{{v0}}最多 {{v1}} 个字符。", { v0: label, v1: limits[field] });
     if (/\0|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(value)) return describe("glossaryData.valueContainsInvalidCharacters", "{{v0}}包含无效字符。", { v0: label });
   }
+  const variants = values.non_recommended ?? [];
+  const invalidVariant = variants.some(value => [...value].length > 200 || value === values.translation.trim()
+    || /[\x00-\x1f\x7f]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(value));
+  if (variants.length > 100 || invalidVariant) return describe('qcRules.invalidVariants', '非推荐写法须为至多100项的文字列表，且不能包含推荐译名。');
   return '';
 }

@@ -88,7 +88,7 @@ try {
   assert.equal(seen.get(1), true);
   assert.equal(await prompt(handbook).count(), 0);
   const article = handbook.getByRole('article');
-  assert.equal(await article.locator('section').count(), 6);
+  assert.equal(await article.locator('section').count(), 9);
   assert(!(await article.innerText()).includes('**'), 'Markdown emphasis must render instead of displaying delimiters');
   for (const phrase of ['未应用的时间输入', '音频试听时视频画面', '本地草稿已保存', '合并字幕行', '拆分会立即保存', 'Aegisub 用户速查', 'UTF-8']) {
     assert((await article.innerText()).includes(phrase), phrase);

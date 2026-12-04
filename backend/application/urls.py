@@ -6,9 +6,13 @@ from http_api import project_views as projects
 from http_api import style_views as styles
 from http_api import glossary_views as glossary
 from http_api import speaker_rule_views as speaker_rules
+from http_api import qc_rule_views as qc_rules
 from http_api.srt_views import import_srt, export_srt
 
 urlpatterns = [
+    path('api/organizations/<int:organization_id>/projects/<int:project_id>/glossary/qc-snapshot', glossary.qc_snapshot),
+    path('api/organizations/<int:organization_id>/qc-rules', qc_rules.organization_rules),
+    path('api/organizations/<int:organization_id>/projects/<int:project_id>/qc-rules', qc_rules.project_rules),
     path('api/organizations/<int:organization_id>/speaker-rules', speaker_rules.organization_rules),
     path('api/organizations/<int:organization_id>/projects/<int:project_id>/speaker-rules', speaker_rules.project_rules),
     path('api/organizations/<int:organization_id>/projects/<int:project_id>/reference', projects.reference),

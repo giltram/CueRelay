@@ -47,7 +47,7 @@ export function MembersPanel({ request: api, currentUserId, isDev, organization,
           <button disabled={busy}>{t("accountUi.add")}</button>
         </form>
       </>}
-      <table><thead><tr><th>{t("accountUi.account")}</th><th>{t("accountUi.role")}</th><th>{t("accountUi.action")}</th></tr></thead><tbody>
+      <table className="member-table"><thead><tr><th>{t("accountUi.account")}</th><th>{t("accountUi.role")}</th><th>{t("accountUi.action")}</th></tr></thead><tbody>
         {members.map(member => <tr key={member.id}>
           <td>{member.username}{!member.is_active && t("accountUi.deactivated")}</td>
           <td>{canManageMember(member) ? <select aria-label={t("accountUi.valueRole", { v0: member.username })} disabled={busy} value={member.role} onChange={event => {

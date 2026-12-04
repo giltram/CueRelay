@@ -9,7 +9,7 @@ export function glossaryApi(request: JsonRequest, organizationId: number, projec
     entry: async (tableId: string, entryId: string) => (await request<{ entry: GlossaryEntry }>(`${base}/${tableId}/entries/${entryId}`)).entry,
     save: (token: AssociationToken, values: EntryValues, entry?: GlossaryEntry) => request<GlossaryAssociation & { entry: GlossaryEntry }>(
       entry ? `${base}/${token.glossary_id}/entries/${entry.id}` : base, entry ? 'PUT' : 'POST',
-      { ...token, original: values.original, translation: values.translation, note: values.note, ...(entry ? { revision: entry.revision } : {}) }),
+      { ...token, original: values.original, translation: values.translation, note: values.note, ...(values.non_recommended !== undefined ? { non_recommended: values.non_recommended } : {}), ...(entry ? { revision: entry.revision } : {}) }),
     associate: (token: AssociationToken, choice: { fork: true } | { use_organization_default: true }) => request<GlossaryAssociation>(base, 'PUT', { ...token, ...choice }),
   };
 }

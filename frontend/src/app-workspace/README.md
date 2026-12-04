@@ -55,3 +55,5 @@ statusIssue 以 contracts/messages.MessageValue 保留当前项目检查错误�
 ## TXT 角色样式映射（2026-12-03）
 
 项目 detail 的 speaker_rules 使用既有路由/focus/visibility/30秒观察通道，按独立 version 单调接纳；相同版本保留对象引用。显式 reload 也合入已接纳的最新规则，拒绝旧响应降低版本。配置更新不替换字幕、revision、媒体或 EditState；正在 ASS 校验的填入检测规则对象变化后拒绝迟到接纳。
+
+QC 规则与 speaker_rules 共用 detail 的既有路由/focus/visibility/30秒观察，`contracts/qc-rules.newestQcRules` 仅接纳更高独立版本，相同版本保留引用；显式reload合并已接纳的最新配置。所有路径只更新配置，不接纳远端字幕正文/revision。QC 用规则对象身份作失效依据。

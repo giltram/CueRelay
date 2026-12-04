@@ -29,6 +29,14 @@ Internationalization uses i18next 27.1.2 and react-i18next 18.0.1 (MIT), with
 html-parse-stringify 4.0.1 (MIT). Their complete notices and installed-package
 source snapshots are listed in the same manifest and shipped with the release.
 
+## Unicode character width data
+
+The generated subtitle width ranges derive from Unicode 17.0.0
+[EastAsianWidth.txt](https://www.unicode.org/Public/17.0.0/ucd/EastAsianWidth.txt),
+© 2025 Unicode, Inc. The Unicode License V3 notice is reproduced in
+[licenses/texts/unicode.txt](licenses/texts/unicode.txt) and included by the existing
+build notice collector. The generator is `frontend/scripts/generate-east-asian-width.mjs`.
+
 ## Aegisub references
 
 The timeline ruler and contextual spectrum palettes reference Aegisub 3.2.2

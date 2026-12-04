@@ -35,6 +35,12 @@ class WorkspaceRegressionTests(RegressionFixture):
             'CUERELAY_REGRESSION_FIXTURES': json.dumps(self.fixtures),
         }, check=True, timeout=240)
 
+    def test_qc_rules(self):
+        self.run_browser('qc rules settings isolate organization snapshots and invalidate editing and export reports with complete glossary')
+
+    def test_qc_rules_races(self):
+        self.run_browser('qc late inspection and glossary reads cannot override newer rules or revoked project access')
+
     def test_reference_settings(self):
         self.run_browser('project reference settings refresh preserves subtitle draft media selection history and follows real playback clocks')
 

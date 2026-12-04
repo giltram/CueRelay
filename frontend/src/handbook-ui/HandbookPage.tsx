@@ -1,6 +1,6 @@
 import { t } from "../i18n";
 import { useLocale } from "../i18n/react";
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { HomeLink } from '../navigation/HomeLink';
 import type { Route } from '../navigation/routes';
 import { PageLayout } from '../page-ui/PageLayout';
@@ -16,6 +16,10 @@ export function HandbookPage({ header, navigate }: { header: ReactNode; navigate
   const config = locales[language] ?? locales[fallbackLanguage];
   const original = handbooks[`./${config.handbook}`] as HandbookContent;
   const handbook = config.testOnly ? { introduction: pseudolocalize(original.introduction), chapters: original.chapters.map(chapter => ({ ...chapter, title: pseudolocalize(chapter.title), html: pseudolocalize(chapter.html) })) } : original;
+  useEffect(() => {
+    // The initial fragment can arrive before account startup renders the handbook.
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, []);
   return <PageLayout className="handbook-page" title={<HomeLink navigate={navigate} />} navigation={header}>
     <h2 className="handbook-title">{t("handbookUi.handbook")}</h2>
     <div className="handbook-layout">

@@ -13,3 +13,5 @@
 ## 中英文展示边界（2026-11-15）
 
 validateEntry 返回 MessageValue（成功为空字符串），含字段 label descriptor 和具体限制参数；useGlossary 保留原始 Error/descriptor，不依赖 i18n。由 glossary-ui 在当前语言渲染，避免把旧语言错误字符串存入数据状态。完整维护/语言验收流程见 [国际化文档](../../../docs/internationalization.md)。
+
+QC 完整读取独立于 useGlossary 的搜索/分页：use-qc-glossary 读取服务端原子 qc-snapshot，以association/table/entry id+revision+词条值的确定序列化作stamp，序号隔离过期响应。仅保留stamp，无术语副本全局缓存。每次QC运行显式取得完整条目；查询失败标记unavailable，不能视为空表。成功本页写入经可选onChanged向调用方通知，QC显式invalidate后重读；跨页沿用focus/visibility/30秒，不开发WS。

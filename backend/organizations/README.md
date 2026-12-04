@@ -36,3 +36,11 @@ PostgreSQL 竞争测试：tests.py（多线程独立连接，同时降级/移除
 ## TXT 角色映射
 
 `speaker_rules.py` 公开 validate_rules/rules_data/read_rules/replace_rules/check_version 与 SpeakerRulesConflict。Organization 保存别名组→精确样式名及独立 speaker_rules_version；所有成员/dev 可读，仅 organizer/dev 可写，User → Organization 锁内重查权限和 CAS。规则至多100组、每组100个唯一别名，每个别名/样式名至多100字符。别名支持 Unicode 字母/标记/数字、下划线和连字符，归一为小写；冒号、空格、正则表达式不可作为别名。projects 通过公开校验契约使用规则，不产生 organizations → projects 反向依赖。创建项目只复制当时规则，此后互不传播。接口 `/api/organizations/{org}/speaker-rules` GET/PUT；测试见 projects/test_speaker_rules.py。
+
+## QC 默认规则
+
+qc_defaults 是模型默认值的叶子，读取 shared/qc-rules.json；qc_rules 公开 validate_rules/default_rules/rules_data/check_version/read_rules/replace_rules/QcRulesConflict。全部成员/dev可读，organizer/dev可写，User → Organization 锁内重查权限与独立 qc_rules_version CAS；无变化不递增。GET/PUT /api/organizations/{org}/qc-rules，PUT严格接受{version,rules}；数值范围/步长、完整开关、关键词及跨字段时长关系由服务端校验。组织修改不影响既有项目。无个人配置或同步入口。
+
+`punctuationPairs` 保存至多32对 Unicode 标点/符号，每对两个码点，不同配对不共用符号，排除ASS花括号/反斜杠和逗号分隔符；允许空列表。0006为旧配置补齐默认值而不改变版本。旧PUT省略此字段时，由公开 `retain_optional_fields` 在资源锁内保留当前值，项目模块复用同一契约。
+
+thresholds 的 `fullWidthCharacterWeight/halfWidthCharacterWeight` 默认1/0.5，正数0.01–100、步长0.01；不参与CPS。0007只补齐旧组织缺失权重，保留现有数值/配置版本。旧PUT可省略任一新权重，`retain_optional_fields` 在锁内分别保留当前值；其余原有阈值仍必填。详见 [长度配置](../../docs/plans/qc-weighted-length.md)。

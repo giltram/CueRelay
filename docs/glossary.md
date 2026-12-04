@@ -73,3 +73,11 @@ fork、词条复制及项目关联/version 更新在同一事务中，失败整�
 执行正常部署 `python backend/manage.py migrate`：在原 glossary.0001 / projects.0003 基础上，新增 `glossary.0002_glossary_is_organization_default_and_more`（默认标记及唯一约束）和 `projects.0004_remove_project_glossary_auto_created`（移除旧首次项目创建特例标志）。现有表均为非组织默认，既有 FK/词条ID/版本/字幕/媒体不变。空 FK 自动解析组织默认，不需要给每个项目回填关联或生成空表。
 
 后端：`projects.test_glossary`、`projects.test_glossary_migration`；前端：Vitest/TypeScript/构建及 `npm run test:glossary`。详细最新执行结果见 [组织默认验证](experiments/organization-glossary.md)。旧首版行为验证保留在 [历史记录](experiments/glossary.md)，不能据此推断当前语义。
+
+## QC 非推荐写法与完整有效快照（2026-12-04）
+
+词条新增non_recommended字面列表，由glossary拥有并随fork复制，迁移0003将旧词条初始化为空。不做原词→错误译文推断；只检查明确写法，例如推荐「艾伦」、非推荐「艾倫」「埃伦」。最多100项、每项200码点，保存去空白/空项/重复，不允许推荐译名列为非推荐；省略新字段的旧请求保留已有列表，显式[]清空。仍沿用词条CAS/归档/权限。项目术语仍动态使用组织表或显式fork，绝不套用QC配置的创建时复制语义。
+
+QC通过GET项目glossary/qc-snapshot在组织锁内读取全部有效条目，不使用界面已加载页或搜索结果。返回association_version/table_id/entries（id/revision/translation/non_recommended），同组织写入和fork受相同锁串行。失败明确为检查未完成；配置/术语变化及请求生命周期隔离见 [实施记录](plans/qc-rules.md)。
+
+非推荐写法每项不得包含控制字符（含换行/Tab）；多行输入只用于分隔列表项。

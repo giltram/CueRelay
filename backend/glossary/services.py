@@ -35,6 +35,21 @@ def text(value, field, required=True):
     return value
 
 
+def non_recommended_values(value, translation):
+    if not isinstance(value, list) or len(value) > 100:
+        raise ValidationError(localized('qcRules.invalidVariants', '非推荐写法须为至多100项的文字列表，且不能包含推荐译名。', {}))
+    result = []
+    for word in value:
+        word = text(word, 'translation', False)
+        if not word:
+            continue
+        if word == translation or any(ord(character) < 32 or ord(character) == 127 for character in word):
+            raise ValidationError(localized('qcRules.invalidVariants', '非推荐写法须为至多100项的文字列表，且不能包含推荐译名。', {}))
+        if word not in result:
+            result.append(word)
+    return result
+
+
 def entry_values(original, translation, note):
     return dict(original=text(original, 'original'), translation=text(translation, 'translation'), note=text(note, 'note', False))
 
@@ -53,7 +68,7 @@ def table_data(table):
 
 
 def entry_data(entry):
-    return {'id': str(entry.pk), 'original': entry.original, 'translation': entry.translation, 'note': entry.note,
+    return {'id': str(entry.pk), 'original': entry.original, 'translation': entry.translation, 'note': entry.note, 'non_recommended': entry.non_recommended,
             'revision': entry.revision, 'updated_by': {'username': entry.updated_by.username}, 'updated_at': entry.updated_at.isoformat()}
 
 
@@ -86,14 +101,18 @@ def read_entry(actor, organization_id, table_id, entry_id):
 
 
 @transaction.atomic
-def save_entry(actor, organization_id, table_id, *, original, translation, note, entry_id=None, revision=None):
+def save_entry(actor, organization_id, table_id, *, original, translation, note, entry_id=None, revision=None, non_recommended=None):
     values = entry_values(original, translation, note)
+    if non_recommended is not None:
+        values['non_recommended'] = non_recommended_values(non_recommended, values['translation'])
     org = organization_for(actor, organization_id, lock=True)
     table = Glossary.objects.select_for_update().get(pk=table_id, organization=org)
     require_permission(actor, org, 'edit_organization_glossary' if table.is_organization_default else 'edit_project_glossary')
     entry = None if entry_id is None else Entry.objects.select_for_update().get(pk=entry_id, glossary=table)
     if entry is not None and (type(revision) is not int or revision != entry.revision):
         raise GlossaryConflict()
+    if entry is not None and non_recommended is None:
+        non_recommended_values(entry.non_recommended, values['translation'])
     duplicate = table.entries.filter(original=values['original'], translation=values['translation'])
     if entry is not None:
         duplicate = duplicate.exclude(pk=entry.pk)
@@ -132,7 +151,7 @@ def check_organization_token(table, association_version, glossary_id):
 
 
 @transaction.atomic
-def save_organization_entry(actor, organization_id, *, association_version, glossary_id, original, translation, note, entry_id=None, revision=None):
+def save_organization_entry(actor, organization_id, *, association_version, glossary_id, original, translation, note, entry_id=None, revision=None, non_recommended=None):
     entry_values(original, translation, note)
     org = organization_for(actor, organization_id, lock=True)
     require_permission(actor, org, 'edit_organization_glossary')
@@ -141,7 +160,7 @@ def save_organization_entry(actor, organization_id, *, association_version, glos
     if entry_id is not None and table is None:
         raise GlossaryConflict()
     table = table or organization_table(actor, organization_id, create=True)
-    return save_entry(actor, organization_id, table['id'], original=original, translation=translation, note=note,
+    return save_entry(actor, organization_id, table['id'], original=original, translation=translation, note=note, non_recommended=non_recommended,
                       entry_id=entry_id, revision=revision)
 
 
@@ -156,7 +175,7 @@ def fork_organization_table(actor, organization_id, name):
         # Organization writes use the same organization lock, so this bounded
         # streaming copy is a consistent snapshot, even for large tables.
         batch = []
-        for row in source.entries.order_by('pk').values('original', 'translation', 'note').iterator(chunk_size=500):
+        for row in source.entries.order_by('pk').values('original', 'translation', 'note', 'non_recommended').iterator(chunk_size=500):
             batch.append(Entry(glossary=target, updated_by=actor, **row))
             if len(batch) == 500:
                 Entry.objects.bulk_create(batch)
@@ -164,3 +183,10 @@ def fork_organization_table(actor, organization_id, name):
         if batch:
             Entry.objects.bulk_create(batch)
     return table_data(target)
+
+
+def qc_entries(actor, organization_id, table_id):
+    """All entries, called under the caller's organization lock for consistency."""
+    org = organization_for(actor, organization_id)
+    table = Glossary.objects.get(pk=table_id, organization=org)
+    return list(table.entries.order_by('id').values('id', 'revision', 'translation', 'non_recommended'))

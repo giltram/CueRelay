@@ -22,6 +22,7 @@ class Entry(models.Model):
     glossary = models.ForeignKey(Glossary, on_delete=models.PROTECT, related_name='entries')
     original = models.CharField(max_length=200)
     translation = models.CharField(max_length=200)
+    non_recommended = models.JSONField(default=list)
     note = models.CharField(max_length=2000, blank=True)
     revision = models.PositiveBigIntegerField(default=1)
     updated_at = models.DateTimeField(auto_now=True)

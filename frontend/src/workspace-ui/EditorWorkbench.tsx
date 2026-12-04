@@ -50,6 +50,7 @@ import { useEditHistory } from './use-edit-history';
 import { sameEdit, type EditState } from './edit-history';
 import { orderCues } from '../subtitle-model/cue-order';
 import { subtitleExportFilename } from './export-filename';
+import { defaultQcRules } from '../contracts/qc-rules';
 import { useSubtitleQc } from './use-subtitle-qc';
 import { GlossaryPanel } from '../glossary-ui/GlossaryPanel';
 import { useTermInsertion } from './use-term-insertion';
@@ -225,7 +226,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   // Inspection/export operates on the retained document, even after session expiry.
   const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen;
   const glossaryEnabled = qcEnabled && !shortcutsPaused && !filling.enabled;
-  const qc = useSubtitleQc(document, project?.media.duration_ms ?? (duration > 0 ? duration : null), qcEnabled);
+  const qc = useSubtitleQc(document, project?.media.duration_ms ?? (duration > 0 ? duration : null), qcEnabled, project?.qc_rules?.rules ?? defaultQcRules, mediaOwnerId !== undefined ? styleRequest : undefined, project?.organization_id, project?.id);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const termInsertion = useTermInsertion({ cueId: selectedId, text: selected?.text ?? '', epoch: edits.epoch,
     editor: textEditor, enabled: canEdit && glossaryEnabled && !busy && Boolean(selected), isComposing: () => composing.current,
@@ -829,7 +830,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
             onToggle: () => { qc.close(); setGlossaryOpen(value => !value); }, onClose: () => setGlossaryOpen(false),
             panel: <GlossaryPanel key={`${mediaOwnerId}:${project.organization_id}:${project.id}`} request={styleRequest}
               organizationId={project.organization_id} projectId={project.id} enabled={glossaryEnabled && glossaryOpen}
-              editable={(glossaryEditable ?? !readOnly) && project.effective_permissions?.edit_project_glossary !== false} canFork={(glossaryEditable ?? !readOnly) && project.effective_permissions?.fork_project_glossary !== false} canInsert={canEdit && glossaryEnabled && !busy && Boolean(selected)} onInsert={termInsertion.insert} /> } : undefined}
+              editable={(glossaryEditable ?? !readOnly) && project.effective_permissions?.edit_project_glossary !== false} canFork={(glossaryEditable ?? !readOnly) && project.effective_permissions?.fork_project_glossary !== false} canInsert={canEdit && glossaryEnabled && !busy && Boolean(selected)} onInsert={termInsertion.insert} onChanged={qc.invalidateGlossary} /> } : undefined}
           qc={{ open: qc.open, onToggle: () => { if (qc.open) closeQc(); else { setGlossaryOpen(false); qc.toggle(); } }, onClose: qc.close,
             label: qc.checking ? t("workspaceUi.qcChecking") : qc.stale ? t("workspaceUi.qcCheckAgain") : qc.report ? qc.report.formatError ? t('workspaceUi.qcIncomplete', { summary: t('workspaceUi.qcLabel', { count: qc.report.issues.length }) }) : t('workspaceUi.qcLabel', { count: qc.report.issues.length }) : 'QC',
             panel: <SubtitleQcPanel cues={document?.cues ?? []} issues={qc.report?.issues ?? []}

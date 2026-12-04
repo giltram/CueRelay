@@ -63,3 +63,5 @@ ProjectForm 可选 reference_source/null 与项目同请求创建，严格UTF-8�
 ## TXT 角色样式映射（2026-12-03）
 
 项目设置组合独立 speaker-rules-ui/SpeakerRulesSettings；所有活动成员可修改本项目别名→样式名称映射，归档只读。保存独立规则版本，不读写字幕文档/工作区草稿或元数据 revision。创建项目由服务器复制当前组织规则，ProjectForm 不提交或重复维护规则副本。
+
+项目设置组合独立 qc-rules-ui/QcRulesSettings。活动成员可写、归档只读；只读写独立配置版本，保存不读取字幕或提交其他工作区草稿。创建表单不发送QC配置，服务器原子复制当前组织默认；项目修改与组织/其他项目隔离。

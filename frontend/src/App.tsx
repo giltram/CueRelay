@@ -1,3 +1,4 @@
+import { QcRulesSettings } from './qc-rules-ui/QcRulesSettings';
 import { SpeakerRulesSettings } from './speaker-rules-ui/SpeakerRulesSettings';
 import { roleName } from './i18n/shortcuts';
 import type { MessageValue } from './contracts/messages';
@@ -343,6 +344,8 @@ export default function App() {
         organization={organization} organizationId={route.organizationId} projectId={route.projectId}
         request={api} header={header} enabled={Boolean(user && organizationsReady && !busy && !transition)} navigate={navigate} />}
       {isSettings && <SettingsPage user={user ?? owner} organization={organization}
+        organizationQcRules={organization && <QcRulesSettings key={`qc:${owner.id}:${organization.id}`} request={api} organizationId={organization.id}
+          enabled={Boolean(user && !busy && !transition && route.kind === 'organization-settings')} editable={organization.can_manage} />}
         organizationSpeakerRules={organization && <SpeakerRulesSettings key={`speakers:${owner.id}:${organization.id}`} request={api} organizationId={organization.id}
           enabled={Boolean(user && !busy && !transition && route.kind === 'organization-settings')} editable={organization.can_manage} />}
         organizationGlossary={organization && <OrganizationGlossary key={`glossary:${owner.id}:${organization.id}`} request={api} organizationId={organization.id}

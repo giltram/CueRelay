@@ -107,7 +107,7 @@ def create_project(actor, organization_id, *, name, description, media, source, 
                              'text': '', 'style_id': document['styles'][0]['id']}]
     serialize_ass(document)
     return Project.objects.create(organization=org, name=name, description=description, media=media, document=document,
-                                  created_by=actor, updated_by=actor, reference_cues=reference_cues, speaker_rules=deepcopy(org.speaker_rules))
+                                  created_by=actor, updated_by=actor, reference_cues=reference_cues, speaker_rules=deepcopy(org.speaker_rules), qc_rules=deepcopy(org.qc_rules))
 
 
 @transaction.atomic

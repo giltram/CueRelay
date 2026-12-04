@@ -103,7 +103,7 @@ def change_association(actor, organization_id, project_id, *, association_versio
 
 
 @transaction.atomic
-def save_entry(actor, organization_id, project_id, *, association_version, glossary_id, original, translation, note, entry_id=None, revision=None):
+def save_entry(actor, organization_id, project_id, *, association_version, glossary_id, original, translation, note, entry_id=None, revision=None, non_recommended=None):
     glossary.entry_values(original, translation, note)
     project = context_project(actor, organization_id, project_id, write=True, permission='edit_project_glossary')
     table = effective_table(actor, project)
@@ -111,7 +111,7 @@ def save_entry(actor, organization_id, project_id, *, association_version, gloss
     if project.glossary_id is None or table['is_organization_default']:
         raise glossary.GlossaryConflict(localized('server.editTheOrganizationGlossaryInOrganizationSettingsCreateA', '组织术语表只在组织设置中维护。请先创建项目副本，再修改项目词条。', {}), 'organization_glossary_read_only')
     entry = glossary.save_entry(actor, organization_id, project.glossary_id, original=original, translation=translation,
-                                note=note, entry_id=entry_id, revision=revision)
+                                note=note, non_recommended=non_recommended, entry_id=entry_id, revision=revision)
     return {**context_data(actor, project), 'entry': entry}
 
 
@@ -135,3 +135,18 @@ def read_organization_entry(actor, organization_id, table_id, entry_id):
     if not table or table['id'] != str(table_id):
         raise association_conflict()
     return glossary.read_entry(actor, organization_id, table_id, entry_id)
+
+
+@transaction.atomic
+def qc_snapshot(actor, organization_id, project_id):
+    """Read the whole effective glossary atomically, including association identity.
+
+    All glossary writes/forks acquire the same organization lock. No pagination
+    window, subtitle state, or project revision is involved.
+    """
+    organization_for(actor, organization_id, lock=True)
+    project = context_project(actor, organization_id, project_id)
+    table = effective_table(actor, project)
+    entries = glossary.qc_entries(actor, organization_id, table['id']) if table else []
+    return {'association_version': project.glossary_version, 'table_id': table['id'] if table else None,
+            'entries': entries}

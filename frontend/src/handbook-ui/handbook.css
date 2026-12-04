@@ -6,6 +6,7 @@
 .handbook-content { min-width: 0; line-height: 1.8; overflow-wrap: anywhere; }
 .handbook-content section { margin-top: 32px; scroll-margin-top: 16px; }
 .handbook-content h2 { font-size: 18px; margin-bottom: 12px; }
+.handbook-content h3 { font-size: 15px; }
 .handbook-content p + p { margin-top: 12px; }
 .handbook-content ol { margin: 0; padding-left: 24px; }
 .handbook-content li + li { margin-top: 12px; }

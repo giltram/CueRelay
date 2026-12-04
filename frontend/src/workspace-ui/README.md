@@ -277,3 +277,9 @@ EditorWorkbench通过ResizableWorkbench的可选mediaFooter在左列视频及播
 TXT 填轴项目模式接收 project.speaker_rules，将完整来源行与选区交给 subtitle-model/txt-speakers；本地工作区无项目配置时保持既有原文填入。正文和 style_id 同一 EditState 原子接纳、撤销与恢复。前缀删除范围保留于个人分配快照，原始 TXT 不发送服务器；规则由独立设置接口持久化。未知角色/缺失样式提示项目设置，跨角色要求分开选择。
 
 2026-12-04 关键帧：EditorWorkbench 显式接收 showKeyframes / showVideoKeyframes（均默认 true），任一显示开关开启时用当前 mediaFile 调用 media/useVideoKeyframes，分别按对应开关把只读索引或空索引传给音频时间轴和播放器；隐藏时取消未完成读取，完成的当前 File 索引复用。字幕、草稿、历史的所有权保持；无自动字幕改写。详见 [媒体关键帧](../media/README.md#编码关键帧2026-12-04)。
+
+## QC 配置与术语输入（2026-12-04）
+
+EditorWorkbench 显式传入项目 qc_rules.rules（本地使用系统默认）及账号可访问的请求上下文；useSubtitleQc 继续拥有编辑/导出同一检查会话。document、片长、规则对象或完整术语 stamp 改变使报告待重查。配置沿用 app-workspace 观察按独立 version 接纳，不替换字幕/样式/revision。glossary-data/use-qc-glossary 在每次检查前读取完整有效快照，另在进入/focus/visibility/30秒观察。工作区 GlossaryPanel 的成功词条写入/fork通过显式 onChanged 回调立即作废并刷新快照，无全局事件或业务共享状态。
+
+快照序号和请求上下文分别隔离过期读取；规则变化、隐藏、账号/项目/可访问性变化阻止迟到检查接纳。撤权时 mediaOwnerId 消失，作废旧资源；保留字幕可继续检查格式，但启用术语检查时无法读取有效表会显示 qc-input-unavailable error，重查成功前不能继续导出。术语读取失败从不解释成空表；新增规范 warning 允许继续导出，原 codec 格式错误始终阻断。无规则编辑入口或批量修复。

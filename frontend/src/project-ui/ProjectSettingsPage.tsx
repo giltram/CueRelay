@@ -1,3 +1,4 @@
+import { QcRulesSettings } from '../qc-rules-ui/QcRulesSettings';
 import { SpeakerRulesSettings } from '../speaker-rules-ui/SpeakerRulesSettings';
 import { ProjectReferenceSettings } from './ProjectReferenceSettings';
 import { useMessageState, useLocale } from '../i18n/react';
@@ -137,6 +138,8 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
             {project.status === 'archived' && <p className="hint">{t("projectUi.thisProjectIsArchivedStylesAreReadOnly")}</p>}
             <div className="controls"><button disabled={!enabled || busy} onClick={() => void openStyles()}>{t("projectUi.manageProjectStyles")}</button></div>
           </section>
+          <QcRulesSettings request={request} organizationId={organizationId} projectId={projectId}
+            enabled={enabled} editable={project.status !== 'archived'} />
           <SpeakerRulesSettings request={request} organizationId={organizationId} projectId={projectId} styles={project.document.styles}
             enabled={enabled} editable={project.status === 'active'} />
           <ProjectReferenceSettings key={`${organizationId}:${projectId}`} api={api} projectId={projectId} reference={project.reference}

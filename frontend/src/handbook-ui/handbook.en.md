@@ -10,16 +10,6 @@ For your first subtitle, follow the steps below. CueRelay uses familiar audio ti
 4. **Enter text.** Press `Tab` to focus the subtitle text input. Enter the dialogue, then press `Tab` to return to timing. Press `G` or `Enter` to commit and move to the next line. Committing the last line creates a new empty line.
 5. **Review and save.** Click the line in the subtitle grid to pause and seek to its applied start. Play the video to review picture and subtitles. In a project, click Save project to store applied subtitles on the server. In a local workspace, choose .ass from the Export dropdown to download the document.
 
-## Reference subtitle comparison {#reference-subtitles}
-
-If you have a downloaded SRT, such as YouTube automatic captions, use “Reference subtitles (optional, SRT)” when creating a project. You can leave it empty, then choose a file and click “Upload reference subtitles” in “Project settings → Reference subtitles”. People with “Edit project name, description and reference subtitles” permission can upload, replace or directly clear it. The organization’s dev / organizer configures that capability; everyone with project access can read references. Archived projects are read-only.
-
-Only UTF-8 SRT (with or without BOM) is accepted, up to 1MiB, 5000 segments and 16384 characters per segment. YouTube links are not supported. Invalid files preserve the old reference and your inputs. Valid b/i/u/s tags become plain text; unknown or broken tags are rejected and HTML is never executed. Reference timestamps retain their original milliseconds.
-
-A collapsible read-only area appears above the subtitle input when a reference exists. While paused, it shows every reference overlapping the selected subtitle’s applied interval, with one neighboring segment on each side in muted text. Unapplied time inputs do not change that interval. It follows video time during playback and the real audio clock during independent audition, then returns to the selected interval when stopped. Without a selected subtitle, it uses the video position. “No reference matches the current interval” means nearby text is context, not an exact match. Empty text is marked “(Empty segment)”. Segments are sorted by time, with source order breaking identical-time ties.
-
-Long text scrolls inside the panel and can be selected and copied normally. References never fill translations, apply timing, or enter ASS / SRT exports, QC, undo history or subtitle saves. No reference means no empty panel. After project settings save, open workspaces update on return, focus or their next status check (about 30 seconds), preserving subtitle drafts, video and history. Local workspaces do not have this feature.
-
 ## Timing in detail {#timing}
 
 **Adjust boundaries:** Drag start with the left mouse button and end with the right mouse button. With a boundary focused, arrow keys adjust by 10ms; hold Shift for 100ms. You can also edit Start and End directly. Start must not be after end; press `G` / `Enter` to apply your inputs. A zero-duration line is allowed and is reported by QC as short.
@@ -111,9 +101,82 @@ Ordinary insertion creates empty text with the current style and a default durat
 
 The clipboard uses ASS Dialogue text and can interoperate with Aegisub within CueRelay's ASS subset. Each non-empty plain-text line becomes a 0–3 second subtitle using the current style; unknown clipboard styles also use the current style. Paste inserts before the active line. Paste Lines Over defaults to text, with Start, End and Style available as fields. Multiple selections are matched in document order; a single selection overwrites from the active line down. Extra clipboard lines are ignored. Inputs keep native text Cut/Copy/Paste. Edits can be undone; Copy does not add a history step.
 
+## Text filling mode {#txt-filling}
+
+Text filling mode places a prepared TXT translation into existing timed subtitle rows, one selection at a time. Set the timing in the normal workspace first. Filling preserves cue times and does not create new rows. Exit filling mode before adjusting times or adding and deleting subtitle rows.
+
+### Start filling
+
+1. Select the first empty subtitle row you want to fill, then click Text filling mode above the workspace.
+2. On first entry, click Choose filling TXT and select a local UTF-8 `.txt` file (optional BOM, up to 1MiB). An existing working draft resumes without selecting the file again.
+3. Check the current row number and times, then press `Space` to audition it. Select a continuous range in the TXT working draft and press `G` to fill the current subtitle. A selection can span TXT line breaks; they become subtitle line breaks.
+4. Filled text is highlighted. The target advances to a later empty subtitle, skipping rows that already have text or source associations. It stops at the end. Click any subtitle row below to change the target while keeping the working draft and filled records.
+
+### Edit the translation and revise a selection
+
+In selection mode, press `Tab` to edit the last clicked unfilled text. Before any click, editing starts at the first unfilled section; after filling, it follows the next unfilled text. While editing, `G`, Space and `Enter` enter text. Press `Tab` or `Esc` to return to selection mode; clicking outside the input also finishes editing. Filled fragments cannot be edited directly in the working draft.
+
+Return to a subtitle filled by the current working draft and unchanged since filling to see Replace row X. Select its source text again and press `G` to replace that subtitle; any old source text not selected again becomes unfilled. Other existing text or subtitles modified after filling are protected from direct replacement. Exit filling mode to edit them in the normal workspace. A selection cannot include text already assigned to another subtitle.
+
+Select a linked subtitle and choose Withdraw fill to clear its text and release its source. If it was modified, cleared or cannot safely be withdrawn, Unlink releases only the source and keeps the subtitle text. For a deleted cue, use Choose source text for a deleted cue in the notice, then unlink it. Filling, replacement and withdrawal support undo and redo.
+
+### Speakers and styles
+
+Maintain TXT speaker style mapping in project settings. For TXT such as `Alice: Hello`, map the speaker alias `Alice` to a target style. Filling removes the recognized prefix and applies that style, while keeping the working draft text intact. Project text without a speaker prefix uses the Default style. Unknown speakers, missing styles or a selection spanning different speakers produce a message; adjust the configuration or select the speakers separately. Local workspaces keep the selected text and the target subtitle's original style.
+
+### Save and continue
+
+Exit filling mode returns to the normal workspace while keeping filled subtitles and the TXT working draft. To choose another TXT, exit, select an empty subtitle and click New TXT draft. Confirming replacement changes the working draft without deleting filled subtitles.
+
+Filled project subtitles still require Save project; local workspaces export a subtitle file. The TXT working draft, edits and filling progress stay in this browser's local storage. The original TXT is not uploaded or overwritten. Saving a project keeps your personal filling progress. After a refresh, eligible saved projects recover the working draft automatically; other cases use the draft recovery notice. If local saving fails, retry or keep the page open. Saving subtitles to the server does not mean the TXT working draft was saved locally.
+
+## Reference subtitle comparison {#reference-subtitles}
+
+If you have a downloaded SRT, such as YouTube automatic captions, use “Reference subtitles (optional, SRT)” when creating a project. You can leave it empty, then choose a file and click “Upload reference subtitles” in “Project settings → Reference subtitles”. People with “Edit project name, description and reference subtitles” permission can upload, replace or directly clear it. The organization’s dev / organizer configures that capability; everyone with project access can read references. Archived projects are read-only.
+
+Only UTF-8 SRT (with or without BOM) is accepted, up to 1MiB, 5000 segments and 16384 characters per segment. YouTube links are not supported. Invalid files preserve the old reference and your inputs. Valid b/i/u/s tags become plain text; unknown or broken tags are rejected and HTML is never executed. Reference timestamps retain their original milliseconds.
+
+A collapsible read-only area appears above the subtitle input when a reference exists. While paused, it shows every reference overlapping the selected subtitle’s applied interval, with one neighboring segment on each side in muted text. Unapplied time inputs do not change that interval. It follows video time during playback and the real audio clock during independent audition, then returns to the selected interval when stopped. Without a selected subtitle, it uses the video position. “No reference matches the current interval” means nearby text is context, not an exact match. Empty text is marked “(Empty segment)”. Segments are sorted by time, with source order breaking identical-time ties.
+
+Long text scrolls inside the panel and can be selected and copied normally. References never fill translations, apply timing, or enter ASS / SRT exports, QC, undo history or subtitle saves. No reference means no empty panel. After project settings save, open workspaces update on return, focus or their next status check (about 30 seconds), preserving subtitle drafts, video and history. Local workspaces do not have this feature.
+
+## QC rules and check scope {#qc-rules}
+
+QC inspects applied subtitle text and times and reports issues without changing subtitles. New projects copy the organization rules; existing projects maintain an independent configuration in project settings. Save rule edits to apply them. Restoring system defaults also requires saving. Reload QC rules appears only after a load failure or save conflict; reloading discards unsaved rule changes. Format and export safety checks always apply.
+
+### Spaces, tabs and invisible characters
+
+Leading, trailing and repeated space checks cover U+0020, U+00A0 and U+3000. Leading and trailing spaces are checked on each explicit line. Tab checks cover U+0009; invisible character checks cover only U+200B, U+2060 and U+FEFF. These checks ignore ASS tags. Explicit hard spaces (`\h`) are protected from accidental-space checks; combining characters and ZWJ/ZWNJ are not flagged as invisible characters.
+
+### Punctuation pairs and mixed punctuation
+
+Only configured pairs are checked, within a single cue including line breaks. Different opening and closing symbols use nesting; identical symbols must occur in pairs. A bare ASCII double quote after a digit is treated as inches, while a pending opening quote still pairs normally. Separate configured pairs with English or Chinese commas. Use two punctuation characters or symbols per pair, up to 32 pairs; different pairs cannot share symbols. Braces, backslashes and commas are excluded. Removed pairs are ignored; an empty list checks no pairs.
+
+Mixed punctuation flags `,;:!?` next to Han text only when its fullwidth counterpart also occurs in the same cue. Cues containing `http://`, `https://` or `www.` skip both pair and mixed-punctuation checks.
+
+### Approximate length per line
+
+Measure each explicit line separately (ASS `\N` / `\n`, CRLF / CR / LF), including punctuation and spaces. Ignore ASS tags; `\h` counts as a halfwidth space. The default limit is 16, with fullwidth weight 1 and halfwidth weight 0.5; only values above the limit are flagged. This corresponds approximately to 16 Han characters or 32 English characters at the default weights.
+
+Emoji count as one fullwidth grapheme. Other scripts and ambiguous-width characters use halfwidth weight; combining marks do not count separately. Length weights do not affect CPS. This is an approximation, without simulating player word wrapping; actual display width depends on font and layout.
+
+### Gaps, overlaps and repeated text
+
+All three checks sort cues by time and compare globally adjacent cues with the same style and valid times. They do not skip other styles to find a later cue.
+
+- **Short adjacent same-style gap:** Finds brief blank intervals between cues that can make subtitles flash off. Checks `0 < gap < minimum gap`, with a default threshold of 100 ms; this rule is off by default. Touching, overlapping and exactly-at-threshold cues are excluded. Times use 10 ms steps.
+- **Adjacent same-style overlap:** Checks simultaneous display. Both the overlap duration and its ratio to the shorter cue must exceed their thresholds, which default to 100 ms and 0.25.
+- **Repeated adjacent text:** Checks whether visible subtitle text is identical. “Maximum repeat gap” only limits how close repeated text must be to be flagged; its default is 1000 ms. It is not another short-gap check. Touching cues can be flagged; overlapping cues are excluded.
+
+### Leftover keywords and non-recommended term variants
+
+Both use case-sensitive literal matching, without regular expressions. ASCII words use letter/digit/underscore boundaries; other text matches substrings. ASS tags are ignored.
+
+Enter one keyword per line. Saving ignores blank lines, trims edges and removes duplicates, up to 100 items of 100 characters each. Non-recommended term variants allow up to 100 items of 200 characters each, excluding the preferred translation. Only explicitly configured variants are checked and the preferred translation is suggested; text is not replaced automatically.
+
 ## Styles and subtitle files {#styles}
 
-**Filling TXT translations:** Select existing empty subtitle lines, then choose Import TXT translations and a UTF-8 `.txt` file (optional BOM, up to 1MiB). Blank lines are skipped; each nonblank translation maps to one selected subtitle in table order. Preview the original TXT line numbers and counts before applying. Counts must match exactly; existing target text or invalid formatting rejects the entire batch. Fill translations changes text in one undoable step, preserving timing, styles and raw timing drafts. Projects still require verified local video and explicit saving. No new subtitle rows are created.
+**Filling TXT translations:** Use [Text filling mode](#txt-filling) to select a TXT working draft and fill selected passages into existing timed subtitles.
 
 The Style selector applies the chosen style to all selected lines. Mixed styles are shown when the selected lines differ. Batch assignment is one Undo/Redo step and preserves unapplied time inputs. Project changes still require Save project.
 

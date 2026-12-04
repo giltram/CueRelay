@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from organizations.qc_defaults import default_rules
 
 
 class Project(models.Model):
@@ -15,6 +16,8 @@ class Project(models.Model):
     status = models.CharField(max_length=8, choices=Status.choices, default=Status.ACTIVE)
     media = models.JSONField()
     document = models.JSONField()
+    qc_rules = models.JSONField(default=default_rules)
+    qc_rules_version = models.PositiveBigIntegerField(default=1)
     speaker_rules = models.JSONField(default=list)
     speaker_rules_version = models.PositiveBigIntegerField(default=1)
     reference_cues = models.JSONField(null=True, blank=True)

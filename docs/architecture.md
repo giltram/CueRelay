@@ -1,5 +1,14 @@
 # CueRelay 架构入口
 
+2026-12-04 QC设置布局：`qc-rules-ui` 每条规则以细线分组，勾选项在上、参数和说明在下方缩进；数字输入收窄，同组字段随可用宽度换行。组织与项目共用 `styles.css` 中的布局，无接口、状态或模块依赖变化；`qc-rules-ui → navigation/routes`仅生成新标签页手册章节链接；检查范围与例外由`handbook-ui`双语Markdown拥有，设置只保留简短提示；重载入口仅在读取失败或保存冲突时显示，入口附带丢弃未保存修改的说明。当前展示契约见 [QC规则设置](../frontend/src/qc-rules-ui/README.md)。
+
+2026-12-04 QC加权长度：`shared/qc-rules.json` 在既有thresholds中增加全/半角权重（默认1/0.5），`qc-rules-ui` 在长度规则下方编辑。`subtitle-qc → subtitle-model/text-statistics → {contracts, east-asian-width}` 按显式行累计完整字素，含标点/空格，固定Unicode17.0分类，报告超限行及近似长度；CPS保留原独立统计。organizations/qc_rules拥有严格验证及旧PUT在锁内保留缺失权重，projects复用公开接口；0007/0009仅补缺失值、不改配置version或字幕revision。系统默认上限16（2026-12-04校准），已有组织/项目快照保留原值，无新运行时包或反向依赖。分类、许可、迁移及验证见[长度配置](plans/qc-weighted-length.md)。
+
+2026-12-04 QC配对配置：`shared/qc-rules.json` 增加 `punctuationPairs` 默认八对符号，`qc-rules-ui` 在配对开关下方以逗号分隔单行编辑。`organizations/qc_rules` 拥有校验与旧请求省略字段的保留，projects复用其公开接口；0006/0008分别为已有组织/项目补齐原范围，保留独立配置version及字幕revision。`subtitle-qc/text-rules` 只消费显式配置、保持网址和英寸例外；依赖方向不变。契约与验证见[配对配置](plans/qc-punctuation-pairs.md)。
+
+2026-12-04 QC配置：`shared/qc-rules.json → organizations/qc_defaults` 是兼容默认值；`organizations/qc_rules`拥有校验/组织设置，`projects/qc_rules`拥有创建时独立快照与独立CAS（不改字幕revision）。`{App,project-ui} → qc-rules-ui → {project-data,contracts,i18n}` 仅在组织/项目设置组合。工作区沿用既有项目观察单调接纳配置，`workspace-ui → subtitle-qc → {subtitle-model,contracts}`显式传规则/完整术语快照。glossary拥有non_recommended字面列表和fork复制；projects/glossary_services在组织锁内通过其公开qc_entries读取全量有效快照，`workspace-ui → glossary-data`编排读取、失效与过期请求隔离。新增规范warning默认关闭，格式不变量始终生效，失败不作空表，无个人规则/自动修复/WS。迁移与实际验证见[实施记录](plans/qc-rules.md)。
+
+
 2026-12-04 增量审查 F1 修复：`media/video-keyframes → keyframe-blob-source → mediabunny.Source` 在分配前限制每次读取 1MiB、每任务累计实际读取 64MiB，单段缓存最多 1MiB；不将 metadataOnly 视为零载荷保证。超限沿用 Worker 失败路径，播放/编辑继续。Source 实现方法的上游 internal 兼容约束、真实大簇 WebM 回归及取舍见 [修复记录](plans/keyframe-read-budget-fix.md)。无上层业务依赖变化。
 
 2026-12-04 编码关键帧：`accounts.PersonalSettings.{show_keyframes,show_video_keyframes}` 分别控制音频标记/吸附与视频进度条标记，均默认开启，0008/0009 迁移/API 部分更新沿用账号边界；`App → EditorWorkbench → media/use-video-keyframes → Worker → mediabunny` 读取视频主轨容器 key packet 的真实呈现时间，不依赖音轨、不做切镜分析。只读索引显式传给 AudioTimeline 和 LocalVideoPlayer 的 Canvas 标记，前者在原 8 CSS px / Shift / 最近目标 / 10ms 草稿契约内吸附。音频显示关闭时清空关键帧吸附目标，视频进度条显示独立开关；两者共用一个按需读取任务。没有批量自动对齐、外部导入或字幕自动修改。媒体取消、资源预算、Aegisub 源码依据与验证见 [实施记录](plans/video-keyframes.md) 和 [媒体契约](../frontend/src/media/README.md#编码关键帧2026-12-04)。
