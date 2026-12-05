@@ -14,7 +14,7 @@ const broken = source.replace('你好，世界', '{\\move(1,2,3,4)\\k20}你好�
 const file = (name, value) => ({ name, mimeType: 'text/plain', buffer: Buffer.from(value) });
 const report = page => page.getByRole('alert', { name: 'ASS 文件兼容性报告', exact: true });
 const origin = process.env.ASS_REPORT_URL || 'http://127.0.0.1:5312';
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true });
 const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 } });
 const { state, errors } = await installI18nFixtures(context, Buffer.from('unused media fixture'));
 const page = await context.newPage();

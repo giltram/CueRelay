@@ -9,14 +9,16 @@ const history = async (page, redo = false) => {
   await page.keyboard.press(redo ? 'Control+Shift+z' : 'Control+z');
 };
 
-async function download(page, format) {
+async function download(page, format, defaultStyleWarnings = 1) {
   const event = page.waitForEvent('download');
   await page.getByRole('combobox', { name: '导出', exact: true }).selectOption(format.toLowerCase());
+  const panel = page.locator('.subtitle-qc-panel');
   if (format === 'SRT') {
-    const panel = page.locator('.subtitle-qc-panel');
     await expect(panel.getByText(/透明文字会变为可见文字/)).toBeVisible();
-    await button(panel, '继续导出 SRT').click();
+  } else {
+    await expect(panel.getByText('字幕使用 Default 样式，请确认是否符合预期。', { exact: true })).toHaveCount(defaultStyleWarnings);
   }
+  await button(panel, `继续导出 ${format}`).click();
   const result = await event;
   expect(await result.failure()).toBeNull();
   return readFile(await result.path(), 'utf8');
@@ -95,7 +97,7 @@ test('ass static project preview save reload and format exports', async ({ page 
   await page.reload();
   await verifyVideo(page);
   await expect(text(page)).toHaveValue(modified);
-  const ass = await download(page, 'ASS');
+  const ass = await download(page, 'ASS', 2);
   expect(ass).toContain(modified);
   const imported = await page.request.post('/api/ass/import', { data: { source: ass } });
   expect(imported.status()).toBe(200);

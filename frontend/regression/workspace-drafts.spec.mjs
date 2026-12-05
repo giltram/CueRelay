@@ -27,10 +27,12 @@ async function verifyVideo(page, selectFirst = true) {
   }
 }
 
-async function download(page, name) {
+async function download(page, name, confirmQc = false) {
   const event = page.waitForEvent('download');
-  if (name === '导出 ASS') await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
-  else await button(page, name).click();
+  if (name === '导出 ASS') {
+    await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
+    if (confirmQc) await button(page.locator('.subtitle-qc-panel'), '继续导出 ASS').click();
+  } else await button(page, name).click();
   return readFile(await (await event).path(), 'utf8');
 }
 
@@ -295,7 +297,7 @@ test('workspace draft IndexedDB write failure leaves editing and export usable',
   await expect(page.getByText('本地草稿未能保存或读取。', { exact: false })).toBeVisible();
   await text(page).fill('还能继续编辑');
   await expect(text(page)).toHaveValue('还能继续编辑');
-  expect(await download(page, '导出 ASS')).toContain('还能继续编辑');
+  expect(await download(page, '导出 ASS', true)).toContain('还能继续编辑');
   expect(await records(page)).toMatchObject([{ document: { cues: [{ text: '上次成功保存的草稿' }] } }]);
   await page.reload();
   await restore(page).click();

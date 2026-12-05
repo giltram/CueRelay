@@ -117,6 +117,7 @@ test('member subtitle revocation and ordered recovery preserve draft media selec
   expect(current.revision).toBe(original.revision);
   const downloaded = page.waitForEvent('download');
   await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
+  await button(page.locator('.subtitle-qc-panel'), '继续导出 ASS').click();
   expect(await (await downloaded).failure()).toBeNull();
   await configure(adminContext, { edit_subtitles: true });
   await observe(page);

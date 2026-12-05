@@ -22,7 +22,7 @@ for (const [path, audio] of [[file, true], [silent, false]]) {
     '-c:v', 'libx264', '-g', audio ? '24' : '48', '-keyint_min', audio ? '24' : '48', '-sc_threshold', '0', '-bf', '3',
     '-pix_fmt', 'yuv420p', ...(audio ? ['-c:a', 'aac'] : []), path]);
 }
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true });
 const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 } });
 const errors = [], unexpected = [];
 context.on('page', p => p.on('pageerror', error => errors.push(String(error))));

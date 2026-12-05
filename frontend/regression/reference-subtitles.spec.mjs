@@ -161,7 +161,10 @@ test('project reference optional creation validates atomically and English short
   await request(page.context(), '/api/me/settings', 'PATCH', { language_preference: 'en' });
   await page.reload();
   await page.setViewportSize({ width: 1100, height: 620 });
-  await expect(panel(page).getByText('No reference matches the current interval', { exact: true })).toBeVisible();
+  // Project position now restores the selected default cue, including its applied interval.
+  await expect(page.locator('.row-number[aria-pressed="true"]')).toHaveText('1');
+  await expect(panel(page).locator('[data-reference-current]')).toHaveText(['参考甲 <script>', '参考乙', '参考丙']);
+  await expect(panel(page).getByText('No reference matches the current interval', { exact: true })).toHaveCount(0);
   await expect(panel(page).getByText('参考甲 <script>', { exact: true })).toBeVisible();
   await expect(panel(page).locator('textarea,input,[contenteditable]')).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath('reference-short-en.png') });

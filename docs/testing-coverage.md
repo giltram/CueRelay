@@ -1,13 +1,17 @@
 # 已实现功能测试覆盖矩阵
 
-入口快照：2026-12-05，统一入口现有 **62 场景**（原52 + ASS静态标签2 + 成员权限3 + 参考字幕3 + QC规则2）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
+入口快照：2026-12-05，统一入口现有 **69 场景**（此前62 + 设置导入导出3 + 表头筛选1 + TXT持久化/冲突2 + ASS源报告1）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
 
 范围以 [架构入口的当前实现](architecture.md#当前可运行入口)、模块 README、`frontend/src/navigation/routes.ts` 和 `backend/application/urls.py` 为准。当前是手动保存的整文档 revision、内存撤销历史及本机恢复副本；实时协作、审核、租约、事件重放和服务端修改历史尚未实现，不列为功能缺口。
 
 ## 如何阅读与维护
 
+2026-12-05新增统一入口：`run_isolated_regression.py --suite all` 组合前端检查、全部后端（含 `application.settings_transfer.tests`）、69个统一浏览器场景及12个独立专项；`--suite features` 仅新7场景+12专项。新增场景和专项不重复计数。范围及本轮实际结果见 [实施记录](plans/new-feature-regression.md)。
+
+本轮最终完整入口已实际执行：69/69统一场景、12/12专项、773/773单元及8/8脚本检查通过；后端316通过/1项Nginx skip，无失败/错误。逐场真实边界仍按下表区分，不把本地格式HTTP或fixture视为项目落库证明。最终证据与全部未验收边界见 [验收结果](plans/new-feature-regression.md#最终完整验收)。
+
 - **真实 E2E**：Chromium → Vite 代理 → Django Session/CSRF/API → PostgreSQL。统一入口为 `backend/browser_tests/regression.py` 的 `WorkspaceRegressionTests`，`frontend/regression/playwright.config.mjs` 管理浏览器与 Vite。局部故障注入会另行说明；本地工作区的格式 HTTP / IndexedDB 路径并不验证项目落库。
-- **独立真库脚本**：旧 `browser-tests` 中也有真实后端流程，需单独准备专用播种库、服务和 `BROWSER_TEST_PASSWORD`；不计入上述 62 场景，也不能由统一套件结果推定它们通过。播种入口为 `backend/browser_tests/seed.py`、`seed_projects.py`。
+- **独立真库脚本**：旧 `browser-tests` 中也有真实后端流程，需单独准备专用播种库、服务和 `BROWSER_TEST_PASSWORD`；不计入上述 69 场景，也不能由统一套件结果推定它们通过。播种入口为 `backend/browser_tests/seed.py`、`seed_projects.py`。
 - **浏览器专项**：真实 Chrome/Chromium、DOM、媒体、Worker 或 IndexedDB；账号/项目 HTTP 可能是 fixture，格式可能调用真实 Python codec 或无状态 Django HTTP。这类检查不证明数据库权限、事务或持久化。独立 JASSUB WASM 对照是纯引擎检查，不是浏览器 E2E。
 - **后端 / 单元**：Django `TestCase` / `TransactionTestCase` 验证数据库及 HTTP 契约，`SimpleTestCase` 验证无数据库转换接口；Vitest 验证规则、状态和适配器。所在同一列不表示全部使用 PostgreSQL。
 - 表中 `R/` = `frontend/regression/`，`B/` = `frontend/browser-tests/`，`F/` = `frontend/src/`，`D/` = `backend/`。文件名是可检索入口；`—` 表示本次核对未找到对应层级的场景，不表示没有其他层测试。
@@ -67,7 +71,7 @@
 
 ## 统一真实回归场景快照
 
-以下是代码入口数量，不是本次运行结果。`backend/browser_tests/regression.py` 当前有 62 个 `test_*` 入口；按对应 Playwright 文件分组如下。它们共享真实后端编排，但本地分支只验证格式 HTTP / 浏览器状态，故不能按“62 个功能都已落库验证”理解。
+以下是代码入口数量，不是本次运行结果。`backend/browser_tests/regression.py` 当前有 69 个 `test_*` 入口；按对应 Playwright 文件分组如下。它们共享真实后端编排，但本地分支只验证格式 HTTP / 浏览器状态，故不能按“62 个功能都已落库验证”理解。
 
 | 场景文件 | 场景数 | 主要范围 |
 | --- | ---: | --- |
@@ -89,7 +93,11 @@
 | [member-permissions.spec.mjs](../frontend/regression/member-permissions.spec.mjs) | 3 | 权限配置CAS、独立能力、撤权/恢复保留工作区 |
 | [reference-subtitles.spec.mjs](../frontend/regression/reference-subtitles.spec.mjs) | 3 | 参考字幕创建/设置、播放联动、过期读取隔离 |
 | [qc-rules.spec.mjs](../frontend/regression/qc-rules.spec.mjs) | 2 | QC快照/术语联动、检查与读取过期隔离 |
-| 合计 | **62** | 当前代码入口数量；本轮未重跑完整62场景 |
+| [settings-transfer.spec.mjs](../frontend/regression/settings-transfer.spec.mjs) | 3 | 三scope文件、真实冲突/原子拒绝、权限默认不选、样式身份/术语副本 |
+| [cue-filters.spec.mjs](../frontend/regression/cue-filters.spec.mjs) | 1 | 480行跨窗口筛选、平移/替换、完整保存刷新与ASS下载 |
+| [txt-filling.spec.mjs](../frontend/regression/txt-filling.spec.mjs) | 2 | 真实角色映射、保存/JSONB恢复/撤回/继续，409保留个人来源和远端正文 |
+| [ass-report.spec.mjs](../frontend/regression/ass-report.spec.mjs) | 1 | 创建与本地导入的真实报告、失败保留/修复换文件 |
+| 合计 | **69** | 当前代码入口数量；本轮实际结果见新增功能实施记录 |
 
 核对方法：对照路由/API、模块 README 与测试断言，检查 `route.fulfill` / `route.fetch` / 纯 codec 调用以判别边界，并核对 Django 入口与 Playwright 场景。选择器一一对应的可执行检查为 `scripts/test_regression_selection.py`；此前45个入口/场景一一对应检查、该轮定向10/10及完整冷缓存45/45曾实际执行通过（不作为本轮52场景结果）；耗时、失败修正历史与证据见 testing.md，历史35/35不替代本轮验收。独立专项、真片源、Firefox/WebKit独立实际结果另列；真实Safari、真实 OS 权限/辅助技术和完整网络故障矩阵均不能由统一套件的通过推定已验收。GitHub Actions 仍暂缓。
 
@@ -117,3 +125,18 @@
 ## 旧专项维护（2026-12-05）
 
 默认单元命令、窗口化、行菜单、历史、样式、设置响应竞态和TXT专项的修复与实际结果见 [修复记录](plans/legacy-test-repairs.md)。这些是现有独立测试的维护，不计入上表62场景；浏览器HTTP夹具仍不证明真实数据库持久化。
+
+## 新功能增量覆盖（2026-12-05）
+
+| 功能 | 统一真实HTTP/PostgreSQL | 统一调度的独立专项 |
+| --- | --- | --- |
+| 个人/组织/项目设置导入导出 | 3场：文件下载上传、选择分组、真实409原子拒绝、保留未选表单/权限、刷新、样式锚点与术语fork；后端全量含21项transfer测试 | settings-transfer：三页完整UI、权限/归档、错误文件、语言及布局 |
+| 表头筛选 | 480行中240结果跨虚拟窗口选择、平移/限定替换、完整文档保存刷新及ASS下载，未命中事件不变 | cue-filters：样式/正文、IME/键盘、隐藏定位、TXT及布局联动 |
+| ASS源报告 | 创建/本地两个入口走真实格式HTTP；失败保留，源行/Comment定位及修复换文件；最终数据库无新项目 | ass-compatibility-report：200项截断、中英、窄屏及多个标签 |
+| TXT填轴/映射/恢复 | 真设置映射→填入→保存→两次JSONB刷新静默恢复→撤回/undo→继续保存；另真实409保留个人来源及服务器快照 | txt-filling、txt-speaker-rules、txt-filling-reference、saved-txt-recovery |
+| 编码关键帧 | 个人设置文件场景验证两个字段真实持久化；媒体交互由专项验证 | video-keyframes：独立显示/吸附、取消/预算/密集索引 |
+| 工作位置/视频恢复 | TXT真实项目刷新流程兼容当前选行恢复；完整媒体位置边界由专项验证 | video-restore（包含project-position-checks） |
+| 分栏比例记忆 | 不属于服务器持久字段 | workbench-resize：调整/复位、刷新、范围隔离、存储失败 |
+| 批量诊断 | 原真实诊断业务错误场景继续保留 | batch-diagnostics、batch-diagnostics-sensitive：历史/计数/采样/下载/脱敏/身份 |
+
+上表专项使用真实浏览器/媒体/IndexedDB及部分无状态格式HTTP，但项目API可能是fixture；它们不证明项目落库或真实OS权限。全部执行状态以实施记录为准。

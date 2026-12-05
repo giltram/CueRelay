@@ -2,7 +2,9 @@
 
 从仓库根目录运行本页命令。测试不需要 `.env`、生产密钥、开发账号或开发数据库。环境要求同根目录 README：Python 3.11、Node 26、npm、FFmpeg；数据库可用 Docker Compose 启动专用 PostgreSQL 16。真实代理回归另需 Nginx。
 
-按已实现功能区分真库 E2E、浏览器 fixture、单元/集成与人工边界的索引见 [测试覆盖矩阵](testing-coverage.md)。统一回归当前有 **62 个场景**；这是代码入口数量，实际执行结果按各轮记录分别列出。旧测试入口修复见 [2026-12-05记录](plans/legacy-test-repairs.md)，历史 33/35/52 等场景的执行与失败记录保留，不代表当前全量通过。
+按已实现功能区分真库 E2E、浏览器 fixture、单元/集成与人工边界的索引见 [测试覆盖矩阵](testing-coverage.md)。统一回归当前有 **69 个场景**；这是代码入口数量，实际执行结果按各轮记录分别列出。旧测试入口修复见 [2026-12-05记录](plans/legacy-test-repairs.md)，历史 33/35/52 等场景的执行与失败记录保留，不代表当前全量通过。
+
+2026-12-05最终完整入口实际结果：统一浏览器69/69、新功能专项12/12、前端单元773/773、scripts8/8均通过；后端316通过、1项Nginx环境skip，系统/迁移/类型/构建/ASS引擎检查通过。源码在运行期间不变，测试服务已清理。统计层级、失败修正与证据见 [最终验收](plans/new-feature-regression.md#最终完整验收)；不能把该skip算成通过或推定已完成所有平台/人工验收。
 
 ## 全新克隆准备
 
@@ -22,12 +24,31 @@ Linux 浏览器系统库可用 `cd frontend && npx playwright install --with-dep
 
 ## 运行
 
+完整回归与新功能定向回归共用一次性 PostgreSQL、隔离 Vite 缓存和证据目录：
+
+```sh
+# 前端单元/类型/构建/ASS引擎、scripts检查、全部后端、69个统一场景及12个新功能专项
+.venv/bin/python scripts/run_isolated_regression.py --suite all --pg-bin /absolute/postgres/bin
+# 只跑7个新增真实服务端场景和12个专项
+.venv/bin/python scripts/run_isolated_regression.py --suite features --pg-bin /absolute/postgres/bin
+# 只跑独立专项；可加 --feature-specialist txt-filling 选择单条
+.venv/bin/python scripts/run_isolated_regression.py --suite feature-specialists --pg-bin /absolute/postgres/bin
+# 只跑指定真实场景（--entry可重复）；不会顺带跑专项
+.venv/bin/python scripts/run_isolated_regression.py --suite features --entry test_transfer_project --pg-bin /absolute/postgres/bin
+```
+
+`--suite full` 仍只运行统一浏览器场景；`--suite backend` 运行全部后端（含设置导入导出）及系统/迁移检查。`all` 不包含需单独评估的平台、180秒媒体、生产包及原3项媒体specialists，仍按下文独立运行。所有命令不读取 `.env`、不复用开发数据库、不自动重试。Nginx 不在 PATH 时用 `--nginx /absolute/path/to/nginx`，未安装时代理测试会明确 skip，不能称为完整通过。
+
+新功能专项清单唯一维护于 `scripts/browser-regression/feature-specialists.json`：设置文件、筛选、ASS报告、TXT填轴/角色映射/参考联动/保存恢复、关键帧、视频/工作位置恢复、分栏比例和批量诊断/脱敏。每个脚本独立报告退出码、耗时及日志，失败仍继续后续脚本；内部检查点不折算为数据库E2E。默认使用仓库锁定的Chromium。真实服务端场景逐场冷缓存，专项共享本轮独立Vite且HTTP可能为fixture。
+
+证据目录含 `metadata.json`、`django-results.json`（实际执行数、失败/错误/skip）、`scenario-results.jsonl`、逐场 Playwright JSON/trace，以及专项独立 `result.json` / 日志。`all` 的前置检查分别保留 scripts/unit/ass-engine/build 日志，任何检查失败均使最终退出码非零。当前执行与失败修正记录见 [新功能回归实施记录](plans/new-feature-regression.md)。
+
 后端全部既有回归（真实 PostgreSQL，包括多连接竞争、迁移和 HTTP 权限）：
 
 ```sh
 .venv/bin/python backend/manage.py check --settings=application.test_settings
 .venv/bin/python backend/manage.py makemigrations --check --dry-run --settings=application.test_settings
-.venv/bin/python backend/manage.py test accounts ass_format srt_format http_api organizations projects diagnostics --settings=application.test_settings --noinput -v 2
+.venv/bin/python backend/manage.py test accounts ass_format srt_format http_api organizations projects diagnostics application.settings_transfer.tests --settings=application.test_settings --noinput -v 2
 .venv/bin/python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
@@ -48,7 +69,7 @@ cd ..
 
 `test:ass-compatibility` 复用仓库 `.venv` 的 Python codec 和真实 JASSUB WASM；不需要浏览器、服务或数据库。构建及首次启动 Vite 会校验许可材料，首次联网下载约 80MB 固定校验和的依赖源码，之后复用 `.open-source-cache`；不能通过删除许可材料步骤来让测试通过。
 
-统一真实浏览器回归（当前62场景）：
+统一真实浏览器回归（当前69场景）：
 
 ```sh
 .venv/bin/python backend/manage.py test browser_tests.regression --settings=application.test_settings --noinput -v 2

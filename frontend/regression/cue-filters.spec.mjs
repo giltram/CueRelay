@@ -1,0 +1,41 @@
+import { readFile } from 'node:fs/promises';
+import { test, expect, fixtures, button, rows, openWorkspace, saveDocument, readProject } from './helpers.mjs';
+
+test('filtered project edits persist full document and export hidden events unchanged', async ({ page }) => {
+  await openWorkspace(page);
+  const before = await readProject(page);
+  await page.locator('.cue-text-heading .cue-filter-trigger').click();
+  await page.locator('.cue-filter-panel:popover-open').getByLabel('包含文字', { exact: true }).fill('KEEP');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.cue-filter-count')).toHaveText('240 / 480 行');
+  expect(await rows(page).count()).toBeLessThan(240);
+  await button(page, '选择这 240 行').click();
+  await button(page, '时间平移').click();
+  const shift = page.getByRole('dialog', { name: '时间平移', exact: true });
+  await expect(shift.getByRole('status')).toHaveText('将平移 240 行');
+  await shift.getByLabel('时间偏移（毫秒）').fill('+10');
+  await button(shift, '应用平移').click();
+  expect((await readProject(page)).document).toEqual(before.document);
+  await saveDocument(page, 1);
+  await button(page, '查找字幕').click();
+  await page.getByLabel('查找字幕文本', { exact: true }).fill('KEEP');
+  await button(page, '展开替换').click();
+  await page.getByLabel('替换文本', { exact: true }).fill('DONE');
+  await button(page, '替换筛选结果中的全部匹配').click();
+  await expect(page.locator('.cue-replace-feedback')).toContainText('240');
+  const stored = await saveDocument(page, 2);
+  const expected = { ...before.document, cues: before.document.cues.map(cue => cue.text.startsWith('KEEP')
+    ? { ...cue, text: cue.text.replace('KEEP', 'DONE'), start_ms: cue.start_ms + 10, end_ms: cue.end_ms + 10 } : cue) };
+  expect(stored.document).toEqual(expected);
+  const pending = page.waitForEvent('download');
+  await page.getByLabel('导出', { exact: true }).selectOption('ass');
+  await button(page, '继续导出 ASS').click();
+  const ass = await readFile(await (await pending).path(), 'utf8');
+  expect(ass.match(/^Dialogue:/gm)).toHaveLength(480);
+  expect(ass.match(/OTHER \d+/g)).toHaveLength(240);
+  expect(ass.match(/DONE \d+/g)).toHaveLength(240);
+  await page.reload();
+  await expect(page.locator('.cue-filter-count')).toHaveCount(0);
+  expect((await readProject(page)).document).toEqual(expected);
+  expect((await page.request.get(fixtures.projectPath)).status()).toBe(200);
+});

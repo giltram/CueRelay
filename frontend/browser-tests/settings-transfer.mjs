@@ -8,7 +8,7 @@ import { uiDocument } from './ass-codec.mjs';
 
 const baseURL = process.env.SETTINGS_TRANSFER_URL || 'http://127.0.0.1:5173';
 const artifacts = mkdtempSync(join(tmpdir(), 'cuerelay-settings-transfer-ui-'));
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true });
 const context = await browser.newContext({ baseURL, locale: 'zh-CN', viewport: { width: 1440, height: 950 }, acceptDownloads: true });
 context.setDefaultTimeout(10000);
 const qc = JSON.parse(readFileSync(new URL('../../shared/qc-rules.json', import.meta.url))).enabled;

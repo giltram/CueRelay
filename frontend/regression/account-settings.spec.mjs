@@ -123,7 +123,7 @@ test('account preferences persist restore and stay isolated after failed saves',
   await button(page, '保存显示设置').click();
   const response = await display;
   expect(response.status()).toBe(200);
-  expect(response.request().postDataJSON()).toEqual({ audio_display_mode: 'waveform' });
+  expect(response.request().postDataJSON()).toEqual({ audio_display_mode: 'waveform', show_keyframes: true, show_video_keyframes: true });
   expect((await preference(page)).shortcut_overrides).toEqual(saved.shortcut_overrides);
   await page.reload();
   await expect(commit).toHaveValue('Shift+KeyT'); await expect(focus).toHaveValue('Ctrl+Space');

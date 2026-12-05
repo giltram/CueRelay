@@ -54,7 +54,7 @@ const sensitive = /REVIEW(?:_(?:MARKER|OLD|NEW|BOUNDARY|VALUE|CASE)|-token)|eyJF
 const directions = ['apply', 'undo', 'redo'];
 const mediaDir = mkdtempSync(join(tmpdir(), 'cuerelay-sensitive-batch-'));
 const media = referenceMedia(mediaDir);
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true });
 const errors = [], results = [], evidence = [];
 async function exportNow(page) {
   const [download] = await Promise.all([

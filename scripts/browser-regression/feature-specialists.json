@@ -1,0 +1,14 @@
+[
+  {"script":"settings-transfer","variable":"SETTINGS_TRANSFER_URL"},
+  {"script":"cue-filters","variable":"CUE_FILTERS_URL"},
+  {"script":"ass-compatibility-report","variable":"ASS_REPORT_URL"},
+  {"script":"txt-filling","variable":"TXT_FILLING_URL"},
+  {"script":"txt-speaker-rules","variable":"TXT_FILLING_URL"},
+  {"script":"txt-filling-reference","variable":"TXT_FILLING_URL"},
+  {"script":"saved-txt-recovery","variable":"TXT_FILLING_URL"},
+  {"script":"video-keyframes","variable":"KEYFRAMES_URL"},
+  {"script":"video-restore","variable":"VIDEO_RESTORE_URL"},
+  {"script":"workbench-resize","variable":"WORKBENCH_RESIZE_URL"},
+  {"script":"batch-diagnostics","variable":"DIAGNOSTICS_URL"},
+  {"script":"batch-diagnostics-sensitive","variable":"DIAGNOSTICS_URL"}
+]

@@ -1,6 +1,6 @@
 """Opt-in disposable PostgreSQL + fresh Vite cache/evidence per scenario; never reads .env.
 
-Use --suite full/targeted/backend/platform/media/production/specialists. --pg-bin must point to
+Use --suite all/features/full/targeted/backend/platform/media/production/specialists/feature-specialists. --pg-bin must point to
 an installed PostgreSQL bin directory; no existing cluster is used or kept.
 """
 import argparse
@@ -18,7 +18,12 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 TARGETED = ['test_auxiliary_handbook', 'test_auxiliary_diagnostics', 'test_unknown_split',
             'test_unknown_styles', 'test_network_transport', 'test_network_session', 'test_network_revocation_recovery']
-BACKEND = ['accounts', 'diagnostics', 'http_api.test_identity', 'projects', 'ass_format.test_splitting', 'ass_format.test_styles']
+BACKEND = ['accounts', 'ass_format', 'srt_format', 'http_api', 'organizations', 'projects',
+           'diagnostics', 'application.settings_transfer.tests']
+FEATURE_ENTRIES = ['test_transfer_personal', 'test_transfer_organization', 'test_transfer_project',
+                   'test_filtered_document_persistence', 'test_txt_mapping_persistence',
+                   'test_txt_save_conflict', 'test_ass_source_report']
+FEATURE_MANIFEST = ROOT / 'scripts/browser-regression/feature-specialists.json'
 
 
 def worker():
@@ -34,6 +39,8 @@ def worker():
         env = {**os.environ, 'CUERELAY_E2E_EVIDENCE': str(folder),
                'CUERELAY_API_TARGET': self.live_server_url,
                'CUERELAY_REGRESSION_FIXTURES': json.dumps(self.fixtures)}
+        if scenario == 'feature specialist: ':
+            env['CUERELAY_FEATURE_SPECIALISTS'] = '1'
         command = ['node', 'node_modules/playwright/cli.js', 'test', '--config',
                    str(ROOT / 'scripts/browser-regression/playwright.config.mjs'), '--grep', scenario,
                    '--output', str(folder / 'test-results')]
@@ -42,7 +49,7 @@ def worker():
         started = time.monotonic()
         with (folder / 'playwright.log').open('w') as log:
             result = subprocess.run(command, cwd=ROOT / 'frontend', env=env, stdout=log,
-                                    stderr=subprocess.STDOUT, timeout=300)
+                                    stderr=subprocess.STDOUT, timeout=3600 if scenario == 'feature specialist: ' else 300)
         print((folder / 'playwright.log').read_text(), flush=True)
         with (Path(os.environ['CUERELAY_E2E_RUN']) / 'scenario-results.jsonl').open('a') as log:
             log.write(json.dumps({'entry': self._testMethodName, 'scenario': scenario,
@@ -50,29 +57,49 @@ def worker():
         result.check_returncode()
     WorkspaceRegressionTests.run_browser = run_browser
     suite = os.environ['CUERELAY_E2E_SUITE']
-    if suite in {'platform', 'media', 'production', 'specialists'}:
+    entries = json.loads(os.environ.get('CUERELAY_E2E_ENTRIES', '[]'))
+    if entries:
+        targets = ['browser_tests.regression.WorkspaceRegressionTests.' + method for method in entries]
+    elif suite in {'platform', 'media', 'production', 'specialists', 'feature-specialists'}:
         from browser_tests.platforms import PlatformRegressionTests
         PlatformRegressionTests.run_browser = run_browser
-        targets = ['browser_tests.platforms.PlatformRegressionTests.test_' + suite]
+        targets = ['browser_tests.platforms.PlatformRegressionTests.test_' + ('features' if suite == 'feature-specialists' else suite)]
+    elif suite in {'all', 'features'}:
+        from browser_tests.platforms import PlatformRegressionTests
+        PlatformRegressionTests.run_browser = run_browser
+        targets = (BACKEND + ['browser_tests.regression'] if suite == 'all' else
+                   ['browser_tests.regression.WorkspaceRegressionTests.' + method for method in FEATURE_ENTRIES])
+        targets += ['browser_tests.platforms.PlatformRegressionTests.test_features']
     elif suite == 'backend':
         targets = BACKEND
     elif suite == 'targeted':
         targets = ['browser_tests.regression.WorkspaceRegressionTests.' + method for method in TARGETED]
     else:
         targets = ['browser_tests.regression']
-    from django.core.management import execute_from_command_line
-    execute_from_command_line(['manage.py', 'test', *targets, '--settings=application.test_settings', '--noinput', '-v', '2'])
+    from django.core.management import call_command, execute_from_command_line
+    if suite in {'all', 'backend'}:
+        call_command('check')
+        call_command('makemigrations', check=True, dry_run=True)
+    execute_from_command_line(['manage.py', 'test', *targets, '--settings=application.test_settings',
+                              '--testrunner=browser_tests.result_runner.RecordingDiscoverRunner', '--noinput', '-v', '2'])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite', choices=['full', 'targeted', 'backend', 'platform', 'media', 'production', 'specialists'], required=True)
+    parser.add_argument('--suite', choices=['all', 'features', 'full', 'targeted', 'backend', 'platform', 'media', 'production', 'specialists', 'feature-specialists'], required=True)
+    parser.add_argument('--entry', action='append', help='Run an explicit unified Django test method (repeatable; no specialist scripts)')
+    parser.add_argument('--feature-specialist', choices=[item['script'] for item in json.loads(FEATURE_MANIFEST.read_text())], help='Select one script in --suite feature-specialists')
     parser.add_argument('--browser', choices=['chromium', 'firefox', 'webkit'], default='chromium')
     parser.add_argument('--specialist', choices=['video-restore', 'audio-timeline', 'audio-audition'], help='Run one named specialist explicitly; default runs all three')
     parser.add_argument('--production-app', action='store_true', help='Use an already built production bundle for platform/media evaluation')
     parser.add_argument('--webkit-driver', type=Path, help='Isolated playwright package for frozen macOS WebKit compatibility evaluation only')
     parser.add_argument('--pg-bin', type=Path, required=True)
+    parser.add_argument('--nginx', type=Path, help='Explicit Nginx executable for real reverse-proxy tests')
     args = parser.parse_args()
+    if args.entry and args.suite not in {'full', 'targeted', 'features'}:
+        parser.error('--entry requires full/targeted/features')
+    if args.feature_specialist and args.suite != 'feature-specialists':
+        parser.error('--feature-specialist requires --suite feature-specialists')
     if args.suite not in {'platform', 'media', 'production', 'specialists'} and args.browser != 'chromium':
         parser.error('Unified suite remains Chromium; use --suite platform for compatibility evaluation')
     if args.specialist and args.suite != 'specialists':
@@ -89,6 +116,12 @@ def main():
     env = {key: os.environ[key] for key in ['PATH', 'HOME', 'TMPDIR', 'LANG', 'LC_ALL'] if key in os.environ}
     env.update(CUERELAY_E2E_RUN=str(run), CUERELAY_E2E_SUITE=args.suite, CUERELAY_E2E_BROWSER=args.browser,
                PYTHONUNBUFFERED='1', NO_COLOR='1', DEBUG='vite:deps,pw:webserver')
+    if args.entry:
+        env['CUERELAY_E2E_ENTRIES'] = json.dumps(args.entry)
+    if args.feature_specialist:
+        env['CUERELAY_FEATURE_SPECIALIST'] = args.feature_specialist
+    if args.nginx:
+        env['NGINX_BINARY'] = str(args.nginx.resolve())
     if args.specialist:
         env['CUERELAY_SPECIALIST'] = args.specialist
     if args.production_app:
@@ -100,7 +133,8 @@ def main():
         port = listener.getsockname()[1]
     env.update(CUERELAY_TEST_PGPORT=str(port), PGPASSWORD='cuerelay-test-only', PSQLRC='/dev/null')
     meta = {'suite': args.suite, 'browser': args.browser, 'port': port, 'envFile': False, 'keepdb': False,
-            'retries': 0, 'run': str(run), 'production_app': args.production_app, 'webkit_driver': str(args.webkit_driver) if args.webkit_driver else None}
+            'retries': 0, 'run': str(run), 'entries': args.entry, 'feature_specialist': args.feature_specialist,
+            'production_app': args.production_app, 'webkit_driver': str(args.webkit_driver) if args.webkit_driver else None}
     def snapshot(name):
         paths = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, text=True).splitlines()
         # Only repository source, never ignored private files, logs or .env.
@@ -129,6 +163,17 @@ def main():
     started = False
     print('RUN_DIRECTORY=' + str(run), flush=True)
     try:
+        checks = []
+        if args.suite == 'all':
+            for name, command in [
+                ('scripts', [sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_*.py']),
+                ('unit', ['npm', '--prefix', 'frontend', 'run', 'test', '--', '--run']),
+                ('ass-engine', ['npm', '--prefix', 'frontend', 'run', 'test:ass-compatibility']),
+                ('build', ['npm', '--prefix', 'frontend', 'run', 'build']),
+            ]:
+                result = logged(command, name + '.log', timeout=600)
+                checks.append({'check': name, 'exit': result.returncode})
+            meta['checks'] = checks
         logged([pg / 'initdb', '-D', run / 'data', '-U', 'cuerelay_test', '--auth=scram-sha-256',
                 f'--pwfile={password}', '--encoding=UTF8', '--locale=C'], 'initdb.log', check=True, timeout=60)
         password.unlink()
@@ -137,7 +182,7 @@ def main():
         started = True
         start = time.monotonic()
         result = logged([sys.executable, __file__, '--worker'], 'django.log', timeout=10800)
-        meta.update(exit=result.returncode, seconds=time.monotonic() - start)
+        meta.update(exit=result.returncode or int(any(item['exit'] for item in checks)), seconds=time.monotonic() - start)
         logged([pg / 'psql', '-X', '-h', '127.0.0.1', '-p', port, '-U', 'cuerelay_test', '-d', 'postgres',
                 '-At', '-c', 'SELECT datname FROM pg_database ORDER BY datname'], 'databases-after.txt', check=True, timeout=30)
     finally:
@@ -149,6 +194,8 @@ def main():
         meta['source_unchanged'] = before == snapshot('source-after.json')
         meta['default_cache_after'] = cache_hashes()
         meta['default_cache_unchanged'] = meta['default_cache_before'] == meta['default_cache_after']
+        if (run / 'django-results.json').exists():
+            meta['django'] = json.loads((run / 'django-results.json').read_text())
         (run / 'metadata.json').write_text(json.dumps(meta, indent=2))
         print(json.dumps({key: value for key, value in meta.items() if key not in {'default_cache_before', 'default_cache_after'}}), flush=True)
     return meta.get('exit', 1)

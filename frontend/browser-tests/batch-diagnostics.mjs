@@ -8,7 +8,7 @@ import { performanceDocument } from './performance-fixtures.mjs';
 import { referenceMedia } from './reference-scroll-fixtures.mjs';
 const media = referenceMedia(mkdtempSync(join(tmpdir(), 'cuerelay-batch-diagnostics-')));
 const doc = performanceDocument(5000);
-const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-audio-output'] });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true, args: ['--disable-audio-output'] });
 const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
 let validation = 'real', held, user = 1;
 const errors = [];

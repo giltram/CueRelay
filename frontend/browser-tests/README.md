@@ -9,6 +9,12 @@ TXT 审查回归：运行隔离 Vite 后，`TXT_FILLING_URL=http://127.0.0.1:529
 
 现有功能套件入口见 `package.json` 的 `test:*`，要求已安装 Chrome、FFmpeg、Node 和仓库 `.venv`。`ass-codec.mjs` 调用后端纯 codec 创建合法夹具，不访问数据库。脚本分别使用各自的 URL 环境变量，默认地址请查看对应文件。
 
+## 新功能统一调度
+
+从仓库根目录执行 `.venv/bin/python scripts/run_isolated_regression.py --suite features --pg-bin /absolute/postgres/bin`，组合7个新增真实服务端场景与12个独立专项。只跑专项用 `--suite feature-specialists`，单条加 `--feature-specialist <script>`。清单唯一维护于 `scripts/browser-regression/feature-specialists.json`，由 `platform-tests/features.spec.mjs`逐脚本记录日志、退出码和耗时；使用锁定Chromium、独立Vite/后端，不借用已有业务服务。
+
+专项覆盖设置文件、筛选、ASS源报告、TXT填轴/映射/参考/恢复、关键帧、工作位置、分栏记忆和批量诊断/脱敏。HTTP fixture专项不证明数据库持久化；对应7个统一场景走真实Session/CSRF/API/PostgreSQL。完整前端/后端及浏览器入口为 `--suite all`，实际结果见 `docs/plans/new-feature-regression.md`。
+
 ## 工作区离开确认
 
 启动 `npm run dev -- --port 5241 --strictPort` 后运行 `npm run test:workspace-navigation`（`WORKSPACE_NAVIGATION_URL` 可覆盖）。使用 Chromium、真实 Python ASS codec、合成视频和 IndexedDB，项目 HTTP 使用可控保存夹具，不写业务数据库。覆盖已保存/改回原值不提示、回首页后直接新建、离开前取消保留输入与节点、保存延迟/失败/重试、未应用时间及导出备份、明确放弃与历史重返、浏览器前进/后退、新标签页隔离、空白本地工作区/非法时间输入及英文交互。

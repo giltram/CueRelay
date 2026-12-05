@@ -1,0 +1,31 @@
+import { readFile } from 'node:fs/promises';
+import { test, expect, fixtures, button, login, listPath } from './helpers.mjs';
+
+test('ass rejected source report uses real HTTP and protects local draft and project creation', async ({ page }) => {
+  const source = await readFile(fixtures.subtitles, 'utf8');
+  const broken = source.replace('你好，世界', '{\\move(1,2,3,4)\\k20}你好，世界').replace('保留注释', '{\\clip(1,2,3,4)}保留注释');
+  const file = (name, body) => ({ name, mimeType: 'text/plain', buffer: Buffer.from(body) });
+  const report = page.getByRole('alert', { name: 'ASS 文件兼容性报告', exact: true });
+  await login(page, listPath, fixtures.organizer);
+  await button(page, '新建项目').click();
+  const creation = page.getByRole('dialog', { name: '新建项目', exact: true });
+  await creation.getByLabel('项目名称', { exact: true }).fill('保留表单');
+  await creation.getByLabel('选择 ASS / SRT 文件', { exact: true }).setInputFiles(file('bad.ass', '\ufeff' + broken.replaceAll('\n', '\r\n')));
+  await expect(report.locator('li')).toHaveCount(3);
+  await expect(report).toContainText('事件 2（Comment）');
+  await expect(report).toContainText('第 19 行');
+  await expect(button(creation, '创建并打开')).toBeDisabled();
+  await creation.getByLabel('更换 ASS / SRT 文件', { exact: true }).setInputFiles(file('fixed.ass', source));
+  await expect(report).toHaveCount(0);
+  await expect(creation.getByLabel('项目名称', { exact: true })).toHaveValue('保留表单');
+  await button(creation, '取消').click();
+  await page.goto('/workspace/local');
+  const editor = page.getByLabel('字幕中文文本', { exact: true });
+  await editor.fill('未保存文字');
+  await page.getByRole('textbox', { name: '入点', exact: true }).fill('0:');
+  await page.getByLabel('导入 ASS / SRT 字幕', { exact: true }).setInputFiles(file('bad.ass', broken));
+  await button(page, '替换当前字幕').click();
+  await expect(report.locator('li')).toHaveCount(3);
+  await expect(editor).toHaveValue('未保存文字');
+  await expect(page.getByRole('textbox', { name: '入点', exact: true })).toHaveValue('0:');
+});

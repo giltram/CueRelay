@@ -13,7 +13,7 @@ const artifacts = mkdtempSync(join(tmpdir(), 'cuerelay-cue-filters-'));
 const videoFile = join(artifacts, 'video.mp4');
 execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=160x90:r=10:d=8', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=8', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', videoFile]);
 const bytes = readFileSync(videoFile), origin = process.env.CUE_FILTERS_URL || 'http://127.0.0.1:5308';
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true });
 let activePage;
 const checks = [], fixture = uiDocument(['Default', 'Other', 'ThisStyleNameIsIntentionallyVeryLongToCheckWrappingWithoutHorizontalScrolling']);
 fixture.cues = Array.from({ length: 480 }, (_, i) => ({ id: `new-${i}`, start_ms: i * 10, end_ms: i * 10 + 10, style_id: fixture.styles[i % 2].id, text: `${i % 2 ? 'OTHER' : 'KEEP'} ${i}` })).reverse();

@@ -35,6 +35,89 @@ class WorkspaceRegressionTests(RegressionFixture):
             'CUERELAY_REGRESSION_FIXTURES': json.dumps(self.fixtures),
         }, check=True, timeout=240)
 
+    def test_transfer_personal(self):
+        self.run_browser('settings transfer personal file selective import survives refresh and rejects stale preview')
+        personal = PersonalSettings.objects.get(user=self.member)
+        self.assertEqual(personal.audio_display_mode, 'waveform')
+        self.assertFalse(personal.show_keyframes)
+        self.assertTrue(personal.show_video_keyframes)
+        self.assertEqual(personal.shortcut_overrides, {'split-text': ['Ctrl+KeyT']})
+
+    def test_transfer_organization(self):
+        before_permissions = self.project.organization.member_permissions
+        self.run_browser('settings transfer organization file keeps permissions opt in and rejects atomic stale groups')
+        organization = self.project.organization
+        organization.refresh_from_db()
+        self.assertTrue(organization.qc_rules['enabled']['short-gap'])
+        self.assertEqual(organization.member_permissions, before_permissions)
+        self.assertEqual(organization.speaker_rules, [{'aliases': ['hero'], 'style_name': 'Emphasis'}])
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.revision, 1)
+        self.assertEqual(self.project.speaker_rules, [])
+
+    def test_transfer_project(self):
+        before = self.project.document
+        self.run_browser('settings transfer project file merges styles and forks glossary without changing subtitle identity')
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.revision, 2)
+        self.assertEqual(self.project.document['cues'], before['cues'])
+        self.assertEqual(self.project.document['source'], before['source'])
+        self.assertEqual(self.project.document['styles'][0]['id'], before['styles'][0]['id'])
+        self.assertEqual(self.project.document['styles'][0]['fields']['Fontsize'], '42')
+        self.assertEqual(self.project.document['styles'][-1]['name'], 'Imported')
+
+    def seed_feature_document(self, events):
+        source = self.project.document['source'].split('Dialogue:', 1)[0] + '\n'.join(events) + '\n'
+        self.project = create_project(self.organizer, self.project.organization_id, name='新功能回归',
+                                      description='', source=source, media=self.project.media)
+        self.fixtures.update(projectPath=f'/api/organizations/{self.project.organization_id}/projects/{self.project.pk}',
+                             workspacePath=f'/organizations/{self.project.organization_id}/projects/{self.project.pk}/workspace')
+
+    def test_filtered_document_persistence(self):
+        self.seed_feature_document([
+            f'Dialogue: 0,0:00:{index // 100:02}.{index % 100:02},0:00:{(index + 1) // 100:02}.{(index + 1) % 100:02},'
+            f'{"Default" if index % 2 == 0 else "Emphasis"},,0000,0000,0000,,{"KEEP" if index % 2 == 0 else "OTHER"} {index}'
+            for index in reversed(range(480))])
+        before = self.project.document
+        self.run_browser('filtered project edits persist full document and export hidden events unchanged')
+        self.project.refresh_from_db()
+        expected = [{**cue, 'text': cue['text'].replace('KEEP', 'DONE'),
+                     'start_ms': cue['start_ms'] + 10, 'end_ms': cue['end_ms'] + 10}
+                    if cue['text'].startswith('KEEP') else cue for cue in before['cues']]
+        self.assertEqual(self.project.revision, 3)
+        self.assertEqual(self.project.document, {**before, 'cues': expected})
+
+    def seed_txt_document(self):
+        self.seed_feature_document([
+            'Dialogue: 0,0:00:00.00,0:00:02.00,Default,,0000,0000,0000,,',
+            'Dialogue: 0,0:00:02.00,0:00:04.00,Default,,0000,0000,0000,,',
+            'Dialogue: 0,0:00:04.00,0:00:06.00,Default,,0000,0000,0000,,已有译文'])
+
+    def test_txt_mapping_persistence(self):
+        self.seed_txt_document()
+        self.run_browser('txt mapped fill saves to real project and resumes personal source after JSONB reload')
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.revision, 3)
+        self.assertEqual([cue['text'] for cue in self.project.document['cues']], ['已经填入', '继续填入', '已有译文'])
+        styles = {style['id']: style['name'] for style in self.project.document['styles']}
+        self.assertEqual([styles[cue['style_id']] for cue in self.project.document['cues']], ['Emphasis', 'Emphasis', 'Default'])
+
+    def test_txt_save_conflict(self):
+        self.seed_txt_document()
+        before = self.project.document
+        self.run_browser('txt real save conflict preserves source progress and remote subtitle snapshot')
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.revision, 2)
+        self.assertEqual(self.project.document, {**before, 'cues': [*before['cues'][:2], {**before['cues'][2], 'text': '远端保留'}]})
+
+    def test_ass_source_report(self):
+        before = self.project.document
+        self.run_browser('ass rejected source report uses real HTTP and protects local draft and project creation')
+        self.assertEqual(Project.objects.count(), 1)
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.document, before)
+        self.assertEqual(self.project.revision, 1)
+
     def test_qc_rules(self):
         self.run_browser('qc rules settings isolate organization snapshots and invalidate editing and export reports with complete glossary')
 

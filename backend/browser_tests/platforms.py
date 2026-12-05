@@ -23,6 +23,10 @@ class PlatformRegressionTests(RegressionFixture):
     def test_specialists(self):
         self.run_browser('media existing file handle timeline and rendered PCM specialists')
 
+    def test_features(self):
+        # Each maintained script is a separately reported Playwright test.
+        self.run_browser('feature specialist: ')
+
     def test_production(self):
         self.run_browser('production handbook licenses and source archive downloads')
         self.project.refresh_from_db()
