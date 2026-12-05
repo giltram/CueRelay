@@ -19,6 +19,7 @@ import type projectUi from './locales/en/projectUi.json';
 import type qcRules from './locales/en/qcRules.json';
 import type reference from './locales/en/reference.json';
 import type server from './locales/en/server.json';
+import type settingsTransfer from './locales/en/settingsTransfer.json';
 import type shortcuts from './locales/en/shortcuts.json';
 import type speakerRules from './locales/en/speakerRules.json';
 import type srt from './locales/en/srt.json';
@@ -47,6 +48,7 @@ export interface TranslationResources {
   qcRules: typeof qcRules;
   reference: typeof reference;
   server: typeof server;
+  settingsTransfer: typeof settingsTransfer;
   shortcuts: typeof shortcuts;
   speakerRules: typeof speakerRules;
   srt: typeof srt;

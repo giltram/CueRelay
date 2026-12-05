@@ -5,6 +5,7 @@ import { useLocale } from './react';
 export interface LanguageControl {
   preference: LanguagePreference; pending: boolean; error: MessageValue;
   select: (preference: LanguagePreference) => Promise<void>;
+  acceptImported?: () => void;
 }
 export function LanguageSelector({ control }: { control: LanguageControl }) {
   useLocale();

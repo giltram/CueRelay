@@ -20,6 +20,8 @@ import { GlossarySettings } from '../glossary-ui/GlossarySettings';
 import { ProjectStyleManager } from '../style-ui/ProjectStyleManager';
 import { permits } from '../contracts/permissions';
 import { orderCues } from '../subtitle-model/cue-order';
+import { SettingsTransfer } from '../settings-transfer-ui/SettingsTransfer';
+import type { SettingsSection } from '../contracts/settings-transfer';
 
 /** Metadata and styles share one saved project snapshot/CAS, independent of any editor. */
 export function ProjectSettingsPage({ organization, organizationId, projectId, request, header, enabled, navigate }: {
@@ -37,6 +39,7 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
   const [message, setMessage] = useMessageState('');
   const [stylesOpen, setStylesOpen] = useState(false);
   const [retry, setRetry] = useState(0);
+  const [reloadVersions, setReloadVersions] = useState<Partial<Record<SettingsSection, number>>>({});
   const cueRows = useMemo(() => orderCues(project?.document.cues ?? []), [project?.document.cues]);
   useEffect(() => {
     if (!enabled || !organization || project) return;
@@ -122,6 +125,16 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
     <section className="settings-content project-settings-form" aria-label={t("projectUi.projectSettings")}>
       {!organization ? <HeaderNotice role="alert">{t("projectUi.organizationNotFoundOrAccessDenied")}</HeaderNotice>
         : project ? <>
+          <SettingsTransfer request={request} scope="project" organizationId={organizationId} projectId={projectId}
+            enabled={enabled && !busy && !stylesOpen} editable={project.status === 'active'} onImported={result => {
+              setReloadVersions(previous => {
+                const next = { ...previous };
+                for (const key of result.sections) next[key] = (next[key] ?? 0) + 1;
+                return next;
+              });
+              // Refresh saved definitions/version without discarding metadata drafts.
+              void api.get(projectId).then(adoptProject).catch(reason => setError(reason));
+            }} />
           {permits(organization, 'edit_project') ? <form className="account-form" onSubmit={event => { event.preventDefault(); void saveMetadata(); }}>
             <h2>{t("projectUi.projectInformation")}</h2>
             {project.status === 'archived' && <HeaderNotice>{t("projectUi.thisProjectIsArchivedRestoreItBeforeChanging")}</HeaderNotice>}
@@ -138,13 +151,13 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
             {project.status === 'archived' && <p className="hint">{t("projectUi.thisProjectIsArchivedStylesAreReadOnly")}</p>}
             <div className="controls"><button disabled={!enabled || busy} onClick={() => void openStyles()}>{t("projectUi.manageProjectStyles")}</button></div>
           </section>
-          <QcRulesSettings request={request} organizationId={organizationId} projectId={projectId}
+          <QcRulesSettings key={`qc:${reloadVersions.qc ?? 0}`} request={request} organizationId={organizationId} projectId={projectId}
             enabled={enabled} editable={project.status !== 'archived'} />
-          <SpeakerRulesSettings request={request} organizationId={organizationId} projectId={projectId} styles={project.document.styles}
+          <SpeakerRulesSettings key={`speakers:${reloadVersions.speakers ?? 0}`} request={request} organizationId={organizationId} projectId={projectId} styles={project.document.styles}
             enabled={enabled} editable={project.status === 'active'} />
           <ProjectReferenceSettings key={`${organizationId}:${projectId}`} api={api} projectId={projectId} reference={project.reference}
             enabled={enabled} editable={project.status === 'active' && permits(organization, 'edit_project')} />
-          <GlossarySettings request={request} organizationId={organizationId} projectId={projectId}
+          <GlossarySettings key={`glossary:${reloadVersions.glossary ?? 0}`} request={request} organizationId={organizationId} projectId={projectId}
             enabled={enabled} archived={project.status === 'archived'} canUseOrganizationDefault={permits(organization, 'use_organization_glossary')} canFork={permits(organization, 'fork_project_glossary')} editable={permits(organization, 'edit_project_glossary')} />
           <div className="controls"><button disabled={!enabled || busy} onClick={() => void refreshProject()}>{t("projectUi.refreshProjectVersion")}</button></div>
           {message && <HeaderNotice>{message}</HeaderNotice>}

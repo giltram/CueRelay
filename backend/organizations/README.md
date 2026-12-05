@@ -1,5 +1,7 @@
 # organizations
 
+设置文件（2026-12-05）：`style_templates.validate_template_values`公开纯值校验，供高层预览复用；名称唯一性和写权限仍由既有create/update服务在组织锁内检查。导入按名称新增或更新模板，保留目标身份与未提到模板，不接受文件的外部身份。组织QC、映射和成员业务权限仍经各自公开CAS服务；成员/角色不进入文件。见[设置文件契约](../application/settings_transfer/README.md)。
+
 ## 组织member业务权限
 
 `permissions.py`读取shared/member-permissions.json的14个固定key/默认，`services`公开effective_permissions/require_permission/read_permissions/save_permissions。Organization存JSON覆盖与独立permissions_revision；配置读写仅dev/本组织organizer，普通成员只获自身有效权限。写入按User → Organization锁内重查身份并CAS全量替换。can_manage仍保留身份管理含义，添加/移除/角色管理完全不受配置影响。模板三个写入口分别检查create/edit/delete_style_template，不能用整体manage放行。契约和测试见 [成员权限](../../docs/member-permissions.md)。

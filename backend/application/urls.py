@@ -7,9 +7,14 @@ from http_api import style_views as styles
 from http_api import glossary_views as glossary
 from http_api import speaker_rule_views as speaker_rules
 from http_api import qc_rule_views as qc_rules
+from http_api import settings_transfer_views as settings_transfer
 from http_api.srt_views import import_srt, export_srt
 
 urlpatterns = [
+    *[path(prefix + '/settings-transfer/' + action, view)
+      for prefix in ('api/me', 'api/organizations/<int:organization_id>',
+                     'api/organizations/<int:organization_id>/projects/<int:project_id>')
+      for action, view in (('export', settings_transfer.export), ('preview', settings_transfer.preview), ('apply', settings_transfer.apply))],
     path('api/organizations/<int:organization_id>/projects/<int:project_id>/glossary/qc-snapshot', glossary.qc_snapshot),
     path('api/organizations/<int:organization_id>/qc-rules', qc_rules.organization_rules),
     path('api/organizations/<int:organization_id>/projects/<int:project_id>/qc-rules', qc_rules.project_rules),

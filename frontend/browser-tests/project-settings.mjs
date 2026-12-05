@@ -81,7 +81,7 @@ try {
   assert.equal(await settings.evaluate(() => window.opener), null);
   assert.equal(await field(settings, '项目名称').inputValue(), project.name);
   assert.equal(await field(settings, '项目说明').inputValue(), project.description);
-  assert.equal(await settings.locator('dialog, video, input[type=file]').count(), 0);
+  assert.equal(await settings.locator('dialog, video, input[type=file]:visible').count(), 0);
   assert.equal(await settings.getByRole('link', { name: '返回项目列表', exact: true }).count(), 0);
   record('操作直接显示项目设置和归档，移除打开按钮；设置在独立新标签页加载名称说明，项目名称继续进入工作区');
 

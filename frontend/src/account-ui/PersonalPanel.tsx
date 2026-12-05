@@ -4,7 +4,7 @@ import { describe, MessageError } from "../contracts/messages";
 import { msg, t } from "../i18n";
 import { HeaderNotice } from '../page-ui/PageLayout';
 import { captureDiagnosticOrigin, reportFailure } from '../diagnostics/errors';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { type AccountRequest, type Settings } from './api';
 import { bindingFor, effectiveBindings, shortcutDefaults, timingActions, validateOverrides, type ShortcutOverrides, type TimingShortcut } from '../workspace-ui/timing-shortcuts';
 
@@ -18,9 +18,11 @@ function parseShortcutDrafts(drafts: ShortcutDrafts): ShortcutOverrides {
   return Object.fromEntries(Object.entries(drafts).map(([action, text]) => [action, text.split(',').map(key => key.trim()).filter(Boolean)]));
 }
 
-export function PersonalPanel({ request: api, settings, onSettings }: {
+export function PersonalPanel({ request: api, settings, onSettings, imported, onBusyChange }: {
   request: AccountRequest;
   settings: Settings; onSettings: (changes: Partial<Settings>) => void;
+  imported?: Partial<Settings>;
+  onBusyChange?: (busy: boolean) => void;
 }) {
   useLocale();
   const [oldPassword, setOldPassword] = useState('');
@@ -34,6 +36,15 @@ export function PersonalPanel({ request: api, settings, onSettings }: {
   const [recording, setRecording] = useState<TimingShortcut | null>(null);
   const [message, setMessage] = useMessageState('');
   const [busy, setBusy] = useState(false);
+  useEffect(() => { onBusyChange?.(busy); }, [busy, onBusyChange]);
+  useEffect(() => {
+    if (!imported) return;
+    if (imported.shortcut_overrides !== undefined) { setShortcutDrafts(formatShortcutDrafts(imported.shortcut_overrides)); setRecording(null); }
+    if (imported.mouse_sets_cue_boundary !== undefined) setMouseBoundary(imported.mouse_sets_cue_boundary);
+    if (imported.audio_display_mode !== undefined) setAudioMode(imported.audio_display_mode);
+    if (imported.show_keyframes !== undefined) setShowKeyframes(imported.show_keyframes);
+    if (imported.show_video_keyframes !== undefined) setShowVideoKeyframes(imported.show_video_keyframes);
+  }, [imported]);
   async function run(action: () => Promise<void>) {
     const origin = captureDiagnosticOrigin();
     setMessage(''); setBusy(true);

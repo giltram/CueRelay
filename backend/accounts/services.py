@@ -35,7 +35,7 @@ def acknowledge_handbook(user):
     return {'handbook_seen': True}
 
 
-def save_settings(user, changes):
+def validate_settings(changes):
     if not isinstance(changes, dict) or not changes or set(changes) - {'shortcut_overrides', 'audio_display_mode', 'mouse_sets_cue_boundary', 'language_preference', 'show_keyframes', 'show_video_keyframes'}:
         raise ValidationError(localized('server.onlyShortcutAudioDisplayMouseBoundaryAndLanguageSettings', '仅接受快捷键、音频显示或鼠标边界设置。', {}))
     updates = {}
@@ -60,6 +60,13 @@ def save_settings(user, changes):
             if type(changes[field]) is not bool:
                 raise ValidationError(localized('server.keyframeSettingMustBeBoolean', '关键帧显示设置必须是布尔值。'))
             updates[field] = changes[field]
+    return updates
+
+
+@transaction.atomic
+def save_settings(user, changes):
+    updates = validate_settings(changes)
+    User.objects.select_for_update().get(pk=user.pk, is_active=True)
     PersonalSettings.objects.update_or_create(user=user, defaults=updates)
     return settings_for(user)
 

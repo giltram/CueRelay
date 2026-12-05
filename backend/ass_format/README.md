@@ -1,5 +1,7 @@
 # ass_format
 
+设置文件（2026-12-05）：公开纯函数`merge_settings_styles(document, styles=None, script=None)`按名称覆盖定义，保留匹配ID/source_name/origin和完整cues，新增样式只生成新UUID，不接受文件身份。未提供样式不删除；原/结果文档均走完整序列化验证。高层projects拥有锁/CAS/持久化；此函数不读取ORM。
+
 纯 Python 格式边界，仅依赖标准库和 pysubs2；不导入 Django、HTTP、ORM，不读写文件、不访问网络。测试夹具由测试调用方读取。
 
 ## 公共接口

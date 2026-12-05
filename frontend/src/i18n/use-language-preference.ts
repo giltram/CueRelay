@@ -59,6 +59,6 @@ export function useLanguagePreference(userId: number | null, ready: boolean, sav
       if (actor.current === id && sequence.current === serial) setChoice({ ...selected, phase: 'failed', error: reason as Error });
     }
   }
-  return { preference, select, pending: activeChoice?.phase === 'pending',
+  return { preference, select, acceptImported: () => { sequence.current++; setChoice(null); }, pending: activeChoice?.phase === 'pending',
     error: activeChoice?.phase === 'failed' ? activeChoice.error : '' };
 }

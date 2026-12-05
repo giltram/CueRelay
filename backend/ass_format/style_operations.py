@@ -106,3 +106,33 @@ def import_style_snapshots(document, snapshots):
                                  'origin': {'template_id': template['id'], 'revision': template['revision']}})
     serialize_ass(result)
     return result
+
+
+def merge_settings_styles(document, styles=None, script=None):
+    """Merge portable definitions by exact name, keeping IDs, anchors and cues.
+
+    File definitions never carry database identity or provenance. Missing styles
+    remain, so Dialogue and Comment references cannot be orphaned by import.
+    """
+    serialize_ass(document)
+    result = deepcopy(document)
+    if styles is not None:
+        if not isinstance(styles, list) or len(styles) > 1000:
+            fail(localized('settingsTransfer.invalidFile', '设置文件格式无效或版本不受支持。'))
+        by_name = {style['name']: style for style in result['styles']}
+        seen = set()
+        for value in styles:
+            _keys(value, ['name', 'fields'])
+            validate_name(value['name']); validate_fields(value['fields'])
+            if value['name'] in seen:
+                fail(localized('settingsTransfer.duplicateName', '设置文件中有重复名称，请先修正。'))
+            seen.add(value['name'])
+            if value['name'] in by_name:
+                by_name[value['name']]['fields'] = deepcopy(value['fields'])
+            else:
+                result['styles'].append({'id': str(uuid4()), **deepcopy(value), 'source_name': None, 'origin': None})
+    if script is not None:
+        validate_script(script, allow_partial=True)
+        result['script'] = deepcopy(script)
+    serialize_ass(result)
+    return result

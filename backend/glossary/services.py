@@ -170,6 +170,15 @@ def fork_organization_table(actor, organization_id, name):
     org = organization_for(actor, organization_id, lock=True)
     require_permission(actor, org, 'fork_project_glossary')
     source = Glossary.objects.filter(organization=org, is_organization_default=True).first()
+    return copy_table(actor, organization_id, source.pk if source else None, name)
+
+
+@transaction.atomic
+def copy_table(actor, organization_id, source_id, name):
+    """Independent copy for project orchestration, including legacy shared tables."""
+    org = organization_for(actor, organization_id, lock=True)
+    require_permission(actor, org, 'fork_project_glossary')
+    source = Glossary.objects.get(pk=source_id, organization=org) if source_id is not None else None
     target = Glossary.objects.create(organization=org, name=text(name, 'name'), created_by=actor)
     if source:
         # Organization writes use the same organization lock, so this bounded

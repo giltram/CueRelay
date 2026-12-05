@@ -1,5 +1,9 @@
 # projects
 
+## 设置文件（2026-12-05）
+
+`settings_transfer.lock_project/glossary_snapshot/style_values/import_glossary`是高层导入导出编排的公开边界；默认/旧多项目共享术语表导入前复制为独立项目表，检查原fork/edit能力，不修改其他项目。`style_services.import_settings_styles`只用锁内已保存字幕调用纯`ass_format.merge_settings_styles`，按名称更新定义并保留ID、源锚点和完整cues；样式/脚本只touch一次。QC/映射/术语沿用独立版本与只更新所属列的边界。契约、事务和验证见[设置文件模块](../application/settings_transfer/README.md)。
+
 ## 组织member权限（2026-11-22）
 
 业务服务在组织锁内按create/edit/archive/restore_project、edit_subtitles、manage_project_styles及术语具体能力鉴权。普通保存不能改source/styles/script；样式命令检查输入cue差异和输出cue差异，均须字幕权限，assign只属字幕权限。原子创建只需创建能力；归档/CAS/来源/媒体不变量保持。项目GET返回当前操作者effective_permissions供保留工作区观察。参见 [完整权限契约](../../docs/member-permissions.md)，覆盖下文首版固定角色描述。

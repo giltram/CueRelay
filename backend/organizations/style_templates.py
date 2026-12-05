@@ -51,7 +51,8 @@ def template_snapshot(actor, organization_id, template_id, revision):
     return _data(template)
 
 
-def _validate(org, name, fields, reference, source_label, exclude=None):
+def validate_template_values(*, name, fields, reference, source_label):
+    """Validate portable values without reading or mutating any organization."""
     validate_name(name); validate_fields(fields); validate_script(reference)
     if (not isinstance(source_label, str) or len(source_label) > 500
             or any(ord(c) < 32 or c in '\u0085\u2028\u2029' for c in source_label)):
@@ -60,6 +61,10 @@ def _validate(org, name, fields, reference, source_label, exclude=None):
         source_label.encode('utf-8')
     except UnicodeError:
         raise ValidationError(localized('server.invalidSourceDescriptionEncoding', '来源说明编码无效。', {}))
+
+
+def _validate(org, name, fields, reference, source_label, exclude=None):
+    validate_template_values(name=name, fields=fields, reference=reference, source_label=source_label)
     if Template.objects.filter(organization=org, name=name).exclude(pk=exclude).exists():
         raise ValidationError(localized('server.templateNamesMustBeUniqueWithinTheOrganization', '组织内模板名称须唯一。', {}))
 

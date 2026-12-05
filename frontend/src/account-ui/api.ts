@@ -1,4 +1,5 @@
 import { type MessageValue, describe, MessageError, messageFromWire } from '../contracts/messages';
+import type { PersonalPreferences } from '../contracts/personal-settings';
 import { diagnostics } from '../diagnostics';
 import { browserDiagnosticEpoch, diagnosticEpoch } from '../diagnostics/browser-identity';
 import { diagnosticFetch, responseRequestId } from '../diagnostics/http';
@@ -6,7 +7,7 @@ export interface User { id: number; username: string; is_dev: boolean }
 export interface Organization { effective_permissions?: import('../contracts/permissions').EffectivePermissions; id: number; name: string; role: 'organizer' | 'member' | null; can_manage: boolean }
 export interface Member { id: number; user_id: number; username: string; role: 'organizer' | 'member'; is_active: boolean }
 export type Overrides = Partial<Record<import('../workspace-ui/timing-shortcuts').TimingShortcut, string[]>>;
-export interface Settings { language_preference?: import('../i18n/registry').LanguagePreference; handbook_seen: boolean; show_keyframes: boolean; show_video_keyframes: boolean; mouse_sets_cue_boundary: boolean; shortcut_overrides: Overrides; audio_display_mode: import('../media/audio/analysis-types').AudioDisplayMode }
+export interface Settings extends PersonalPreferences { handbook_seen: boolean }
 export const createDefaultSettings = (): Settings => ({ language_preference: 'system', handbook_seen: true, show_keyframes: true, show_video_keyframes: true, shortcut_overrides: {}, audio_display_mode: 'spectrum', mouse_sets_cue_boundary: true });
 export class ApiError extends MessageError {
   constructor(public code: string, message: MessageValue, public requestId?: string) { super(message); }

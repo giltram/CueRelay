@@ -1,5 +1,7 @@
 # Project and ASS transport
 
+设置文件（2026-12-05）：`settings-transfer-api`提供三个scope的export/preview/apply与2MiB严格UTF-8/JSON文件解码。服务端拥有结构校验、权限、预览签名和合并；前端保留原文件对象对应的数据，不构造另一份设置快照或自动重试未知写结果。类型位于contracts/settings-transfer和contracts/personal-settings，交互位于settings-transfer-ui。
+
 `subtitle-api.readTranslationFile` reads `.txt` translation files locally with strict UTF-8 decoding (optional BOM, 1MiB). It does not parse rows, send file bytes, or own editor state. The workspace's TXT filling mode validates the candidate with `ass-api.exportAss` before one undoable edit; project persistence remains explicit. Decode/encoding/type/budget tests are in `subtitle-api.test.ts`.
 
 `projects-api` exposes authenticated project requests through an injected JsonRequest. `project-style-save` and `project-document-save` own the existing one-shot safe retry policies; document/source/style equality stays in explicit lower-level contracts/helpers. They do not own editor state or translate messages.

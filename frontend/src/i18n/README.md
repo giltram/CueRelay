@@ -1,5 +1,7 @@
 # Presentation language
 
+Settings file imports call the language hook's `acceptImported` only when the language group was applied. This clears an earlier failed/transient optimistic choice so App's imported saved preference immediately owns display. Imports are disabled while a language write is pending; other imported groups leave the language choice intact. Covered by `browser-tests/settings-transfer.mjs`.
+
 The public entry point is `index.ts`: `t` for render-time strings, typed `msg` for retained UI feedback, and `formatMessage` for descriptors and errors. `react.tsx` subscribes through react-i18next; `useMessageState` retains the original descriptor/Error and formats it at each render. `LanguageSelector` is a direct control, with immediate application and an inline retry if account persistence fails.
 
 `shared/languages.json` owns product locale IDs, native display names, browser matches, handbook filenames and the single fallback. `registry.ts` derives the supported types/menu/resources; JSON under `locales/<locale>/<module>.json` follows existing modules. i18next handles interpolation and locale-specific plural categories. `en-XA` is generated from English only in dev/test; it is never persisted to accounts or exposed in production. No remote translations, locale routes or extra translation platform.

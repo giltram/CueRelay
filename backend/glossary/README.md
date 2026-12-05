@@ -1,5 +1,9 @@
 # glossary
 
+## 设置文件（2026-12-05）
+
+`settings_transfer`公开`snapshot/portable_entry/validate_entries/entry_key/conflicting_originals/merge_entries`，由上层设置编排调用。按精确trim后原词匹配，覆盖译名/备注/非推荐写法，保留匹配ID及未提供词条；变化才递增词条revision。文件或目标对同一待导入原词存在多译名时报告歧义，不任选记录、不删除旧词条。组织锁内完整校验后分批bulk写入，失败回滚；没有新模型。`services.copy_table`复用原fork完整复制实现，供projects隔离旧共享表，仍检查fork权限，不拥有项目关联。完整契约和验证见[设置文件模块](../application/settings_transfer/README.md)。
+
 ## 组织member权限（2026-11-22）
 
 组织写入/默认身份具象化检查edit_organization_glossary，fork检查fork_project_glossary，项目词条检查edit_project_glossary。沿用组织锁内重新鉴权；项目编排另按use_organization_glossary检查切回，原归档/默认表只读与独立版本不变。见 [成员权限](../../docs/member-permissions.md)。

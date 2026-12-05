@@ -30,6 +30,7 @@ import { OrganizationGlossary } from './glossary-ui/OrganizationGlossary';
 import { OrganizationStyleLibrary } from './style-ui/OrganizationStyleLibrary';
 import { draftScope } from './workspace-drafts/model';
 import { ReadOrder } from './request-state/read-order';
+import type { SettingsSection } from './contracts/settings-transfer';
 
 type TransitionAction = (discard: boolean) => Promise<void | false>;
 interface Transition { label: MessageValue; action: TransitionAction; afterSuccess?: () => Promise<void> }
@@ -50,6 +51,7 @@ export default function App() {
   const [organizationSnapshot, setOrganizationSnapshot] = useState<OrganizationSnapshot | null>(null);
   const [selectedOrganizationId, setOrganizationId] = useState<number | null>(null);
   const [settings, setSettings] = useState<Settings>(createDefaultSettings);
+  const [organizationSettingsReload, setOrganizationSettingsReload] = useState<Record<string, Partial<Record<SettingsSection, number>>>>({});
   const settingsVersions = useRef<Partial<Record<keyof Settings, number>>>({});
   const acceptSavedSettings = useCallback((changes: Partial<Settings>) => {
     for (const field of Object.keys(changes) as (keyof Settings)[]) {
@@ -84,6 +86,8 @@ export default function App() {
   const organizations = organizationSnapshot?.list ?? null;
   const organizationsReady = organizations !== null;
   const organization = organizations?.find(org => org.id === organizationId);
+  const organizationReloadKey = `${owner?.id}:${organization?.id}`;
+  const organizationReload = organizationSettingsReload[organizationReloadKey] ?? {};
   useEffect(() => { diagnostics.setContext({ page: route.kind, organizationId: organizationId ?? undefined, projectId: 'projectId' in route ? route.projectId : undefined }); }, [route, organizationId]);
   useEffect(() => {
     if (!user) return;
@@ -344,17 +348,25 @@ export default function App() {
         organization={organization} organizationId={route.organizationId} projectId={route.projectId}
         request={api} header={header} enabled={Boolean(user && organizationsReady && !busy && !transition)} navigate={navigate} />}
       {isSettings && <SettingsPage user={user ?? owner} organization={organization}
-        organizationQcRules={organization && <QcRulesSettings key={`qc:${owner.id}:${organization.id}`} request={api} organizationId={organization.id}
+        organizationQcRules={organization && <QcRulesSettings key={`qc:${owner.id}:${organization.id}:${organizationReload.qc ?? 0}`} request={api} organizationId={organization.id}
           enabled={Boolean(user && !busy && !transition && route.kind === 'organization-settings')} editable={organization.can_manage} />}
-        organizationSpeakerRules={organization && <SpeakerRulesSettings key={`speakers:${owner.id}:${organization.id}`} request={api} organizationId={organization.id}
+        organizationSpeakerRules={organization && <SpeakerRulesSettings key={`speakers:${owner.id}:${organization.id}:${organizationReload.speakers ?? 0}`} request={api} organizationId={organization.id}
           enabled={Boolean(user && !busy && !transition && route.kind === 'organization-settings')} editable={organization.can_manage} />}
-        organizationGlossary={organization && <OrganizationGlossary key={`glossary:${owner.id}:${organization.id}`} request={api} organizationId={organization.id}
+        organizationGlossary={organization && <OrganizationGlossary key={`glossary:${owner.id}:${organization.id}:${organizationReload.glossary ?? 0}`} request={api} organizationId={organization.id}
           enabled={Boolean(user && !busy && !transition && route.kind === 'organization-settings')} editable={permits(organization, 'edit_organization_glossary')} />}
-        organizationStyles={organization && <OrganizationStyleLibrary key={`${owner.id}:${organization.id}`} request={api} organizationId={organization.id}
+        organizationStyles={organization && <OrganizationStyleLibrary key={`${owner.id}:${organization.id}:${organizationReload.templates ?? 0}`} request={api} organizationId={organization.id}
           canCreate={permits(organization, 'create_style_template')} canEdit={permits(organization, 'edit_style_template')} canDelete={permits(organization, 'delete_style_template')} enabled={Boolean(user && !busy && !transition)} />}
         section={route.kind === 'organization-settings' ? 'organization' : 'personal'} header={header}
         enabled={Boolean(user && !busy && !transition)} ready={route.kind === 'organization-settings' ? organizationsReady : settingsReady}
         request={api} settings={settings} language={language} navigate={navigate} onSettings={acceptSavedSettings}
+        reloadVersions={organizationReload} onOrganizationImported={sections => {
+          setOrganizationSettingsReload(previous => {
+            const versions = { ...previous[organizationReloadKey] };
+            for (const section of sections) versions[section] = (versions[section] ?? 0) + 1;
+            return { ...previous, [organizationReloadKey]: versions };
+          });
+          void loadContext();
+        }}
         onExit={() => requestTransition(msg("app.signOut"), exit)}
         onRetry={() => void loadContext()}
         onChanged={() => void loadContext()}

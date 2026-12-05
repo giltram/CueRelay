@@ -1,5 +1,7 @@
 # accounts
 
+设置文件（2026-12-05）：`validate_settings`公开复用现有偏好校验，不执行写入；`save_settings`在事务中锁活动User后部分更新，与高层设置导入串行。导出只含语言/显示/快捷键鼠标，不含密码、身份、defaults或handbook_seen；成功导入只回传已写字段供App按字段接纳。见[设置文件契约](../application/settings_transfer/README.md)。
+
 账号首次使用确认由 `User.handbook_seen` 持有，默认 false，不与可缺省的 PersonalSettings 行耦合。settings_for 只读附带此状态，save_settings 不接受此字段；acknowledge_handbook(user) 幂等地只更新本人为 true，不创建个人设置行、不改密码/会话、无重置接口。HTTP `POST /api/me/handbook` 只接受 `{}`，复用登录、CSRF 和账号一致性保护。0006 迁移将 last_login 非空的旧用户标记 true，其余旧邀请账号及之后新建账号保留 false。safe_user 的 id/username/is_dev 契约保持不变。回归：test_migrations.HandbookMigrationTests 与 http_api.test_identity 的确认/账号隔离/CSRF/部分设置写入测试。
 
 拥有 User 身份、本人密码、PersonalSettings。User 与 services 中 safe_user、settings_for、save_settings、change_password 是公开契约；shortcuts 读取根 shared JSON 并验证覆盖。delete-row 与其他动作共用覆盖/禁用/恢复及最终有效绑定冲突校验；仅此动作额外支持 Ctrl/Meta+Delete/Backspace，旧账号无覆盖时继续使用这四个默认组合，无需迁移。无组织、HTTP、媒体或格式依赖。账号统一以 username 登录和显示；safe_user 仅返回 id、username、is_dev，不再提供独立显示名。HTTP 改密边界先校验新密码与确认值一致，再调用 change_password 验证旧密码及密码策略。
