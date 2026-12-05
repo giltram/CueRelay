@@ -35,6 +35,8 @@ App 在接纳组织列表后通过其 `readVersion` 作为 `refreshVersion` 显�
 
 初始字幕是基准视频下方的可选文件项。选中后显示文件名并可更换或移除。字幕预检失败时须更换或移除该文件才可创建。更换以新文件为样式和脚本设置的基准，移除恢复空文档的基准。视频与已选字幕均通过校验后，「创建并打开」提交已验证的 ASS 源文本（SRT 已转换），留空时提交 `source: null`。
 
+ASS 被拒时，ProjectForm 只保留失败文件名与 `AssImportError.report`，组合公开 `subtitle-import-ui/AssCompatibilityReport` 在文件项下直接显示源行、事件位置与原因；更换/移除清除旧报告，其他表单输入保持。编码、SRT 和旧服务器错误仍沿用原反馈。报告没有自动修复或保存入口，失败不能创建项目；浏览器回归 `npm run test:ass-report`。
+
 原生 input[type=file] 的 cancel 会冒泡，Modal 仅处理 target=currentTarget 的弹窗自身取消。取消文件选择和空文件 change 均保留表单及当前文件。回归见 `npm run test:project-form`，旧创建地址兼容测试在 navigation/routes.test.ts。
 
 项目列表所有成员均有「项目设置」入口；管理员另有「归档项目」或「恢复项目」，无折叠菜单或打开按钮；点击项目名称进入工作区。「项目设置」默认新开 `/organizations/:organizationId/projects/:projectId/settings`。设置页自行调用 project-data 获取目标详情，不挂载或接纳字幕工作区；修改名称/说明需edit_project且未归档；管理活动项目样式需manage_project_styles，归档时仅查看，无需选择视频。设置页组合 style-ui/ProjectStyleManager，以 subtitle-model/cue-order 提供已保存字幕的显示顺序，不依赖 workspace-ui 内部实现。

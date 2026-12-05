@@ -7,7 +7,7 @@ import re
 from decimal import Decimal
 
 from message_contracts import localized
-from .errors import fail
+from .errors import AssError, fail
 
 TAG = re.compile(r'(alpha|[1-4][ca]|an|pos|[biusc]|r)(.*)', re.DOTALL)
 COLOR = re.compile(r'&H[0-9a-fA-F]{1,6}&')
@@ -39,7 +39,7 @@ def _override(raw, line):
     fail(localized('server.invalidAssOverride', 'ASS 标签不受支持或参数无效：\\{{tag}}', {'tag': raw[:80]}), line)
 
 
-def text_tokens(value, line=None):
+def text_tokens(value, line=None, *, _report=None):
     """Validate a complete body and return (name, parameter) tokens.
 
     Ordinary spans use name='text'; escapes use N/n/h with an empty parameter.
@@ -65,12 +65,17 @@ def text_tokens(value, line=None):
                 if not block.startswith('\\'):
                     fail(localized('server.invalidAssOverride', 'ASS 标签不受支持或参数无效：\\{{tag}}', {'tag': block[:80]}), line)
                 for raw in block[1:].split('\\'):
-                    name, parameter = _override(raw, line)
-                    if name in ('an', 'pos'):
-                        if name in line_tags:
-                            fail(localized('server.duplicateAssLineOverride', '每条字幕最多一个 \\{{tag}} 标签，重置不能清除整行定位。', {'tag': name}), line)
-                        line_tags.add(name)
-                    tokens.append((name, parameter))
+                    try:
+                        name, parameter = _override(raw, line)
+                        if name in ('an', 'pos'):
+                            if name in line_tags:
+                                fail(localized('server.duplicateAssLineOverride', '每条字幕最多一个 \\{{tag}} 标签，重置不能清除整行定位。', {'tag': name}), line)
+                            line_tags.add(name)
+                        tokens.append((name, parameter))
+                    except AssError as error:
+                        if _report is None:
+                            raise
+                        _report(error)
                 cursor = end + 1
             else:
                 if cursor + 1 >= len(value) or value[cursor + 1] not in 'Nnh':
@@ -84,4 +89,4 @@ def text_tokens(value, line=None):
             cursor += 1
     if plain_start < cursor:
         tokens.append(('text', value[plain_start:cursor]))
-    return tokens
+    return tokens if _report is None else []

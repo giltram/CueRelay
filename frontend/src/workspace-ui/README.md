@@ -1,5 +1,21 @@
 # 工作区编辑状态与历史
 
+## 表头筛选与条件选择（2026-12-05）
+
+`EditorWorkbench → use-cue-filters → {cue-filters, line-selection}` 仅拥有当前实例的临时筛选状态；`CueTable → {CueColumnFilter, use-cue-search, use-cue-window}` 消费投影。纯 `cue-filters` 复用 `cue-search.projectCueText/foldEnglish` 和 `subtitle-model/cue-order`，不读取媒体、持久化或历史。样式按稳定 ID 同列 OR，正文的字面包含与空/非空 AND，跨列 AND。样式 `null` 为不限，`[]` 明确零结果；显式全选只选当前所有 ID，清除此列才恢复不限。样式名搜索只改变选项展示。
+
+投影分开返回完整时间序号、真实匹配集合和展示集合。原 ASS 事件顺序不变，行号取完整时间列表（时间编辑后的排序仍沿用原契约）。当前活动行即使不匹配也暂留，行内与提示区明确标记，不计入匹配数量或查找范围；离开活动行后移除。筛选自身不 seek、不写文档、不创建历史步骤，也不触碰当前时间草稿、活动行或焦点。其他隐藏行从批量选择移除，锚点失效回到活动行；因此保留的活动行仍遵守既有活动行属于选择的契约，不会留下隐藏的批量目标。
+
+“选择这 N 行”使用完整匹配 ID，包含虚拟窗口未挂载行，排除暂留行；不由条件更改自动触发。保留仍匹配的活动行及其原始时间输入，否则沿用显式换行的时间输入初始化规则，播放位置保持。Shift 按展示行连选，已有样式、平移、复制/删除等命令仍消费工作区完整选择。清除筛选保留选择和草稿。修改造成非活动选中行不再匹配时，同样去掉隐藏选择。
+
+查找只接收真实匹配 cues；计数、定位、单次和全部替换均限定于此。`ReplaceCueRequest.scopeCueIds` 在点击替换时冻结 ID；`cue-replacement` 在完整文档上只转换这些目标，保留全部未命中事件和原顺序，异步完整 ASS 校验与快照/权限门禁不变。替换后结果可缩小，不会继续扩大批次。没有筛选时保留原全文查找/替换行为。保存、普通 ASS/SRT 导出、QC、预览、撤销和草稿始终接收完整文档，不接收展示投影。
+
+QC 等外部定位、G/Enter、插入/删除、撤销/恢复沿用完整文档目标；新活动目标被隐藏时自动清除筛选并显示说明，通过既有 reveal 使其可见，不悄悄跳过行。当前活动 ID 没变而正文不匹配时仍暂留。进入 TXT 填轴（包括选文件阶段）清除筛选，模式内禁用筛选，以免把个人填轴目标范围误当作匹配列表。初始工作位置恢复发生在未筛选的新实例。工作区隐藏/恢复可保留条件；项目实例替换/刷新初始不限。条件不进入服务器快照、revision、撤销、IndexedDB 或个人草稿。
+
+`CueColumnFilter` 用原生 top-layer popover 处理 Escape/外部关闭，位置随窗口/内部滚动调整并限制在视口内；条件即时生效、关闭不清除。表头按钮紧随列名，列宽手柄仍占列右边缘；已有表头/表体水平滚动同步与 QC/术语组合不变。活动图标另有勾号和可访问名称，不单靠颜色。正文按原英文折叠规则匹配，无正则。
+
+测试：`cue-filters.test.ts`、`npm run test:cue-filters`。执行命令、浏览器截图、与 HEAD 对照的既有失败及限制见 [实施记录](../../../docs/plans/cue-column-filters.md)。
+
 顶栏不再提供常驻「重新加载项目」，EditorWorkbench 不接收 onReload；底层 `useWorkspace.reload` 保留在 app-workspace，入口与未保存保护约定见 [项目重载入口约定](../app-workspace/README.md#项目重载入口约定2026-12-03)。
 
 ## 项目工作位置恢复（2026-12-04）
@@ -295,3 +311,7 @@ TXT 填轴项目模式接收 project.speaker_rules，将完整来源行与选区
 EditorWorkbench 显式传入项目 qc_rules.rules（本地使用系统默认）及账号可访问的请求上下文；useSubtitleQc 继续拥有编辑/导出同一检查会话。document、片长、规则对象或完整术语 stamp 改变使报告待重查。配置沿用 app-workspace 观察按独立 version 接纳，不替换字幕/样式/revision。glossary-data/use-qc-glossary 在每次检查前读取完整有效快照，另在进入/focus/visibility/30秒观察。工作区 GlossaryPanel 的成功词条写入/fork通过显式 onChanged 回调立即作废并刷新快照，无全局事件或业务共享状态。
 
 快照序号和请求上下文分别隔离过期读取；规则变化、隐藏、账号/项目/可访问性变化阻止迟到检查接纳。撤权时 mediaOwnerId 消失，作废旧资源；保留字幕可继续检查格式，但启用术语检查时无法读取有效表会显示 qc-input-unavailable error，重查成功前不能继续导出。术语读取失败从不解释成空表；新增规范 warning 允许继续导出，原 codec 格式错误始终阻断。无规则编辑入口或批量修复。
+
+## ASS 导入兼容性报告（2026-12-05）
+
+本地 `EditorWorkbench.doImport` 接收 `project-data/AssImportError.report`，通过公共 `subtitle-import-ui/AssCompatibilityReport` 在工作区中显示文件名、源行、事件位置与原因。失败不接纳文档、不改字幕、时间草稿、选择或历史；下次实际导入开始时清除旧报告。成功与原有初始化/历史基线流程一致；旧服务器、编码及 SRT 错误继续显示原反馈。报告只是本实例的失败反馈，不进入项目、草稿、QC 或诊断数据模型，也不保留失败 File。源事件序号与工作区按时间显示的行号分开；协议/限制见 [报告模块](../subtitle-import-ui/README.md)，验证 `npm run test:ass-report`。

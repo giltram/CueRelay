@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
-import { importAss } from './ass-api';
+import { AssImportError, importAss } from './ass-api';
+import { applyLanguage, formatMessage } from '../i18n';
 import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -35,4 +36,21 @@ it('rejects files over the byte budget before a request', async () => {
 it('surfaces source-line errors and returns no replacement document', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ issues: [{ line: 5, message: '脚本设置键须为 PlayResX' }] }, { status: 422 })));
   await expect(importAss(new File([source], 'invalid.ass'))).rejects.toThrow('第 5 行：脚本设置键须为 PlayResX');
+});
+
+it('retains structured compatibility locations, limits and request ID for render-time translation', async () => {
+  const issues = [{ code: 'unsupported_or_invalid_ass', line: 19, event: 1, event_type: 'Dialogue',
+    start: '0:00:01.20', end: '0:00:03.40', style: 'Default', tag: '\\k20',
+    message: 'ASS 标签不受支持或参数无效：\\k20', reason: 'server.invalidAssOverride', params: { tag: 'k20' } }];
+  const fetch = vi.fn().mockResolvedValue(Response.json({ issues, report_truncated: true }, { status: 422 }));
+  vi.stubGlobal('fetch', fetch);
+  const error = await importAss(new File([source], 'invalid.ass')).catch(reason => reason);
+  expect(error).toBeInstanceOf(AssImportError);
+  expect(error.report).toEqual({ issues, truncated: true });
+  expect(error.requestId).toBe(fetch.mock.calls[0]![1].headers['x-request-id']);
+  applyLanguage('en');
+  expect(formatMessage(error)).toContain('Line 19');
+  expect(formatMessage(error)).toContain('\\k20');
+  applyLanguage('zh-CN');
+  expect(formatMessage(error)).toContain('第 19 行');
 });

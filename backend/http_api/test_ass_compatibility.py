@@ -4,6 +4,19 @@ from ass_format.test_compatibility import CORPUS, corpus_manifest, assert_docume
 
 
 class AssCompatibilityContractTests(SimpleTestCase):
+    def test_rejection_reports_multiple_tags_and_comment_positions_without_database(self):
+        from ass_format.test_source_report import HEADER, event
+        source = HEADER + event(r'{\move(1,2,3,4)\k20}甲') + event(r'{\clip(1,2,3,4)}注释', kind='Comment')
+        response = self.client.post('/api/ass/import', {'source': source}, content_type='application/json')
+        self.assertEqual(response.status_code, 422)
+        body = response.json()
+        self.assertNotIn('document', body)
+        self.assertFalse(body['report_truncated'])
+        self.assertEqual([issue['event'] for issue in body['issues']], [1, 1, 2])
+        self.assertEqual(body['issues'][-1]['event_type'], 'Comment')
+        self.assertEqual(body['issues'][0]['tag'], r'\move(1,2,3,4)')
+        self.assertEqual(body['issues'][0]['reason'], 'server.invalidAssOverride')
+
     def test_import_export_import_corpus_matches_authored_semantics(self):
         for filename, expected in corpus_manifest()['valid'].items():
             with self.subTest(filename=filename):

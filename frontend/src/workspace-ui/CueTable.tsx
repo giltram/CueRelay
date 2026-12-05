@@ -3,7 +3,8 @@ import { useLocale } from "../i18n/react";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type RefObject, type ReactNode } from 'react';
 import type { Cue } from '../contracts/subtitles';
 import type { ProjectStyle } from '../contracts/styles';
-import { orderCues } from '../subtitle-model/cue-order';
+import { CueColumnFilter } from './CueColumnFilter';
+import type { CueFilterState } from './use-cue-filters';
 import { CueContextMenu, type CueMenuAction } from './CueContextMenu';
 import type { SelectionModifiers } from './line-selection';
 import type { ShortcutOverrides } from './timing-shortcuts';
@@ -17,6 +18,8 @@ import { clampCueColumnWidth, cueColumns, cueRowNumberWidth, cueTableMinimumWidt
 
 interface Props {
   cues: Cue[];
+  filtering: CueFilterState;
+  onSelectMatching: () => void;
   styles: ProjectStyle[];
   selectedId: string | null;
   currentTime: number;
@@ -41,13 +44,13 @@ interface Props {
 
 export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, onSelect, onContextSelect, onAction,
   editable, hasVideo, shortcutOverrides, searchEnabled, searchEpoch, onReplace, timeShiftEnabled, onTimeShift, workspace,
-  qc, glossary, revealCueId, initialRevealCueId }: Props) {
+  qc, glossary, revealCueId, initialRevealCueId, filtering, onSelectMatching }: Props) {
   useLocale();
   const [menu, setMenu] = useState<{ x: number; y: number; cueId: string; keyboard: boolean } | null>(null);
   const menuCue = menu ? cues.find(cue => cue.id === menu.cueId) : undefined;
   useEffect(() => { if (!searchEnabled || (menu && !menuCue)) setMenu(null); }, [searchEnabled, menuCue, menu]);
   const closeMenu = () => { setMenu(null); workspace.current?.focus({ preventScroll: true }); };
-  const rows = useMemo(() => orderCues(cues), [cues]);
+  const rows = filtering.visible;
   const [widths, setWidths] = useState(defaultCueColumnWidths);
   const [headingMinimumWidth, setHeadingMinimumWidth] = useState(0);
   const scroll = useRef<HTMLDivElement>(null);
@@ -57,7 +60,10 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
   // Initial project restoration must not replay when the QC panel toggles later.
   useEffect(() => { if (initialRevealCueId) reveal(initialRevealCueId); }, []);
   useEffect(() => { if (revealCueId) reveal(revealCueId.id); }, [revealCueId, qc?.open]);
-  const search = useCueSearch({ cues, selectedId, epoch: searchEpoch, enabled: searchEnabled, editable, workspace, onSelect, onReveal: reveal, onReplace,
+  useEffect(() => {
+    if (selectedId && (filtering.active || filtering.clearedForNavigation)) reveal(selectedId);
+  }, [selectedId, filtering.active, filtering.clearedForNavigation]);
+  const search = useCueSearch({ cues: filtering.matching, filtered: filtering.active, selectedId, epoch: searchEpoch, enabled: searchEnabled, editable, workspace, onSelect, onReveal: reveal, onReplace,
     onShow() { if (pane.current && !pane.current.getClientRects().length) { qc?.onClose(); glossary?.onClose(); } } });
   const highlights = useMemo(() => new Map(search.matches.map(match => [match.cueId, match.ranges])), [search.matches]);
   const handlers = useRef({ onSelect, onContextSelect });
@@ -70,6 +76,11 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
   const selectedSet = new Set(selectedIds);
   const names = new Map(styles.map(style => [style.id, style.name]));
   const actions = <div className="cue-list-actions">
+    {filtering.active && <>
+      <span className="cue-filter-count" role="status">{t('workspaceUi.filterRowCount', { count: filtering.matching.length, total: cues.length })}</span>
+      <button type="button" disabled={!searchEnabled || !filtering.matching.length} onClick={onSelectMatching}>{t('workspaceUi.selectMatchingRows', { count: filtering.matching.length })}</button>
+      <button type="button" onClick={filtering.clear}>{t('workspaceUi.clearFilters')}</button>
+    </>}
     <button type="button" data-time-shift aria-haspopup="dialog" disabled={!timeShiftEnabled} onClick={event => {
       event.currentTarget.focus({ preventScroll: true }); onTimeShift();
     }}>{t('workspaceUi.timeShift')}</button>
@@ -80,7 +91,7 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
     {glossary && <button data-glossary aria-label={t('workspaceUi.glossary')} aria-expanded={glossary.open} aria-pressed={glossary.open}
       disabled={!searchEnabled} onClick={glossary.onToggle}>{t('workspaceUi.glossary')}</button>}
   </div>;
-  const table = <table style={{ minWidth: Math.max(cueTableMinimumWidth(widths), headingMinimumWidth) }} aria-rowcount={rows.length + 1}
+  const table = <table style={{ minWidth: Math.max(cueTableMinimumWidth(widths), headingMinimumWidth) }} aria-rowcount={cues.length + 1}
     onFocusCapture={event => rowWindow.onFocus((event.target as HTMLElement).closest<HTMLTableRowElement>('tr[data-cue-id]')?.dataset.cueId ?? null)}
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) rowWindow.onFocus(null); }}
     onKeyDownCapture={event => {
@@ -101,7 +112,7 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
         const gap = rowWindow.offsets[index] - previousEnd;
         return <Fragment key={cue.id}>
           {gap > 0 && <tr aria-hidden="true" className="cue-spacer"><td colSpan={6} style={{ height: gap }} /></tr>}
-          <CueRow cue={cue} number={index + 1}
+          <CueRow cue={cue} number={filtering.numbers.get(cue.id)!} retained={cue.id === filtering.retainedId}
             registerRow={rowWindow.registerRow} onSelect={selectRow} onMenu={openMenu} menuEnabled={searchEnabled}
             selected={selectedSet.has(cue.id)} primary={cue.id === selectedId}
             playing={currentTime >= cue.start_ms && currentTime < cue.end_ms}
@@ -113,11 +124,15 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
       </tbody>
     </table>;
   return <section className="cue-list" data-qc-open={qc?.open || glossary?.open || undefined}>
-    <CueTableHeading widths={widths} scroll={scroll} actions={actions} onMinimumWidth={setHeadingMinimumWidth}
+    <CueTableHeading widths={widths} scroll={scroll} actions={actions}
+      styleFilter={<CueColumnFilter column="style" styles={styles} filters={filtering.filters} onChange={filtering.change} disabled={!searchEnabled} />}
+      textFilter={<CueColumnFilter column="text" styles={styles} filters={filtering.filters} onChange={filtering.change} disabled={!searchEnabled} />} onMinimumWidth={setHeadingMinimumWidth}
       onResize={(column, width) => setWidths(previous => ({ ...previous, [column.id]: clampCueColumnWidth(column, width) }))} />
     <div className="cue-list-body"><div className="cue-table-pane" ref={pane}>
     {search.open && <CueSearchBar search={search} enabled={searchEnabled} editable={editable} />}
-    <div className="table-scroll" ref={scroll} data-windowed={rowWindow.enabled || undefined}>{table}{!cues.length && <p className="empty">{t("workspaceUi.noSubtitlesYetChooseStartAndEndTimes")}</p>}</div>
+    {filtering.retainedId && <p className="cue-filter-note" role="status">{t('workspaceUi.filterRetainedRow')}</p>}
+    {filtering.clearedForNavigation && <p className="cue-filter-note" role="status">{t('workspaceUi.filtersClearedForNavigation')}</p>}
+    <div className="table-scroll" ref={scroll} data-windowed={rowWindow.enabled || undefined}>{table}{filtering.active && !filtering.matching.length && <p className="empty">{t('workspaceUi.filterNoRows')} <button type="button" onClick={filtering.clear}>{t('workspaceUi.clearFilters')}</button></p>}{!cues.length && <p className="empty">{t("workspaceUi.noSubtitlesYetChooseStartAndEndTimes")}</p>}</div>
     </div>{qc?.open && qc.panel}{glossary?.open && glossary.panel}</div>
     {menu && menuCue && searchEnabled && <CueContextMenu x={menu.x} y={menu.y} keyboard={menu.keyboard} editable={editable}
       canMerge={selectedSet.size > 1 && selectedSet.has(menuCue.id)} hasVideo={hasVideo} overrides={shortcutOverrides}

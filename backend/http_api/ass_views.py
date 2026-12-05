@@ -8,6 +8,7 @@ from .message_response import MessageResponse as Response
 from ass_format import AssError, empty_document as make_empty, parse_ass, serialize_ass, split_document, apply_style_operation, style_usage
 from ass_format import copy_lines, paste_lines
 from ass_format import inspect_document
+from ass_format import rejected_source_report
 
 
 @api_view(["POST"])
@@ -48,7 +49,8 @@ def import_ass(request):
             return Response({"issues": [{"code": "invalid_request", "message": localized('server.onlyTheSourceFieldIsAccepted', '仅接受 source 字段', {})}]}, status=400)
         return Response({"document": parse_ass(data["source"])})
     except AssError as error:
-        return Response({"issues": [error.issue]}, status=422)
+        report = rejected_source_report(data['source'], error)
+        return Response({'issues': report['issues'], 'report_truncated': report['truncated']}, status=422)
     except RequestDataTooBig:
         return Response({"issues": [{"code": "too_large", "message": localized('server.requestBodyIsTooLarge', '请求体过大', {})}]}, status=413)
 

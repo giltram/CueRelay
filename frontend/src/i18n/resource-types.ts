@@ -2,6 +2,7 @@
 import type accountUi from './locales/en/accountUi.json';
 import type app from './locales/en/app.json';
 import type appWorkspace from './locales/en/appWorkspace.json';
+import type assCompatibility from './locales/en/assCompatibility.json';
 import type assPreview from './locales/en/assPreview.json';
 import type common from './locales/en/common.json';
 import type diagnostics from './locales/en/diagnostics.json';
@@ -29,6 +30,7 @@ export interface TranslationResources {
   accountUi: typeof accountUi;
   app: typeof app;
   appWorkspace: typeof appWorkspace;
+  assCompatibility: typeof assCompatibility;
   assPreview: typeof assPreview;
   common: typeof common;
   diagnostics: typeof diagnostics;

@@ -19,8 +19,11 @@ import { EMPTY_KEYFRAMES } from '../media/keyframe-index';
 import { useVideoKeyframes } from '../media/use-video-keyframes';
 import { LocalVideoPlayer } from '../media/LocalVideoPlayer';
 import { auditionRange, formatTime, isFullscreenPlaybackShortcut, parseTime, seekVideo, snapTime, type AuditionMode } from '../media/playback';
-import { downloadFile, exportAss, loadEmptyDocument, splitAss } from '../project-data/ass-api';
+import { AssImportError, downloadFile, exportAss, loadEmptyDocument, splitAss } from '../project-data/ass-api';
+import { AssCompatibilityReport } from '../subtitle-import-ui/AssCompatibilityReport';
+import type { AssCompatibilityReport as CompatibilityReport } from '../contracts/ass-compatibility';
 import { exportSrt, importSubtitleFile } from '../project-data/subtitle-api';
+import { useCueFilters } from './use-cue-filters';
 import { CueTable } from './CueTable';
 import { TimePointControl } from './TimePointControl';
 import { ResizableWorkbench } from './ResizableWorkbench';
@@ -146,6 +149,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const audioAudition = useAudioAudition(mediaFile, video, visible);
   const cancelAudition = audioAudition.stop;
   const [error, setErrorState] = useMessageState('');
+  const [importReport, setImportReport] = useState<{ filename: string; report: CompatibilityReport } | null>(null);
   const setError = useCallback((message: MessageValue) => {
     if (message) diagnostics.record('workspace', 'user_error', 'error', { error: safeError(message instanceof Error ? message : new Error()) });
     setErrorState(message);
@@ -208,6 +212,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     finish: edits.finish, travel: edits.travel, pending: transforming, onBusy: setBusy,
     active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && canEdit,
     stop: cancelAudition, play: cue => audioAudition.start(auditionRange('selection', cue.start_ms, cue.end_ms, duration)) });
+  const filtering = useCueFilters(edits, filling.enabled);
   const fillingTargetId = filling.choosing || !edits.state.txtFilling ? filling.startCueId
     : txtCurrentTarget(edits.state.txtFilling)?.cueId ?? null;
   useProjectPosition({ storageKey: positionKey, initialPosition,
@@ -384,7 +389,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     }
     run(() => {
       const state = edits.current();
-      const selection = lineSelection(state, cue.id, orderCues(state.document?.cues ?? []).map(item => item.id), modifiers);
+      const selection = lineSelection(state, cue.id, filtering.visible.map(item => item.id), modifiers);
       const active = state.document?.cues.find(item => item.id === selection.selectedId);
       const next = state.selectedId === selection.selectedId ? state : withSelection(state, active);
       edits.navigate({ ...next, ...selection }); cancelAudition();
@@ -393,6 +398,15 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
         video.pause(); seekVideo(video, active.start_ms); setCurrentTime(video.currentTime * 1000);
       }
     });
+  }
+
+  function selectMatchingCues() {
+    if (!controlsEnabled || filling.enabled || transforming.current || composing.current || !filtering.matching.length) return;
+    const state = edits.current();
+    const active = filtering.matching.find(cue => cue.id === state.selectedId) ?? filtering.matching[0];
+    const next = active.id === state.selectedId ? state : withSelection(state, active);
+    edits.navigate({ ...next, selectedIds: filtering.matching.map(cue => cue.id), selectionAnchorId: active.id });
+    cancelAudition();
   }
 
   function selectCueForContext(cue: Cue) {
@@ -652,7 +666,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   async function doImport(file: File) {
     const origin = captureDiagnosticOrigin();
     diagnostics.record('editor', 'import', 'start');
-    setBusy(true); setPendingImport(null); setError('');
+    setBusy(true); setPendingImport(null); setError(''); setImportReport(null);
     try {
       const imported = await importSubtitleFile(file);
       const initialized = initializeDocument(imported, () => `new-${crypto.randomUUID()}`);
@@ -664,7 +678,8 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       cancelAudition();
     } catch (reason) {
       reportFailure('editor', 'import', reason, origin);
-      setErrorState(msg("workspaceUi.editableImportRejectedCurrentSubtitlesWereKeptValue", { v0: reason as Error }));
+      if (reason instanceof AssImportError) setImportReport({ filename: file.name, report: reason.report });
+      else setErrorState(msg("workspaceUi.editableImportRejectedCurrentSubtitlesWereKeptValue", { v0: reason as Error }));
     }
     finally { setBusy(false); }
   }
@@ -813,6 +828,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
         </div>
       )}
       {error && <HeaderNotice className="header-error" role="alert">{error}</HeaderNotice>}
+      {importReport && <AssCompatibilityReport filename={importReport.filename} report={importReport.report} />}
       {outsideDuration && <HeaderNotice className="header-warning">{t("workspaceUi.someSubtitlesExtendBeyondTheVideoCheckThe")}</HeaderNotice>}
 
       {subtitles.active && <HeaderNotice className="ass-preview-status" data-phase={subtitles.status.phase}
@@ -822,7 +838,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       </HeaderNotice>}
       <ResizableWorkbench persistenceKey={project && mediaOwnerId !== undefined
         ? workbenchLayoutKey(mediaOwnerId, project.organization_id, project.id, project.media) : undefined} subtitles={
-        <CueTable cues={document?.cues || []} styles={document?.styles || []} selectedId={filling.enabled ? fillingTargetId ?? null : selectedId} currentTime={currentTime}
+        <CueTable filtering={filtering} onSelectMatching={selectMatchingCues} cues={document?.cues || []} styles={document?.styles || []} selectedId={filling.enabled ? fillingTargetId ?? null : selectedId} currentTime={currentTime}
           selectedIds={filling.enabled ? fillingTargetId ? [fillingTargetId] : [] : selectedIds} onContextSelect={cue => { if (!filling.enabled && !pendingTiming) selectCueForContext(cue); }}
           onAction={(action, cue) => {
             if (filling.enabled || !controlsEnabled || transforming.current || composing.current) return;

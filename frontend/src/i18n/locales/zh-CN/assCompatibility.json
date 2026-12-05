@@ -1,0 +1,9 @@
+{
+  "title": "ASS 文件兼容性报告",
+  "help": "导入已拒绝。请按源文件行号在外部工具中修正，另存后重新导入。",
+  "event": "事件 {{event}}（{{type}}）",
+  "style": "样式：{{style}}",
+  "truncated": "仅显示前 {{count}} 个问题；请修正后重新导入以继续检查。",
+  "scope": "事件序号包含 Dialogue 和 Comment，按文件顺序计数。损坏的记录可能遮住后续问题，修正后需重新检查。",
+  "supportedFormat": "查看支持的格式与标签"
+}

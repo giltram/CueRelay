@@ -1,0 +1,9 @@
+{
+  "title": "ASS file compatibility report",
+  "help": "Import rejected. Fix the source lines in an external tool, save a copy, and import again.",
+  "event": "Event {{event}} ({{type}})",
+  "style": "Style: {{style}}",
+  "truncated": "Showing only the first {{count}} issues. Fix them and import again to continue checking.",
+  "scope": "Event numbers include Dialogue and Comment in file order. Broken records may hide further issues; check again after fixing them.",
+  "supportedFormat": "Supported formats and tags"
+}

@@ -13,6 +13,7 @@ interface Props {
   number: number;
   selected: boolean;
   primary: boolean;
+  retained?: boolean;
   playing: boolean;
   currentMatch?: TextRange;
   styleName: string | undefined;
@@ -24,7 +25,7 @@ interface Props {
 }
 
 /** Immutable cue references and per-row flags keep unrelated edits/playback cheap. */
-export const CueRow = memo(function CueRow({ cue, number, selected, primary, playing, currentMatch, styleName,
+export const CueRow = memo(function CueRow({ cue, number, selected, primary, retained, playing, currentMatch, styleName,
   ranges, menuEnabled, registerRow, onSelect, onMenu }: Props) {
   useLocale();
   const cps = useMemo(() => cueCps(cue), [cue.text, cue.start_ms, cue.end_ms]);
@@ -32,7 +33,7 @@ export const CueRow = memo(function CueRow({ cue, number, selected, primary, pla
   function select(event: MouseEvent) {
     onSelect(cue, { ctrlKey: event.ctrlKey, metaKey: event.metaKey, shiftKey: event.shiftKey });
   }
-  return <tr ref={ref} data-cue-id={cue.id} aria-rowindex={number + 1} aria-selected={selected} onClick={select}
+  return <tr ref={ref} data-cue-id={cue.id} data-filter-retained={retained || undefined} aria-rowindex={number + 1} aria-selected={selected} onClick={select}
     onContextMenu={event => {
       if (!menuEnabled) return;
       event.preventDefault(); onMenu(cue, event.clientX, event.clientY, false);
@@ -49,6 +50,6 @@ export const CueRow = memo(function CueRow({ cue, number, selected, primary, pla
     <td className="time-cell">{formatTime(cue.end_ms)}</td>
     <td className="cps-cell">{cps ?? '—'}</td>
     <td className="style-cell" title={styleName}>{styleName ?? t("workspaceUi.unknownStyle")}</td>
-    <td><button className="cue-text"><CueSearchText text={cue.text} ranges={ranges} current={currentMatch} /></button></td>
+    <td><button className="cue-text"><CueSearchText text={cue.text} ranges={ranges} current={currentMatch} />{retained && <em className="cue-retained-label"> · {t('workspaceUi.filterRetainedLabel')}</em>}</button></td>
   </tr>;
 });

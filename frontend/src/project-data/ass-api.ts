@@ -3,6 +3,13 @@ import { diagnosticFetch, responseRequestId } from '../diagnostics/http';
 import type { AssDocument, SplitRequest, SplitResult } from '../contracts/subtitles';
 import { documentV2 } from './document-version';
 import type { AssFormatIssue } from '../contracts/subtitle-qc';
+import type { AssCompatibilityReport } from '../contracts/ass-compatibility';
+
+export class AssImportError extends MessageError {
+  constructor(readonly report: AssCompatibilityReport) {
+    super(messagesFromWire(report.issues));
+  }
+}
 
 export async function inspectAss(document: AssDocument, signal?: AbortSignal): Promise<AssFormatIssue[]> {
   const response = await checked(await diagnosticFetch('/api/ass/inspect', {
@@ -11,12 +18,14 @@ export async function inspectAss(document: AssDocument, signal?: AbortSignal): P
   return (await response.json()).issues;
 }
 
-async function checked(response: Response): Promise<Response> {
+async function checked(response: Response, importing = false): Promise<Response> {
   if (response.ok) return response;
   const body = await response.json().catch(() => null);
   const message = body?.issues?.length ? messagesFromWire(body.issues) : body?.detail
     || describe("projectData.assConversionFailedHttpValue", "ASS 转换失败（HTTP {{v0}}）", { v0: response.status });
-  throw Object.assign(new MessageError(message), { requestId: responseRequestId(response) });
+  const error = importing && response.status === 422 && body?.issues?.length && typeof body.report_truncated === 'boolean'
+    ? new AssImportError({ issues: body.issues, truncated: body.report_truncated }) : new MessageError(message);
+  throw Object.assign(error, { requestId: responseRequestId(response) });
 }
 
 export async function loadEmptyDocument(): Promise<AssDocument> {
@@ -34,7 +43,7 @@ export async function importAss(file: File): Promise<AssDocument> {
   }
   const response = await checked(await diagnosticFetch('/api/ass/import', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source }),
-  }));
+  }), true);
   return documentV2((await response.json()).document);
 }
 

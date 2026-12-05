@@ -5,6 +5,7 @@ import type { ReplaceCueRequest, ReplaceFeedback } from './cue-replacement';
 
 interface Options {
   cues: Cue[];
+  filtered?: boolean;
   selectedId: string | null;
   epoch: number;
   enabled: boolean;
@@ -17,7 +18,7 @@ interface Options {
 }
 
 /** Local UI state only. Typing and replacing never call workspace navigation. */
-export function useCueSearch({ cues, selectedId, epoch, enabled, editable, workspace, onSelect, onReveal, onReplace, onShow }: Options) {
+export function useCueSearch({ cues, filtered = false, selectedId, epoch, enabled, editable, workspace, onSelect, onReveal, onReplace, onShow }: Options) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
@@ -70,7 +71,7 @@ export function useCueSearch({ cues, selectedId, epoch, enabled, editable, works
     operation.current = controller;
     setPending(true); setFeedback(null);
     try {
-      const result = await onReplace({ query, replacement, target }, controller.signal);
+      const result = await onReplace({ query, replacement, target, ...(filtered ? { scopeCueIds: cues.map(cue => cue.id) } : {}) }, controller.signal);
       if (controller.signal.aborted) return;
       if ('count' in result && result.count) setCursor(null);
       setFeedback(result);
@@ -108,7 +109,7 @@ export function useCueSearch({ cues, selectedId, epoch, enabled, editable, works
     return () => window.removeEventListener('keydown', keydown, true);
   });
   return {
-    open, query, input, composing, matches, count, position, navigate, replace, expanded, replacement, replacementInput, pending, feedback,
+    open, query, input, composing, filtered, matches, count, position, navigate, replace, expanded, replacement, replacementInput, pending, feedback,
     currentId: current ? matches[current.row].cueId : null,
     currentRange: current ? matches[current.row].occurrences[current.position] : undefined,
     canReplaceCurrent: enabled && editable && !pending && Boolean(current),

@@ -148,3 +148,12 @@ G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩�
 本轮实测通过：`npm run typecheck`、`npm run i18n:check`、`npm run build`；隔离 Vite 下的 `resource-response-races.mjs workspace` / `reload`、完整 `reference-response-races.mjs` 和 `workspace-navigation.mjs`。另以真实 App、隔离 HTTP、合成视频验证顶栏无重载按钮，保存/填轴/导出仍可见，取消保留原编辑节点和草稿，`workspace-exit.mjs` 的明确放弃后重进会创建新实例、采用服务器正文且不留下恢复候选。
 
 未将旧专项失败记为通过：`workspace-history.mjs` 到达 `workspace-history-projects.mjs` 原有的隐藏实例场景时，未保存内容触发离开确认，脚本却直接等待工作区隐藏，未到达本次迁移的放弃/重进断言；`style-management.mjs` 的旧设置页夹具缺少 speaker-rules 响应，在到达本次迁移路径前失败。这些旧场景未在本轮扩展修复。真库 regression 场景已迁移入口，本轮未执行 PostgreSQL 端到端回归。
+
+
+## 字幕表头筛选
+
+`npm run dev -- --port 5308 --strictPort` 后运行 `npm run test:cue-filters`（`CUE_FILTERS_URL` 可覆盖）。真实 Chrome、Python ASS codec、合成 MP4 与独立 HTTP fixture，无业务数据库写入。480 行反向 ASS 顺序夹具覆盖样式 OR/跨列 AND、零结果、选项搜索、完整行号、240 行跨虚拟窗口全选、批量时间平移和完整项目保存、暂留编辑行/时间草稿/Shift、限定查找替换及完整下载 ASS。另检查 Escape/外部关闭/IME、列宽拖动、QC/术语、实例恢复/替换、可见文本空值/标签/转义、QC 隐藏定位、现有样式/剪贴板/删除与 TXT 完整范围、英文 390px 窄屏和表头内部横向滚动。临时目录打印截图与 results.json，截图需实际查看。已知其他专项失败及 HEAD 对照见 `docs/plans/cue-column-filters.md`。
+
+## ASS 源文件兼容性报告
+
+`npm run test:ass-report`（默认本地 Vite `http://127.0.0.1:5312`，`ASS_REPORT_URL` 可覆盖）使用真实 Python 格式校验与 Chrome，账号/组织/项目为隔离 HTTP 夹具，不写业务数据库。覆盖两个导入入口、多标签/Comment/原始行时间、BOM/CRLF、拒绝后保留本地内容、更换/移除文件、实时中英文切换、200 项截断及 390px 布局。输出截图到新建系统临时目录。

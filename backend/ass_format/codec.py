@@ -72,7 +72,12 @@ class _Layout:
     script: dict
 
 
-def _inspect(source):
+def _inspect(source, *, report=None):
+    """Strict by default; reporting can resume after a rejected record or tag.
+
+    report receives AssError and may stop scanning by raising. Report mode never
+    returns a usable layout or document; acceptance always uses the strict path.
+    """
     if not isinstance(source, str):
         _fail(localized('server.sourceMustBeUtf8AssText', 'source 须为 UTF-8 ASS 文本', {}))
     try:
@@ -84,10 +89,12 @@ def _inspect(source):
         _fail(localized('server.assContainsUnsupportedControlCharactersOrNonStandardLine', 'ASS 包含不支持的控制字符或非标准换行', {}))
     lines = source.removeprefix("\ufeff").splitlines()
     section = None
+    skip_section = False
     seen = set()
     style_format = event_format = None
     styles, cues, records, canonical_events, canonical_styles = [], [], {}, [], []
     style_references = []
+    declared_styles = set()  # Report invalid definitions without inventing missing references.
     script_type = None
     insertion = len(lines)
     style_insertion = script_insertion = len(lines)
@@ -95,116 +102,149 @@ def _inspect(source):
     script = {"play_res_x": None, "play_res_y": None, "scaled_border_and_shadow": None}
     for index, raw in enumerate(lines):
         line = index + 1
-        stripped = raw.strip(ASCII_WHITESPACE)
-        if not stripped or stripped.startswith(";"):
-            continue
-        if stripped.startswith("["):
+        try:
+            stripped = raw.strip(ASCII_WHITESPACE)
+            if not stripped or stripped.startswith(";"):
+                continue
+            if skip_section and not stripped.startswith('['):
+                continue
+            if stripped.startswith("["):
+                if section == "[V4+ Styles]":
+                    style_insertion = index
+                if section == "[Script Info]":
+                    script_insertion = index
+                if section == "[Events]":
+                    insertion = index
+                if stripped not in {"[Script Info]", "[V4+ Styles]", "[Events]", "[Aegisub Project Garbage]"} or stripped in seen:
+                    section = None
+                    skip_section = True
+                    _fail(localized('server.unsupportedOrDuplicateSectionAttachmentsSsaAndUnknownSections', '不支持或重复的 section；附件、SSA 和未知 section 不可编辑导入', {}), line)
+                seen.add(stripped)
+                section = stripped
+                skip_section = False
+                continue
+            if ":" not in raw:
+                _fail(localized('server.unrecognizedAssRecord', '无法识别的 ASS 记录', {}), line)
+            key, value = raw.lstrip(ASCII_WHITESPACE).split(":", 1)
+            value = value.removeprefix(" ")
+            if section in {"[Script Info]", "[Aegisub Project Garbage]"}:
+                if section == "[Script Info]" and key == "ScriptType":
+                    if script_type is not None:
+                        _fail(localized('server.duplicateScripttype', 'ScriptType 重复', {}), line)
+                    script_type = value.strip(ASCII_WHITESPACE)
+                script_keys = {"PlayResX": "play_res_x", "PlayResY": "play_res_y", "ScaledBorderAndShadow": "scaled_border_and_shadow"}
+                # Broad matching detects malformed spellings for rejection; it must
+                # never normalize the actual key into an effective script setting.
+                script_key = next((known for known in script_keys if known.casefold() == key.strip().casefold()), None)
+                if section == "[Script Info]" and script_key:
+                    if script_key in script_records:
+                        _fail(localized('server.duplicateValueScriptPropertiesCannotBeEditedSafely', '{{v0}} 重复，不能安全编辑脚本设置', {'v0': script_key}), line)
+                    if key != script_key:
+                        _fail(localized('server.theScriptPropertyKeyMustBeValueNonCanonical', '脚本设置键须为 {{v0}}，非规范大小写或空白可能改变渲染含义', {'v0': script_key}), line)
+                    script_records[script_key] = index
+                    raw = value.strip(ASCII_WHITESPACE)
+                    if script_key == "ScaledBorderAndShadow":
+                        if raw.lower() not in ("yes", "no"):
+                            _fail(localized('server.scaledborderandshadowMustBeYesNo', 'ScaledBorderAndShadow 须为 yes/no', {}), line)
+                        script[script_keys[script_key]] = raw.lower() == "yes"
+                    else:
+                        if not re.fullmatch(r"[1-9][0-9]{0,4}", raw) or int(raw) > 32768:
+                            _fail(localized('server.playresMustBeAnIntegerFrom1To32768', 'PlayRes 须为 1–32768 的整数', {}), line)
+                        script[script_keys[script_key]] = int(raw)
+                continue  # Other metadata is preserved verbatim and never dereferenced.
             if section == "[V4+ Styles]":
-                style_insertion = index
-            if section == "[Script Info]":
-                script_insertion = index
-            if section == "[Events]":
-                insertion = index
-            if stripped not in {"[Script Info]", "[V4+ Styles]", "[Events]", "[Aegisub Project Garbage]"} or stripped in seen:
-                _fail(localized('server.unsupportedOrDuplicateSectionAttachmentsSsaAndUnknownSections', '不支持或重复的 section；附件、SSA 和未知 section 不可编辑导入', {}), line)
-            seen.add(stripped)
-            section = stripped
-            continue
-        if ":" not in raw:
-            _fail(localized('server.unrecognizedAssRecord', '无法识别的 ASS 记录', {}), line)
-        key, value = raw.lstrip(ASCII_WHITESPACE).split(":", 1)
-        value = value.removeprefix(" ")
-        if section in {"[Script Info]", "[Aegisub Project Garbage]"}:
-            if section == "[Script Info]" and key == "ScriptType":
-                if script_type is not None:
-                    _fail(localized('server.duplicateScripttype', 'ScriptType 重复', {}), line)
-                script_type = value.strip(ASCII_WHITESPACE)
-            script_keys = {"PlayResX": "play_res_x", "PlayResY": "play_res_y", "ScaledBorderAndShadow": "scaled_border_and_shadow"}
-            # Broad matching detects malformed spellings for rejection; it must
-            # never normalize the actual key into an effective script setting.
-            script_key = next((known for known in script_keys if known.casefold() == key.strip().casefold()), None)
-            if section == "[Script Info]" and script_key:
-                if script_key in script_records:
-                    _fail(localized('server.duplicateValueScriptPropertiesCannotBeEditedSafely', '{{v0}} 重复，不能安全编辑脚本设置', {'v0': script_key}), line)
-                if key != script_key:
-                    _fail(localized('server.theScriptPropertyKeyMustBeValueNonCanonical', '脚本设置键须为 {{v0}}，非规范大小写或空白可能改变渲染含义', {'v0': script_key}), line)
-                script_records[script_key] = index
-                raw = value.strip(ASCII_WHITESPACE)
-                if script_key == "ScaledBorderAndShadow":
-                    if raw.lower() not in ("yes", "no"):
-                        _fail(localized('server.scaledborderandshadowMustBeYesNo', 'ScaledBorderAndShadow 须为 yes/no', {}), line)
-                    script[script_keys[script_key]] = raw.lower() == "yes"
+                if key == "Format" and style_format is None:
+                    style_format = _fields(value, STYLE_FIELDS, line)
+                elif key == "Style" and style_format:
+                    parts = value.split(",")
+                    if len(parts) != len(STYLE_FIELDS):
+                        _fail(localized('server.incorrectNumberOfStyleFields', 'Style 字段数错误', {}), line)
+                    # libass skips leading ASCII whitespace in names but preserves
+                    # their tails. Numeric fields allow ASCII padding on both ends.
+                    # Keep all other boundary characters for the shared validator;
+                    # strip() here would erase invalid source lexemes before checks.
+                    values = {field: part.lstrip(ASCII_WHITESPACE) if field in ("Name", "Fontname")
+                              else part.strip(ASCII_WHITESPACE) for field, part in zip(style_format, parts)}
+                    declared_styles.add(values['Name'])
+                    _style(values, line)
+                    if values["Name"] in styles:
+                        _fail(localized('server.duplicateStyleName', '样式名重复', {}), line)
+                    styles.append(values["Name"])
+                    style_records[values["Name"]] = (index, style_format, values)
+                    canonical_styles.append("Style: " + ",".join(values[f] for f in STYLE_FIELDS))
                 else:
-                    if not re.fullmatch(r"[1-9][0-9]{0,4}", raw) or int(raw) > 32768:
-                        _fail(localized('server.playresMustBeAnIntegerFrom1To32768', 'PlayRes 须为 1–32768 的整数', {}), line)
-                    script[script_keys[script_key]] = int(raw)
-            continue  # Other metadata is preserved verbatim and never dereferenced.
-        if section == "[V4+ Styles]":
-            if key == "Format" and style_format is None:
-                style_format = _fields(value, STYLE_FIELDS, line)
-            elif key == "Style" and style_format:
-                parts = value.split(",")
-                if len(parts) != len(STYLE_FIELDS):
-                    _fail(localized('server.incorrectNumberOfStyleFields', 'Style 字段数错误', {}), line)
-                # libass skips leading ASCII whitespace in names but preserves
-                # their tails. Numeric fields allow ASCII padding on both ends.
-                # Keep all other boundary characters for the shared validator;
-                # strip() here would erase invalid source lexemes before checks.
-                values = {field: part.lstrip(ASCII_WHITESPACE) if field in ("Name", "Fontname")
-                          else part.strip(ASCII_WHITESPACE) for field, part in zip(style_format, parts)}
-                _style(values, line)
-                if values["Name"] in styles:
-                    _fail(localized('server.duplicateStyleName', '样式名重复', {}), line)
-                styles.append(values["Name"])
-                style_records[values["Name"]] = (index, style_format, values)
-                canonical_styles.append("Style: " + ",".join(values[f] for f in STYLE_FIELDS))
+                    _fail(localized('server.unrecognizedStyleRecordOrDuplicateFormat', '无法识别的样式记录或重复 Format', {}), line)
+            elif section == "[Events]":
+                if key == "Format" and event_format is None:
+                    event_format = _fields(value, EVENT_FIELDS, line)
+                elif key in {"Dialogue", "Comment"} and event_format:
+                    parts = value.split(",", len(event_format) - 1)
+                    if len(parts) != len(EVENT_FIELDS):
+                        _fail(localized('server.incorrectNumberOfEventFields', '事件字段数错误', {}), line)
+                    values = dict(zip(event_format, parts))
+                    if any(not re.fullmatch(r"[0-9]{1,5}", values[f].strip(ASCII_WHITESPACE)) for f in ("Layer", "MarginL", "MarginR", "MarginV")):
+                        _fail(localized('server.eventLayerMarginMustBeNonNegativeIntegers', '事件 Layer/Margin 须为非负整数', {}), line)
+                    if values["Effect"].strip(ASCII_WHITESPACE):
+                        _fail(localized('server.nonEmptyEffectCannotBeImportedForEditing', '非空 Effect 不支持可编辑导入', {}), line)
+                    start, end = _time(values["Start"], line), _time(values["End"], line)
+                    _interval(start, end, line)
+                    text_tokens(values["Text"], line, _report=report)
+                    # libass skips leading ASCII whitespace, but trailing whitespace
+                    # causes lookup failure and a silent Default fallback. Trimming
+                    # both ends would change rendering on export (even if a test
+                    # using only Default appeared to work).
+                    style = values["Style"].lstrip(ASCII_WHITESPACE)
+                    if style != style.strip():
+                        _fail(localized('server.styleReferencesMustNotHaveTrailingWhitespaceOrNon', '样式引用不能含尾部空白或非 ASCII 前导空白；渲染器可能回退到 Default', {}), line)
+                    values["Style"] = style
+                    style_references.append((style, line))
+                    canonical_events.append(key + ": " + ",".join(values[f] for f in EVENT_FIELDS))
+                    # Comment is validated but never exposed as an editable cue.
+                    if key == "Comment":
+                        comments[index] = (event_format, values)
+                    if key == "Dialogue":
+                        cue_id = f"source-{index}"
+                        records[cue_id] = (index, event_format, parts)
+                        cues.append({"id": cue_id, "start_ms": start, "end_ms": end, "text": values["Text"], "style": style})
+                else:
+                    _fail(localized('server.unrecognizedEventRecordOrDuplicateFormat', '无法识别的事件记录或重复 Format', {}), line)
             else:
-                _fail(localized('server.unrecognizedStyleRecordOrDuplicateFormat', '无法识别的样式记录或重复 Format', {}), line)
-        elif section == "[Events]":
-            if key == "Format" and event_format is None:
-                event_format = _fields(value, EVENT_FIELDS, line)
-            elif key in {"Dialogue", "Comment"} and event_format:
-                parts = value.split(",", len(event_format) - 1)
-                if len(parts) != len(EVENT_FIELDS):
-                    _fail(localized('server.incorrectNumberOfEventFields', '事件字段数错误', {}), line)
-                values = dict(zip(event_format, parts))
-                if any(not re.fullmatch(r"[0-9]{1,5}", values[f].strip(ASCII_WHITESPACE)) for f in ("Layer", "MarginL", "MarginR", "MarginV")):
-                    _fail(localized('server.eventLayerMarginMustBeNonNegativeIntegers', '事件 Layer/Margin 须为非负整数', {}), line)
-                if values["Effect"].strip(ASCII_WHITESPACE):
-                    _fail(localized('server.nonEmptyEffectCannotBeImportedForEditing', '非空 Effect 不支持可编辑导入', {}), line)
-                start, end = _time(values["Start"], line), _time(values["End"], line)
-                _interval(start, end, line)
-                text_tokens(values["Text"], line)
-                # libass skips leading ASCII whitespace, but trailing whitespace
-                # causes lookup failure and a silent Default fallback. Trimming
-                # both ends would change rendering on export (even if a test
-                # using only Default appeared to work).
-                style = values["Style"].lstrip(ASCII_WHITESPACE)
-                if style != style.strip():
-                    _fail(localized('server.styleReferencesMustNotHaveTrailingWhitespaceOrNon', '样式引用不能含尾部空白或非 ASCII 前导空白；渲染器可能回退到 Default', {}), line)
-                values["Style"] = style
-                style_references.append((style, line))
-                canonical_events.append(key + ": " + ",".join(values[f] for f in EVENT_FIELDS))
-                # Comment is validated but never exposed as an editable cue.
-                if key == "Comment":
-                    comments[index] = (event_format, values)
-                if key == "Dialogue":
-                    cue_id = f"source-{index}"
-                    records[cue_id] = (index, event_format, parts)
-                    cues.append({"id": cue_id, "start_ms": start, "end_ms": end, "text": values["Text"], "style": style})
-            else:
-                _fail(localized('server.unrecognizedEventRecordOrDuplicateFormat', '无法识别的事件记录或重复 Format', {}), line)
-        else:
-            _fail(localized('server.theRecordIsNotInASupportedSection', '记录不属于受支持的 section', {}), line)
-    if script_type != "v4.00+" or not styles or event_format is None:
-        _fail(localized('server.assV400AtLeastOneStyleAndAn', '需要 ASS v4.00+、至少一个样式及 Events Format', {}))
-    if len(canonical_events) > MAX_CUES:
-        _fail(localized('server.atMost5000EventsAreSupported', '验证台最多接受 5000 个事件', {}))
-    if len(styles) > MAX_STYLES:
-        _fail(localized('server.aDocumentCanHaveAtMostValueStyles', '文档最多接受 {{v0}} 个样式', {'v0': MAX_STYLES}))
+                _fail(localized('server.theRecordIsNotInASupportedSection', '记录不属于受支持的 section', {}), line)
+        except AssError as error:
+            if report is None:
+                raise
+            report(error)
+    try:
+        if script_type != "v4.00+" or not styles or event_format is None:
+            _fail(localized('server.assV400AtLeastOneStyleAndAn', '需要 ASS v4.00+、至少一个样式及 Events Format', {}))
+    except AssError as error:
+        if report is None:
+            raise
+        report(error)
+    try:
+        if len(canonical_events) > MAX_CUES:
+            _fail(localized('server.atMost5000EventsAreSupported', '验证台最多接受 5000 个事件', {}))
+    except AssError as error:
+        if report is None:
+            raise
+        report(error)
+    try:
+        if len(styles) > MAX_STYLES:
+            _fail(localized('server.aDocumentCanHaveAtMostValueStyles', '文档最多接受 {{v0}} 个样式', {'v0': MAX_STYLES}))
+    except AssError as error:
+        if report is None:
+            raise
+        report(error)
     for name, line in style_references:
-        if name not in style_records:
-            _fail(localized('server.anEventReferencesAMissingStyleValue', '事件引用了不存在的样式：{{v0}}', {'v0': name}), line, category='missing-style')
+        try:
+            if name not in style_records and (report is None or name not in declared_styles):
+                _fail(localized('server.anEventReferencesAMissingStyleValue', '事件引用了不存在的样式：{{v0}}', {'v0': name}), line, category='missing-style')
+        except AssError as error:
+            if report is None:
+                raise
+            report(error)
+    if report is not None:
+        return None, None  # Reporting never constructs or accepts a partial document.
     # pysubs2 ignores Format lines, so feed it records already mapped by Format.
     canonical = "[Script Info]\nScriptType: v4.00+\n[V4+ Styles]\n" + "\n".join(canonical_styles) + "\n[Events]\n" + "\n".join(canonical_events)
     try:

@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ass_format import (AssError, empty_document, parse_ass, serialize_ass, split_document,
-                        apply_style_operation, import_style, style_usage, copy_lines, paste_lines, inspect_document)
+                        apply_style_operation, import_style, style_usage, copy_lines, paste_lines, inspect_document, rejected_source_report)
 
 
 def execute(action, data):
@@ -40,4 +40,9 @@ try:
     request = json.load(sys.stdin)
     print(json.dumps({'status': 200, 'body': execute(request['action'], request.get('data', {}))}))
 except AssError as failure:
-    print(json.dumps({'status': 422, 'body': {'issues': [failure.issue]}}))
+    if request['action'] == 'parse':
+        report = rejected_source_report(request['data']['source'], failure)
+        body = {'issues': report['issues'], 'report_truncated': report['truncated']}
+    else:
+        body = {'issues': [failure.issue]}
+    print(json.dumps({'status': 422, 'body': body}))

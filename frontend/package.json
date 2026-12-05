@@ -28,6 +28,7 @@
     "test:workspace-navigation": "node browser-tests/workspace-navigation.mjs",
     "test:project-form": "node browser-tests/project-form.mjs",
     "test:project-settings": "node browser-tests/project-settings.mjs",
+    "test:cue-filters": "node browser-tests/cue-filters.mjs",
     "test:cue-table": "node browser-tests/cue-table.mjs",
     "test:video-progress": "node browser-tests/video-progress.mjs",
     "test:video-restore": "node browser-tests/video-restore.mjs",
@@ -66,7 +67,8 @@
     "test:i18n": "node browser-tests/i18n.mjs",
     "pretest": "npm run i18n:check",
     "test:i18n-production": "node browser-tests/i18n-production.mjs",
-    "test:video-keyframes": "node browser-tests/video-keyframes.mjs"
+    "test:video-keyframes": "node browser-tests/video-keyframes.mjs",
+    "test:ass-report": "node browser-tests/ass-compatibility-report.mjs"
   },
   "dependencies": {
     "@noble/hashes": "2.0.1",

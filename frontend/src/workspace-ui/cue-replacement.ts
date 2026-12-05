@@ -9,6 +9,8 @@ export interface ReplaceCueRequest {
   query: string;
   replacement: string;
   target: 'all' | SearchCursor;
+  /** Frozen matching IDs at operation start, including unmounted rows. */
+  scopeCueIds?: readonly string[];
 }
 
 export type ReplaceFeedback = { count: number } | { message: MessageValue };
@@ -23,13 +25,14 @@ const REDACTED = '[redacted]';
 const MAX_SENSITIVE_VALUES = 256;
 
 /** Prepare an immutable snapshot. The caller validates it with the ASS serializer before applying it. */
-export function replaceCueText(document: AssDocument, { query, replacement, target }: ReplaceCueRequest): ReplaceResult {
+export function replaceCueText(document: AssDocument, { query, replacement, target, scopeCueIds }: ReplaceCueRequest): ReplaceResult {
   if (!query) return { document, count: 0 };
   if (/[{}\\]/.test(replacement)) return { reason: 'invalid-input' };
   const encoded = replacement.replace(/\r\n?|\n/g, '\\N');
   const visibleReplacement = replacement.replace(/\r\n?|\n/g, ' ');
   const cues = [...document.cues];
   const encoder = new TextEncoder();
+  const scope = scopeCueIds ? new Set(scopeCueIds) : null;
   let affectedCueCount = 0, sensitiveEdit = false;
   const parameters = target === 'all' ? [query, replacement, encoded, visibleReplacement].map(foldEnglish) : [];
   const sensitiveValues = new Set<string>();
@@ -42,6 +45,7 @@ export function replaceCueText(document: AssDocument, { query, replacement, targ
   };
   let count = 0, changedBytes = 0, targetFound = false;
   for (const [index, cue] of document.cues.entries()) {
+    if (scope && !scope.has(cue.id)) continue;
     if (target !== 'all' && cue.id !== target.cueId) continue;
     if (target !== 'all' && cue.text !== target.source) return { reason: 'stale-match' };
     const result = replaceInSource(cue.text, query, encoded, visibleReplacement, target === 'all' ? undefined : target.start,

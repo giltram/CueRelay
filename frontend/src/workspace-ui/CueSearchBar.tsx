@@ -40,7 +40,7 @@ export function CueSearchBar({ search, enabled, editable }: { search: ReturnType
           onChange={event => search.changeReplacement(event.target.value)} />
         <div className="cue-search-actions">
           <button type="button" aria-disabled={!search.canReplaceCurrent} onClick={() => void search.replace(false)}>{t('workspaceUi.replaceCurrentMatch')}</button>
-          <button type="button" aria-disabled={!search.canReplaceAll} onClick={() => void search.replace(true)}>{t('workspaceUi.replaceAllMatches')}</button>
+          <button type="button" aria-disabled={!search.canReplaceAll} onClick={() => void search.replace(true)}>{t(search.filtered ? 'workspaceUi.replaceFilteredMatches' : 'workspaceUi.replaceAllMatches')}</button>
         </div>
       </div>
       <div className="cue-replace-feedback" role="status" aria-atomic="true">

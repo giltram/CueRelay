@@ -7,6 +7,7 @@
 相邻 `srt_format` 使用本模块公共 `empty_document/parse_ass/serialize_ass` 及 `MAX_BYTES/MAX_CUES/MAX_TIME`，把 SRT 转成同一文档或从已验证文档导出；SRT 规则不进入 ASS codec，本模块没有反向依赖。参见 [SRT 子集](../srt_format/README.md)。
 
 - `parse_ass(source: str) -> document`：完整预检，并复用序列化器检查未编辑快照的规范化输出（包括大小预算）；成功返回的文档可直接导出。失败抛 `AssError`，`issue` 含 code/message 和可获得的源行号。调用者负责 UTF-8 字节解码。
+- `rejected_source_report(source, first_error) -> {issues, truncated}`：仅用于严格 `parse_ass` 拒绝后的只读报告。`source_report.py → {codec,text,errors}` 复用同一校验，在记录边界继续扫描、在正文 override 边界继续收集；不返回部分文档，不改变接受范围。保留最初错误（含规范化输出超限），相同行同原因去重，最多 200 项，发现更多问题时标记 truncated。每项保留 code/message/reason/params/可选源文件 1 基行号，并附可用的 event（Dialogue 与 Comment 按文件顺序共同计数）、event_type、原始 start/end/style 与 tag。事件定位只在有效 Events Format 下映射，支持字段重排；上下文有长度上限，不回传整行正文。未知/重复 section 的内容跳到下个有效 section，避免把附件内容当作事件。记录级错误可能遮住同记录后续问题，必须修正后重查。
 - `serialize_ass(document: dict) -> str`：校验完整快照，输出 UTF-8 可编码的 ASS 文本。再次预检输出，失败不产出部分文档。
 - `empty_document() -> document`：空文档与基础默认样式，客户端不自行生成 ASS。
 - `text_tokens(text, line=None) -> list[(name, parameter)]`：`text.py` 独占正文文法，完整验证后返回普通文字（name=`text`）、转义（N/n/h，空参数）和已支持的 override token；参数保留原文。codec 与 SRT 转换共用，不返回部分结果，不建立第二份可写模型。
@@ -48,6 +49,8 @@ pysubs2 1.8.1 的裸序列化会丢分号注释，读取器忽略文件 Format�
 - 文件入口严格 UTF-8（可含 BOM），支持 LF/CRLF/CR 及混合换行；非法字节在请求前拒绝。输出统一 LF、补末尾换行，可去掉 BOM。规范化输出超限时即拒绝导入，不先返回不可导出的文档。
 
 HTTP 导入失败返回 422 与 issues，不返回部分文档；项目初始化不会持久化半成品。本地 UI 只在成功后替换文档；导出失败不返回部分 ASS。文件原件仍需保留：这里不提供字节级归档。未来编辑增大文档仍可能触及输出限制。
+
+`/api/ass/import` 的 422 附带 `report_truncated` 布尔值，issues 为上述源文件报告；旧调用方仍可按原 issues/code/message/line 显示。导出、文档 QC 检查、持久化等边界继续使用原严格失败契约。测试 `test_source_report.py` 和 `http_api.test_ass_compatibility` 覆盖报告恢复、位置、BOM/换行、Comment、重排 Format、200 项/5000 事件、非法全局输入及导出前的大小失败。
 
 产品例外：本地工作区导入无 Dialogue 文档时按既有约定补一条空行，项目打开不补行；剪贴板的空行过滤/未知样式回退是独立契约，不属于文件导入语义往返。预览字体替代及跨播放器视觉差异见 [预览 README](../../frontend/src/ass-preview/README.md)。
 

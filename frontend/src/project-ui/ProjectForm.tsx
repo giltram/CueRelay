@@ -10,7 +10,9 @@ import { errorMessage } from '../contracts/messages';
 import { VideoFilePicker } from '../media/VideoFilePicker';
 import type { SelectedVideo } from '../media/video-file-access';
 import { createMediaManifest } from '../media/media-manifest';
-import { loadEmptyDocument } from '../project-data/ass-api';
+import { AssImportError, loadEmptyDocument } from '../project-data/ass-api';
+import { AssCompatibilityReport } from '../subtitle-import-ui/AssCompatibilityReport';
+import type { AssCompatibilityReport as CompatibilityReport } from '../contracts/ass-compatibility';
 import { readSrtFile, importSubtitleFile } from '../project-data/subtitle-api';
 import type { JsonRequest } from '../contracts/http';
 import type { ImportStyle, ScriptSettings } from '../contracts/styles';
@@ -34,6 +36,7 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
   const subtitleInput = useRef<HTMLInputElement>(null);
   const [subtitle, setSubtitle] = useState<{ name: string; document: AssDocument | null } | null>(null);
   const [subtitleError, setSubtitleError] = useMessageState('');
+  const [compatibilityReport, setCompatibilityReport] = useState<CompatibilityReport | null>(null);
   const [progress, setProgress] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useMessageState('');
@@ -74,6 +77,7 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
     const origin = captureDiagnosticOrigin();
     setBusy(true);
     setSubtitleError('');
+    setCompatibilityReport(null);
     setScriptOverride(null);
     setSubtitle({ name: file.name, document: null });
     try {
@@ -81,7 +85,8 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
       setSubtitle({ name: file.name, document });
     } catch (reason) {
       reportFailure('project-ui', 'handled_error', reason, origin);
-      setSubtitleError(errorMessage(reason));
+      if (reason instanceof AssImportError) setCompatibilityReport(reason.report);
+      else setSubtitleError(errorMessage(reason));
     } finally {
       setBusy(false);
     }
@@ -116,7 +121,7 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
         <span>{t("projectUi.initialSubtitlesOptional")}</span>
         <label className="file-picker">
           {subtitle ? t("projectUi.replaceAssFile") : t("projectUi.chooseAssFile")}
-          <input ref={subtitleInput} type="file" accept=".ass,.srt" disabled={busy} aria-invalid={Boolean(subtitleError)} onChange={event => {
+          <input ref={subtitleInput} type="file" accept=".ass,.srt" disabled={busy} aria-invalid={Boolean(subtitleError || compatibilityReport)} onChange={event => {
             const file = event.currentTarget.files?.[0];
             if (!file) return;
             event.currentTarget.value = '';
@@ -126,6 +131,7 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
         {subtitle && <button type="button" disabled={busy} onClick={() => {
           setSubtitle(null);
           setSubtitleError('');
+          setCompatibilityReport(null);
           setScriptOverride(null);
           subtitleInput.current?.focus();
         }}>{t("projectUi.removeAssFile")}</button>}
@@ -135,6 +141,7 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
       </div>
       {subtitle?.document && /\.srt$/i.test(subtitle.name) && <p role="status">{t('srt.importNotice')}</p>}
       {subtitleError && <p className="error" role="alert">{subtitleError}</p>}
+      {compatibilityReport && subtitle && <AssCompatibilityReport report={compatibilityReport} filename={subtitle.name} />}
       <div className="account-form">
         <span>{t('reference.optional')}</span>
         <p className="hint">{t('reference.help')}</p>
