@@ -77,17 +77,18 @@ export async function checkHistoryProjects(browser, file, { createHash, readFile
     assert.equal(project.revision, 6); assert.equal(await text.inputValue(), '失败测试');
     await undo(); assert.equal(await text.inputValue(), '甲'); assert.equal(await rows.count(), 2);
     await redo(); assert.equal(await text.inputValue(), '失败测试');
-    // Retained hidden instance ignores Z, then returns with its media/history.
-    await start.fill('0:00:01.50'); await main.focus();
+    // Only a clean instance can hide without a leave dialog. Undo to the saved snapshot.
+    await undo(); assert.equal(await text.inputValue(), '甲');
     const oldVideo = await page.locator('video').evaluate(el => { el.dataset.historyInstance = 'retained'; return el.currentTime; });
     await sameTab('项目列表'); await main.waitFor({ state: 'hidden' });
-    await page.keyboard.press('Control+z'); assert.equal(await start.inputValue(), '0:00:01.50');
+    await page.keyboard.press('Control+z'); assert.equal(await text.inputValue(), '甲');
     await page.goBack(); await main.waitFor({ state: 'visible' });
     assert.equal(await page.locator('video').getAttribute('data-history-instance'), 'retained');
-    await undo(); assert.equal(await start.inputValue(), '0:00:01.00');
+    await redo(); assert.equal(await text.inputValue(), '失败测试');
+    await undo(); assert.equal(await text.inputValue(), '甲'); assert.equal(await start.inputValue(), '0:00:01.00');
     assert.equal(await page.locator('video').evaluate(el => el.currentTime), oldVideo);
-    await redo(); assert.equal(await start.inputValue(), '0:00:01.50');
     // Leaving with explicit discard destroys history; historical re-entry loads the server.
+    await start.fill('0:00:01.50');
     await requestWorkspaceExit(page);
     await page.getByRole('dialog').waitFor(); await page.keyboard.press('Control+z'); assert.equal(await start.inputValue(), '0:00:01.50');
     await page.getByRole('button', { name: '明确放弃并继续', exact: true }).click();
@@ -98,14 +99,15 @@ export async function checkHistoryProjects(browser, file, { createHash, readFile
     await verify(); await select(); await undo(); assert.equal(await text.inputValue(), '甲'); assert.equal(await start.inputValue(), '0:00:01.00');
     // Replacing the project cannot carry old local snapshots across instances.
     await text.fill('discard me'); await sameTab('项目列表');
-    await sameTab('Other project'); await page.getByRole('dialog').waitFor();
+    await page.getByRole('dialog').waitFor();
     await page.getByRole('button', { name: '明确放弃并继续', exact: true }).click();
+    await sameTab('Other project');
     await page.waitForURL('**/projects/2/workspace'); await verify(); await select(); await undo();
     assert.equal(await text.inputValue(), ''); assert.equal(await rows.count(), 1);
     // Organization and approved account changes also replace the sole instance.
     await text.fill('old organization text'); await sameTab('项目列表');
-    await page.getByLabel('当前组织', { exact: true }).selectOption('2');
     await page.getByRole('dialog').waitFor(); await page.getByRole('button', { name: '明确放弃并继续', exact: true }).click();
+    await page.getByLabel('当前组织', { exact: true }).selectOption('2');
     await page.waitForURL('**/organizations/2/projects'); assert.equal(await main.count(), 0);
     await sameTab('本地工作区'); await rows.first().waitFor(); await undo(); assert.equal(await text.inputValue(), '');
     await text.fill('old account text');

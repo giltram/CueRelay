@@ -17,7 +17,7 @@ export async function createTxtFillingHarness() {
     '-f', 'lavfi', '-i', 'sine=frequency=440:duration=8', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', videoFile]);
   const bytes = readFileSync(videoFile);
   const origin = process.env.TXT_FILLING_URL || 'http://127.0.0.1:5297';
-  const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : process.env.BROWSER_TEST_CHANNEL, headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
   const modifier = process.platform === 'darwin' ? 'Meta' : 'Control';
   const button = (page, name) => page.getByRole('button', { name, exact: true });
   const rows = page => page.locator('tr[data-cue-id]');

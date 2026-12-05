@@ -2,7 +2,7 @@
 
 从仓库根目录运行本页命令。测试不需要 `.env`、生产密钥、开发账号或开发数据库。环境要求同根目录 README：Python 3.11、Node 26、npm、FFmpeg；数据库可用 Docker Compose 启动专用 PostgreSQL 16。真实代理回归另需 Nginx。
 
-按已实现功能区分真库 E2E、浏览器 fixture、单元/集成与人工边界的索引见 [测试覆盖矩阵](testing-coverage.md)。统一回归现有 57 场景（含组织member权限新增3场）；本轮记录见文末，历史 33/35 场景的首轮失败、诊断与修复验收保留原记录。
+按已实现功能区分真库 E2E、浏览器 fixture、单元/集成与人工边界的索引见 [测试覆盖矩阵](testing-coverage.md)。统一回归当前有 **62 个场景**；这是代码入口数量，实际执行结果按各轮记录分别列出。旧测试入口修复见 [2026-12-05记录](plans/legacy-test-repairs.md)，历史 33/35/52 等场景的执行与失败记录保留，不代表当前全量通过。
 
 ## 全新克隆准备
 
@@ -44,9 +44,11 @@ npm run build
 cd ..
 ```
 
+默认 `npm run test -- --run` 只收集单元测试，显式排除 `browser-tests`、`regression`、`platform-tests`，无需再手动增加排除参数。
+
 `test:ass-compatibility` 复用仓库 `.venv` 的 Python codec 和真实 JASSUB WASM；不需要浏览器、服务或数据库。构建及首次启动 Vite 会校验许可材料，首次联网下载约 80MB 固定校验和的依赖源码，之后复用 `.open-source-cache`；不能通过删除许可材料步骤来让测试通过。
 
-首轮真实浏览器回归：
+统一真实浏览器回归（当前62场景）：
 
 ```sh
 .venv/bin/python backend/manage.py test browser_tests.regression --settings=application.test_settings --noinput -v 2
@@ -397,3 +399,8 @@ npm --prefix frontend run test -- --run --exclude 'platform-tests/**'
 ### 视频下方参考字幕布局实验
 
 已有前端服务运行时执行 `cd frontend && npm run test:reference-layout`；可通过 `REFERENCE_LAYOUT_URL` 指定地址。此项使用真实 Chrome/合成 MP4 与隔离 HTTP 夹具验证桌面、短窗口、窄桌面、窄屏及拖动后的布局；业务行为仍由三条 `WorkspaceRegressionTests.test_reference_*` 真库场景验证。本次结果、截图与旧 compact/resize 测试的基准失败见 [实验记录](plans/reference-below-video.md)。
+
+
+## 旧测试入口修复（2026-12-05）
+
+本轮修复默认Vitest范围、长列表QC夹具、离页保护断言、设置读取夹具和TXT浏览器退出，详见 [修复记录](plans/legacy-test-repairs.md)。修复的独立专项与统一62场景分开计数；本轮未执行真实数据库全量E2E。历史记录中的Vitest误收集与旧专项失败不再描述当前入口状态，原始结果仍保留。

@@ -65,16 +65,20 @@ try {
     await expect(notice(p.page)).toHaveCount(0);
     await expect(p.page.locator('[data-txt-filling]')).toHaveCount(0);
     await expect(p.page.locator('[data-cue-id="new-early"] .cue-text')).toHaveText('已经填入');
-    await expect(input(p.page)).toHaveValue(''); // Loading with no selection stays unselected.
+    // Project position restoration retains the selected cue independently of TXT recovery.
+    await expect(rowButton(p.page, 'new-early')).toHaveAttribute('aria-pressed', 'true');
+    await expect(input(p.page)).toHaveValue('已经填入');
     assert.equal(await unsaved(p.page), false);
     assert.equal((await readDrafts(p.page))[0].id, p.draftId);
     assert.equal((await readDrafts(p.page)).length, 1);
   }
   await p.page.screenshot({ path: join(artifacts, 'saved-reload.png'), fullPage: true });
   await p.page.getByLabel('导入本地视频', { exact: true }).setInputFiles(videoFile);
-  await button(p.page, '填轴模式').click(); // Resume directly without selecting the target again.
+  await button(p.page, '填轴模式').click();
   await expect(area(p.page)).toHaveText('已经填入，继续填入');
   await expect(p.page.locator('.txt-filled')).toHaveText('已经填入');
+  // Entering TXT follows the restored table selection; choose the next empty cue to continue.
+  await rowButton(p.page, 'new-tied').click();
   await selectText(p.page, '继续填入'); await p.page.keyboard.press('g');
   await expect(p.page.locator('.txt-filled')).toHaveCount(2);
   await expect(p.page.locator('[data-cue-id="new-tied"] .cue-text')).toHaveText('继续填入');

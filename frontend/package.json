@@ -15,6 +15,7 @@
     "test:audio-browser": "node browser-tests/local-audio.mjs",
     "test:audio-preferences": "node browser-tests/audio-preferences.mjs",
     "test:personal-settings-pending": "node browser-tests/personal-settings-pending.mjs",
+    "test:settings-response-races": "node browser-tests/settings-response-races.mjs",
     "test:session-observation": "node browser-tests/session-observation.mjs",
     "test:context-refresh": "node browser-tests/context-refresh.mjs",
     "test:resource-response-races": "node browser-tests/resource-response-races.mjs",

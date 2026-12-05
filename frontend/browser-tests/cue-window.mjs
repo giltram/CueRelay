@@ -7,12 +7,14 @@ import { checkMultilineWindow } from './cue-window-layout-checks.mjs';
 import { checkCueWindowThreshold } from './cue-window-threshold-checks.mjs';
 import { checkCueWindowDeletion } from './cue-window-deletion-checks.mjs';
 
-const documentFixture = uiDocument();
+// Keep unrelated default-style warnings out of this windowing/QC fixture.
+const documentFixture = uiDocument(['Window']);
+const longLine = '末尾长字幕'.repeat(4) + '\\N';
 documentFixture.cues = Array.from({ length: 2000 }, (_, index) => ({ id: `new-${index}`, start_ms: index * 3000,
   end_ms: index * 3000 + 2400, style_id: documentFixture.styles[0].id,
-  text: index === 1999 ? '末尾长字幕\n'.repeat(20)
+  text: index === 1999 ? longLine.repeat(20)
     : index === 0 ? '共同查询 软换行文本 '.repeat(25) : `共同查询 字幕 ${index + 1}` })).reverse();
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : process.env.BROWSER_TEST_CHANNEL, headless: true });
 const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(10000);
 const errors = [], unexpected = [];
@@ -71,7 +73,7 @@ try {
   await row(1999).click({ modifiers: ['Shift'] });
   await main.focus(); await page.keyboard.press('Control+Delete');
   await page.locator('.cue-list table[aria-rowcount="2"]').waitFor();
-  assert.equal(await text.inputValue(), '末尾长字幕\n'.repeat(20));
+  assert.equal(await text.inputValue(), longLine.repeat(20));
   await page.keyboard.press('Control+z');
   await page.locator('.cue-list table[aria-rowcount="2001"]').waitFor();
 
@@ -94,7 +96,7 @@ try {
   await row(2000).waitFor(); await visible(2000);
   await page.getByRole('button', { name: '字幕质量检查', exact: true }).click();
   // Editing timing can move a stable cue ID to another window; undo restores its row number.
-  await text.fill('末尾长字幕\n'.repeat(22));
+  await text.fill(longLine.repeat(22));
   await page.getByRole('textbox', { name: '入点', exact: true }).fill('0:00:00.10');
   await page.getByRole('textbox', { name: '出点', exact: true }).fill('0:00:01.00');
   await main.focus(); await page.keyboard.press('KeyG');
@@ -115,6 +117,11 @@ try {
   await input.press('Shift+Enter'); await row(1).waitFor(); await visible(1);
   assert(await row(1).evaluate(el => el.closest('tr').getBoundingClientRect().height) > wideHeight);
   assert(await mounted() < 100);
+  // Restore the edited text explicitly; the previous undo reverted the timing commit only.
+  // Clean hidden-instance retention must not bypass the production leave guard.
+  await input.fill('末尾长字幕'); await input.press('Enter'); await row(2000).waitFor();
+  await text.fill(longLine.repeat(20));
+  await input.fill('共同查询'); await input.press('Enter'); await row(1).waitFor(); await visible(1);
   await sameTab(page.getByRole('link', { name: '项目列表', exact: true }));
   await main.waitFor({ state: 'hidden' }); await page.goBack(); await main.waitFor({ state: 'visible' });
   await visible(1);
@@ -130,6 +137,5 @@ try {
     text: document.querySelector('textarea')?.value, scroll: document.querySelector('.table-scroll')?.scrollTop })).catch(() => null));
   process.exitCode = 1;
 } finally {
-  await Promise.race([browser.close(), new Promise(resolve => setTimeout(resolve, 3000))]);
-  process.exit(process.exitCode || 0);
+  await browser.close();
 }

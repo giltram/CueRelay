@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { expect } from 'playwright/test';
 import { codec, uiDocument } from './ass-codec.mjs';
 import { unavailableAssPreview } from './ass-preview-fixture.mjs';
 
@@ -14,7 +15,7 @@ const artifacts = mkdtempSync(join(tmpdir(), 'cuerelay-line-menu-'));
 const file = join(artifacts, 'frames.mp4');
 execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=160x90:r=10:d=15',
   '-f', 'lavfi', '-i', 'sine=frequency=440:duration=15', '-c:v', 'libx264', '-bf', '3', '-pix_fmt', 'yuv420p', '-c:a', 'aac', file]);
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : process.env.BROWSER_TEST_CHANNEL, headless: true });
 const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'] });
 context.setDefaultTimeout(10000);
 const fixture = uiDocument(['Default', 'Other']);
@@ -248,10 +249,16 @@ try {
   const pendingRequest = page.waitForRequest(request => request.url().endsWith('/api/ass/clipboard') && request.postDataJSON().text === 'late paste');
   await main.focus(); await page.keyboard.press('Control+v'); await pendingRequest;
   await page.getByRole('link', { name: 'CueRelay', exact: true }).click();
+  const leave = page.getByRole('dialog', { name: '离开工作区', exact: true });
+  await expect(leave).toBeVisible();
+  await expect(leave.getByRole('button', { name: '明确放弃并继续', exact: true })).toBeDisabled();
   const pasteResponse = page.waitForResponse(response => response.url().endsWith('/api/ass/clipboard'));
   release(); delayPaste = null; await pasteResponse;
-  await page.goBack(); await count(4); assert.equal(await row('late paste').count(), 0);
-  checks.push('a clipboard response completing while the workspace is hidden cannot mutate the document');
+  await expect(leave.getByRole('button', { name: '明确放弃并继续', exact: true })).toBeEnabled();
+  await leave.getByRole('button', { name: '取消', exact: true }).click();
+  await expect(main).toBeVisible(); await count(4); assert.equal(await row('late paste').count(), 0);
+  assert.equal(new URL(page.url()).pathname, '/workspace/local');
+  checks.push('busy paste blocks leaving; a response completing under the leave guard cannot mutate the document; cancel retains the workspace');
 
   const preferences = await context.newPage();
   await preferences.goto(`${process.env.LINE_MENU_URL || 'http://127.0.0.1:5201'}/settings`);

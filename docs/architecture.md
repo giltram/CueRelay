@@ -445,4 +445,7 @@ EditorWorkbench/媒体层通过显式事件和只读状态 getter 接入；编�
 
 ## 可重复的浏览器验收编排（2026-11-22）
 
+2026-12-05旧测试维护：Vitest与独立浏览器/平台测试显式分界；修复中的旧专项默认使用锁定Playwright配套Chromium并等待完整关闭，不依赖系统更新器。HTTP夹具仅拥有明确的设置读取；离页/选行/QC断言遵守现有产品契约，无产品代码或依赖方向变化。当前统一入口62场景，数量及实际执行结果分别维护于[覆盖矩阵](testing-coverage.md)与[修复记录](plans/legacy-test-repairs.md)。
+
+
 `backend/browser_tests/regression_fixture.py` 统一拥有测试库守卫、真实账号/项目和8秒合成媒体；`regression.py` 仍显式逐一选择统一Chromium场景，`platforms.py` 组合相同夹具提供独立平台/媒体/生产专项，不继承整套统一测试。`scripts/run_isolated_regression.py → {一次性PostgreSQL, Django测试入口, scripts/browser-regression}` 提供逐场空Vite缓存、envFile:false、独立证据、真实日志及服务清理；默认统一入口与产品模块依赖不变。辅助入口与故障场景通过真实公开HTTP/服务向下验证，不添加产品诊断接口。Firefox/WebKit仍属兼容性评估，不扩大产品支持范围；命令、资源预算与手工边界见 [测试手册](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md)。

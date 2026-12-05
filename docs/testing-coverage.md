@@ -1,13 +1,13 @@
 # 已实现功能测试覆盖矩阵
 
-快照：2026-11-22，统一入口现有 **52 场景**（此前45 + 本轮辅助/故障7）。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
+入口快照：2026-12-05，统一入口现有 **62 场景**（原52 + ASS静态标签2 + 成员权限3 + 参考字幕3 + QC规则2）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
 
 范围以 [架构入口的当前实现](architecture.md#当前可运行入口)、模块 README、`frontend/src/navigation/routes.ts` 和 `backend/application/urls.py` 为准。当前是手动保存的整文档 revision、内存撤销历史及本机恢复副本；实时协作、审核、租约、事件重放和服务端修改历史尚未实现，不列为功能缺口。
 
 ## 如何阅读与维护
 
 - **真实 E2E**：Chromium → Vite 代理 → Django Session/CSRF/API → PostgreSQL。统一入口为 `backend/browser_tests/regression.py` 的 `WorkspaceRegressionTests`，`frontend/regression/playwright.config.mjs` 管理浏览器与 Vite。局部故障注入会另行说明；本地工作区的格式 HTTP / IndexedDB 路径并不验证项目落库。
-- **独立真库脚本**：旧 `browser-tests` 中也有真实后端流程，需单独准备专用播种库、服务和 `BROWSER_TEST_PASSWORD`；不计入上述 52 场景，也不能由统一套件结果推定它们通过。播种入口为 `backend/browser_tests/seed.py`、`seed_projects.py`。
+- **独立真库脚本**：旧 `browser-tests` 中也有真实后端流程，需单独准备专用播种库、服务和 `BROWSER_TEST_PASSWORD`；不计入上述 62 场景，也不能由统一套件结果推定它们通过。播种入口为 `backend/browser_tests/seed.py`、`seed_projects.py`。
 - **浏览器专项**：真实 Chrome/Chromium、DOM、媒体、Worker 或 IndexedDB；账号/项目 HTTP 可能是 fixture，格式可能调用真实 Python codec 或无状态 Django HTTP。这类检查不证明数据库权限、事务或持久化。独立 JASSUB WASM 对照是纯引擎检查，不是浏览器 E2E。
 - **后端 / 单元**：Django `TestCase` / `TransactionTestCase` 验证数据库及 HTTP 契约，`SimpleTestCase` 验证无数据库转换接口；Vitest 验证规则、状态和适配器。所在同一列不表示全部使用 PostgreSQL。
 - 表中 `R/` = `frontend/regression/`，`B/` = `frontend/browser-tests/`，`F/` = `frontend/src/`，`D/` = `backend/`。文件名是可检索入口；`—` 表示本次核对未找到对应层级的场景，不表示没有其他层测试。
@@ -67,7 +67,7 @@
 
 ## 统一真实回归场景快照
 
-以下是代码入口数量，不是本次运行结果。`backend/browser_tests/regression.py` 当前有 52 个 `test_*` 入口；按对应 Playwright 文件分组如下。它们共享真实后端编排，但本地分支只验证格式 HTTP / 浏览器状态，故不能按“52 个功能都已落库验证”理解。
+以下是代码入口数量，不是本次运行结果。`backend/browser_tests/regression.py` 当前有 62 个 `test_*` 入口；按对应 Playwright 文件分组如下。它们共享真实后端编排，但本地分支只验证格式 HTTP / 浏览器状态，故不能按“62 个功能都已落库验证”理解。
 
 | 场景文件 | 场景数 | 主要范围 |
 | --- | ---: | --- |
@@ -85,11 +85,15 @@
 | [auxiliary.spec.mjs](../frontend/regression/auxiliary.spec.mjs) | 2 | 真账号首次手册确认/刷新/隔离；真实业务错误→设置下载→隔离后端日志requestId关联 |
 | [unknown-writes.spec.mjs](../frontend/regression/unknown-writes.spec.mjs) | 2 | split/styles真实提交后丢响应，旧基准/表单/工作台稿保留、明确恢复 |
 | [network-recovery.spec.mjs](../frontend/regression/network-recovery.spec.mjs) | 3 | 断网/传输超时/503保留；真实session失效及撤权恢复 |
-| 合计 | **52** | 此前45场景保留，本轮新增7条代表闭环 |
+| [ass-static.spec.mjs](../frontend/regression/ass-static.spec.mjs) | 2 | ASS静态标签的本地导入/编辑/恢复及项目保存/导出/预览 |
+| [member-permissions.spec.mjs](../frontend/regression/member-permissions.spec.mjs) | 3 | 权限配置CAS、独立能力、撤权/恢复保留工作区 |
+| [reference-subtitles.spec.mjs](../frontend/regression/reference-subtitles.spec.mjs) | 3 | 参考字幕创建/设置、播放联动、过期读取隔离 |
+| [qc-rules.spec.mjs](../frontend/regression/qc-rules.spec.mjs) | 2 | QC快照/术语联动、检查与读取过期隔离 |
+| 合计 | **62** | 当前代码入口数量；本轮未重跑完整62场景 |
 
 核对方法：对照路由/API、模块 README 与测试断言，检查 `route.fulfill` / `route.fetch` / 纯 codec 调用以判别边界，并核对 Django 入口与 Playwright 场景。选择器一一对应的可执行检查为 `scripts/test_regression_selection.py`；此前45个入口/场景一一对应检查、该轮定向10/10及完整冷缓存45/45曾实际执行通过（不作为本轮52场景结果）；耗时、失败修正历史与证据见 testing.md，历史35/35不替代本轮验收。独立专项、真片源、Firefox/WebKit独立实际结果另列；真实Safari、真实 OS 权限/辅助技术和完整网络故障矩阵均不能由统一套件的通过推定已验收。GitHub Actions 仍暂缓。
 
-## 本轮已实现、已运行及未验收（辅助/媒体/故障）
+## 历史执行：2026-11-22辅助/媒体/故障（52场景）
 
 本轮保留此前45场景，新增7条，最终完整52/52已实际执行通过（376.299s，墙钟377.076s），失败/错误/跳过/自动重试均0；每个入口准确一例、各用空Vite缓存。历史45/45仅作基线，原217项artifact哈希已复核保留。完整 [核验摘要](/private/tmp/cuerelay-aux-media-failures-full-chromium-wk6yxrud/verified-summary.json) 与 [逐项CSV](/private/tmp/cuerelay-aux-media-failures-full-chromium-wk6yxrud/scenario-results.csv) 不把发现数当执行数。
 
@@ -108,3 +112,8 @@
 ## 组织member权限增量（2026-11-22）
 
 [成员权限契约](member-permissions.md)索引14项HTTP默认/拒绝/独立授权矩阵、dev/organizer固定能力、配置/成员身份边界、组织隔离、严格key/boolean/CAS、实际迁移、混合文档快照以及PostgreSQL锁等待两个先后顺序。浏览器新增3场覆盖中英文配置冲突、权限变化保留稿件/历史/媒体和独立模板/术语入口，仍通过统一入口选择检查。运行结果/未覆盖边界见 [实施记录](plans/member-permissions.md)。
+
+
+## 旧专项维护（2026-12-05）
+
+默认单元命令、窗口化、行菜单、历史、样式、设置响应竞态和TXT专项的修复与实际结果见 [修复记录](plans/legacy-test-repairs.md)。这些是现有独立测试的维护，不计入上表62场景；浏览器HTTP夹具仍不证明真实数据库持久化。

@@ -1,5 +1,9 @@
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { codec, uiDocument } from './ass-codec.mjs';
+
+const memberPermissions = JSON.parse(readFileSync(new URL('../../shared/member-permissions.json', import.meta.url)));
+const { bounds: _qcBounds, ...qcRules } = JSON.parse(readFileSync(new URL('../../shared/qc-rules.json', import.meta.url)));
 
 /** Isolated UI fixtures; conversion uses the real Python codec and actual JASSUB/Workers. */
 export async function installI18nFixtures(context, bytes) {
@@ -43,6 +47,8 @@ export async function installI18nFixtures(context, bytes) {
     if (path === '/api/auth/password') return reject('invalid_request', '旧密码不正确。', 'server.theCurrentPasswordIsIncorrect');
     if (path === '/api/organizations/1') return reply({ organization: state.org });
     if (path === '/api/organizations/1/members') return reply({ members: [{ id: 1, user_id: 1, username: state.user.username, is_active: true, role: 'organizer' }, { id: 2, user_id: 2, username: 'another-member', is_active: true, role: 'member' }] });
+    if (method === 'GET' && path === '/api/organizations/1/member-permissions') return reply({ permissions: memberPermissions, revision: 1 });
+    if (method === 'GET' && /^\/api\/organizations\/1(?:\/projects\/7)?\/qc-rules$/.test(path)) return reply({ qc_rules: { version: 1, rules: qcRules } });
     if (path.endsWith('/speaker-rules')) {
       const key = path.includes('/projects/') ? 'project' : null;
       if (method === 'PUT') {

@@ -132,7 +132,7 @@ DIAGNOSTICS_URL=http://127.0.0.1:58344 \
 测试按场景分别检查 Django 用户、浏览器 Cookie、客户端接纳结果、物理 owner/fence/事件和实际下载。测试只更新由当前 Chrome 上下文刚创建的测试会话到期时间，临时数据库和 Vite Origin 必须属于同一次运行。响应顺序由正文或真实 Django 最终响应的交付门控制。无头登录和退出使用真实 Django Cookie，仅在夹具中移除诊断头与标记，同时检查迟到正文和排队确认的共享 fence。另有原生 IndexedDB 写请求回滚与旧冻结通知对照。
 
 
-TXT 持续填轴：`TXT_FILLING_URL=http://127.0.0.1:5297 npm run test:txt-filling`（先在该端口启动 Vite）。默认实际 Chrome，可用 BROWSER_TEST_CHANNEL=bundled 选打包 Chromium；使用 ffmpeg 合成音视频、真实 Python ASS codec、IndexedDB/Web Locks/Web Audio，HTTP 身份与项目为隔离夹具，无业务数据库写入。覆盖三次鼠标拖选、源稿保护/Unicode/历史、刷新恢复、长文滚动、账号/标签页隔离、存储失败重试、显式项目保存、撤权/隐藏/取消迟到结果与宽窄截图。OS 原生文件选择器及真实中文输入法需另外手动检查；IME 回归在真实浏览器分发合成事件验证门禁。
+TXT 持续填轴：`TXT_FILLING_URL=http://127.0.0.1:5297 npm run test:txt-filling`（先在该端口启动 Vite）。默认Playwright配套Chromium，可用 `BROWSER_TEST_CHANNEL=chrome` 显式选择系统Chrome；使用 ffmpeg 合成音视频、真实 Python ASS codec、IndexedDB/Web Locks/Web Audio，HTTP 身份与项目为隔离夹具，无业务数据库写入。覆盖三次鼠标拖选、源稿保护/Unicode/历史、刷新恢复、长文滚动、账号/标签页隔离、存储失败重试、显式项目保存、撤权/隐藏/取消迟到结果与宽窄截图。OS 原生文件选择器及真实中文输入法需另外手动检查；IME 回归在真实浏览器分发合成事件验证门禁。
 
 已保存 TXT 恢复：相同环境运行 `npm run test:saved-txt-recovery`。与填轴专项共享 `txt-filling-fixture.mjs`，检查退出/保存/重复刷新后静默继续且无重复记录、普通保存、未保存正文/时间、版本及快照差异、多候选、只读、活动/已关闭标签页、失败和迟到 revision 查询。使用隔离项目接口，不写开发数据库。
 
@@ -157,3 +157,21 @@ G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩�
 ## ASS 源文件兼容性报告
 
 `npm run test:ass-report`（默认本地 Vite `http://127.0.0.1:5312`，`ASS_REPORT_URL` 可覆盖）使用真实 Python 格式校验与 Chrome，账号/组织/项目为隔离 HTTP 夹具，不写业务数据库。覆盖两个导入入口、多标签/Comment/原始行时间、BOM/CRLF、拒绝后保留本地内容、更换/移除文件、实时中英文切换、200 项截断及 390px 布局。输出截图到新建系统临时目录。
+
+
+## 旧专项的当前入口（2026-12-05）
+
+`test:cue-window`、`test:subtitle-line-menu`、`test:workspace-history`、`test:style-management` 及使用 `txt-filling-fixture.mjs` 的专项默认使用Playwright配套Chromium（先运行 `npx playwright install chromium`）；`BROWSER_TEST_CHANNEL=chrome` 可显式选择系统Chrome，`bundled` 也仍可显式选择配套浏览器。其他专项保持各自原有浏览器选择。系统Chrome更新器可能继承测试管道，使浏览器进程退出后 `browser.close()` 仍不结束；不能用强制成功退出代替清理验证。
+
+启动独立Vite服务后，可将下列变量指向同一个origin，分别运行：
+
+- `CUE_WINDOW_URL=<origin> npm run test:cue-window`
+- `LINE_MENU_URL=<origin> npm run test:subtitle-line-menu`
+- `HISTORY_URL=<origin>/workspace/local npm run test:workspace-history`（此旧变量接受完整页面URL，项目子场景取相同origin）
+- `STYLE_MANAGEMENT_URL=<origin> npm run test:style-management`
+- `SETTINGS_RACES_URL=<origin> npm run test:settings-response-races`
+- `TXT_FILLING_URL=<origin> npm run test:txt-filling`；同变量支持 `test:saved-txt-recovery` 和 `test:txt-filling-reference`
+
+离页专项按当前契约验证：干净工作区才隐藏保留；未保存内容需取消/保存/明确放弃；进行中的粘贴禁止放弃，离页弹窗下完成的旧响应不写入文档。窗口化QC夹具使用非Default样式和明确超限的单行文本，不依赖默认规则产生大量无关警告。样式设置允许字幕/设置文件输入，但不需要视频；设置夹具仅为已声明的GET提供权限/QC/映射快照，其他未知请求仍失败。TXT静默恢复保留项目已恢复的活动cue，不假定刷新后没有选择。
+
+本轮实际结果和保留的历史失败见 [修复记录](../../docs/plans/legacy-test-repairs.md)。前文2026-12-03的失败及对应旧计划中的HEAD对照为历史记录，不替代本轮结果。

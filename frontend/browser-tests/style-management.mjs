@@ -19,6 +19,8 @@ document.cues = [0, 1].map((i) => ({ id: `new-cue-${i}`, start_ms: i * 2000, end
 const user = { id: 1, username: 'style-organizer', is_dev: false };
 const org = { id: 1, name: '样式夹具组织', role: 'organizer', can_manage: true };
 const timestamp = '2026-10-24T00:00:00Z';
+const { bounds: _qcBounds, ...qcRules } = JSON.parse(readFileSync(new URL('../../shared/qc-rules.json', import.meta.url)));
+const memberPermissions = JSON.parse(readFileSync(new URL('../../shared/member-permissions.json', import.meta.url)));
 let project = { id: 1, organization_id: 1, name: '样式项目', description: '', status: 'active', revision: 1,
   created_at: timestamp, updated_at: timestamp, updated_by: user, archived_at: null, archived_by: null,
   media: { sha256: createHash('sha256').update(bytes).digest('hex'), size: bytes.length, duration_ms: 8000 }, document };
@@ -26,7 +28,7 @@ let templates = [{ id: randomUUID(), name: 'Actor', fields: { ...document.styles
   reference: document.script, revision: 1, source_label: 'fixture.ass', created_at: timestamp, updated_at: timestamp, updated_by: user }];
 const writes = [], errors = [], external = [], unexpected = [];
 let failNext = false;
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : process.env.BROWSER_TEST_CHANNEL, headless: true });
 const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 } });
 context.setDefaultTimeout(15000);
 context.on('page', page => {
@@ -46,6 +48,9 @@ await context.route('**/api/**', async route => {
     const result = codec(action, data ?? {});
     return action === 'export' && result.status === 200 ? route.fulfill({ contentType: 'text/plain', body: result.body.text }) : route.fulfill({ status: result.status, json: result.body });
   };
+  if (method === 'GET' && path === '/api/organizations/1/member-permissions') return reply({ permissions: memberPermissions, revision: 1 });
+  if (method === 'GET' && /^\/api\/organizations\/1(?:\/projects\/\d+)?\/qc-rules$/.test(path)) return reply({ qc_rules: { version: 1, rules: qcRules } });
+  if (method === 'GET' && /^\/api\/organizations\/1(?:\/projects\/\d+)?\/speaker-rules$/.test(path)) return reply({ speaker_rules: { version: 1, rules: [] } });
   if (method === 'GET' && path === '/api/organizations/1/glossary') return reply({ association_version: 1, table: null, uses_organization_default: true, archived: false, entries: [], total: 0, page: 1, has_more: false, empty: true });
   if (method === 'GET' && path === '/api/organizations/1/projects/1/glossary') return reply({ association_version: 1, table: null, uses_organization_default: true, archived: project.status === 'archived', entries: [], total: 0, page: 1, has_more: false, empty: true });
   if (path === '/api/ass/empty') return reply({ document: uiDocument() });
@@ -143,7 +148,8 @@ try {
   assert.equal(await workspace.getByRole('button', { name: '管理样式', exact: true }).count(), 0);
   await page.goto(`${base}/organizations/1/projects/1/settings`);
   await page.getByRole('button', { name: '管理项目样式', exact: true }).waitFor();
-  assert.equal(await page.locator('video, input[type=file]').count(), 0);
+  // Settings now include subtitle/settings file inputs; style editing still needs no video.
+  assert.equal(await page.locator('video, input[accept^="video/"]').count(), 0);
   await page.getByLabel('项目名称', { exact: true }).fill('保留的项目名称草稿');
   await page.getByLabel('项目说明', { exact: true }).fill('保留的项目说明草稿');
   await openManager();
