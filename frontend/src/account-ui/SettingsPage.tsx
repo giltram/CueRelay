@@ -3,7 +3,7 @@ import { t } from "../i18n";
 import { LanguageSelector, type LanguageControl } from '../i18n/LanguageSelector';
 import { PageLayout, HeaderNotice } from '../page-ui/PageLayout';
 import { ExportDiagnostics } from '../page-ui/ExportDiagnostics';
-import { useState, type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import type { AccountRequest, Organization, Settings, User } from './api';
 import { MemberPermissionsPanel } from './MemberPermissionsPanel';
 import { MembersPanel } from './MembersPanel';
@@ -28,6 +28,7 @@ export function SettingsPage({ user, organization, section, header, organization
   useLocale();
   const [diagnosticError, setDiagnosticError] = useMessageState('');
   const [imported, setImported] = useState<{ userId: number; values: Partial<Settings> } | null>(null);
+  const clearImported = useCallback(() => setImported(null), []);
   const [personalBusy, setPersonalBusy] = useState(false);
   return <PageLayout className="settings-page" title={<HomeLink navigate={navigate} />} navigation={header}>
     {section === 'personal' && diagnosticError && <HeaderNotice className="header-error" role="alert">{diagnosticError}</HeaderNotice>}
@@ -63,7 +64,7 @@ export function SettingsPage({ user, organization, section, header, organization
               <p>{t("accountUi.learnTimingCommonShortcutsAndTheAegisubQuick")}</p>
               <div><RouteLink className="button-link" route={{ kind: 'handbook', organizationId: organization?.id }} navigate={navigate}>{t("accountUi.openHandbook")}</RouteLink></div>
             </section>
-            <PersonalPanel key={user.id} request={request} settings={settings} onSettings={onSettings} imported={imported?.userId === user.id ? imported.values : undefined} onBusyChange={setPersonalBusy} />
+            <PersonalPanel key={user.id} request={request} settings={settings} onSettings={onSettings} imported={imported?.userId === user.id ? imported.values : undefined} onImportedConsumed={clearImported} onBusyChange={setPersonalBusy} />
             <ExportDiagnostics onError={setDiagnosticError} />
           </div> : organization
             ? <><MembersPanel key={organization.id} currentUserId={user.id} isDev={user.is_dev} request={request}

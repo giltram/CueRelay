@@ -1,0 +1,32 @@
+[
+  {
+    "script": "cue-window",
+    "exit": 0,
+    "seconds": 26.711
+  },
+  {
+    "script": "handbook",
+    "exit": 0,
+    "seconds": 5.697
+  },
+  {
+    "script": "project-settings",
+    "exit": 1,
+    "seconds": 2.253
+  },
+  {
+    "script": "style-management",
+    "exit": 0,
+    "seconds": 7.324
+  },
+  {
+    "script": "subtitle-line-menu",
+    "exit": 0,
+    "seconds": 6.858
+  },
+  {
+    "script": "workspace-history",
+    "exit": 0,
+    "seconds": 7.505
+  }
+]

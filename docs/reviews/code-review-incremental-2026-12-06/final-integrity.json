@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-06T11:47:14.399699+08:00",
+  "head": "48b02379fe63c938b588907f07d1224ffe879bc3",
+  "branch": "main",
+  "status": "?? docs/reviews/code-review-incremental-2026-12-06.md\n?? docs/reviews/code-review-incremental-2026-12-06/\n",
+  "tracked_source_hash_changes": [],
+  "source_files_compared": 1018,
+  "head_unchanged": true,
+  "original_default_cache_matches_before": true,
+  "temporary_snapshot_default_cache_changed": true,
+  "test_cluster_stopped": true,
+  "temporary": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-review-20261206-7p02ix_9",
+  "regression_run": "/private/tmp/cuerelay-aux-media-failures-all-chromium-8h0_t6bt",
+  "report": "/Users/wezy/Documents/code/CueRelay/docs/reviews/code-review-incremental-2026-12-06.md",
+  "source_hash_changes": [],
+  "untracked_only_this_review": true
+}

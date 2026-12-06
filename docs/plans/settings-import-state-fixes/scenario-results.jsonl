@@ -1,0 +1,3 @@
+{"entry": "test_transfer_personal", "scenario": "settings transfer personal file selective import survives refresh and rejects stale preview", "exit": 0, "seconds": 6.703542500035837}
+{"entry": "test_transfer_organization", "scenario": "settings transfer organization file keeps permissions opt in and rejects atomic stale groups", "exit": 0, "seconds": 5.682380166021176}
+{"entry": "test_transfer_project", "scenario": "settings transfer project file merges styles and forks glossary without changing subtitle identity", "exit": 0, "seconds": 5.564022750011645}

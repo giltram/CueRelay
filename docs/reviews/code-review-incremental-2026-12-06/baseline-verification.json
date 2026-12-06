@@ -1,0 +1,204 @@
+{
+  "budget_fix": [
+    {
+      "path": "docs/architecture.md",
+      "commit_sha256": "320b3ff5af80050b3eb87217d2372f4a0ebbdac2710361330f9b130d3924beca",
+      "specialist_sha256": "320b3ff5af80050b3eb87217d2372f4a0ebbdac2710361330f9b130d3924beca",
+      "matches": true
+    },
+    {
+      "path": "docs/plans/keyframe-read-budget-fix.md",
+      "commit_sha256": "6071b6bc9d0fd81caedd77a9ecfe877027c061e1bf84fc7dd984ea6e94a09a26",
+      "specialist_sha256": "6071b6bc9d0fd81caedd77a9ecfe877027c061e1bf84fc7dd984ea6e94a09a26",
+      "matches": true
+    },
+    {
+      "path": "docs/plans/video-keyframes.md",
+      "commit_sha256": "984e93674c9437132aec16a3872465de1f9f9cef95678a7adc0b4cd9bdf03f8f",
+      "specialist_sha256": "984e93674c9437132aec16a3872465de1f9f9cef95678a7adc0b4cd9bdf03f8f",
+      "matches": true
+    },
+    {
+      "path": "frontend/browser-tests/video-keyframes.mjs",
+      "commit_sha256": "15ce3286985baf2c6f1c5c9eab7a786746d85699b07a2c500d44c2e4f671d798",
+      "specialist_sha256": "15ce3286985baf2c6f1c5c9eab7a786746d85699b07a2c500d44c2e4f671d798",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/media/README.md",
+      "commit_sha256": "8851b7ef02ded5f2da760a30d312b3482c533ed750c05d8b770e3e04592de54e",
+      "specialist_sha256": "8851b7ef02ded5f2da760a30d312b3482c533ed750c05d8b770e3e04592de54e",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/media/keyframe-blob-source.test.ts",
+      "commit_sha256": "5508a95e5be211d61642c04ba30455d986b6f00d605bd0063acc26911fbbdc37",
+      "specialist_sha256": "5508a95e5be211d61642c04ba30455d986b6f00d605bd0063acc26911fbbdc37",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/media/keyframe-blob-source.ts",
+      "commit_sha256": "1b3247b2dacb71fb472267168d9006fe226c6cd2ed93075cd3067e90c4a9b873",
+      "specialist_sha256": "1b3247b2dacb71fb472267168d9006fe226c6cd2ed93075cd3067e90c4a9b873",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/media/video-keyframes-budget.test.ts",
+      "commit_sha256": "659bddb6b6d19eca7683777b475562b7649dc00dff78d87adbcdf1953553b3a8",
+      "specialist_sha256": "659bddb6b6d19eca7683777b475562b7649dc00dff78d87adbcdf1953553b3a8",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/media/video-keyframes.test.ts",
+      "commit_sha256": "041a64cd07b8bfcda981cd843e49982b154da0b1cfef05feb49a7e0051ad3f4d",
+      "specialist_sha256": "041a64cd07b8bfcda981cd843e49982b154da0b1cfef05feb49a7e0051ad3f4d",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/media/video-keyframes.ts",
+      "commit_sha256": "44c93a97f8f1ba58a871528b3d3e6f8ac619e8aac89c55fabb3da483b11ae928",
+      "specialist_sha256": "44c93a97f8f1ba58a871528b3d3e6f8ac619e8aac89c55fabb3da483b11ae928",
+      "matches": true
+    }
+  ],
+  "old_snapshot": [
+    {
+      "path": "backend/accounts/README.md",
+      "manifest": "8ab2d6909056d896038c7b3a968182fdb7d347cea883bf78ac0aa54615362ef3",
+      "snapshot": "8ab2d6909056d896038c7b3a968182fdb7d347cea883bf78ac0aa54615362ef3",
+      "matches": true
+    },
+    {
+      "path": "backend/accounts/migrations/0009_personalsettings_show_video_keyframes.py",
+      "manifest": null,
+      "snapshot": null,
+      "matches": true
+    },
+    {
+      "path": "backend/accounts/models.py",
+      "manifest": "ac7ab26c6391d03dea29e14c6820c39a2c75f635037d4608953d9729d4868132",
+      "snapshot": "ac7ab26c6391d03dea29e14c6820c39a2c75f635037d4608953d9729d4868132",
+      "matches": true
+    },
+    {
+      "path": "backend/accounts/services.py",
+      "manifest": "f1d01f19ccae222bb54abd5b464416a92e328fee7fe9b4d7b986bcaf4df82cfe",
+      "snapshot": "f1d01f19ccae222bb54abd5b464416a92e328fee7fe9b4d7b986bcaf4df82cfe",
+      "matches": true
+    },
+    {
+      "path": "backend/accounts/test_migrations.py",
+      "manifest": "da96d4be837e2facb06ba68586b623b11b913ddf721995610201656db1d82b68",
+      "snapshot": "da96d4be837e2facb06ba68586b623b11b913ddf721995610201656db1d82b68",
+      "matches": true
+    },
+    {
+      "path": "backend/http_api/identity_views.py",
+      "manifest": "af98f7a0e37d5e516ef98ef781d326584476ddf5ac8db7632777b93d0c01c432",
+      "snapshot": "af98f7a0e37d5e516ef98ef781d326584476ddf5ac8db7632777b93d0c01c432",
+      "matches": true
+    },
+    {
+      "path": "backend/http_api/test_identity.py",
+      "manifest": "747efd4e620a2135239b019fb2e71bd81ed58c1dbf40db987d5611f2ed41e096",
+      "snapshot": "747efd4e620a2135239b019fb2e71bd81ed58c1dbf40db987d5611f2ed41e096",
+      "matches": true
+    },
+    {
+      "path": "docs/architecture.md",
+      "manifest": "c6eb85d86696013e659a38ff4cb3ead2fd1733300cc02f571810f8d07a151a54",
+      "snapshot": "c6eb85d86696013e659a38ff4cb3ead2fd1733300cc02f571810f8d07a151a54",
+      "matches": true
+    },
+    {
+      "path": "docs/plans/video-keyframes.md",
+      "manifest": "22595f16ef4f4734aff6b09e32f4e0a81b5b5694b471d29527e6f2e987d326ba",
+      "snapshot": "22595f16ef4f4734aff6b09e32f4e0a81b5b5694b471d29527e6f2e987d326ba",
+      "matches": true
+    },
+    {
+      "path": "frontend/browser-tests/video-keyframes.mjs",
+      "manifest": "4be745cfe30065031ea8090f422e4382ccf038b2c3fd8cc2d0c04ad221cc3606",
+      "snapshot": "4be745cfe30065031ea8090f422e4382ccf038b2c3fd8cc2d0c04ad221cc3606",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "manifest": "90f27233b268c7004099ca71fe265401957e88a7c69e5dd1648c293b43844ef7",
+      "snapshot": "90f27233b268c7004099ca71fe265401957e88a7c69e5dd1648c293b43844ef7",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/account-ui/PersonalPanel.tsx",
+      "manifest": "e8ad6d6d63eadea638b52bed92386074633d4301267a0e0446b4e41f3eba7154",
+      "snapshot": "e8ad6d6d63eadea638b52bed92386074633d4301267a0e0446b4e41f3eba7154",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/account-ui/README.md",
+      "manifest": "103dce61def22dc234bcec591130213b1f6c9ff8bbf8a7251a8f273ff8ab92d8",
+      "snapshot": "103dce61def22dc234bcec591130213b1f6c9ff8bbf8a7251a8f273ff8ab92d8",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/account-ui/api.ts",
+      "manifest": "e6b1e0a2b56954c0fd42808c8b9f3bd9bae21b605ecd57b8d64ce24f38255ba5",
+      "snapshot": "e6b1e0a2b56954c0fd42808c8b9f3bd9bae21b605ecd57b8d64ce24f38255ba5",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/contracts/message-keys.ts",
+      "manifest": "99c09c96ff3d47a9c1914c75dd79613a1c72b22dd72059037ff6d9425ff701cb",
+      "snapshot": "99c09c96ff3d47a9c1914c75dd79613a1c72b22dd72059037ff6d9425ff701cb",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/handbook-ui/handbook.en.md",
+      "manifest": "63871057e15212dd2a5f5b31547f51dcbd70cd6eed0384bcb3c9262a51688b0a",
+      "snapshot": "63871057e15212dd2a5f5b31547f51dcbd70cd6eed0384bcb3c9262a51688b0a",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/handbook-ui/handbook.md",
+      "manifest": "26c5ca2e9f5a485b30e69c43c693f04f74a318637604b9bbc963b660f71136ec",
+      "snapshot": "26c5ca2e9f5a485b30e69c43c693f04f74a318637604b9bbc963b660f71136ec",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/i18n/locales/en/accountUi.json",
+      "manifest": "fb0b0c777c506364c3348a54fa7ef8fd5fa0824ddbba7bd4aab904cc2cf550bb",
+      "snapshot": "fb0b0c777c506364c3348a54fa7ef8fd5fa0824ddbba7bd4aab904cc2cf550bb",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/i18n/locales/zh-CN/accountUi.json",
+      "manifest": "5128653545e8cce85a7db58ab0ce22ee448d93307f5aa21702f5e4207aaf65bc",
+      "snapshot": "5128653545e8cce85a7db58ab0ce22ee448d93307f5aa21702f5e4207aaf65bc",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/media/README.md",
+      "manifest": "6d0ba124805a1b67e85bd6c34a6d7ae147721ff365fa66b5bd2a79d4def19cb4",
+      "snapshot": "6d0ba124805a1b67e85bd6c34a6d7ae147721ff365fa66b5bd2a79d4def19cb4",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/workspace-ui/EditorWorkbench.tsx",
+      "manifest": "51850a5cf17eed91c5eb95b44623b3471ef13549258d03aef527fadeeb932500",
+      "snapshot": "51850a5cf17eed91c5eb95b44623b3471ef13549258d03aef527fadeeb932500",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/workspace-ui/README.md",
+      "manifest": "8a1298ae4d9183152d648d69a736f2202fa960d1b1a028649ec1f2688a88288c",
+      "snapshot": "8a1298ae4d9183152d648d69a736f2202fa960d1b1a028649ec1f2688a88288c",
+      "matches": true
+    },
+    {
+      "path": "frontend/src/workspace-ui/audio-timeline/README.md",
+      "manifest": "dea2e23e0bcaabb50e9f5a3dca04d2761afc0a3628c4276652fc8953ce52284c",
+      "snapshot": "dea2e23e0bcaabb50e9f5a3dca04d2761afc0a3628c4276652fc8953ce52284c",
+      "matches": true
+    }
+  ]
+}

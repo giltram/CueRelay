@@ -1,0 +1,7 @@
+{
+  "frontend_production_files": 218,
+  "relative_import_edges": 860,
+  "cycles": [],
+  "changed_product_imports_unchanged": true,
+  "limitations": "Conservative regex-based static relative import/export scan, including type-only and literal dynamic imports; excludes computed dynamic imports and external package edges."
+}

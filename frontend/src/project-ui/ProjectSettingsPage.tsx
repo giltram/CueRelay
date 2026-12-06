@@ -6,7 +6,7 @@ import { describe, MessageError } from "../contracts/messages";
 import { msg, t } from "../i18n";
 import { PageLayout, HeaderNotice } from '../page-ui/PageLayout';
 import { captureDiagnosticOrigin, reportFailure } from '../diagnostics/errors';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Organization } from '../account-ui/api';
 import type { JsonRequest } from '../contracts/http';
 import type { ProjectDetail } from '../contracts/projects';
@@ -33,6 +33,8 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
   const [project, setProject] = useState<ProjectDetail | null>(null);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
+  const currentMetadata = useRef({ project, name, description });
+  currentMetadata.current = { project, name, description };
   const [metadataNeedsReview, setMetadataNeedsReview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useMessageState('');
@@ -52,14 +54,23 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
   }, [api, projectId, enabled, organization, project, retry]);
 
   function adoptProject(latest: ProjectDetail) {
+    // Imports refresh in the background, so compare drafts at completion time.
+    const { project, name, description } = currentMetadata.current;
+    // A GET captured before a successful save must not roll back its baseline
+    // or pristine fields, or create a false conflict with subsequent edits.
+    if (project && latest.revision < project.revision) return;
     // Refresh pristine metadata, but preserve explicit name/description drafts.
     // Advancing the style revision must not silently authorize a metadata overwrite.
     const nameConflict = project && name !== project.name && latest.name !== project.name && name !== latest.name;
     const descriptionConflict = project && description !== project.description
       && latest.description !== project.description && description !== latest.description;
     if (nameConflict || descriptionConflict) setMetadataNeedsReview(true);
-    setName(value => value === project?.name ? latest.name : value);
-    setDescription(value => value === project?.description ? latest.description : value);
+    const next = { project: latest,
+      name: name === project?.name ? latest.name : name,
+      description: description === project?.description ? latest.description : description };
+    currentMetadata.current = next;
+    setName(next.name);
+    setDescription(next.description);
     setProject(latest);
   }
 
@@ -85,6 +96,8 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
     setBusy(true); setError(''); setMessage('');
     try {
       const latest = await api.update(project, name, description);
+      // Fence older reads immediately, including responses before React renders.
+      currentMetadata.current = { project: latest, name: latest.name, description: latest.description };
       setProject(latest); setName(latest.name); setDescription(latest.description);
       setMetadataNeedsReview(false);
       setMessage(msg("projectUi.projectSettingsSaved"));
@@ -98,6 +111,7 @@ export function ProjectSettingsPage({ organization, organizationId, projectId, r
     setBusy(true); setError(''); setMessage('');
     try {
       const latest = await api.get(project.id);
+      currentMetadata.current = { ...currentMetadata.current, project: latest };
       setProject(latest);
       setMetadataNeedsReview(false);
       setMessage(msg("projectUi.currentServerNameValueDescriptionValueYourInputs", { v0: latest.name, v1: latest.description || msg('projectUi.none') }));

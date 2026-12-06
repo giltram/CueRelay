@@ -1,5 +1,9 @@
 # 浏览器验证
 
+设置迟到快照回归（2026-12-06）：`settings-transfer.mjs` 的 `delayProjectRead({ snapshotAtStart: true })` 在 GET 开始时冻结响应，区别于默认释放时读取当前夹具状态的模式。名称/说明分别覆盖 PATCH 成功后旧 GET 才返回、保存后继续编辑和后续保存 CAS；断言保留新值、当前 revision 且无虚假核对阻塞。原远端冲突、无冲突 revision 更新、读取失败及个人导入测试保持。修复前失败和修复后验证见[补修记录](../../docs/plans/settings-import-save-race.md)。
+
+设置导入状态回归（2026-12-06）：`npm run test:settings-transfer` 覆盖导入后保存并切换分区返回、延迟项目读取期间的名称/说明草稿冲突、显式刷新确认、刷新失败与无冲突 revision 更新。`npm run test:project-settings` 的旧文件控件断言已明确区分参考 SRT 与隐藏设置 JSON，并补齐 QC 夹具，可继续验证原元数据/样式/归档/权限流程。运行隔离 Vite 后分别用 `SETTINGS_TRANSFER_URL` / `PROJECT_SETTINGS_URL` 指定地址；均为 HTTP 夹具，非落库证明。实际结果见[修复记录](../../docs/plans/settings-import-state-fixes.md)。
+
 项目工作位置恢复沿用 `npm run test:video-restore`（Vite 默认 5204，`VIDEO_RESTORE_URL` 可覆盖）。`project-position-checks.mjs` 复用其真实 Chrome/IndexedDB/合成媒体及隔离 HTTP，覆盖 300 行窗口化选行定位、视频延迟授权、独立时钟、播放中刷新后暂停、服务器 revision/排序变化、项目隔离、删除行、时长边界、空选择及损坏记录，不写业务数据库。
 
 TXT 审查回归：运行隔离 Vite 后，`TXT_FILLING_URL=http://127.0.0.1:5297 BROWSER_TEST_CHANNEL=bundled npm run test:txt-filling-reference` 验证手动换目标、重复参考定位、真实 Web Audio 试听完成、G 推进及退出恢复普通选行/时间草稿。同环境 `npm run test:saved-txt-recovery` 包含服务器对象键重排后刷新、静默恢复、替换和撤回。均复用 `txt-filling-fixture.mjs` 的实际 App/codec/合成视频/IndexedDB 与隔离 HTTP，不写业务数据库。

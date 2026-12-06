@@ -1,0 +1,74 @@
+[
+  {
+    "script": "txt-filling",
+    "exit": 0,
+    "seconds": 38.660001417,
+    "error": null
+  },
+  {
+    "script": "settings-transfer",
+    "exit": 0,
+    "seconds": 2.241183792,
+    "error": null
+  },
+  {
+    "script": "txt-filling-reference",
+    "exit": 0,
+    "seconds": 2.6161172920000024,
+    "error": null
+  },
+  {
+    "script": "batch-diagnostics",
+    "exit": 0,
+    "seconds": 3.983893957999986,
+    "error": null
+  },
+  {
+    "script": "workbench-resize",
+    "exit": 0,
+    "seconds": 7.780024041000011,
+    "error": null
+  },
+  {
+    "script": "video-keyframes",
+    "exit": 0,
+    "seconds": 9.761327625000005,
+    "error": null
+  },
+  {
+    "script": "ass-compatibility-report",
+    "exit": 0,
+    "seconds": 1.9373208750000013,
+    "error": null
+  },
+  {
+    "script": "batch-diagnostics-sensitive",
+    "exit": 0,
+    "seconds": 23.357228749999994,
+    "error": null
+  },
+  {
+    "script": "video-restore",
+    "exit": 0,
+    "seconds": 13.969172749999998,
+    "error": null
+  },
+  {
+    "script": "saved-txt-recovery",
+    "exit": 0,
+    "seconds": 19.194086417000005,
+    "error": null
+  },
+  {
+    "script": "cue-filters",
+    "exit": 0,
+    "seconds": 5.842982333,
+    "error": null
+  },
+  {
+    "script": "txt-speaker-rules",
+    "exit": 0,
+    "seconds": 4.9090665829999995,
+    "error": null
+  }
+]

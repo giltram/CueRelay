@@ -18,10 +18,11 @@ function parseShortcutDrafts(drafts: ShortcutDrafts): ShortcutOverrides {
   return Object.fromEntries(Object.entries(drafts).map(([action, text]) => [action, text.split(',').map(key => key.trim()).filter(Boolean)]));
 }
 
-export function PersonalPanel({ request: api, settings, onSettings, imported, onBusyChange }: {
+export function PersonalPanel({ request: api, settings, onSettings, imported, onImportedConsumed, onBusyChange }: {
   request: AccountRequest;
   settings: Settings; onSettings: (changes: Partial<Settings>) => void;
   imported?: Partial<Settings>;
+  onImportedConsumed?: () => void;
   onBusyChange?: (busy: boolean) => void;
 }) {
   useLocale();
@@ -44,7 +45,8 @@ export function PersonalPanel({ request: api, settings, onSettings, imported, on
     if (imported.audio_display_mode !== undefined) setAudioMode(imported.audio_display_mode);
     if (imported.show_keyframes !== undefined) setShowKeyframes(imported.show_keyframes);
     if (imported.show_video_keyframes !== undefined) setShowVideoKeyframes(imported.show_video_keyframes);
-  }, [imported]);
+    onImportedConsumed?.();
+  }, [imported, onImportedConsumed]);
   async function run(action: () => Promise<void>) {
     const origin = captureDiagnosticOrigin();
     setMessage(''); setBusy(true);

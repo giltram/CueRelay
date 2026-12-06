@@ -1,0 +1,50 @@
+{
+  "suite": "all",
+  "browser": "chromium",
+  "port": 52244,
+  "envFile": false,
+  "keepdb": false,
+  "retries": 0,
+  "run": "/private/tmp/cuerelay-aux-media-failures-all-chromium-8h0_t6bt",
+  "entries": null,
+  "feature_specialist": null,
+  "production_app": false,
+  "webkit_driver": null,
+  "checks": [
+    {
+      "check": "scripts",
+      "exit": 0
+    },
+    {
+      "check": "unit",
+      "exit": 0
+    },
+    {
+      "check": "ass-engine",
+      "exit": 0
+    },
+    {
+      "check": "build",
+      "exit": 0
+    }
+  ],
+  "exit": 0,
+  "seconds": 665.0130037079798,
+  "stop": 0,
+  "status": 3,
+  "postmaster_pid_exists": false,
+  "source_unchanged": true,
+  "default_cache_unchanged": false,
+  "django": {
+    "run": 387,
+    "failures": [],
+    "errors": [],
+    "skipped": [
+      {
+        "test": "test_large_document_import_export_preview_and_authorized_save (http_api.test_proxy_limits.ProxyRequestLimitTests.test_large_document_import_export_preview_and_authorized_save)",
+        "reason": "Set NGINX_BINARY to run the real reverse-proxy regression"
+      }
+    ],
+    "unexpected_successes": []
+  }
+}

@@ -2,6 +2,10 @@
 
 设置文件（2026-12-05）：ProjectSettingsPage组合settings-transfer-ui，归档只允许导出；成功只重载所选QC/映射/术语面板，并读取已保存项目更新样式/版本，保留名称说明草稿。文件不包含正文、视频、参考字幕或项目元数据。纯样式合并与项目术语副本由服务器负责，前端没有第二套匹配规则。见[共享界面](../settings-transfer-ui/README.md)。
 
+后台接纳元数据（2026-12-06）：`currentMetadata` ref 只镜像本页当前已保存项目基准及名称/说明草稿，异步 `adoptProject` 必须在响应到达时读取它，不能使用请求发起时闭包中的旧草稿。远端与本地同时改动同一字段时保留草稿并设置 `metadataNeedsReview`；只有既有显式「刷新项目版本」允许用户核对后保存。只更新 revision/样式不产生元数据冲突，失败不推进基准。回归与证据见[修复记录](../../../docs/plans/settings-import-state-fixes.md)。
+
+复审补修：`adoptProject` 在冲突计算或更新任何状态前拒绝低于当前基准 revision 的快照。接纳/保存成功同步更新 `currentMetadata`，不等待 React render 才使旧快照失效；显式刷新同步基准但保留输入。这样旧 GET 晚于 PATCH 成功返回时，已保存字段、后续草稿、下一次保存 revision 均不倒退，也不会误设核对标记。测试使用请求开始时冻结快照的夹具，覆盖名称与说明及后续保存；见[补修记录](../../../docs/plans/settings-import-save-race.md)。
+
 ## member权限（2026-11-22）
 
 项目列表创建/归档/恢复、元数据、样式定义、字幕样式分配、术语fork/编辑/切回、模板另存分别消费有效权限。设置页继续可浏览，样式面板按模式独立禁用写入，模板另存可独立授权；成员管理不在本模块。规则见 [成员权限](../../../docs/member-permissions.md)，默认保持原角色行为。

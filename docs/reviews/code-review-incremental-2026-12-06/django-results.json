@@ -1,0 +1,12 @@
+{
+  "run": 387,
+  "failures": [],
+  "errors": [],
+  "skipped": [
+    {
+      "test": "test_large_document_import_export_preview_and_authorized_save (http_api.test_proxy_limits.ProxyRequestLimitTests.test_large_document_import_export_preview_and_authorized_save)",
+      "reason": "Set NGINX_BINARY to run the real reverse-proxy regression"
+    }
+  ],
+  "unexpected_successes": []
+}

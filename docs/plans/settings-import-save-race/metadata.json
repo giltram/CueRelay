@@ -1,0 +1,8 @@
+{
+  "head": "48b02379fe63c938b588907f07d1224ffe879bc3",
+  "prior_review_manifest_files_preserved": 28,
+  "prior_review_manifest_matches": true,
+  "review_comparison_limitation": "Only files listed in prior review manifest are hash-checked; no review files were edited by this task.",
+  "database_tests_run": false,
+  "commit_or_push": false
+}

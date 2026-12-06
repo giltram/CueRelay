@@ -2,7 +2,7 @@ import { codec, uiDocument } from './ass-codec.mjs';
 import { unavailableAssPreview } from './ass-preview-fixture.mjs';
 // Metadata page and list actions with HTTP fixtures; no development database writes.
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
@@ -15,6 +15,9 @@ context.setDefaultTimeout(10000);
 const errors = [], unexpected = [], writes = [], checks = [];
 const user = { id: 1, username: 'settings-fixture', is_dev: false };
 const organization = { id: 72, name: '项目设置测试组织', role: 'organizer', can_manage: true };
+const qcSchema = JSON.parse(readFileSync(new URL('../../shared/qc-rules.json', import.meta.url)));
+const qcRules = { enabled: qcSchema.enabled, thresholds: qcSchema.thresholds,
+  leftoverKeywords: qcSchema.leftoverKeywords, punctuationPairs: qcSchema.punctuationPairs };
 const listPath = '/organizations/72/projects';
 const settingsPath = `${listPath}/5/settings`;
 let authenticated = true, failLoad = false, failSave = false;
@@ -40,6 +43,7 @@ await context.route('**/api/**', async route => {
   if (method === 'GET' && path === '/organizations') return reply({ organizations: [organization] });
   if (method === 'GET' && path === '/me/settings') return reply({ shortcut_overrides: {}, audio_display_mode: 'spectrum' });
   if (method === 'GET' && path === `${listPath}/5/speaker-rules`) return reply({ speaker_rules: { version: 1, rules: [] } });
+  if (method === 'GET' && path === `${listPath}/5/qc-rules`) return reply({ qc_rules: { version: 1, rules: qcRules } });
   if (method === 'GET' && path === `${listPath}/5/glossary`) return reply({ association_version: 1, table: null, uses_organization_default: true, archived: project.status === 'archived', entries: [], total: 0, page: 1, has_more: false, empty: true });
   if (method === 'GET' && path === listPath) return reply({ projects: url.searchParams.get('status') === project.status ? [project] : [], total: 1, page: 1, has_more: false });
   if (method === 'GET' && path === `${listPath}/5`) {
@@ -81,7 +85,12 @@ try {
   assert.equal(await settings.evaluate(() => window.opener), null);
   assert.equal(await field(settings, '项目名称').inputValue(), project.name);
   assert.equal(await field(settings, '项目说明').inputValue(), project.description);
-  assert.equal(await settings.locator('dialog, video, input[type=file]:visible').count(), 0);
+  assert.equal(await settings.locator('dialog, video').count(), 0);
+  // The existing reference-SRT picker is the only visible file control;
+  // settings JSON is hidden and neither control replaces the main subtitles.
+  assert.equal(await settings.locator('input[type=file]:visible').count(), 1);
+  assert.equal(await field(settings, '选择参考 SRT').getAttribute('accept'), '.srt');
+  assert.equal(await settings.locator('input[type=file][accept=".json,application/json"][hidden]').count(), 1);
   assert.equal(await settings.getByRole('link', { name: '返回项目列表', exact: true }).count(), 0);
   record('操作直接显示项目设置和归档，移除打开按钮；设置在独立新标签页加载名称说明，项目名称继续进入工作区');
 

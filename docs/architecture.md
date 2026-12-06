@@ -1,5 +1,9 @@
 # CueRelay 架构入口
 
+2026-12-06 设置导入状态修复：`account-ui/SettingsPage → PersonalPanel` 将 `imported` 作为一次性事件，消费后明确清除，重挂载从最新已保存设置初始化；`project-ui/ProjectSettingsPage` 通过实例内 `currentMetadata` 在异步刷新完成时比较当前草稿与基准，保留名称/说明冲突审阅门槛。没有新增模块依赖、HTTP/模型或交互步骤。复现、回归与旧项目设置测试夹具修复见[修复记录](plans/settings-import-state-fixes.md)。
+
+2026-12-06 复审补修：`ProjectSettingsPage/adoptProject` 在比较草稿和更新状态前拒绝低于当前已接纳 revision 的快照；接纳或保存成功同步推进实例 ref，避免旧 GET 覆盖已保存名称/说明、倒退下一次保存基准或误报草稿冲突。保留 F1/F2 原行为与模块边界；请求开始时冻结旧快照的回归及验证见[补修记录](plans/settings-import-save-race.md)。
+
 2026-12-05 新功能统一回归：`scripts/run_isolated_regression → {Django RecordingDiscoverRunner, Playwright}` 组合前端检查、全部后端、69个真实服务端/本地浏览器场景及12个独立专项。`feature-specialists.json`唯一拥有专项清单，`platform-tests/features`只调度现有浏览器脚本并逐项保留退出/耗时/日志；真实项目场景仍由 `browser_tests/regression`播种及ORM核对，HTTP fixture不计为落库证明。测试层不被产品模块依赖，无产品API/模型变更。边界、命令与实际结果见 [测试手册](testing.md) 和 [实施记录](plans/new-feature-regression.md)。
 
 2026-12-05 设置导入导出：`http_api/settings_transfer_views → application/settings_transfer → {accounts, organizations, projects, glossary, ass_format}` 在高层编排已保存设置的同类型 JSON 文件导出、预览及分组选中原子导入。版本1/2MiB上限，签名预览绑定账号/目标/文件及各分组基准，User → Organization → Project锁内重新鉴权及冲突检查；普通偏好PATCH也锁User。样式/模板按名称更新、保留未提到项；纯ASS合并保留ID/源锚点/字幕引用。术语按原词覆盖译名/备注/非推荐写法，歧义原词禁用该分组；项目在默认或旧共享表上先创建独立副本。QC/映射/术语不touch字幕revision。`{account-ui,project-ui} → settings-transfer-ui → {contracts,project-data,page-ui,i18n}` 共享文件交互，成功只刷新所选分组；个人语言导入显式清理旧临时/失败选择，保留其他表单与工作区。无新模型/迁移或上行依赖。契约见 [编排模块](../backend/application/settings_transfer/README.md)、[界面模块](../frontend/src/settings-transfer-ui/README.md)，验证见 [实施记录](plans/settings-transfer.md)。

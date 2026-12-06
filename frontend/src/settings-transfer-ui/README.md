@@ -20,9 +20,19 @@ language's prior failed/transient choice, and refresh only selected organization
 or project panels. Password/unselected drafts, project metadata drafts and
 workspace instances remain owned by their existing modules.
 
+PersonalPanel acknowledges imported fields once, then SettingsPage clears the
+event so remounting cannot replay stale values over later saves. Project refreshes
+compare metadata against the current drafts at response time; conflicts retain
+the existing explicit version-review requirement. Before comparing drafts, the
+project parent rejects snapshots with a revision below its accepted baseline,
+so a late pre-save GET cannot replace a successful metadata save. These are parent-owned state
+contracts and add no dependency to this shared component.
+
 Validation: `project-data/settings-transfer-api.test.ts`,
 `browser-tests/settings-transfer.mjs` (`npm run test:settings-transfer`,
 `SETTINGS_TRANSFER_URL` optional). Browser tests use isolated HTTP fixtures for
 all three pages, file operations, language failure recovery, conflicts, unselected
-draft retention and 390/1440 layouts. PostgreSQL tests verify actual merging and
+draft retention, import/save/section-remount behavior, delayed metadata refresh
+conflicts/failures, captured pre-save snapshots arriving after metadata saves,
+follow-up save revisions, conflict-free revision adoption and 390/1440 layouts. PostgreSQL tests verify actual merging and
 atomicity; UI fixtures are not database integration tests.

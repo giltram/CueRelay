@@ -1,0 +1,7 @@
+{
+  "changed_product_import_module_sets_unchanged": true,
+  "frontend_production_files": 218,
+  "relative_import_edges": 846,
+  "cycles": [],
+  "limitations": "Conservative static relative-import scan, including type-only imports; excludes computed dynamic imports."
+}

@@ -1,0 +1,6 @@
+{
+  "frontend/browser-tests/project-settings.mjs": true,
+  "frontend/src/account-ui/PersonalPanel.tsx": true,
+  "frontend/src/account-ui/README.md": true,
+  "frontend/src/account-ui/SettingsPage.tsx": true
+}

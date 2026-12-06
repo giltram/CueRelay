@@ -2,6 +2,8 @@
 
 设置文件（2026-12-05）：SettingsPage组合共享settings-transfer-ui。个人导入只回传和接纳所选字段，PersonalPanel按imported字段刷新相应草稿，不清空密码/未选分组；个人保存或语言保存进行时禁用导入。组织成功只通过App的分组版本key重载所选资源，未选面板保持；成员权限默认不选。语言导入调用LanguageControl.acceptImported清除旧失败/临时选择。文件契约及验证见[共享界面](../settings-transfer-ui/README.md)。
 
+导入事件只消费一次（2026-12-06）：PersonalPanel 应用所选字段后调用稳定的 `onImportedConsumed`，SettingsPage 清除 `imported`。该事件不充当长期保存快照；个人/组织分区切换后新表单只以最新 `settings` 初始化，不能重放旧导入覆盖之后已保存的显示、快捷键或鼠标偏好。回归与证据见[修复记录](../../../docs/plans/settings-import-state-fixes.md)。
+
 ## 设置页间距
 
 个人、组织和项目设置共用 `styles.css` 的布局规则：`.settings-content` / `.settings-sections` 用 24px gap 分隔主要设置分组，`.account-form` 用 12px gap 排列组内标题、说明、字段和操作。标题放在所属分组内；模块不另加外部 margin、padding 或分隔线撑大组间距。权限 fieldset 保留禁用语义，嵌套布局不额外叠加边距。
