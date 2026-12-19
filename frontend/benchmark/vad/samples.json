@@ -1,0 +1,5 @@
+[
+  {"id":"dream","match":"did dream fake", "styles":["skeppy"],"role":"tune","startMs":0,"basis":"用户指定全片标注"},
+  {"id":"buttons","match":"BadBoyHalo thought", "styles":["bbh","skeppy"],"role":"validation","startMs":959920,"basis":"用户确认只标注片尾；首条人工对白入点 00:15:59.920"},
+  {"id":"sexy","match":"skp said", "styles":[],"role":"unscored","startMs":0,"basis":"当前只有鸣谢名单；每次重查，出现其它样式或对白须配置 styles/role 后再评分"}
+]

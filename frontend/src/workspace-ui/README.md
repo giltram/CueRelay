@@ -332,4 +332,6 @@ EditorWorkbench 显式传入项目 qc_rules.rules（本地使用系统默认）�
 
 ## 自动打空轴
 
+实验入口默认隐藏。个人设置保存 show_auto_timing 后，App 显式传入 showAutoTiming（省略默认false）；只有开启才渲染启动按钮与候选提示。关闭加入 useVad 的 active 门禁，终止在途 Worker 并清理未应用候选，已应用字幕不受影响。不新增工作区设置存储或依赖账号实现。
+
 `useVad` 拥有暂存候选/进度/Worker；工作区可编辑、片源已加载且项目已验证时启用。普通编辑不阻塞检测，应用时重新针对当前完整 document 排除重叠；整条候选与已有字幕（包括空行、默认行）重叠就跳过，不切割或覆盖。时间草稿/填轴模式下禁用启动和应用，候选保留到取消/应用/生命周期清理；保留选择、TXT关联和原时间输入，不隐式应用草稿。应用一次 edits.edit，整批撤销/重做，无自动保存；空结果不创建历史，5000行超限整批禁用。切换文档基线或撤销/重做的epoch会清理候选。候选仅当前会话，不写IndexedDB。公开纯转换 auto-timing.ts 和浏览器 browser-tests/auto-timing.mjs 覆盖主流程；模型约束见 media/vad/README.md。

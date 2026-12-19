@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createAccountApi, ApiError, type AccountApi } from './api';
+import { createAccountApi, createDefaultSettings, ApiError, type AccountApi } from './api';
 import { diagnostics } from '../diagnostics';
 
 function deferred<T>() {
@@ -217,4 +217,9 @@ describe('session API boundary', () => {
     await expect(client.signIn('admin', 'test-password')).rejects.toBeInstanceOf(Error);
     await expect(client.session()).resolves.toEqual({ user: null });
   });
+});
+
+it('hides experimental auto timing in account defaults and resets', () => {
+  const enabled = createDefaultSettings(); enabled.show_auto_timing = true;
+  expect(createDefaultSettings().show_auto_timing).toBe(false);
 });

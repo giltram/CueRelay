@@ -189,3 +189,5 @@ G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩�
 ## 相邻边界联动
 
 `npm run test:linked-boundaries` 连接隔离 Vite（默认 `http://127.0.0.1:5327/workspace/local`，`LINKED_BOUNDARIES_URL` 覆盖），使用真实 Chromium、FFmpeg 合成视频与 HTTP fixture，不写业务数据库。逐上下文模拟 Windows/macOS 的 navigator.platform，检查对应 Ctrl/Command、错误修饰键、双向草稿预览/原子提交、普通右键拖动、取消/迟到事件、一步撤销重做和 IndexedDB 恢复。`BROWSER_TEST_CHANNEL=chrome` 使用系统 Chrome；默认使用 Playwright Chromium。操作系统原生事件差异仍需实机验收。
+
+自动打空轴实验偏好（2026-12-19）：仓库根目录执行 `node frontend/browser-tests/auto-timing-preference.mjs`，自行启动仅回环Vite，真实App/PersonalPanel配合隔离HTTP设置与合成MP4，验证默认隐藏、保存失败保留草稿、刷新、开关入口、关闭时取消Worker、迟到GET字段保护及账号隔离。Worker替身仅验证生命周期，不宣称本脚本验证真实推理；原 `auto-timing.mjs` 显式启用偏好，继续拥有真实模型/应用/TXT/撤销与项目门禁验证。后端持久化及迁移另由Django回归验证。

@@ -1,7 +1,7 @@
 import type shortcuts from '../../../shared/timing-shortcuts.json';
 import type languages from '../../../shared/languages.json';
 
-/** Portable account preferences; authentication and handbook state are separate. */
+/** Account preferences; portable file groups are explicitly selected by settings-transfer. */
 export interface PersonalPreferences {
   language_preference?: 'system' | 'en-XA' | keyof typeof languages;
   shortcut_overrides: Partial<Record<keyof typeof shortcuts, string[]>>;
@@ -9,4 +9,5 @@ export interface PersonalPreferences {
   audio_display_mode: 'waveform' | 'spectrum';
   show_keyframes: boolean;
   show_video_keyframes: boolean;
+  show_auto_timing: boolean;
 }

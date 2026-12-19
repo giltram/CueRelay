@@ -23,3 +23,6 @@ local-samples/
 *.mov
 *.wav
 *.mp3
+# Private offline benchmark inputs and generated evidence.
+/vid_test/
+/.local-vad-benchmark/

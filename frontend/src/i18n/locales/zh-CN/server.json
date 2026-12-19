@@ -188,5 +188,6 @@
   "invalidMemberPermissions": "须提交全部14项权限，且每项只能为布尔值。",
   "invalidPermissionsRevision": "权限版本须为正整数。",
   "permissionsChanged": "权限配置已变化。当前选择已保留，请重新加载配置后检查并保存。",
-  "keyframeSettingMustBeBoolean": "关键帧显示设置必须是布尔值。"
+  "keyframeSettingMustBeBoolean": "关键帧显示设置必须是布尔值。",
+  "autoTimingSettingMustBeBoolean": "自动打空轴显示设置必须是布尔值。"
 }

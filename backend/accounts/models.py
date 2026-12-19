@@ -23,6 +23,7 @@ class PersonalSettings(models.Model):
     mouse_sets_cue_boundary = models.BooleanField(default=True)
     show_keyframes = models.BooleanField(default=True)
     show_video_keyframes = models.BooleanField(default=True)
+    show_auto_timing = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

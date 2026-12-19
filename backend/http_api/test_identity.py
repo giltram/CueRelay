@@ -202,7 +202,7 @@ class IdentityTests(TestCase):
         overrides = {'commit': ['Shift+KeyG', 'Enter', 'NumpadEnter']}
         self.assertEqual(self.send('/me/settings', {'shortcut_overrides': overrides}, 'PATCH').json()['shortcut_overrides'], overrides)
         self.assertEqual(self.client.get('/api/me/settings').json()['shortcut_overrides'], overrides)
-        for invalid in [{'missing': []}, {'commit': ['KeyS']}, {'commit': ['KeyZ', 'KeyZ']}, {'commit': ['Ctrl+KeyL']}, {'commit': ['Escape']}, {'commit': ['Shift+Space']}, {'commit': 'KeyG'}]:
+        for invalid in [{'missing': []}, {'commit': ['KeyS']}, {'commit': ['KeyZ', 'KeyZ']}, {'commit': ['Ctrl+KeyL']}, {'commit': ['Escape']}, {'commit': ['Shift+Escape']}, {'commit': 'KeyG'}]:
             self.assertEqual(self.send('/me/settings', {'shortcut_overrides': invalid}, 'PATCH').status_code, 400, invalid)
         self.assertEqual(self.send('/me/settings', {'shortcut_overrides': {}, 'user_id': self.other.pk}, 'PATCH').status_code, 400)
         self.send('/me/settings', {'shortcut_overrides': {'commit': initial['defaults']['commit']['bindings']}}, 'PATCH')
@@ -532,3 +532,23 @@ class IdentityTests(TestCase):
         with self.assertRaises(ValidationError):
             change_member(self.dev, org.pk, last.pk, role='member')
         self.assertTrue(Membership.objects.filter(pk=last.pk, role='organizer').exists())
+
+    def test_auto_timing_opt_in_is_strict_partial_and_personal(self):
+        self.client.force_login(self.user)
+        self.assertIs(self.client.get('/api/me/settings').json()['show_auto_timing'], False)
+        self.assertFalse(PersonalSettings.objects.filter(user=self.user).exists())
+        changed = self.send('/me/settings', {'show_auto_timing': True}, 'PATCH')
+        self.assertEqual(changed.status_code, 200)
+        self.assertIs(changed.json()['show_auto_timing'], True)
+        self.assertIs(self.send('/me/settings', {'audio_display_mode': 'waveform'}, 'PATCH').json()['show_auto_timing'], True)
+        for invalid in [None, 0, 1, 'true', [], {}]:
+            response = self.send('/me/settings', {'show_auto_timing': invalid, 'audio_display_mode': 'spectrum'}, 'PATCH')
+            self.assertEqual(response.status_code, 400)
+        current = self.client.get('/api/me/settings').json()
+        self.assertIs(current['show_auto_timing'], True)
+        self.assertEqual(current['audio_display_mode'], 'waveform')
+        self.client.force_login(self.other)
+        self.assertIs(self.client.get('/api/me/settings').json()['show_auto_timing'], False)
+        self.client.force_login(self.user)
+        self.assertIs(self.client.get('/api/me/settings').json()['show_auto_timing'], True)
+        self.assertIs(self.send('/me/settings', {'show_auto_timing': False}, 'PATCH').json()['show_auto_timing'], False)

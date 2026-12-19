@@ -55,7 +55,7 @@ try {
     const fixtures = {
       '/api/auth/session': { user: { id: 1, username: 'vad-fixture', is_dev: false } },
       '/api/organizations': { organizations: [] },
-      '/api/me/settings': { shortcut_overrides: {}, audio_display_mode: 'spectrum' },
+      '/api/me/settings': { shortcut_overrides: {}, audio_display_mode: 'spectrum', show_auto_timing: true },
       '/api/ass/empty': { document: empty },
     };
     if (route.request().method() === 'GET' && fixtures[path]) await route.fulfill({ json: fixtures[path] });
@@ -218,7 +218,7 @@ try {
       '/api/organizations': {
         organizations: [{ id: 1, name: 'VAD org', role: 'organizer', can_manage: true }],
       },
-      '/api/me/settings': { handbook_seen: true, shortcut_overrides: {}, audio_display_mode: 'spectrum' },
+      '/api/me/settings': { handbook_seen: true, shortcut_overrides: {}, audio_display_mode: 'spectrum', show_auto_timing: true },
       '/api/organizations/1/projects/1': { project },
       '/api/organizations/1/projects': { projects: [project], total: 1, page: 1, has_more: false },
       '/api/ass/empty': { document: empty },

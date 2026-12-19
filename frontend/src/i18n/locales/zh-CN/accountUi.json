@@ -89,5 +89,7 @@
   "permission_rename_organization": "修改组织名称",
   "showKeyframes": "显示音频关键帧并吸附",
   "displaySettings": "显示设置",
-  "showVideoKeyframes": "显示视频进度条关键帧"
+  "showVideoKeyframes": "显示视频进度条关键帧",
+  "showAutoTiming": "显示自动打空轴按钮（实验功能，效果不稳定，谨慎尝试）",
+  "autoTimingExperimentHelp": "仅生成粗略语音区间，分段可能不准确，需要人工调整。"
 }

@@ -1,5 +1,9 @@
 # CueRelay 架构入口
 
+2026-12-19 自动打空轴实验入口：`accounts.PersonalSettings.show_auto_timing` 默认 false，个人显示设置显式保存后由 App 按字段版本接纳并传入工作区；关闭时同步隐藏入口和候选提示，useVad 的 active 门禁清理 Worker。仅增加账号偏好及迁移0010，不改变检测/字幕保存算法；v1设置文件不携带实验开关。契约与验证见 [实施记录](plans/experimental-auto-timing.md)。
+
+2026-12-19 离线 VAD Benchmark：测试工具 `frontend/benchmark/vad → media/vad/{inference,segments} → media/audio` 单向复用真实连续推理，生产 Worker 只消费默认语音区间，可选帧观察仅由工具启用。内容/实现哈希缓存、纯区间及行级评测、按片隔离搜索与中文离线报告均在工具层，原始资料与生成物本地忽略，不进入工作区或产品保存路径。契约与复跑见 [工具说明](../frontend/benchmark/vad/README.md)，实施与验证见 [记录](plans/vad-benchmark.md)。
+
 2026-12-19 循环试听：共享 `loop-selection` 默认 Shift+Space，由 EditorWorkbench 经 useAudioAudition 调用音频控制器开始／停止；控制器拥有循环与每轮有界资源释放，工作区不新增定时器或状态副本。快捷键校验、个人覆盖及双语手册同步，无新模块依赖或持久化字段。契约与回归见 [音频模块](../frontend/src/media/audio/README.md) 和 [工作区](../frontend/src/workspace-ui/README.md#循环试听)。
 
 2026-12-19 多选音频高亮补修：`EditorWorkbench → AudioTimeline → {draw-audio, cue-intervals}` 显式传入稳定的已选 ID 集合，按各行真实区间共同使用原 active 色表；当前行仍用时间草稿，其他行用有效预览，空隙保留、重叠不叠亮。无新增状态所有权、持久化或依赖边界；验证见 [音频契约](../frontend/src/workspace-ui/audio-timeline/README.md) 和 [联动记录](plans/linked-boundary-drafts.md)。

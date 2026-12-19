@@ -4,25 +4,34 @@ export interface SpeechRange {
   end: number;
 }
 
+export interface SegmentParameters {
+  enter: number; exit: number; silence: number; minimum: number; pre: number; post: number; maximum: number;
+}
+export const DEFAULT_PARAMETERS: Readonly<SegmentParameters> = Object.freeze({
+  enter: 0.5, exit: 0.35, silence: 0.3, minimum: 0.25, pre: 0.08, post: 0.12, maximum: 12,
+});
+
 /** Hysteresis avoids brief dropouts; bounded output, no per-frame history. */
 export class SpeechSegmenter {
+  private readonly parameters: Readonly<SegmentParameters>;
+  constructor(parameters: Readonly<SegmentParameters> = DEFAULT_PARAMETERS) { this.parameters = parameters; }
   readonly ranges: SpeechRange[] = [];
   private start: number | null = null;
   private quiet: number | null = null;
   push(probability: number, time: number) {
-    if (probability >= 0.5) {
+    if (probability >= this.parameters.enter) {
       this.start ??= time;
       this.quiet = null;
-    } else if (probability < 0.35 && this.start !== null) {
+    } else if (probability < this.parameters.exit && this.start !== null) {
       this.quiet ??= time;
-      if (time + 0.032 - this.quiet >= 0.3) this.close(this.quiet);
+      if (time + 0.032 - this.quiet >= this.parameters.silence) this.close(this.quiet);
     }
-    if (this.start !== null && time + 0.032 - this.start >= 12) this.close(time + 0.032);
+    if (this.start !== null && time + 0.032 - this.start >= this.parameters.maximum) this.close(time + 0.032);
   }
   private close(end: number) {
-    if (this.start !== null && end - this.start >= 0.25) {
-      const start = Math.max(0, this.start - 0.08),
-        paddedEnd = end + 0.12;
+    if (this.start !== null && end - this.start >= this.parameters.minimum) {
+      const start = Math.max(0, this.start - this.parameters.pre),
+        paddedEnd = end + this.parameters.post;
       const previous = this.ranges.at(-1);
       if (previous && previous.end > start) previous.end = start;
       this.ranges.push({ start, end: paddedEnd });

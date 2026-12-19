@@ -65,3 +65,5 @@ toggle-text-focus 使用同一 shortcut_overrides，默认 Tab，只能在「字
 组织设置另接收 organizationSpeakerRules ReactNode 插槽，由 App 组合 speaker-rules-ui；account-ui 不依赖映射模块内部。所有成员查看、can_manage 的 organizer/dev 修改，服务端固定身份权限独立重查。
 
 关键帧显示（2026-12-04）：Settings.show_keyframes / createDefaultSettings 默认 true。个人设置在「显示设置」表单提供「显示音频关键帧并吸附」和「显示视频进度条关键帧」两个独立复选框（show_keyframes / show_video_keyframes），均默认 true，与 audio_display_mode 共用显式保存按钮；该表单只回传这三个提交字段的服务端值，快捷键/语言保存不触及它们。App 原有字段版本、focus/visibility/30 秒检查和账号切换默认值继续生效，显式传至 EditorWorkbench，再共用媒体 hook 读取索引；音频开关控制波形/频谱及关键帧吸附，视频开关仅控制普通/全屏视频进度标记，互不影响。未增加工具栏、阈值配置、Storage 或跨页广播。
+
+自动打空轴实验入口（2026-12-19）：个人「显示设置」的「显示自动打空轴按钮（实验功能，效果不稳定，谨慎尝试）」默认关闭，与显示偏好共用保存按钮，仅回传本次提交字段。App 按原字段版本合并 show_auto_timing，刷新/账号切换沿用既有默认及检查流程；失败保留草稿。v1设置文件不导入导出该实验开关，导入显示分组不改变它。入口及生命周期由工作区消费，个人设置不依赖VAD实现。见 [实施记录](../../../docs/plans/experimental-auto-timing.md)。

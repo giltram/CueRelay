@@ -182,3 +182,30 @@ class VideoKeyframeDisplayMigrationTests(TransactionTestCase):
             self.assertFalse(PersonalSettings.objects.filter(user_id=missing.pk).exists())
         finally:
             MigrationExecutor(connection).migrate(latest)
+
+
+class AutoTimingOptInMigrationTests(TransactionTestCase):
+    def test_upgrade_defaults_off_and_preserves_existing_preferences(self):
+        executor = MigrationExecutor(connection)
+        latest = executor.loader.graph.leaf_nodes()
+        before = [('accounts', '0009_personalsettings_show_video_keyframes')]
+        try:
+            executor.migrate(before)
+            apps = executor.loader.project_state(before).apps
+            OldUser = apps.get_model('accounts', 'User')
+            OldSettings = apps.get_model('accounts', 'PersonalSettings')
+            existing = OldUser.objects.create(username='vad-upgrade', password='retained-hash')
+            missing = OldUser.objects.create(username='vad-no-settings')
+            row = OldSettings.objects.create(user_id=existing.pk, show_keyframes=False,
+                show_video_keyframes=False, audio_display_mode='waveform', mouse_sets_cue_boundary=False,
+                language_preference='en', shortcut_overrides={'commit': ['Shift+KeyT']})
+            MigrationExecutor(connection).migrate(latest)
+            from accounts.models import PersonalSettings
+            after = PersonalSettings.objects.get(user_id=existing.pk)
+            self.assertFalse(after.show_auto_timing)
+            for field in ('show_keyframes', 'show_video_keyframes', 'audio_display_mode', 'mouse_sets_cue_boundary',
+                          'language_preference', 'shortcut_overrides', 'updated_at'):
+                self.assertEqual(getattr(after, field), getattr(row, field), field)
+            self.assertFalse(PersonalSettings.objects.filter(user_id=missing.pk).exists())
+        finally:
+            MigrationExecutor(connection).migrate(latest)

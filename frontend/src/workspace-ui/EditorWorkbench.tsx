@@ -108,6 +108,7 @@ interface Props {
   mouseSetsCueBoundary?: boolean;
   showKeyframes?: boolean;
   showVideoKeyframes?: boolean;
+  showAutoTiming?: boolean;
   project?: ProjectDetail;
   initialSelectedCueId?: string;
   initialMedia?: InitialVideo;
@@ -125,7 +126,7 @@ interface Props {
   onLeaveStateChange?: (state: WorkbenchLeaveState | null) => void;
 }
 
-export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', showKeyframes = true, showVideoKeyframes = true, mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
+export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', showKeyframes = true, showVideoKeyframes = true, showAutoTiming = false, mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
   useLocale();
   const positionKey = project && mediaOwnerId !== undefined
     ? projectPositionKey(mediaOwnerId, project.organization_id, project.id, project.media) : undefined;
@@ -223,9 +224,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     video, verified: mediaVerified, visible, onTime: setCurrentTime });
   const referenceCue = filling.enabled ? document?.cues.find(cue => cue.id === fillingTargetId) : selected;
 
-  const vad = useVad(mediaFile, duration, visible && canEdit, edits.epoch);
+  const vad = useVad(mediaFile, duration, visible && canEdit && showAutoTiming, edits.epoch);
   const vadCount = useMemo(() => document && vad.phase === 'ready' ? availableSpeechRanges(document, vad.ranges).length : 0, [document, vad.phase, vad.ranges]);
-  const vadBlocked = !controlsEnabled || !canEdit || filling.enabled || pendingTiming || !document || !mediaFile || duration <= 0;
+  const vadBlocked = !showAutoTiming || !controlsEnabled || !canEdit || filling.enabled || pendingTiming || !document || !mediaFile || duration <= 0;
   function applyAutoTiming() {
     if (vadBlocked || vad.phase !== 'ready') return;
     const state = edits.current();
@@ -805,7 +806,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
               event.target.value = '';
             }} />
           </label>}
-          <button disabled={vadBlocked || vad.phase === 'running' || vad.phase === 'ready'} onClick={vad.start}>{t('workspaceUi.vadStart')}</button>
+          {showAutoTiming && <button disabled={vadBlocked || vad.phase === 'running' || vad.phase === 'ready'} onClick={vad.start}>{t('workspaceUi.vadStart')}</button>}
           <button disabled={filling.enabled || !controlsEnabled || !canEdit || !document || (!selected && !edits.state.txtFilling)}
             onClick={() => filling.enter()}>{t('workspaceUi.fillingMode')}</button>
           {edits.state.txtFilling && !filling.enabled && <button disabled={!controlsEnabled || !canEdit || !selected}
@@ -823,7 +824,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           </select>
         </div>
       }>
-      {vad.phase !== 'idle' && <div className="auto-timing-notice" role="status">
+      {showAutoTiming && vad.phase !== 'idle' && <div className="auto-timing-notice" role="status">
         {vad.phase === 'running' && <>{t('workspaceUi.vadProgress', { percent: Math.floor(vad.progress * 100) })} <progress aria-label={t('workspaceUi.vadStart')} max={1} value={vad.progress} /></>}
         {vad.phase === 'ready' && <>{t('workspaceUi.vadReady', { count: vadCount })}
           <button disabled={vadBlocked || vadCount === 0 || (document?.cues.length ?? 0) + vadCount > 5000} onClick={applyAutoTiming}>{t('workspaceUi.vadApply')}</button>

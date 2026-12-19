@@ -106,6 +106,8 @@ The clipboard uses ASS Dialogue text and can interoperate with Aegisub within Cu
 
 ## Auto time blank cues {#auto-timing}
 
+This experimental feature is hidden by default. Enable “Show automatic empty timing button (experimental, results may be unreliable; use with caution)” under Personal settings → Display settings, save, then return to the workspace.
+
 Load a local video and click **Auto time blank cues**. Detection runs locally in your browser; media is never uploaded. The model loads from this site on first use. You can keep editing or cancel while detection runs.
 
 Review the count and click **Apply blank cues** to append empty subtitle cues. Existing cues, including the initial blank cue, are preserved. Any candidate overlapping an existing cue is skipped as a whole; repeated detection does not duplicate those intervals. No results means no change. The total limit is 5000 cues. Apply or restore timing drafts and leave TXT filling mode before starting or applying detection.

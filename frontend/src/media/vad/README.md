@@ -1,6 +1,6 @@
 # 本机语音检测
 
-依赖方向：`workspace-ui → media/vad/use-vad → vad.worker → {audio/LocalAudioSource, resample, segments, onnxruntime-web/wasm}`。纯算法和 Worker 不依赖 React、字幕或账号。`SpeechRange` 为原容器秒时间；只输出边界，无文字/PCM/概率序列进入工作区。无上传、CDN、GPU或服务器推理。
+依赖方向：`workspace-ui → media/vad/use-vad → vad.worker → inference → {audio/LocalAudioSource, resample, segments, onnxruntime-web/wasm}`。纯算法和 Worker 不依赖 React、字幕或账号。`SpeechRange` 为原容器秒时间；只输出边界，无文字/PCM/概率序列进入工作区。无上传、CDN、GPU或服务器推理。
 
 显式点击才建立 Worker/加载模型及运行库；每次新会话状态清零。Silero v6.2（MIT）固定提交 `be95df9152c0d7618fa1edfeb296fc3dae32376f` 的 `src/silero_vad/data/silero_vad.onnx` 自托管于 public/vad。ONNX Runtime Web 1.24.3（MIT），只启用 WASM、numThreads=1、proxy=false。文件名中的 threaded 是上游构建名，单线程配置不启动 pthread。MJS/WASM 由 Vite URL 导入生成同源资源；生产 CSP 沿用 self/wasm-unsafe-eval。来源、完整许可和 SHA-256 见 licenses/{npm,assets}.json、texts/silero-vad.txt 和 texts/onnxruntime*.txt。
 
@@ -11,3 +11,5 @@
 资源按窗口释放，不累积全片 PCM 或概率数组；候选数组最多5000项、提取源字节缓存8MiB。ORT WASM堆、模型、原生解码、索引与GC驻留另计，不能把PCM预算当作总内存上限。完成/失败/取消 terminate Worker；换片、隐藏、权限失效、卸载、pagehide、历史代次变化清理并隔离旧结果。重新可见不会自动运行。Worker终止由浏览器回收其解码和WASM资源，无跨会话缓存。
 
 验证：segments.test.ts、workspace-ui/auto-timing.test.ts；`VAD_HUMAN_WAV=/path/test.wav npm run test:auto-timing` 对开发或生产预览运行真实模型，VAD_URL可覆盖地址。样本不打包，取自上述固定提交的 tests/data/test.wav。实测见 docs/plans/silero-vad.md。
+
+离线质量工具见 [Benchmark](../../../benchmark/vad/README.md)。共享 `inference.ts` 保持相同连续预处理/模型/尾帧行为，提供可选同步帧观察者；产品不传观察者，不积累概率。`SpeechSegmenter` 的可选完整参数对象供离线回放，省略时仍使用冻结的原默认值。工具层单向依赖媒体层，不被产品导入。

@@ -27,6 +27,7 @@ def settings_for(user):
             'mouse_sets_cue_boundary': row.mouse_sets_cue_boundary if row else True,
             'show_keyframes': row.show_keyframes if row else True,
             'show_video_keyframes': row.show_video_keyframes if row else True,
+            'show_auto_timing': row.show_auto_timing if row else False,
             'defaults': DEFAULTS}
 
 
@@ -36,7 +37,7 @@ def acknowledge_handbook(user):
 
 
 def validate_settings(changes):
-    if not isinstance(changes, dict) or not changes or set(changes) - {'shortcut_overrides', 'audio_display_mode', 'mouse_sets_cue_boundary', 'language_preference', 'show_keyframes', 'show_video_keyframes'}:
+    if not isinstance(changes, dict) or not changes or set(changes) - {'shortcut_overrides', 'audio_display_mode', 'mouse_sets_cue_boundary', 'language_preference', 'show_keyframes', 'show_video_keyframes', 'show_auto_timing'}:
         raise ValidationError(localized('server.onlyShortcutAudioDisplayMouseBoundaryAndLanguageSettings', '仅接受快捷键、音频显示或鼠标边界设置。', {}))
     updates = {}
     if 'language_preference' in changes:
@@ -60,6 +61,10 @@ def validate_settings(changes):
             if type(changes[field]) is not bool:
                 raise ValidationError(localized('server.keyframeSettingMustBeBoolean', '关键帧显示设置必须是布尔值。'))
             updates[field] = changes[field]
+    if 'show_auto_timing' in changes:
+        if type(changes['show_auto_timing']) is not bool:
+            raise ValidationError(localized('server.autoTimingSettingMustBeBoolean', '自动打空轴显示设置必须是布尔值。'))
+        updates['show_auto_timing'] = changes['show_auto_timing']
     return updates
 
 

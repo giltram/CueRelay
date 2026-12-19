@@ -32,6 +32,7 @@ export function PersonalPanel({ request: api, settings, onSettings, imported, on
   const [shortcutDrafts, setShortcutDrafts] = useState<ShortcutDrafts>(() => formatShortcutDrafts(settings.shortcut_overrides));
   const [showVideoKeyframes, setShowVideoKeyframes] = useState(settings.show_video_keyframes);
   const [showKeyframes, setShowKeyframes] = useState(settings.show_keyframes);
+  const [showAutoTiming, setShowAutoTiming] = useState(settings.show_auto_timing ?? false);
   const [audioMode, setAudioMode] = useState(settings.audio_display_mode);
   const [mouseBoundary, setMouseBoundary] = useState(settings.mouse_sets_cue_boundary);
   const [recording, setRecording] = useState<TimingShortcut | null>(null);
@@ -45,6 +46,7 @@ export function PersonalPanel({ request: api, settings, onSettings, imported, on
     if (imported.audio_display_mode !== undefined) setAudioMode(imported.audio_display_mode);
     if (imported.show_keyframes !== undefined) setShowKeyframes(imported.show_keyframes);
     if (imported.show_video_keyframes !== undefined) setShowVideoKeyframes(imported.show_video_keyframes);
+    if (imported.show_auto_timing !== undefined) setShowAutoTiming(imported.show_auto_timing);
     onImportedConsumed?.();
   }, [imported, onImportedConsumed]);
   async function run(action: () => Promise<void>) {
@@ -65,9 +67,9 @@ export function PersonalPanel({ request: api, settings, onSettings, imported, on
       <button disabled={busy}>{t("accountUi.changePassword")}</button>
     </form>
     <form className="account-form" onSubmit={event => { event.preventDefault(); void run(async () => {
-      const result = await api<Settings>('/me/settings', 'PATCH', { audio_display_mode: audioMode, show_keyframes: showKeyframes, show_video_keyframes: showVideoKeyframes });
-      setAudioMode(result.audio_display_mode); setShowKeyframes(result.show_keyframes); setShowVideoKeyframes(result.show_video_keyframes);
-      onSettings({ audio_display_mode: result.audio_display_mode, show_keyframes: result.show_keyframes, show_video_keyframes: result.show_video_keyframes });
+      const result = await api<Settings>('/me/settings', 'PATCH', { audio_display_mode: audioMode, show_keyframes: showKeyframes, show_video_keyframes: showVideoKeyframes, show_auto_timing: showAutoTiming });
+      setAudioMode(result.audio_display_mode); setShowKeyframes(result.show_keyframes); setShowVideoKeyframes(result.show_video_keyframes); setShowAutoTiming(result.show_auto_timing ?? false);
+      onSettings({ audio_display_mode: result.audio_display_mode, show_keyframes: result.show_keyframes, show_video_keyframes: result.show_video_keyframes, show_auto_timing: result.show_auto_timing ?? false });
     }); }}>
       <h2>{t("accountUi.displaySettings")}</h2>
       <label>{t("accountUi.audioDisplayMode")}<select aria-label={t("accountUi.audioDisplayMode")} value={audioMode} disabled={busy} onChange={event => setAudioMode(event.target.value as Settings['audio_display_mode'])}>
@@ -75,6 +77,8 @@ export function PersonalPanel({ request: api, settings, onSettings, imported, on
       </select></label>
       <label className="personal-checkbox"><input type="checkbox" checked={showKeyframes} disabled={busy} onChange={event => setShowKeyframes(event.target.checked)} />{t("accountUi.showKeyframes")}</label>
       <label className="personal-checkbox"><input type="checkbox" checked={showVideoKeyframes} disabled={busy} onChange={event => setShowVideoKeyframes(event.target.checked)} />{t("accountUi.showVideoKeyframes")}</label>
+      <label className="personal-checkbox"><input type="checkbox" checked={showAutoTiming} disabled={busy} aria-describedby="auto-timing-experiment-help" onChange={event => setShowAutoTiming(event.target.checked)} />{t("accountUi.showAutoTiming")}</label>
+      <p id="auto-timing-experiment-help">{t("accountUi.autoTimingExperimentHelp")}</p>
       <p>{t("accountUi.afterSavingReturnToTheWorkspaceToApply")}</p>
       <button disabled={busy}>{t("accountUi.saveDisplaySettings")}</button>
     </form>

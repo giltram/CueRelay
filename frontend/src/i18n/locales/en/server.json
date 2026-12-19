@@ -188,5 +188,6 @@
   "invalidMemberPermissions": "Submit all 14 permissions as boolean values.",
   "invalidPermissionsRevision": "The permissions revision must be a positive integer.",
   "permissionsChanged": "Permissions changed elsewhere. Your choices have been kept. Reload the configuration, review and save again.",
-  "keyframeSettingMustBeBoolean": "The keyframe display setting must be a boolean."
+  "keyframeSettingMustBeBoolean": "The keyframe display setting must be a boolean.",
+  "autoTimingSettingMustBeBoolean": "The automatic empty timing display setting must be a boolean."
 }
