@@ -225,6 +225,29 @@ try {
   assert(await video.evaluate(v => v.paused && v.currentTime === 5));
   assert.equal(await page.locator('.video-progress').inputValue(), '5000');
   await phase('finished'); assert.equal(await timeline.getAttribute('data-audition-time'), '1870');
+  // Shift+Space repeats the draft selection without moving video, then synchronously stops.
+  const beforeLoop = await page.evaluate(() => window.__audio.nodes.length);
+  await audition('Shift+Space');
+  await page.waitForFunction(count => window.__audio.nodes.length >= count + 3, beforeLoop);
+  assert(await video.evaluate(v => v.paused && v.currentTime === 5));
+  assert.equal(await page.locator('.cue-list tbody').innerText(), snapshot);
+  await page.evaluate(() => document.querySelector('main').dispatchEvent(new KeyboardEvent('keydown', {
+    code: 'Space', shiftKey: true, repeat: true, bubbles: true,
+  })));
+  assert.equal(await timeline.getAttribute('data-audition-phase'), 'playing');
+  await page.keyboard.press('Shift+Space'); await phase('idle');
+  const stoppedCount = await page.evaluate(() => window.__audio.nodes.length);
+  await page.waitForTimeout(900);
+  assert.equal(await page.evaluate(() => window.__audio.nodes.length), stoppedCount);
+  assert(await page.evaluate(() => window.__audio.nodes.every(n => !n.connected)));
+  await start.focus(); await page.keyboard.press('Shift+Space');
+  assert.equal(await timeline.getAttribute('data-audition-phase'), 'idle');
+  await start.fill('0:00:01.23');
+  // A single audition replaces a loop and finishes instead of restarting it.
+  await audition('Shift+Space'); await audition('Space'); await phase('finished');
+  await page.waitForTimeout(900);
+  assert.equal(await timeline.getAttribute('data-audition-phase'), 'finished');
+  report.loopSelection = true;
   // Q/W/E/D keep their existing interval calculations, all without moving video.
   for (const [key, endpoint] of [['KeyQ', 1230], ['KeyW', 2370], ['KeyE', 1730], ['KeyD', 1870]]) {
     await audition(key); await phase('finished');

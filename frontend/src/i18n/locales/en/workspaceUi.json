@@ -247,5 +247,12 @@
   "filterRetainedLabel": "Kept for editing",
   "filtersClearedForNavigation": "Filters cleared to show the navigation target or continue timing the full list.",
   "filterNoRows": "No subtitles match these filters.",
-  "replaceFilteredMatches": "Replace all matches in filtered results"
+  "replaceFilteredMatches": "Replace all matches in filtered results",
+  "vadStart": "Auto time blank cues",
+  "vadProgress": "Detecting speech locally: {{percent}}%",
+  "vadReady": "{{count}} blank cues can be added. Ranges overlapping existing cues are skipped. Apply can be undone in one step.",
+  "vadApply": "Apply blank cues",
+  "vadCancel": "Cancel",
+  "vadLimit": "Subtitles cannot exceed 5000 cues. Reduce existing cues and try again.",
+  "vadError": "Speech detection failed. Check that the MP4 audio is decodable and local model assets are available, then retry."
 }

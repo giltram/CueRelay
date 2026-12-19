@@ -18,5 +18,17 @@
   {
     "path": "frontend/node_modules/jassub/src/jassub.ts",
     "sha256": "28be6dd979a0c52678ea845db8c4b407ba9c27f8ff6e160054e663f196e03aff"
+  },
+  {
+    "path": "frontend/public/vad/silero-v6.2.onnx",
+    "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
+  },
+  {
+    "path": "frontend/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm",
+    "sha256": "be0e129949062ad50290ef94683fac8be5bb6156f709e030b7a5f1661a2f6c17"
+  },
+  {
+    "path": "frontend/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs",
+    "sha256": "5687566b1bc1c8cf628d76c2ddb16b2a3b81a7997273d4666564880495088e57"
   }
 ]

@@ -1,6 +1,7 @@
 {
   "commit": "提交并下一条",
   "selection": "单次播放选区",
+  "loop-selection": "开始／停止循环试听选区",
   "before-start": "播放入点前 500ms",
   "after-end": "播放出点后 500ms",
   "first-500": "播放选区开头 500ms",

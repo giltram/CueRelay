@@ -67,7 +67,7 @@ const snapshot = () => page.evaluate(() => ({
   draft: [...document.querySelectorAll('.time-point input')].map(el => el.value),
   boundaries: [...document.querySelectorAll('.audio-boundary')].map(el => el.style.left),
 }));
-const brightness = () => page.locator('.audio-stage canvas').evaluate(canvas => {
+const brightness = () => page.locator('.audio-stage canvas:not(.audio-keyframes)').evaluate(canvas => {
   const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
   const top = Math.ceil(36 * canvas.height / canvas.getBoundingClientRect().height);
   const total = [0, 0, 0]; const count = [0, 0, 0];
@@ -124,7 +124,7 @@ try {
   report.spectrum = { dim, normal, bright, before, after };
   await slider.focus(); await page.keyboard.press('End');
   await setAudioMode(page, 'waveform'); await ready(); await painted(); assert.equal(await slider.inputValue(), '4');
-  const waveformExtent = () => page.locator('.audio-stage canvas').evaluate(canvas => {
+  const waveformExtent = () => page.locator('.audio-stage canvas:not(.audio-keyframes)').evaluate(canvas => {
     const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
     let first = canvas.height, last = 0;
     for (let y = 30; y < canvas.height; y++) for (let x = 80; x < canvas.width - 10; x++) {

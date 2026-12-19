@@ -27,6 +27,8 @@ describe('default timing shortcuts', () => {
       for (const property of ['ctrlKey', 'metaKey', 'altKey', 'shiftKey', 'repeat', 'isComposing', 'defaultPrevented']) {
         if (code === 'KeyD' && ['ctrlKey', 'metaKey'].includes(property)) {
           expect(timingShortcut({ ...base, code, [property]: true }, false)).toBe('split-frame-before');
+        } else if (code === 'Space' && property === 'shiftKey') {
+          expect(timingShortcut({ ...base, code, shiftKey: true }, false)).toBe('loop-selection');
         } else expect(timingShortcut({ ...base, code, [property]: true }, false)).toBeUndefined();
       }
       expect(timingShortcut({ ...base, code }, true)).toBeUndefined();
@@ -71,6 +73,29 @@ describe('default timing shortcuts', () => {
     }
     expect(timingShortcut({ ...base, code }, false)).toBeUndefined();
     expect(timingShortcut({ ...base, code, ctrlKey: true, metaKey: true }, false)).toBeUndefined();
+  });
+});
+
+describe('loop selection shortcut', () => {
+  const event = { ...base, code: 'Space', shiftKey: true };
+  it('uses exact modifiers and preserves repeat, composition and input guards', () => {
+    expect(timingShortcut(event, false)).toBe('loop-selection');
+    for (const property of ['ctrlKey', 'metaKey', 'altKey', 'repeat', 'isComposing', 'defaultPrevented']) {
+      expect(timingShortcut({ ...event, [property]: true }, false)).toBeUndefined();
+    }
+    expect(timingShortcut(event, true)).toBeUndefined();
+    const target = { closest: () => ({}) } as unknown as EventTarget;
+    expect(timingShortcut({ ...event, target }, false)).toBeUndefined();
+  });
+  it('allows customization and disabling, and gives old explicit bindings precedence', () => {
+    expect(validateOverrides({})).toBeUndefined();
+    expect(validateOverrides({ 'loop-selection': ['Shift+Space'] })).toBeUndefined();
+    expect(timingShortcut(event, false, { 'loop-selection': [] })).toBeUndefined();
+    expect(timingShortcut({ ...base, code: 'KeyR' }, false, { 'loop-selection': ['KeyR'] })).toBe('loop-selection');
+    const legacy = { 'split-text': ['Shift+Space'] };
+    expect(validateOverrides(legacy)).toBeUndefined();
+    expect(effectiveBindings('loop-selection', legacy)).toEqual([]);
+    expect(validateOverrides({ ...legacy, 'loop-selection': ['Shift+Space'] })).toBeDefined();
   });
 });
 

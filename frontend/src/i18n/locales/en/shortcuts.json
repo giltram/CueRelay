@@ -1,6 +1,7 @@
 {
   "commit": "Commit and move to next line",
   "selection": "Play audio selection",
+  "loop-selection": "Start / stop looping audio selection",
   "before-start": "Play 500 ms before selection",
   "after-end": "Play 500 ms after selection",
   "first-500": "Play first 500 ms of selection",

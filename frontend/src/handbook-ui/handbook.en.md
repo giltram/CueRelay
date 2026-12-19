@@ -20,7 +20,7 @@ Mouse timing and boundary dragging snap to another subtitle boundary, the opposi
 
 **Adjust the audio view:** Scroll to pan, or Shift+scroll to zoom around the pointer. You can also drag the canvas or the horizontal scrollbar. The vertical slider adjusts spectrum intensity or waveform amplitude; double-click it to reset.
 
-**Audio playback and video playback:** `S` / `Space` plays selection audio. `Q` / `W` checks just outside the boundaries; `E` / `D` checks the beginning or end of the selection. Video and subtitle preview stay still during audio playback. Use the video play button to review the picture. In fullscreen, Space plays or pauses the video.
+**Audio playback and video playback:** `S` / `Space` plays selection audio. `Shift + Space` starts looping the selection; press it again to stop. `Q` / `W` checks just outside the boundaries; `E` / `D` checks the beginning or end of the selection. Video and subtitle preview stay still during audio playback. Use the video play button to review the picture. In fullscreen, Space plays or pauses the video.
 
 **While entering text:** Letters and `Enter` enter text instead of running ordinary timing shortcuts. A line break is stored as ASS `\N`. `Tab` toggles timing and text input focus; the alternate Ctrl+Space binding is available in personal settings. Shift+Tab keeps the normal tab order.
 
@@ -48,6 +48,7 @@ The table lists default bindings. `Ctrl` is for Windows/Linux, `Cmd` for macOS; 
 | --- | --- |
 | Commit and move to next line <!-- shortcut:commit --> | `G` / `Enter` / `Numpad Enter` |
 | Play audio selection <!-- shortcut:selection --> | `S` / `Space` |
+| Start / stop looping audio selection <!-- shortcut:loop-selection --> | `Shift+Space` |
 | Play 500 ms before selection <!-- shortcut:before-start --> | `Q` |
 | Play 500 ms after selection <!-- shortcut:after-end --> | `W` |
 | Play first 500 ms of selection <!-- shortcut:first-500 --> | `E` |
@@ -102,6 +103,16 @@ Find treats `\N`, `\n` and `\h` as spaces. When a match crosses formatting tags,
 Ordinary insertion creates empty text with the current style and a default duration of 3 seconds, shortened to nearby boundaries. Touching boundaries can produce a zero-duration line; QC reports it as short. Video-time insertion starts at the current frame. Split lines before current frame starts the second half at the current frame; split after starts it at the next frame. Both halves keep the full text. If the frame lies outside the interval, a copy covering that frame is added. Times remain non-negative and aligned to 10ms; frame splits require positive duration.
 
 The clipboard uses ASS Dialogue text and can interoperate with Aegisub within CueRelay's ASS subset. Each non-empty plain-text line becomes a 0–3 second subtitle using the current style; unknown clipboard styles also use the current style. Paste inserts before the active line. Paste Lines Over defaults to text, with Start, End and Style available as fields. Multiple selections are matched in document order; a single selection overwrites from the active line down. Extra clipboard lines are ignored. Inputs keep native text Cut/Copy/Paste. Edits can be undone; Copy does not add a history step.
+
+## Auto time blank cues {#auto-timing}
+
+Load a local video and click **Auto time blank cues**. Detection runs locally in your browser; media is never uploaded. The model loads from this site on first use. You can keep editing or cancel while detection runs.
+
+Review the count and click **Apply blank cues** to append empty subtitle cues. Existing cues, including the initial blank cue, are preserved. Any candidate overlapping an existing cue is skipped as a whole; repeated detection does not duplicate those intervals. No results means no change. The total limit is 5000 cues. Apply or restore timing drafts and leave TXT filling mode before starting or applying detection.
+
+Undo/redo the whole batch in one step. Use existing audition, boundary dragging and G / Enter to refine timings, then select a blank cue and enter TXT filling mode. Save the project or export your local subtitles as usual. Unapplied candidates are temporary and cleared on media/workspace changes, tab hiding, permission loss or undo/redo.
+
+This version uses the decodable primary audio track in MP4. Speech segments are approximate, not sentences: music, noise, short utterances, overlapping speech and opposite-phase channels can cause errors. Long speech is split at about 12 seconds. Listen and review manually. No transcription or translation is produced.
 
 ## Text filling mode {#txt-filling}
 

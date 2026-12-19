@@ -1,5 +1,11 @@
 # 工作区编辑状态与历史
 
+## 循环试听
+
+共享快捷键 `loop-selection` 默认 Shift+Space：按当前时间草稿开始独立音频循环试听，再按一次同步停止，准备阶段也可取消。循环状态只归媒体控制器，EditorWorkbench 不持有重播定时器或播放状态副本；Space / S 仍单次试听并替换循环。输入焦点、IME、长按和工作区门禁沿用 timingShortcut；个人设置可改绑或禁用，旧显式绑定优先于新默认。普通播放、定位、换行及媒体生命周期沿原 cancelAudition 路径停止。回归见 timing-shortcuts / audition-controller 单元测试及 browser-tests/audio-audition.mjs。
+
+2026-12-19 验证：相关 5 个前端测试文件共 97 项、后端 accounts.test_shortcuts 7 项及 npm run build 通过。真实 Chrome 的 npm run test:audio-audition 全部断言通过并打印 PASS（含循环多轮、再次停止、长按过滤、输入框保护、单次替换、视频位置与字幕不变）；浏览器关闭后 Node 进程仍未退出，已手动终止残留进程。未引入模块导入关系，依赖方向保持不变。
+
 ## 相邻边界联动
 
 `EditorWorkbench → linked-boundaries → {line-selection, media/playback, subtitle-model/timing, contracts}` 冻结拖动开始时的已选重合端点，保留原 ASS 事件顺序。当前行继续用原始 startText/endText；其他行的可选 `EditState.linkedTiming` 保存完整未应用时间，没有永久绑定。后续普通编辑只改当前端点；再次联动按最新草稿匹配，切换活动行通过 withSelection 清除整组草稿。
@@ -323,3 +329,7 @@ EditorWorkbench 显式传入项目 qc_rules.rules（本地使用系统默认）�
 ## ASS 导入兼容性报告（2026-12-05）
 
 本地 `EditorWorkbench.doImport` 接收 `project-data/AssImportError.report`，通过公共 `subtitle-import-ui/AssCompatibilityReport` 在工作区中显示文件名、源行、事件位置与原因。失败不接纳文档、不改字幕、时间草稿、选择或历史；下次实际导入开始时清除旧报告。成功与原有初始化/历史基线流程一致；旧服务器、编码及 SRT 错误继续显示原反馈。报告只是本实例的失败反馈，不进入项目、草稿、QC 或诊断数据模型，也不保留失败 File。源事件序号与工作区按时间显示的行号分开；协议/限制见 [报告模块](../subtitle-import-ui/README.md)，验证 `npm run test:ass-report`。
+
+## 自动打空轴
+
+`useVad` 拥有暂存候选/进度/Worker；工作区可编辑、片源已加载且项目已验证时启用。普通编辑不阻塞检测，应用时重新针对当前完整 document 排除重叠；整条候选与已有字幕（包括空行、默认行）重叠就跳过，不切割或覆盖。时间草稿/填轴模式下禁用启动和应用，候选保留到取消/应用/生命周期清理；保留选择、TXT关联和原时间输入，不隐式应用草稿。应用一次 edits.edit，整批撤销/重做，无自动保存；空结果不创建历史，5000行超限整批禁用。切换文档基线或撤销/重做的epoch会清理候选。候选仅当前会话，不写IndexedDB。公开纯转换 auto-timing.ts 和浏览器 browser-tests/auto-timing.mjs 覆盖主流程；模型约束见 media/vad/README.md。

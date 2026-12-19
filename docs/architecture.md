@@ -1,5 +1,7 @@
 # CueRelay 架构入口
 
+2026-12-19 循环试听：共享 `loop-selection` 默认 Shift+Space，由 EditorWorkbench 经 useAudioAudition 调用音频控制器开始／停止；控制器拥有循环与每轮有界资源释放，工作区不新增定时器或状态副本。快捷键校验、个人覆盖及双语手册同步，无新模块依赖或持久化字段。契约与回归见 [音频模块](../frontend/src/media/audio/README.md) 和 [工作区](../frontend/src/workspace-ui/README.md#循环试听)。
+
 2026-12-19 多选音频高亮补修：`EditorWorkbench → AudioTimeline → {draw-audio, cue-intervals}` 显式传入稳定的已选 ID 集合，按各行真实区间共同使用原 active 色表；当前行仍用时间草稿，其他行用有效预览，空隙保留、重叠不叠亮。无新增状态所有权、持久化或依赖边界；验证见 [音频契约](../frontend/src/workspace-ui/audio-timeline/README.md) 和 [联动记录](plans/linked-boundary-drafts.md)。
 
 2026-12-19 相邻边界联动：`EditorWorkbench → linked-boundaries → {line-selection, media/playback, subtitle-model/timing, contracts}` 在 Windows Ctrl / macOS Command 拖动开始时冻结已选且精确重合的端点；AudioBoundary 只报告意图/生命周期并通过句柄排除移动端点吸附。EditState 与本机 TimingDraft 的可选 linkedTiming 保存其他行未应用时间，音频/ASS 共用完整有效预览，G / Enter 原子校验应用并沿用原下一行选择与历史分组。无永久绑定、服务器 DTO/API/revision 或新增运行时依赖。边界与验证见 [工作区契约](../frontend/src/workspace-ui/README.md#相邻边界联动) 和 [实施记录](plans/linked-boundary-drafts.md)。
@@ -459,3 +461,7 @@ EditorWorkbench/媒体层通过显式事件和只读状态 getter 接入；编�
 
 
 `backend/browser_tests/regression_fixture.py` 统一拥有测试库守卫、真实账号/项目和8秒合成媒体；`regression.py` 仍显式逐一选择统一Chromium场景，`platforms.py` 组合相同夹具提供独立平台/媒体/生产专项，不继承整套统一测试。`scripts/run_isolated_regression.py → {一次性PostgreSQL, Django测试入口, scripts/browser-regression}` 提供逐场空Vite缓存、envFile:false、独立证据、真实日志及服务清理；默认统一入口与产品模块依赖不变。辅助入口与故障场景通过真实公开HTTP/服务向下验证，不添加产品诊断接口。Firefox/WebKit仍属兼容性评估，不扩大产品支持范围；命令、资源预算与手工边界见 [测试手册](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md)。
+
+## 浏览器自动打空轴（2026-12-19）
+
+`workspace-ui → media/vad → {media/audio/LocalAudioSource, onnxruntime-web/wasm}` 仅本地分段检测，独立按需单线程 Worker 输出原容器秒区间。`workspace-ui/auto-timing` 负责10ms量化、跳过已有行重叠和5000行原子限额；EditorWorkbench 只编排启动/候选应用，以原 use-edit-history 单步追加、保留选择/时间/TXT。没有服务器API、DTO或保存语义变化；候选不持久化，不计未保存文档。完整契约见 [VAD模块](../frontend/src/media/vad/README.md)、[实施验证](plans/silero-vad.md)。

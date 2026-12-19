@@ -19,7 +19,7 @@ SOURCE_DIRECTORIES = (
 SOURCE_FILES = (
     "LICENSE", "README.md", "THIRD_PARTY_NOTICES.md", "AGENTS.md", ".env.example",
     ".gitignore", ".nvmrc", "frontend/package.json", "frontend/package-lock.json",
-    "frontend/tsconfig.json", "frontend/vite.config.ts", "frontend/index.html",
+    "frontend/public/vad/silero-v6.2.onnx", "frontend/tsconfig.json", "frontend/vite.config.ts", "frontend/index.html",
 )
 SOURCE_EXTENSIONS = {
     ".py", ".ts", ".tsx", ".js", ".mjs", ".css", ".html", ".md", ".json",
@@ -67,8 +67,11 @@ def archive(destination, files):
 
 def validate_packages(root, packages):
     lock = json.loads((root / "frontend/package-lock.json").read_text())
+    # Optional compiler peers and type-only dependency metadata do not run in the browser.
     runtime = {name.removeprefix("node_modules/"): item for name, item in lock["packages"].items()
-               if name and not item.get("dev") and not name.startswith("node_modules/@types/")}
+               if name and not item.get("dev") and not item.get("devOptional")
+               and not name.startswith(("node_modules/@types/", "node_modules/@typescript/"))
+               and name != "node_modules/undici-types"}
     if set(runtime) != {item["name"] for item in packages}:
         raise ValueError("Runtime dependencies changed; update licenses/npm.json and their notices first")
     for item in packages:

@@ -6,7 +6,7 @@ describe('shortcut validation', () => {
   it.each([
     { unknown: [] }, { commit: ['KeyS'] }, { commit: ['KeyT', 'KeyT'] },
     { commit: ['Ctrl+KeyL'] }, { commit: ['Meta+KeyQ'] }, { commit: ['Alt+KeyT'] },
-    { commit: ['Shift+Space'] }, { commit: ['Escape'] }, { commit: ['F5'] },
+    { commit: ['Shift+Enter'] }, { commit: ['Escape'] }, { commit: ['F5'] },
     { 'delete-row': ['Delete'] }, { 'delete-row': ['Backspace'] },
     { 'delete-row': ['Ctrl+KeyX'] }, { 'delete-row': ['Ctrl+Meta+Delete'] },
     { 'delete-row': ['Shift+Meta+Backspace'] }, { 'delete-row': ['Alt+Delete'] },

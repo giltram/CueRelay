@@ -32,13 +32,16 @@ function hslColor(hue: number, saturation: number, lightness: number): Rgb {
   return [channel(0), channel(8), channel(4)];
 }
 
-// Aegisub 3.2.2 Icy Blue Inactive / Primary HSL parameters. Keep the existing
-// outside-range palette; context styles change only the display, never dBFS.
+// Based on Aegisub 3.2.2 Icy Blue. Lift the selected palette 12% toward white
+// for clearer contrast while preserving its energy curve and white endpoint.
 function contextPalette(active: boolean): Rgb[] {
   return Array.from({ length: 256 }, (_, energy) => {
     const level = energy / 255;
-    return hslColor(191 - 128 * level, (active ? 127 : 63) + (active ? 128 : 192) * level,
+    const color = hslColor(191 - 128 * level, (active ? 127 : 63) + (active ? 128 : 192) * level,
       (active ? 64 : 32) + 192 * level);
+    if (!active) return color;
+    const lift = (channel: number) => Math.round(channel + (255 - channel) * 0.12);
+    return [lift(color[0]), lift(color[1]), lift(color[2])];
   });
 }
 const palettes: Record<SpectrumStyle, Rgb[]> = {

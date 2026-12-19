@@ -87,6 +87,7 @@ try {
     const selectedColors = await colors();
     for (const index of [0, 1, 2]) assert.deepEqual(selectedColors[index], selectedColors[4]);
     assert.notDeepEqual(selectedColors[3], selectedColors[4]); // The gap is not selected.
+    await stage.screenshot({ path: join(dir, `selected-${platform}.png`) });
     await page.getByRole('button', { name: '选择第 4 行', exact: true }).click();
     const singleColors = await colors();
     assert.notDeepEqual(singleColors[0], singleColors[4]);
@@ -161,7 +162,7 @@ try {
     await context.close();
   }
   assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
-  console.log(JSON.stringify({ browser: browser.version(), results, errors, unexpected }));
+  console.log(JSON.stringify({ browser: browser.version(), results, artifacts: dir, errors, unexpected }));
 } catch (error) {
   console.error(JSON.stringify({ errors, unexpected, body: await currentPage?.locator('body').innerText() }));
   throw error;

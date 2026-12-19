@@ -30,3 +30,9 @@
 用户反馈多选时只有一条区间高亮。原因是音频绘制只接收 active selection，没有消费工作区 selectedIds。现通过显式只读参数传递稳定的选择集合，cue-intervals 投影各条选中区间，draw-audio 共用原 active 色表及联合裁剪路径；当前行使用时间草稿，其他行使用有效预览。保留空隙与当前行的入出点控件，不新增状态或颜色。
 
 实际验证：音频区间/联动定向 7 文件、58 测试与 typecheck 通过。扩展后的真实 Chromium 联动专项在两种模拟平台下均通过四行多选、空隙保留、重叠、改单选像素检查及原联动/提交/历史/恢复检查；页面错误及意外 HTTP 请求均为零。`AUDIO_REUSE_URL=http://127.0.0.1:5327 npm run test:audio-reuse` 通过：暂停零 RAF/DOM 变化、隐藏零持续 RAF、tile/canvas/mode 复用及恢复定位保持。`npm run build`（含双语资源与类型）通过，保留原主包尺寸提示；脚本语法与 git diff --check 通过。此次仅在既有模块间增加显式只读参数，导入依赖方向未变化。
+
+## 选区对比度调整
+
+按用户要求增强高亮：仅将原 active RGB 色表各通道向白色提升剩余距离的 12%，底色由 64/32/96 改为 87/59/115；保留原能量曲线、白色端点与未选区色表，波形共用该底色。原像素断言同步更新。
+
+验证：色表原有 8 项测试、typecheck、两种模拟平台的完整多选/联动浏览器专项通过，实际查看截图 `cuerelay-linked-boundaries-3cnmNt/selected-MacIntel.png`。额外 vertical-zoom 专项的频谱亮度/波形幅度检查在区分信号与关键帧 Canvas 后通过，随后因已有 ruler-checks.mjs 的 canvas 定位器匹配两个节点而失败；未将完整专项计为通过，未扩展修复标尺测试。无新增模块依赖。git diff --check 与修改脚本的语法检查通过。

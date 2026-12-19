@@ -20,6 +20,19 @@ class SubtitleFocusShortcutTests(SimpleTestCase):
             validate_overrides({'toggle-text-focus': ['Ctrl+Space'], 'split-text': ['Ctrl+Space']})
 
 
+class LoopShortcutTests(SimpleTestCase):
+    def test_default_custom_disable_and_conflicts(self):
+        self.assertEqual(DEFAULTS['loop-selection']['bindings'], ['Shift+Space'])
+        for value in [{}, {'loop-selection': ['Shift+Space']}, {'loop-selection': []},
+                      {'loop-selection': ['KeyR']}]:
+            validate_overrides(value)
+        legacy = {'split-text': ['Shift+Space']}
+        self.assertEqual(validate_overrides(legacy), legacy)
+        self.assertEqual(effective_bindings('loop-selection', legacy), [])
+        with self.assertRaises(ValidationError):
+            validate_overrides({**legacy, 'loop-selection': ['Shift+Space']})
+
+
 class HistoryShortcutTests(SimpleTestCase):
     def test_shared_defaults_and_custom_history_bindings(self):
         self.assertEqual(DEFAULTS['undo']['bindings'], ['Ctrl+KeyZ', 'Meta+KeyZ'])

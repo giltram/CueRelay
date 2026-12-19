@@ -50,6 +50,7 @@ AudioDisplayMode 仅是分析请求/输出的类型契约；个人偏好的保�
 依赖方向：`workspace-ui → use-audio-audition → {audition-controller, audition-reader}`；`audition-reader → audition.worker → local-audio`。协议 / 预算由 `audition-protocol.ts` 声明，控制器不依赖 React、video、账号、分析 Worker 或字幕。
 
 - `AudioAuditionController.start({start,end})` 接受毫秒容器时间；同步取消旧会话并在用户手势内创建 / resume AudioContext，进入 preparing。短范围全部准备，长范围先准备两窗后开始；准备期间不输出声音。
+- `start(range, true, {loop: true})` 循环当前选区，`isLooping` 同步反映准备／播放中的循环状态。每轮结束释放旧节点与 Worker，复用 AudioContext，按同一有界预算重新准备；轮间可能有准备间隔，不保证无缝。出点跟随沿用最新有效出点；停止、替换、错误及生命周期清理均取消循环，空区间不重播。
 - `start(range, true)` 开启选区出点跟随；`updateEnd(end)` 在 preparing / playing 更新出点，不重启会话、不改变起点或音频时钟。每次会话的 GainNode 在渲染时钟上排程截止，缩短后再延长仍复用已排程采样，超过已解码出点则串行预取续段；不增大原 PCM 窗口预算。新出点不晚于当前播放位置时同步结束；已结束的会话不因延长复活。固定 500ms 试听不接受出点跟随。
 - `state` / `getPosition()` 是只读输出：idle / preparing / playing / finished / error、毫秒 position（null 表示 UI 使用视频位置）、message。位置只由 AudioContext.currentTime 推导，正常结束固定在请求出点；不读取或写入 video.currentTime。
 - `scheduleAuditionChunks` 仅复制 `[start,end)` 中的采样到 AudioBuffer，保留 PCM 声道和 PTS；间隙通过未排程的时间自然静音，不把音轨首包移到零点。每块提前设置 start/stop，最后一帧按精确出点停止。50ms 初始排程余量只是开始前的准备时间，不缩短试听区间，不以提前停止补偿延迟。输出采样率转换 / 设备声道映射由 Web Audio 完成。
@@ -66,3 +67,7 @@ AudioDisplayMode 仅是分析请求/输出的类型契约；个人偏好的保�
 ## 中英文展示边界（2026-11-15）
 
 AudioExtractionError 兼容 Error 并保留 descriptor；控制器状态和 Worker error 消息携带 MessageValue，协议 type/数值字段不变。React 展示钩子格式化消息；纯解码/试听调度不依赖 i18next 或语言状态。普通翻译变化不会新建分析/试听 Worker。完整维护/语言验收流程见 [国际化文档](../../../../docs/internationalization.md)。
+
+## 自动打空轴消费者
+
+`media/vad/vad.worker.ts` 用独立 LocalAudioSource 分段读取同一 File 主音轨，不占用分析或试听 Worker、不共享缓存。VAD 在独立 Worker 下混与重采样；本模块的原声道/PTS契约不变。见 [VAD契约](../vad/README.md)。

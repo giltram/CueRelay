@@ -71,3 +71,7 @@ These packages are installed separately, not included as server binaries in the
 browser release or the application source archive. Distributing a server image
 must additionally preserve its installed packages' notices, source obligations
 and bundled native-library licenses; the browser release is not an image audit.
+
+## Silero VAD and ONNX Runtime Web
+
+Local speech detection uses the unmodified Silero VAD v6.2 ONNX model (MIT, commit `be95df9152c0d7618fa1edfeb296fc3dae32376f`) and ONNX Runtime Web 1.24.3 (MIT). Full model/runtime notices, the runtime's third-party notices and transitive npm notices are retained under `licenses/texts/`; pinned versions and reviewed asset hashes are recorded in `licenses/npm.json` and `licenses/assets.json`. Both model and runtime are served by this application and run only in the user's browser. Upstream model: https://github.com/snakers4/silero-vad/tree/be95df9152c0d7618fa1edfeb296fc3dae32376f . Runtime: https://github.com/microsoft/onnxruntime/tree/v1.24.3 .

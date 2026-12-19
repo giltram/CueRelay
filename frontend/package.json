@@ -71,7 +71,8 @@
     "pretest": "npm run i18n:check",
     "test:i18n-production": "node browser-tests/i18n-production.mjs",
     "test:video-keyframes": "node browser-tests/video-keyframes.mjs",
-    "test:ass-report": "node browser-tests/ass-compatibility-report.mjs"
+    "test:ass-report": "node browser-tests/ass-compatibility-report.mjs",
+    "test:auto-timing": "node browser-tests/auto-timing.mjs"
   },
   "dependencies": {
     "@noble/hashes": "2.0.1",
@@ -79,6 +80,7 @@
     "i18next": "27.1.2",
     "jassub": "2.5.23",
     "mediabunny": "1.62.0",
+    "onnxruntime-web": "1.24.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "18.0.1"

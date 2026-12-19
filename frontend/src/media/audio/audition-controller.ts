@@ -20,6 +20,7 @@ interface Session {
   windows: ScheduledWindow[];
   loading: boolean;
   followEnd: boolean;
+  loop: boolean;
   output: GainNode;
 }
 
@@ -63,6 +64,7 @@ export class AudioAuditionController {
   private disposed = false;
   private snapshot: AuditionState = { phase: 'idle', position: null, message: '' };
   get state(): Readonly<AuditionState> { return this.snapshot; }
+  get isLooping(): boolean { return this.session?.loop ?? false; }
 
   constructor(
     private createReader: () => AuditionReader,
@@ -95,7 +97,7 @@ export class AudioAuditionController {
     this.publish({ phase: 'error', position: null, message: describe("media.audioPlaybackFailedValue", "音频试听失败：{{v0}}", { v0: error as Error }) });
   }
 
-  async start(range: PlaybackRange, followEnd = false) {
+  async start(range: PlaybackRange, followEnd = false, options: { loop?: boolean } = {}) {
     if (this.disposed) return;
     this.stop();
     let session: Session | null = null;
@@ -111,7 +113,7 @@ export class AudioAuditionController {
       const output = context.createGain();
       output.connect(context.destination);
       session = { reader: this.createReader(), range: { ...range }, origin: 0, next: range.start / 1000,
-        span: 0, windows: [], loading: false, followEnd, output };
+        span: 0, windows: [], loading: false, followEnd, loop: options.loop ?? false, output };
       this.session = session;
       this.publish({ phase: 'preparing', position: range.start, message: describe("media.preparingAudioPlayback", "正在准备音频试听…") });
       const metadata = await session.reader.open();
@@ -169,6 +171,11 @@ export class AudioAuditionController {
     return true;
   }
   private finish(session: Session) {
+    if (session.loop && session.range.end > session.range.start) {
+      // Each pass keeps the same bounded preparation and cancellation contract.
+      void this.start(session.range, session.followEnd, { loop: true });
+      return;
+    }
     this.release();
     this.publish({ phase: 'finished', position: session.range.end, message: '' });
   }

@@ -241,5 +241,12 @@
   "filterRetainedLabel": "暂留编辑行",
   "filtersClearedForNavigation": "已清除筛选，以显示定位目标或继续完整列表填轴。",
   "filterNoRows": "没有符合筛选条件的字幕。",
-  "replaceFilteredMatches": "替换筛选结果中的全部匹配"
+  "replaceFilteredMatches": "替换筛选结果中的全部匹配",
+  "vadStart": "自动打空轴",
+  "vadProgress": "正在本机检测语音：{{percent}}%",
+  "vadReady": "可添加 {{count}} 条空轴。已跳过与现有字幕重叠的区间；应用后可整批撤销。",
+  "vadApply": "应用空轴",
+  "vadCancel": "取消",
+  "vadLimit": "字幕总数不能超过 5000 行，请缩小现有字幕规模后重试。",
+  "vadError": "语音检测失败。请确认 MP4 音轨可解码且本机模型资源可用，然后重试。"
 }

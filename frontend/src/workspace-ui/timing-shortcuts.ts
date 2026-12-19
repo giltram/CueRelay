@@ -21,7 +21,7 @@ export function bindingFor(event: Pick<ShortcutEvent, 'code' | 'shiftKey' | 'ctr
 /** Existing explicit bindings win over newly introduced command defaults. */
 export function effectiveBindings(action: TimingShortcut, overrides: ShortcutOverrides): string[] {
   const bindings = overrides[action] ?? defaults[action].bindings;
-  if ((action === 'undo' || action === 'redo' || isLineAction(action)) && overrides[action] === undefined) {
+  if ((action === 'loop-selection' || action === 'undo' || action === 'redo' || isLineAction(action)) && overrides[action] === undefined) {
     const explicit = Object.values(overrides).flat();
     return bindings.filter(binding => !explicit.includes(binding));
   }
@@ -37,7 +37,7 @@ export function validateOverrides(overrides: ShortcutOverrides): MessageValue | 
     if (action === 'toggle-text-focus' && (bindings.length !== 1
       || !defaults[action].allowed_bindings.includes(bindings[0]))) return describe("workspaceUi.subtitleInputFocusCanOnlyUseTabOr", "字幕输入焦点切换只能选择 Tab 或 Ctrl+Space");
     for (const binding of bindings) {
-      const standard = /^(Key[A-Z]|Digit[0-9]|Enter|NumpadEnter|Space|Shift\+(Key[A-Z]|Digit[0-9]))$/.test(binding);
+      const standard = /^(Key[A-Z]|Digit[0-9]|Enter|NumpadEnter|Space|Shift\+(Key[A-Z]|Digit[0-9]|Space))$/.test(binding);
       const deletion = action === 'delete-row' && /^(Ctrl|Meta)\+(Delete|Backspace)$/.test(binding);
       const editing = (isEditingShortcut(action) || isLineAction(action) || action === 'undo' || action === 'redo') && /^(Ctrl\+)?(Meta\+)?(Alt\+)?(Shift\+)?(Key[A-Z]|Digit[0-9]|Enter|NumpadEnter|Space)$/.test(binding);
       if (action !== 'toggle-text-focus' && !standard && !deletion && !editing) {

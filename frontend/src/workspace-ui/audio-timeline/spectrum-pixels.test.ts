@@ -52,7 +52,7 @@ describe('dark spectrum palette and physical frequency pixels', () => {
   });
   it('uses distinct brighter Icy Blue HSL palettes for existing and active intervals', () => {
     expect(spectrumColor(0, 'inactive')).toEqual([32, 24, 40]);
-    expect(spectrumColor(0, 'active')).toEqual([64, 32, 96]);
+    expect(spectrumColor(0, 'active')).toEqual([87, 59, 115]);
     expect(spectrumColor(255, 'inactive')).toEqual([225, 255, 193]);
     expect(spectrumColor(255, 'active')).toEqual([255, 255, 255]);
     for (const level of [0, 32, 64, 128, 192]) {

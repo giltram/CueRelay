@@ -65,6 +65,18 @@ class ReleaseSourceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "dependencies changed"):
                 release.validate_packages(root, [])
 
+    def test_compiler_peers_and_type_metadata_are_not_runtime_packages(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "frontend").mkdir()
+            (root / "frontend/package-lock.json").write_text(json.dumps({"packages": {
+                "node_modules/typescript": {"devOptional": True},
+                "node_modules/@typescript/typescript-aix-ppc64": {"optional": True},
+                "node_modules/@types/node": {},
+                "node_modules/undici-types": {},
+            }}))
+            release.validate_packages(root, [])
+
 
 if __name__ == "__main__":
     unittest.main()

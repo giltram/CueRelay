@@ -89,7 +89,7 @@ export async function checkCommitTiming(browser, url, videoFile) {
     await assertBoundary('入点', 0); await assertBoundary('出点', 2);
     await settleDraw();
     const decodedBeforeRecolor = await page.locator('.audio-timeline').getAttribute('data-decoded-segments');
-    assert.deepEqual(await readPixel(1.5), [64, 32, 96, 255]);
+    assert.deepEqual(await readPixel(1.5), [87, 59, 115, 255]);
     const activeTone = await readPixel(1.5, 1000);
     await start.fill('0:00:03.00'); await end.fill('0:00:04.00'); await settleDraw();
     assert.deepEqual(await readPixel(1.5), [8, 8, 12, 255]);
@@ -116,7 +116,7 @@ export async function checkCommitTiming(browser, url, videoFile) {
     const inactiveTone = await readPixel(1.5, 1000);
     assert.notDeepEqual(inactiveTone, normalTone); assert.notDeepEqual(inactiveTone, activeTone);
     await start.fill('0:00:01.20'); await settleDraw();
-    assert.deepEqual(await readPixel(1.5), [64, 32, 96, 255]); // Current draft wins an overlap.
+    assert.deepEqual(await readPixel(1.5), [87, 59, 115, 255]); // Current draft wins an overlap.
     await start.fill('0:00:02.40');
 
     // The next draft starts at the previous end; only its end needs a new click.

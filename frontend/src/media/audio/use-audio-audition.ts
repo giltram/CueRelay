@@ -66,12 +66,13 @@ export function useAudioAudition(file: File | null, video: HTMLVideoElement | nu
   }, [file, video, visible]);
   const stop = useCallback(() => { pendingSeek.current = null; controller.current?.stop(); }, []);
   const getPosition = useCallback(() => controller.current?.getPosition() ?? null, []);
+  const isLooping = useCallback(() => controller.current?.isLooping ?? false, []);
   const updateEnd = useCallback((end: number) => controller.current?.updateEnd(end) ?? false, []);
-  const start = useCallback(async (range: PlaybackRange | null, followEnd = false) => {
+  const start = useCallback(async (range: PlaybackRange | null, followEnd = false, options: { loop?: boolean } = {}) => {
     if (!video || !controller.current) throw new MessageError(describe("media.loadAPlayableLocalVideoFirst", "请先加载可播放的本地视频"));
     pendingSeek.current = video.seeking ? video.currentTime : null;
     video.pause();
-    if (range) { diagnostics.record('audio-audition', 'start', 'start'); await controller.current.start(range, followEnd); } else controller.current.stop();
+    if (range) { diagnostics.record('audio-audition', 'start', 'start'); await controller.current.start(range, followEnd, options); } else controller.current.stop();
   }, [video]);
-  return { state: { ...state, message: formatMessage(state.message) }, start, stop, getPosition, updateEnd };
+  return { state: { ...state, message: formatMessage(state.message) }, start, stop, getPosition, isLooping, updateEnd };
 }

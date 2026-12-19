@@ -67,6 +67,48 @@ describe('sample-bounded scheduling', () => {
 });
 
 describe('independent audition session', () => {
+  it('repeats the selected range with bounded resources until stopped', async () => {
+    const { context, nodes } = audioClock();
+    const sources: AuditionReader[] = [];
+    const controller = new AudioAuditionController(() => { const source = reader(); sources.push(source); return source; }, vi.fn(), () => context);
+    await controller.start({ start: 1000, end: 1500 }, true, { loop: true });
+    expect(controller.isLooping).toBe(true);
+    controller.updateEnd(1700); await flush();
+    for (let pass = 0; pass < 3; pass++) {
+      Object.assign(context, { currentTime: context.currentTime + .8 });
+      vi.advanceTimersByTime(25); await flush();
+      expect(controller.state.phase).toBe('playing');
+      expect(controller.getPosition()).toBe(1000);
+      expect(sources.at(-1)!.read).toHaveBeenCalledExactlyOnceWith(1, 1.7);
+      expect(sources[pass].dispose).toHaveBeenCalledOnce();
+      expect(nodes.filter(node => node.buffer !== null)).toHaveLength(1);
+    }
+    controller.stop();
+    expect(controller.isLooping).toBe(false);
+    expect(nodes.every(node => node.buffer === null)).toBe(true);
+    vi.advanceTimersByTime(1000); await flush();
+    expect(controller.state.phase).toBe('idle');
+    expect(sources).toHaveLength(4);
+    controller.dispose();
+  });
+  it('cancels loop preparation and never restarts after an error or replacement', async () => {
+    const { context, nodes } = audioClock(); const source = reader();
+    let complete!: (chunks: PcmChunk[]) => void;
+    vi.mocked(source.read).mockImplementationOnce(() => new Promise(resolve => { complete = resolve; }));
+    const controller = new AudioAuditionController(() => source, vi.fn(), () => context);
+    const preparing = controller.start({ start: 0, end: 500 }, true, { loop: true }); await flush();
+    expect(controller.isLooping).toBe(true);
+    controller.stop(); complete([]); await preparing;
+    expect(controller.state.phase).toBe('idle'); expect(nodes).toHaveLength(0);
+    vi.mocked(source.open).mockRejectedValueOnce(Error('decode failed'));
+    await controller.start({ start: 0, end: 500 }, true, { loop: true });
+    expect(controller.state.phase).toBe('error'); expect(controller.isLooping).toBe(false);
+    await controller.start({ start: 0, end: 500 }, true, { loop: true });
+    await controller.start({ start: 1000, end: 1500 });
+    expect(controller.isLooping).toBe(false);
+    Object.assign(context, { currentTime: 10.6 }); vi.advanceTimersByTime(25); await flush();
+    expect(controller.state.phase).toBe('finished'); controller.dispose();
+  });
   it('shortens and re-extends a live selection on the same clock without discarding decoded audio', async () => {
     const { context, nodes, gain } = audioClock(); const source = reader();
     const controller = new AudioAuditionController(() => source, vi.fn(), () => context);

@@ -6,6 +6,8 @@
 
 多选高亮通过工作区显式传入的只读 selectedIds 绘制：`selectedCueIntervals` 分别投影所有已选行区间，当前活动行使用其时间输入草稿，其他行使用 cues 的有效预览时间。复用原 active 色表与联合裁剪路径，保留行间空隙，重叠部分不叠加变亮；Waveform/Spectrum 共用此规则。入出点控件仍只显示当前活动行，选择不另建音频状态。EditorWorkbench 按 EditState 缓存 ID 数组，播放时钟更新不会造成额外画布重绘。回归见 cue-intervals.test.ts、browser-tests/linked-boundaries.mjs 的四行多选/间隙/改单选像素检查，以及 test:audio-reuse。
 
+选区色表在原 Icy Blue 基础上增强明暗对比：RGB 各通道向白色提升剩余距离的 12%，选区背景由 64/32/96 变为 87/59/115，保持原能量曲线和白色端点。未选区色表不变，频谱能量/垂直缩放及波形幅度不变；Waveform 共用更明显的选区背景。
+
 显示模式是受控 mode 属性，由 App 的账号设置经 EditorWorkbench 传入，默认 Spectrum；选择和显式保存入口位于个人设置的「音频显示」，工作区不提供切换器。mode 更新只改变分析/绘制请求，不重置坐标、File、video 或已有 PCM；本组件不请求账号设置或持久化偏好。音频区域不再有标题 / 模式 / 缩放 / 当前工具栏，原高度全部给画布。普通滚轮（纵向或横向）平移，Shift+滚轮缩放；wheelViewport 统一指针锚点、边界约束与 deltaMode 单位。
 
 右侧保留 18px 给 Vertical Zoom 原生竖直滑块；移除常驻文字和倍率，悬停提示当前倍率。向上增强、向下减弱，双击滑块恢复默认；方向键、Home / End 可操作。`AudioTimeline` 独立持有 `verticalZoom`（默认 1.0，范围 0.5–4.0，步长 0.01），仅在组件卸载时重置；切 mode、File 或水平视窗不重置。它不进入 Worker 请求、账号偏好、字幕 DTO、video 音量或播放状态。
@@ -100,3 +102,5 @@ AudioTimeline 的 cues 接收工作区完整有效预览投影，因此其他行
 恢复 epoch 改变时跳过基于 selectionId 的 revealInterval，因此撤销/重做不主动移动视窗；媒体位置/缩放/视窗不进历史。完整契约和真实浏览器回归见 [工作区模块](../README.md)。
 
 视频进度条的「显示视频进度条关键帧」偏好与本模块独立，关闭它不会改变音频标记或吸附。两个开关都关闭时上层取消未完成的索引任务，任一开启时共用同一份索引。
+
+自动打空轴仅经工作区应用后成为普通 cues；时间轴不拥有检测状态或模型，沿用已有试听、拖动及G/Enter微调，不新增算法依赖。

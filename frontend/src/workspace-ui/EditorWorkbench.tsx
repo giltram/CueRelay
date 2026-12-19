@@ -1,3 +1,5 @@
+import { useVad } from '../media/vad/use-vad';
+import { availableSpeechRanges, appendSpeechRanges } from './auto-timing';
 import { ReferencePanel, ReferenceToggle } from '../reference-subtitles/ReferencePanel';
 import { type MessageValue, describe, MessageError } from '../contracts/messages';
 import { formatMessage, msg, t } from '../i18n';
@@ -220,6 +222,22 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     selectedCueId: filling.enabled ? fillingTargetId ?? null : selectedId,
     video, verified: mediaVerified, visible, onTime: setCurrentTime });
   const referenceCue = filling.enabled ? document?.cues.find(cue => cue.id === fillingTargetId) : selected;
+
+  const vad = useVad(mediaFile, duration, visible && canEdit, edits.epoch);
+  const vadCount = useMemo(() => document && vad.phase === 'ready' ? availableSpeechRanges(document, vad.ranges).length : 0, [document, vad.phase, vad.ranges]);
+  const vadBlocked = !controlsEnabled || !canEdit || filling.enabled || pendingTiming || !document || !mediaFile || duration <= 0;
+  function applyAutoTiming() {
+    if (vadBlocked || vad.phase !== 'ready') return;
+    const state = edits.current();
+    if (!state.document || unappliedTiming(state, state.document.cues.find(cue => cue.id === state.selectedId))) return;
+    try {
+      const next = appendSpeechRanges(state.document, vad.ranges, () => `new-${crypto.randomUUID()}`);
+      if (next !== state.document) {
+        edits.edit({ ...state, document: next }); setHasEdits(true); cancelAudition();
+      }
+      vad.cancel();
+    } catch { setError(msg('workspaceUi.vadLimit')); }
+  }
 
   const canOpenTimeShift = !filling.enabled && controlsAvailable && canEdit && Boolean(document?.cues.length);
   const restoreTextCursor = useRef<number | null>(null);
@@ -594,10 +612,10 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     });
   }
 
-  async function playTiming(mode: AuditionMode) {
+  async function playTiming(mode: AuditionMode, loop = false) {
     if (!video || !duration) throw new MessageError(describe("workspaceUi.loadAPlayableVideoFirst", "请先加载可播放的视频"));
     const range = auditionRange(mode, parseTime(startText), parseTime(endText), duration);
-    await audioAudition.start(range, mode === 'selection');
+    await audioAudition.start(range, mode === 'selection', { loop });
   }
 
   useEffect(() => {
@@ -641,6 +659,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           case 'set-end-playhead': return setPlayheadBoundary('end');
           case 'split-playhead': return splitSelectedCue('playhead');
           case 'split-text': return splitSelectedCue('text');
+          case 'loop-selection':
+            if (audioAudition.isLooping()) { cancelAudition(); return; }
+            return playTiming('selection', true);
           default: return playTiming(shortcut);
         }
       });
@@ -784,6 +805,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
               event.target.value = '';
             }} />
           </label>}
+          <button disabled={vadBlocked || vad.phase === 'running' || vad.phase === 'ready'} onClick={vad.start}>{t('workspaceUi.vadStart')}</button>
           <button disabled={filling.enabled || !controlsEnabled || !canEdit || !document || (!selected && !edits.state.txtFilling)}
             onClick={() => filling.enter()}>{t('workspaceUi.fillingMode')}</button>
           {edits.state.txtFilling && !filling.enabled && <button disabled={!controlsEnabled || !canEdit || !selected}
@@ -801,6 +823,15 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           </select>
         </div>
       }>
+      {vad.phase !== 'idle' && <div className="auto-timing-notice" role="status">
+        {vad.phase === 'running' && <>{t('workspaceUi.vadProgress', { percent: Math.floor(vad.progress * 100) })} <progress aria-label={t('workspaceUi.vadStart')} max={1} value={vad.progress} /></>}
+        {vad.phase === 'ready' && <>{t('workspaceUi.vadReady', { count: vadCount })}
+          <button disabled={vadBlocked || vadCount === 0 || (document?.cues.length ?? 0) + vadCount > 5000} onClick={applyAutoTiming}>{t('workspaceUi.vadApply')}</button>
+          {(document?.cues.length ?? 0) + vadCount > 5000 && t('workspaceUi.vadLimit')}
+        </>}
+        {vad.phase === 'error' && t(vad.reason === 'limit' ? 'workspaceUi.vadLimit' : 'workspaceUi.vadError')}
+        <button onClick={vad.cancel}>{t('workspaceUi.vadCancel')}</button>
+      </div>}
       <WorkspaceDraftNotice status={draft.status} candidates={draft.candidates} revision={project ? savedRevision : null}
         savedDocument={savedDocument}
         revisionChanged={checkedRevision !== null && checkedRevision !== savedRevision}

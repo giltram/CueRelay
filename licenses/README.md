@@ -57,3 +57,7 @@ Noto 字体未修改，来源见 `frontend/src/ass-preview/fonts/README.md`。�
 ## 国际化依赖和术语（2026-11-15）
 
 i18next 27.1.2、react-i18next 18.0.1、html-parse-stringify 4.0.1 的 MIT 原声明归档于 texts/，npm.json 登记版本/许可/对应安装包源码。TypeScript 与类型包仍为构建依赖，不能因可选类型 peer 误登记为浏览器运行时代码。新增术语仅参考版本化文档的短功能名；来源和行为差异见 docs/i18n-terminology.md，没有引入上游长帮助/翻译目录/图标/代码。prepare_open_source.py 从 openSource 翻译资源构建各语言静态导航页；许可全文、源码、release.json 的协议标识不翻译。应用源码包包含新的 frontend/scripts 资源校验入口。
+
+## Silero VAD / ONNX Runtime Web
+
+Silero v6.2 MIT模型来自提交 be95df9152c0d7618fa1edfeb296fc3dae32376f，public/vad/silero-v6.2.onnx 随应用源码归档。ONNX Runtime Web 1.24.3 MIT，未修改的WASM/MJS来自锁定npm包，assets.json记录哈希，texts/onnxruntime-third-party.txt保留上游完整第三方声明。仅wasm入口进入独立Worker，无GPU。npm.json登记包含传递依赖的完整固定版本；发布检查排除 devOptional、@typescript平台编译器和undici-types等仅类型/编译工具元数据。模型输入和单线程自托管见 media/vad/README.md。

@@ -98,7 +98,7 @@ try {
   assert(report.spectrumPixels.loud[1] > report.spectrumPixels.quiet[1] + 100);
   assert.deepEqual(report.spectrumPixels.quiet, [8, 8, 12, 255]);
   assert.deepEqual(report.spectrumPixels.upperSilence, [8, 8, 12, 255]);
-  assert.deepEqual(report.spectrumPixels.selectedSilence, [64, 32, 96, 255]);
+  assert.deepEqual(report.spectrumPixels.selectedSilence, [87, 59, 115, 255]);
   for (const tone of report.spectrumPixels.tones) assert(tone.color[2] > 100);
   await setAudioMode(page, 'waveform');
   await page.waitForFunction(() => document.querySelector('.audio-timeline').dataset.state === 'ready');
