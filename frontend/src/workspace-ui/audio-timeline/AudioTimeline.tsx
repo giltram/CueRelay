@@ -16,12 +16,13 @@ import { KeyframeMarkers } from '../../media/KeyframeMarkers';
 import { EMPTY_KEYFRAMES, keyframesBetween } from '../../media/keyframe-index';
 import { AudioScrollbar } from './AudioScrollbar';
 import type { Cue } from '../../contracts/subtitles';
+import type { CueBoundaryTarget } from '../../contracts/timing-draft';
 
 interface Props {
   visible?: boolean;
   keyframes?: Float64Array;
   historyEpoch?: number;
-  onBoundaryGesture?: () => BoundaryGesture;
+  onBoundaryGesture?: (point: 'start' | 'end', linked: boolean) => BoundaryGesture;
   file: File | null;
   video: HTMLVideoElement | null;
   duration: number;
@@ -31,6 +32,7 @@ interface Props {
   mode: AudioDisplayMode;
   mouseSetsCueBoundary?: boolean;
   selectionId: string | null;
+  selectedIds?: readonly string[];
   selection: { start: number; end: number } | null;
   cues: readonly Cue[];
   onSeek: (milliseconds: number) => void;
@@ -42,7 +44,7 @@ type TimelineDrag = { pointerId: number; view: AudioViewport } & (
   | { kind: 'seek'; grabOffset: number }
 );
 
-export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, file, video, duration, currentTime, audition, getAuditionPosition, mode, mouseSetsCueBoundary = true, selectionId, selection, cues, onSeek, onBoundaryChange, onBoundaryGesture, historyEpoch }: Props) {
+export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, file, video, duration, currentTime, audition, getAuditionPosition, mode, mouseSetsCueBoundary = true, selectionId, selectedIds, selection, cues, onSeek, onBoundaryChange, onBoundaryGesture, historyEpoch }: Props) {
   useLocale();
   const auditionTime = audition?.position ?? null;
   const seconds = duration / 1000;
@@ -63,11 +65,11 @@ export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, fil
   const audioPosition = useRef(getAuditionPosition); audioPosition.current = getAuditionPosition;
   const boundaryMarkers = useMemo(() => cueBoundaryMarkers(cues, selectionId), [cues, selectionId]);
 
-  function pointerBoundaryTime(point: 'start' | 'end', time: number, width: number, pointerView: AudioViewport, shiftKey: boolean) {
+  function pointerBoundaryTime(point: 'start' | 'end', time: number, width: number, pointerView: AudioViewport, shiftKey: boolean, targets?: readonly CueBoundaryTarget[]) {
     const opposite = selection?.[point === 'start' ? 'end' : 'start'];
     const position = audioPosition.current?.() ?? (video ? video.currentTime * 1000 : currentTime);
     return snapBoundaryTime(time, duration, pointerView, width,
-      [...boundaryMarkers, ...keyframesBetween(keyframes, pointerView.start * 1000, Math.min(duration, (pointerView.start + pointerView.span) * 1000)), ...(opposite === undefined ? [] : [opposite]), position], shiftKey);
+      [...(targets?.length ? cueBoundaryMarkers(cues, selectionId, targets) : boundaryMarkers), ...keyframesBetween(keyframes, pointerView.start * 1000, Math.min(duration, (pointerView.start + pointerView.span) * 1000)), ...(opposite === undefined ? [] : [opposite]), position], shiftKey);
   }
 
   useEffect(() => { setViewport({ start: 0, span: 10 }); follow.current = true; drag.current = null; }, [file]);
@@ -87,10 +89,10 @@ export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, fil
   }, []);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      if (canvas.current) drawAudio(canvas.current, analysis.tiles, view, mode, spectrumImages, cues, selectionId, selection, verticalZoom);
+      if (canvas.current) drawAudio(canvas.current, analysis.tiles, view, mode, spectrumImages, cues, selectionId, selection, verticalZoom, selectedIds);
     });
     return () => cancelAnimationFrame(frame);
-  }, [analysis.tiles, view.start, view.span, size, mode, cues, selectionId, selection?.start, selection?.end, verticalZoom]);
+  }, [analysis.tiles, view.start, view.span, size, mode, cues, selectionId, selectedIds, selection?.start, selection?.end, verticalZoom]);
   const previousHistoryEpoch = useRef(historyEpoch);
   useEffect(() => {
     if (previousHistoryEpoch.current !== historyEpoch) { previousHistoryEpoch.current = historyEpoch; return; }

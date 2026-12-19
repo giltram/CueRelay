@@ -185,3 +185,7 @@ G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩�
 离页专项按当前契约验证：干净工作区才隐藏保留；未保存内容需取消/保存/明确放弃；进行中的粘贴禁止放弃，离页弹窗下完成的旧响应不写入文档。窗口化QC夹具使用非Default样式和明确超限的单行文本，不依赖默认规则产生大量无关警告。样式设置允许字幕/设置文件输入，但不需要视频；设置夹具仅为已声明的GET提供权限/QC/映射快照，其他未知请求仍失败。TXT静默恢复保留项目已恢复的活动cue，不假定刷新后没有选择。
 
 本轮实际结果和保留的历史失败见 [修复记录](../../docs/plans/legacy-test-repairs.md)。前文2026-12-03的失败及对应旧计划中的HEAD对照为历史记录，不替代本轮结果。
+
+## 相邻边界联动
+
+`npm run test:linked-boundaries` 连接隔离 Vite（默认 `http://127.0.0.1:5327/workspace/local`，`LINKED_BOUNDARIES_URL` 覆盖），使用真实 Chromium、FFmpeg 合成视频与 HTTP fixture，不写业务数据库。逐上下文模拟 Windows/macOS 的 navigator.platform，检查对应 Ctrl/Command、错误修饰键、双向草稿预览/原子提交、普通右键拖动、取消/迟到事件、一步撤销重做和 IndexedDB 恢复。`BROWSER_TEST_CHANNEL=chrome` 使用系统 Chrome；默认使用 Playwright Chromium。操作系统原生事件差异仍需实机验收。

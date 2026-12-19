@@ -3,12 +3,12 @@ import type { Cue } from '../../contracts/subtitles';
 import { xAtTime, type AudioViewport } from './viewport';
 import { drawSpectrum, type SpectrumImageCache } from './draw-spectrum';
 import { AUDIO_RULER_HEIGHT, drawRuler } from './draw-ruler';
-import { intervalPosition, visibleCueIntervals } from './cue-intervals';
+import { selectedCueIntervals, visibleCueIntervals } from './cue-intervals';
 import { spectrumColor, type SpectrumStyle } from './spectrum-pixels';
 
 export function drawAudio(canvas: HTMLCanvasElement, tiles: AudioTile[], view: AudioViewport, mode: AudioDisplayMode,
   spectrumImages: SpectrumImageCache, cues: readonly Cue[], selectedId: string | null,
-  selection: { start: number; end: number } | null, verticalZoom = 1) {
+  selection: { start: number; end: number } | null, verticalZoom = 1, selectedIds: readonly string[] = []) {
   // Preserve fractional CSS dimensions so canvas and percentage-based overlays agree.
   const { width, height } = canvas.getBoundingClientRect();
   const ratio = window.devicePixelRatio || 1;
@@ -22,7 +22,7 @@ export function drawAudio(canvas: HTMLCanvasElement, tiles: AudioTile[], view: A
   const top = AUDIO_RULER_HEIGHT; const mid = top + (height - top) / 2; const amplitude = Math.max(1, (height - top) / 2 - 4);
   if (view.span && mode === 'spectrum') for (const tile of tiles) drawSpectrum(context, tile, view, width, height, top, spectrumImages, 'normal', verticalZoom);
   const inactive = visibleCueIntervals(cues, selectedId, view);
-  const active = selection ? intervalPosition(selection.start, selection.end, view) : null;
+  const active = selectedCueIntervals(cues, selectedIds, selectedId, selection, view);
   const paintRegions = (style: SpectrumStyle, regions: readonly { left: number; width: number }[]) => {
     if (!regions.length) return;
     context.save(); context.beginPath();
@@ -42,7 +42,7 @@ export function drawAudio(canvas: HTMLCanvasElement, tiles: AudioTile[], view: A
     context.restore();
   };
   paintRegions('inactive', inactive);
-  if (active) paintRegions('active', [active]);
+  paintRegions('active', active);
   context.strokeStyle = '#27344c'; context.lineWidth = 1;
   if (mode === 'waveform') { context.beginPath(); context.moveTo(0, mid); context.lineTo(width, mid); context.stroke(); }
   context.fillStyle = '#9bbce0'; context.font = '11px ui-monospace, monospace';

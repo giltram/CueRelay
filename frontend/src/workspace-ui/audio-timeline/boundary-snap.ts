@@ -1,9 +1,14 @@
 import type { Cue } from '../../contracts/subtitles';
+import type { CueBoundaryTarget } from '../../contracts/timing-draft';
 import { boundaryTime, type AudioViewport } from './viewport';
 
 /** Real endpoints only; visibility is checked against the pointer gesture's viewport. */
-export function cueBoundaryMarkers(cues: readonly Cue[], selectedId: string | null): number[] {
-  return cues.flatMap(cue => cue.id === selectedId ? [] : [cue.start_ms, cue.end_ms]);
+export function cueBoundaryMarkers(cues: readonly Cue[], selectedId: string | null, excluded: readonly CueBoundaryTarget[] = []): number[] {
+  const starts = new Set(excluded.filter(target => target.point === 'start').map(target => target.cueId));
+  const ends = new Set(excluded.filter(target => target.point === 'end').map(target => target.cueId));
+  return cues.flatMap(cue => cue.id === selectedId ? [] : [
+    ...(starts.has(cue.id) ? [] : [cue.start_ms]), ...(ends.has(cue.id) ? [] : [cue.end_ms]),
+  ]);
 }
 
 /** Aegisub's default 8 CSS-pixel radius, with Shift bypass and the existing ASS grid. */

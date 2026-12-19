@@ -15,8 +15,9 @@ export function unappliedTiming(state: EditState, cue?: Cue): TimingDraft | null
   const unselectedEndMs = state.unselectedEndMs ?? 0;
   const start = formatTime(cue?.start_ms ?? 0);
   const end = formatTime(cue?.end_ms ?? unselectedEndMs);
-  if (state.startText === start && state.endText === end) return null;
+  if (state.startText === start && state.endText === end && !state.linkedTiming?.length) return null;
   return { cueId: state.selectedId, startText: state.startText, endText: state.endText,
+    ...(state.linkedTiming?.length ? { linkedTiming: state.linkedTiming } : {}),
     ...(cue ? {} : { unselectedEndMs }) };
 }
 

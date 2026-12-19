@@ -2,6 +2,7 @@ import { invalidateTxtAssignments } from '../subtitle-model/txt-filling';
 import type { BatchOperation } from '../contracts/batch-edit';
 import type { TxtFillingDraft } from '../contracts/txt-filling';
 import type { AssDocument } from '../contracts/subtitles';
+import type { CueTimingDraft } from '../contracts/timing-draft';
 
 /** Local edit state, including the personal TXT draft and its reading position.
  * Media and server persistence metadata remain outside history. */
@@ -13,6 +14,7 @@ export interface EditState {
   selectionAnchorId?: string | null;
   startText: string;
   endText: string;
+  linkedTiming?: readonly CueTimingDraft[];
   /** Untouched out-point with no active row. Selection resets it to zero. */
   unselectedEndMs?: number;
 }
@@ -62,7 +64,11 @@ function sameTxtDraft(a: TxtFillingDraft | undefined, b: TxtFillingDraft | undef
 export function sameEdit(a: EditState, b: EditState): boolean {
   const aIds = a.selectedIds ?? (a.selectedId ? [a.selectedId] : []);
   const bIds = b.selectedIds ?? (b.selectedId ? [b.selectedId] : []);
-  return sameTxtDraft(a.txtFilling, b.txtFilling) && sameDocument(a.document, b.document) && a.selectedId === b.selectedId && a.startText === b.startText && a.endText === b.endText
+  const aTiming = a.linkedTiming ?? [], bTiming = b.linkedTiming ?? [];
+  return aTiming.length === bTiming.length && aTiming.every((draft, index) => {
+    const other = bTiming[index];
+    return draft.cueId === other.cueId && draft.startMs === other.startMs && draft.endMs === other.endMs;
+  }) && sameTxtDraft(a.txtFilling, b.txtFilling) && sameDocument(a.document, b.document) && a.selectedId === b.selectedId && a.startText === b.startText && a.endText === b.endText
     && (a.unselectedEndMs ?? 0) === (b.unselectedEndMs ?? 0)
     && aIds.length === bIds.length && aIds.every((id, index) => id === bIds[index])
     && (a.selectionAnchorId ?? a.selectedId) === (b.selectionAnchorId ?? b.selectedId);

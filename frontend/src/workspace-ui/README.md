@@ -1,5 +1,13 @@
 # 工作区编辑状态与历史
 
+## 相邻边界联动
+
+`EditorWorkbench → linked-boundaries → {line-selection, media/playback, subtitle-model/timing, contracts}` 冻结拖动开始时的已选重合端点，保留原 ASS 事件顺序。当前行继续用原始 startText/endText；其他行的可选 `EditState.linkedTiming` 保存完整未应用时间，没有永久绑定。后续普通编辑只改当前端点；再次联动按最新草稿匹配，切换活动行通过 withSelection 清除整组草稿。
+
+`previewDocument` 为音频及 ASS 预览提供完整有效投影，不写回文档；任一区间非法则使用原文档并沿用原错误提示。`commitTiming` 先确定原时间排序下的下一行，再校验/应用全部草稿，返回下一行的新时间，避免联动后的旧对象覆盖时间输入。G / Enter 的文档、下一行和草稿清理共用一步历史；拆分沿用原“先应用所见时间”的契约，包含联动草稿。普通保存/导出仍只使用已应用文档。
+
+联动草稿随原 IndexedDB 记录 timing 的可选字段保存；`workspaceChanges` 也保护仅剩其他行草稿的情况。恢复不需要恢复多选，G / Enter 直接应用。旧记录缺少字段时行为不变，无服务器 API、字幕 DTO 或 revision 改动。时间轴只报告意图和生命周期，不拥有历史。纯回归：`linked-boundaries.test.ts`；真实浏览器：`npm run test:linked-boundaries`。
+
 ## 表头筛选与条件选择（2026-12-05）
 
 `EditorWorkbench → use-cue-filters → {cue-filters, line-selection}` 仅拥有当前实例的临时筛选状态；`CueTable → {CueColumnFilter, use-cue-search, use-cue-window}` 消费投影。纯 `cue-filters` 复用 `cue-search.projectCueText/foldEnglish` 和 `subtitle-model/cue-order`，不读取媒体、持久化或历史。样式按稳定 ID 同列 OR，正文的字面包含与空/非空 AND，跨列 AND。样式 `null` 为不限，`[]` 明确零结果；显式全选只选当前所有 ID，清除此列才恢复不限。样式名搜索只改变选项展示。

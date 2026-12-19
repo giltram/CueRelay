@@ -6,6 +6,14 @@ const view = { start: 0, span: 10 };
 const cue = (id: string, start_ms: number, end_ms: number): Cue => ({ id, start_ms, end_ms, text: '', style_id: 'style' });
 
 describe('pointer boundary snapping', () => {
+  it('excludes only moving linked endpoints while retaining other endpoints of those cues', () => {
+    const cues = [
+      { id: 'left', start_ms: 1000, end_ms: 3000 },
+      { id: 'right', start_ms: 3000, end_ms: 5000 },
+      { id: 'unselected', start_ms: 3000, end_ms: 6000 },
+    ] as Cue[];
+    expect(cueBoundaryMarkers(cues, 'right', [{ cueId: 'left', point: 'end' }])).toEqual([1000, 3000, 6000]);
+  });
   it('uses the nearest marker within eight pixels, breaking ties toward the earlier time', () => {
     expect(snapBoundaryTime(2.07, 20000, view, 1000, [2000, 2100], false)).toBe(2100);
     expect(snapBoundaryTime(2.05, 20000, view, 1000, [2100, 2000], false)).toBe(2000);

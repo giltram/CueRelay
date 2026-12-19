@@ -1,5 +1,9 @@
 # CueRelay 架构入口
 
+2026-12-19 多选音频高亮补修：`EditorWorkbench → AudioTimeline → {draw-audio, cue-intervals}` 显式传入稳定的已选 ID 集合，按各行真实区间共同使用原 active 色表；当前行仍用时间草稿，其他行用有效预览，空隙保留、重叠不叠亮。无新增状态所有权、持久化或依赖边界；验证见 [音频契约](../frontend/src/workspace-ui/audio-timeline/README.md) 和 [联动记录](plans/linked-boundary-drafts.md)。
+
+2026-12-19 相邻边界联动：`EditorWorkbench → linked-boundaries → {line-selection, media/playback, subtitle-model/timing, contracts}` 在 Windows Ctrl / macOS Command 拖动开始时冻结已选且精确重合的端点；AudioBoundary 只报告意图/生命周期并通过句柄排除移动端点吸附。EditState 与本机 TimingDraft 的可选 linkedTiming 保存其他行未应用时间，音频/ASS 共用完整有效预览，G / Enter 原子校验应用并沿用原下一行选择与历史分组。无永久绑定、服务器 DTO/API/revision 或新增运行时依赖。边界与验证见 [工作区契约](../frontend/src/workspace-ui/README.md#相邻边界联动) 和 [实施记录](plans/linked-boundary-drafts.md)。
+
 2026-12-06 设置导入状态修复：`account-ui/SettingsPage → PersonalPanel` 将 `imported` 作为一次性事件，消费后明确清除，重挂载从最新已保存设置初始化；`project-ui/ProjectSettingsPage` 通过实例内 `currentMetadata` 在异步刷新完成时比较当前草稿与基准，保留名称/说明冲突审阅门槛。没有新增模块依赖、HTTP/模型或交互步骤。复现、回归与旧项目设置测试夹具修复见[修复记录](plans/settings-import-state-fixes.md)。
 
 2026-12-06 复审补修：`ProjectSettingsPage/adoptProject` 在比较草稿和更新状态前拒绝低于当前已接纳 revision 的快照；接纳或保存成功同步推进实例 ref，避免旧 GET 覆盖已保存名称/说明、倒退下一次保存基准或误报草稿冲突。保留 F1/F2 原行为与模块边界；请求开始时冻结旧快照的回归及验证见[补修记录](plans/settings-import-save-race.md)。

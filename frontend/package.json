@@ -24,6 +24,7 @@
     "test:handbook": "node browser-tests/handbook.mjs",
     "test:audio-timeline": "node browser-tests/audio-timeline.mjs",
     "test:boundary-snap": "node browser-tests/boundary-snap.mjs",
+    "test:linked-boundaries": "node browser-tests/linked-boundaries.mjs",
     "test:audio-lifecycle": "node browser-tests/audio-lifecycle.mjs",
     "test:navigation": "node browser-tests/navigation.mjs",
     "test:workspace-navigation": "node browser-tests/workspace-navigation.mjs",

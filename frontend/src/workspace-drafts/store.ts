@@ -56,6 +56,12 @@ function isDraft(record: WorkspaceDraft): boolean {
     && Array.isArray(record.document.styles) && Array.isArray(record.document.cues)
     && (record.timing === null || (typeof record.timing?.startText === 'string'
       && typeof record.timing.endText === 'string'
+      && (record.timing.linkedTiming === undefined || (Array.isArray(record.timing.linkedTiming)
+        && record.document.cues.some(cue => cue.id === record.timing!.cueId)
+        && new Set(record.timing.linkedTiming.map(draft => draft?.cueId)).size === record.timing.linkedTiming.length
+        && record.timing.linkedTiming.every(draft => draft && typeof draft.cueId === 'string'
+          && draft.cueId !== record.timing!.cueId && record.document.cues.some(cue => cue.id === draft.cueId)
+          && [draft.startMs, draft.endMs].every(time => Number.isSafeInteger(time) && time >= 0 && time <= 35_999_990 && time % 10 === 0))))
       && (record.timing.unselectedEndMs === undefined
         || (Number.isSafeInteger(record.timing.unselectedEndMs) && record.timing.unselectedEndMs >= 0))));
 }

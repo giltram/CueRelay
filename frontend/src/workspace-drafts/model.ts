@@ -1,11 +1,13 @@
 import type { TxtFillingDraft } from '../contracts/txt-filling';
 import type { AssDocument } from '../contracts/subtitles';
+import type { CueTimingDraft } from '../contracts/timing-draft';
 
 export interface TimingDraft {
   cueId: string | null;
   startText: string;
   endText: string;
   unselectedEndMs?: number;
+  linkedTiming?: readonly CueTimingDraft[];
 }
 
 export interface DraftContent {
@@ -35,5 +37,6 @@ export function sameDraftContent(a: DraftContent | null, b: DraftContent | null)
     && a.localTimingOnly === b.localTimingOnly
     && a.timing?.cueId === b.timing?.cueId && a.timing?.startText === b.timing?.startText
     && a.timing?.endText === b.timing?.endText
-    && a.timing?.unselectedEndMs === b.timing?.unselectedEndMs);
+    && a.timing?.unselectedEndMs === b.timing?.unselectedEndMs
+    && a.timing?.linkedTiming === b.timing?.linkedTiming);
 }

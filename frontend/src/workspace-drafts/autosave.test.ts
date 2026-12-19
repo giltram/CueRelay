@@ -37,6 +37,17 @@ describe('workspace draft autosave', () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
+  it('writes changes to linked timing even when active inputs and document stay unchanged', async () => {
+    const { autosave, records, commit } = setup();
+    const snapshot = content('text');
+    const timing = { cueId: 'line', startText: '0:00:00.00', endText: '0:00:01.00',
+      linkedTiming: [{ cueId: 'other', startMs: 1000, endMs: 2000 }] };
+    autosave.update({ ...snapshot, timing }); autosave.flush(); await commit();
+    const changed = { ...timing, linkedTiming: [{ cueId: 'other', startMs: 1100, endMs: 2000 }] };
+    autosave.update({ ...snapshot, timing: changed }); autosave.flush(); await commit();
+    expect([...records.values()][0].timing).toEqual(changed);
+  });
+
   it('debounces edits, caps delays during typing, and flushes before navigation', async () => {
     const { autosave, records, commit, status, operations } = setup();
     for (let i = 0; i < 6; i++) {

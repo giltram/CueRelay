@@ -19,3 +19,17 @@ export function visibleCueIntervals(cues: readonly Cue[], selectedId: string | n
     return position ? [{ id: cue.id, ...position }] : [];
   });
 }
+
+/** Highlight each selected interval; the active row uses its displayed timing draft. */
+export function selectedCueIntervals(cues: readonly Cue[], selectedIds: readonly string[], activeId: string | null,
+  selection: { start: number; end: number } | null, view: AudioViewport) {
+  const ids = new Set(selectedIds);
+  const regions = cues.flatMap(cue => {
+    if (cue.id === activeId || !ids.has(cue.id)) return [];
+    const region = intervalPosition(cue.start_ms, cue.end_ms, view);
+    return region ? [region] : [];
+  });
+  const active = selection ? intervalPosition(selection.start, selection.end, view) : null;
+  if (active) regions.push(active);
+  return regions;
+}

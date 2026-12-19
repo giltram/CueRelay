@@ -1,11 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import type { Cue } from '../../contracts/subtitles';
-import { intervalPosition, visibleCueIntervals } from './cue-intervals';
+import { intervalPosition, selectedCueIntervals, visibleCueIntervals } from './cue-intervals';
 import { xAtTime } from './viewport';
 
 const cue = (id: string, start: number, end: number): Cue => ({ id, start_ms: start, end_ms: end, style_id: 'Default', text: '' });
 
 describe('visible subtitle context', () => {
+  it('highlights all selected intervals while preserving gaps, excluding unselected rows and using the active draft', () => {
+    const cues = [cue('first', 1000, 2000), cue('active', 3000, 4000), cue('third', 5000, 6000), cue('other', 7000, 8000)];
+    const regions = selectedCueIntervals(cues, ['first', 'active', 'third', 'first', 'deleted'], 'active',
+      { start: 3200, end: 4500 }, { start: 0, span: 10 });
+    expect(regions.map(({ left, width }) => [left, width])).toEqual([[10, 10], [50, 10], [32, 13]]);
+  });
+  it('keeps single-row/empty-document draft highlights and clips multi-selection without filling zero-length rows', () => {
+    expect(selectedCueIntervals([], [], null, { start: 1000, end: 2000 }, { start: 0, span: 10 }))
+      .toEqual([intervalPosition(1000, 2000, { start: 0, span: 10 })]);
+    const cues = [cue('left', 1000, 3000), cue('zero', 4000, 4000), cue('right', 5000, 7000)];
+    expect(selectedCueIntervals(cues, ['left', 'zero', 'right'], null, null, { start: 2, span: 4 })
+      .map(({ left, width }) => [left, width])).toEqual([[0, 25], [75, 25]]);
+  });
   it('projects an active draft with the same clipping rule, hiding invalid draft fills', () => {
     const view = { start: 2, span: 4 };
     expect(intervalPosition(1000, 4000, view)).toEqual({ left: 0, width: 50, startVisible: false, endVisible: true });

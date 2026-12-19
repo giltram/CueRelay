@@ -33,6 +33,7 @@ import { useProjectPosition } from './use-project-position';
 import { bindingFor, timingActions, effectiveBindings, isEditingShortcut, timingShortcut, type ShortcutOverrides } from './timing-shortcuts';
 import { handleSubtitleFocusShortcut } from './subtitle-focus';
 import { commitTiming } from './commit-timing';
+import { applyTimingDrafts, changeBoundaryDraft, linkedBoundaryTargets } from './linked-boundaries';
 import { playheadBoundary } from './playhead-boundary';
 import { deleteLines, type LineEditResult } from './line-edits';
 import { lineSelection, selectedLineIds, type SelectionModifiers } from './line-selection';
@@ -234,7 +235,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   useEffect(() => {
     if (!controlsEnabled) edits.finish();
   }, [controlsEnabled]);
-  const selectedIds = selectedLineIds(edits.state);
+  const selectedIds = useMemo(() => selectedLineIds(edits.state), [edits.state]);
   const selectedStyleId = document ? selectedLineStyle(document, selectedIds) : '';
   // Inspection/export operates on the retained document, even after session expiry.
   const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen;
@@ -253,7 +254,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   }
   const textFocusBinding = effectiveBindings('toggle-text-focus', shortcutOverrides)[0];
   const cueRows = useMemo(() => orderCues(document?.cues ?? []), [document?.cues]);
-  const preview = useMemo(() => previewDocument(document, filling.enabled ? null : selectedId, startText, endText), [document, selectedId, startText, endText, filling.enabled]);
+  const preview = useMemo(() => previewDocument(document, filling.enabled ? null : selectedId, startText, endText, edits.state.linkedTiming), [document, selectedId, startText, endText, filling.enabled, edits.state.linkedTiming]);
   const subtitles = useAssPreview(video, mediaFile, preview.document, exportAss, visible);
   const statusReader = useRef<() => import('../diagnostics/schema').WorkspaceStatus>(() => { throw new Error('not_ready'); });
   statusReader.current = () => ({
@@ -350,6 +351,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
         }
         state.startText = timing.startText;
         state.endText = timing.endText;
+        state.linkedTiming = timing.linkedTiming;
       }
       if (!project) {
         if (candidate.localTimingOnly) localBaseline.current = restored;
@@ -369,7 +371,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   }
 
   function withSelection(state: EditState, cue?: Cue): EditState {
-    return { ...state, selectedId: cue?.id ?? null, selectedIds: cue ? [cue.id] : [], selectionAnchorId: cue?.id ?? null,
+    return { ...state, linkedTiming: undefined, selectedId: cue?.id ?? null, selectedIds: cue ? [cue.id] : [], selectionAnchorId: cue?.id ?? null,
       startText: formatTime(cue?.start_ms ?? 0), endText: formatTime(cue?.end_ms ?? 0), unselectedEndMs: 0 };
   }
 
@@ -498,7 +500,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     if (!canEdit) throw new MessageError(describe("workspaceUi.theProjectIsReadOnlyOrTheLocal", "项目只读或尚未验证本地片源。"));
     if (!document) throw new MessageError(describe("workspaceUi.theAssServiceIsNotReady", "ASS 服务尚未就绪"));
     diagnostics.record('editor', 'commit_timing', 'start');
-    const result = commitTiming(document, selectedId, parseTime(startText), parseTime(endText), () => `new-${crypto.randomUUID()}`);
+    const result = commitTiming(document, selectedId, parseTime(startText), parseTime(endText), () => `new-${crypto.randomUUID()}`, edits.current().linkedTiming);
     edits.edit(withSelection({ ...edits.current(), document: result.document }, result.selected));
     setHasEdits(true); cancelAudition();
     diagnostics.record('editor', 'commit_timing', 'success');
@@ -531,8 +533,8 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     }
     // Include the displayed timing draft in the frozen snapshot. Failure leaves
     // both the draft and current document untouched; success applies them together.
-    const snapshot = { ...document, cues: document.cues.map(cue => cue.id === selected.id
-      ? { ...cue, start_ms: parseTime(startText), end_ms: parseTime(endText) } : cue) };
+    const snapshot = applyTimingDrafts(document, [...(edits.current().linkedTiming ?? []),
+      { cueId: selected.id, startMs: parseTime(startText), endMs: parseTime(endText) }]);
     const request: SplitRequest = { document: snapshot, cue_id: selected.id, mode, position };
     restoreTextCursor.current = mode === 'text' ? position : null;
     diagnostics.record('editor', 'split', 'start', { revision: savedRevision, reason: mode });
@@ -889,15 +891,17 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           getAuditionPosition={audioAudition.getPosition} visible={visible} locateRequest={referenceLocateRequest} /> : undefined} editor={<>
           {filling.enabled && document && <TxtFillingPanel ref={txtFillingPanel} session={filling} draft={edits.state.txtFilling} document={document} audition={audioAudition.state} disabled={!controlsEnabled || !canEdit} />}
           {!filling.enabled && <AudioTimeline keyframes={showKeyframes ? keyframes : EMPTY_KEYFRAMES} visible={visible} file={mediaFile} video={video} duration={duration} currentTime={currentTime} audition={audioAudition.state} getAuditionPosition={audioAudition.getPosition} mode={audioMode} mouseSetsCueBoundary={mouseSetsCueBoundary}
-            historyEpoch={edits.epoch} selectionId={selectedId} selection={audioSelection} cues={document?.cues || []}
+            historyEpoch={edits.epoch} selectionId={selectedId} selectedIds={selectedIds} selection={audioSelection} cues={preview.document?.cues || []}
             onBoundaryChange={canEdit && controlsEnabled && document ? (point, time) => {
               edits.edit({ ...edits.current(), [point === 'start' ? 'startText' : 'endText']: formatTime(time) });
               changeAudioBoundary(point, time);
             } : undefined}
-            onBoundaryGesture={canEdit && controlsEnabled && document ? () => {
+            onBoundaryGesture={canEdit && controlsEnabled && document ? (point, linked) => {
+              const targets = linked ? linkedBoundaryTargets(edits.current(), point) : [];
               const gesture = edits.beginGesture();
               return {
-                change: (point, time) => { gesture.change(state => ({ ...state, [point === 'start' ? 'startText' : 'endText']: formatTime(time) })); changeAudioBoundary(point, time); },
+                targets,
+                change: (point, time) => { gesture.change(state => changeBoundaryDraft(state, point, time, targets)); changeAudioBoundary(point, time); },
                 end: gesture.end,
               };
             } : undefined}

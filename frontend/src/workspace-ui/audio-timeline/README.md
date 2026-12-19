@@ -4,6 +4,8 @@
 
 `AudioTimeline` 只接收 File、既有 video、视频毫秒时间 / 时长、只读试听状态 / 位置 getter、只读 cues、字幕草稿与动作回调，不持有字幕文档或历史副本，不自行播放声音。
 
+多选高亮通过工作区显式传入的只读 selectedIds 绘制：`selectedCueIntervals` 分别投影所有已选行区间，当前活动行使用其时间输入草稿，其他行使用 cues 的有效预览时间。复用原 active 色表与联合裁剪路径，保留行间空隙，重叠部分不叠加变亮；Waveform/Spectrum 共用此规则。入出点控件仍只显示当前活动行，选择不另建音频状态。EditorWorkbench 按 EditState 缓存 ID 数组，播放时钟更新不会造成额外画布重绘。回归见 cue-intervals.test.ts、browser-tests/linked-boundaries.mjs 的四行多选/间隙/改单选像素检查，以及 test:audio-reuse。
+
 显示模式是受控 mode 属性，由 App 的账号设置经 EditorWorkbench 传入，默认 Spectrum；选择和显式保存入口位于个人设置的「音频显示」，工作区不提供切换器。mode 更新只改变分析/绘制请求，不重置坐标、File、video 或已有 PCM；本组件不请求账号设置或持久化偏好。音频区域不再有标题 / 模式 / 缩放 / 当前工具栏，原高度全部给画布。普通滚轮（纵向或横向）平移，Shift+滚轮缩放；wheelViewport 统一指针锚点、边界约束与 deltaMode 单位。
 
 右侧保留 18px 给 Vertical Zoom 原生竖直滑块；移除常驻文字和倍率，悬停提示当前倍率。向上增强、向下减弱，双击滑块恢复默认；方向键、Home / End 可操作。`AudioTimeline` 独立持有 `verticalZoom`（默认 1.0，范围 0.5–4.0，步长 0.01），仅在组件卸载时重置；切 mode、File 或水平视窗不重置。它不进入 Worker 请求、账号偏好、字幕 DTO、video 音量或播放状态。
@@ -12,7 +14,7 @@
 
 Spectrum 将 Worker 已有 -80..0dBFS 对应的归一化能量 `e` 映射为 `e ** (1 / verticalZoom)`，再查原 normal / inactive / active 色表。1.0 保持原图；增大提亮弱信号，减小压暗弱信号，零能量与满量程端点不动，避免整段高亮截断。频率采样、时间坐标及颜色方案保持，低于原 -80dBFS 分析阈值的信号不能通过显示缩放恢复。Waveform 只将峰值显示幅度乘以同一个值并限定在波形区域内，不修改峰值缓存或音频。
 
-Spectrum 本体（22px 标尺以下）左键单击设置入点草稿，右键按下设置出点草稿并阻止原生右键菜单；坐标复用 timeAtX，经过下述标记吸附后由 boundaryTime 限定到既有 10ms 网格。右键使用 PointerEvent 的小数坐标，contextmenu 仅负责阻止菜单，避免该 MouseEvent 坐标取整引起一格偏差。左键移动超过 3px 仍为平移，不会顺带设置入点。播放头 / 入点边界的左键拖动优先，出点边界仅右键拖动，标尺与 Waveform 仍单击定位视频。
+Spectrum 本体（22px 标尺以下）左键单击设置入点草稿，右键按下设置出点草稿并阻止原生右键菜单；坐标复用 timeAtX，经过下述标记吸附后由 boundaryTime 限定到既有 10ms 网格。右键使用 PointerEvent 的小数坐标，contextmenu 仅负责阻止菜单，避免该 MouseEvent 坐标取整引起一格偏差。左键移动超过 3px 仍为平移，不会顺带设置入点。播放头 / 入点边界的左键拖动优先，普通出点边界用右键拖动（下述联动支持修饰左键），标尺与 Waveform 仍单击定位视频。
 
 鼠标定时及边界拖动共用 `boundary-snap.ts`：默认吸附到 8 CSS px 范围内最近的可见标记，距离相同取较早者，Shift 临时取消。目标包含其他字幕的真实入出点、当前时间草稿另一端，以及显示播放头的实时位置（试听 getter 优先，否则 video.currentTime）。当前行的已应用旧边界不作为目标；视窗截断边缘不产生虚假标记，视窗外 / 超过媒体与 ASS 上限的目标被排除。目标距离按原始指针时间计算，最终仍限定到 10ms / 媒体范围；不改变非法区间校验、方向键 10/100ms 微调、草稿提交或历史分组。`AudioTimeline` 按 cues / selectionId 缓存其他行端点，目标可见性按指针手势的视窗快照判断，仅通过显式 pointerTime 回调把规则交给 AudioBoundary；不向下传字幕文档或历史状态。关键帧由上层媒体 hook 通过只读 Float64Array 显式传入，二分选取手势视窗内目标，与其他标记一起按原始时间竞争最近者；最终仍走同一 10ms 网格。关闭个人「显示音频关键帧并吸附」时传入空索引，因此没有不可见关键帧吸附。时间轴不读取账号 API 或索引任务；标记 Canvas 共用 media 的只读覆盖组件，位于 22px 标尺以下，Waveform/Spectrum 都显示。编码关键帧不保证切镜，索引读取和资源边界见 [媒体模块](../../media/README.md#编码关键帧2026-12-04)。
 
@@ -29,7 +31,7 @@ onBoundaryChange 是统一的时间草稿回调：ASS 文档就绪、canEdit 通
 - `viewport.ts`：秒坐标、0.5–60 秒视窗、以指针为锚的缩放、平移边界；`xAtTime` 是标尺、频谱和 DOM 覆盖线共用的时间到位置映射。
 - `ruler.ts`：纯函数负责 Aegisub 3.2.2 八档刻度、整数毫秒 tick 索引、相对上一条实际显示标签的前缀省略、测量避让；仅计算可见视窗。
 - `draw-ruler.ts`：在原 canvas 顶部 22px 内绘制黑底蓝字、6px / 4px 刻度与一物理像素底线；导出 AUDIO_RULER_HEIGHT，供绘制和点击区域分派共用，不拥有视窗或交互状态。
-- `draw-audio.ts`：canvas 像素绘制，合并峰值桶；先绘制普通信号，再对其他字幕区间的联合裁剪区切换 inactive 色表，最后对当前时间草稿切换 active 色表。重叠区间不累计变亮，当前草稿优先；波形共用同一范围背景，峰值仍只绘制一次。不解码媒体、不修改状态。
+- `draw-audio.ts`：canvas 像素绘制，合并峰值桶；先绘制普通信号，再对其他字幕区间的联合裁剪区切换 inactive 色表，最后对全部已选区间（当前行用时间草稿）的联合裁剪区切换 active 色表。重叠区间不累计变亮，已选区间优先；波形共用同一范围背景，峰值仍只绘制一次。不解码媒体、不修改状态。
 - `AudioTimeline.tsx`：模式 / 视窗、pointer / wheel 生命周期，视频 / 音频试听的只读播放头和边界叠加。
 - `AudioScrollbar.tsx`：受控横向滚动条、滑块比例、pointer capture 与键盘平移；只依赖视窗类型和既有时间格式化函数。
 - `AudioCueIntervals.tsx` / `cue-intervals.ts`：其他字幕的只读边界及底线，区域填色由 Canvas 的实际频谱色表承担，不再叠加蓝色透明遮罩。入点为橙色、出点为紫色的 2px 虚线（90% 不透明度），与活动边界共用局部 CSS 颜色变量。相邻区间共享时刻时，出点线在左侧、入点线在右侧，保留两种颜色。只生成可见区间，按 cues / 当前行 / 视窗缓存投影；intervalPosition / xAtTime 同时用于 Canvas 裁剪及 DOM 边界。只绘制真实可见的端点，截断边缘不冒充字幕边界；pointer-events:none，不拦截定时、拖动、定位或滚轮。当前行从只读边界中排除，保留橙 / 紫实线与入 / 出文字。直接读取现有 cues，因此导入、提交、修改、删除后同步更新。
@@ -88,6 +90,10 @@ Canvas 采用 getBoundingClientRect 的小数 CSS 尺寸，与 DOM 覆盖线一�
 字幕表格的主动行号 / 文本选择由 EditorWorkbench.selectCueFromTable 负责：停止试听、暂停并定位视频到该行已应用入点；时间轴继续通过 video 和选择属性更新。G / Enter、删除 / 拆分等程序化选行不自动定位。无视频仍可选行，超片长入点保留原时间并显示定位错误，验证见 [字幕表格记录](../../../../docs/experiments/cue-table.md)。
 
 ## 工作区历史回调
+
+相邻边界联动：先多选首尾相接的字幕，Windows Ctrl / macOS Command 在 pointerdown 时启用联动。修饰键来自 `boundary-modifier.ts` 的平台映射；修饰左键可拖出点，原右键出点拖动保留。`onBoundaryGesture(point, linked)` 由工作区冻结已选且按草稿时间精确重合的其他端点，句柄 `targets` 只用于排除正在移动的吸附目标；拖动途中不增补目标，释放修饰键也不拆开本次手势。普通点击与方向键不启用联动。
+
+AudioTimeline 的 cues 接收工作区完整有效预览投影，因此其他行端点及信号区间与当前草稿同步，字幕表/保存仍接收已应用文档。G / Enter 统一应用由上层负责；取消手势保留两侧已发生的草稿修改，撤销同步恢复。时间轴不保存其他行的时间副本或跨行绑定。类型与持久化边界见 [工作区契约](../README.md#相邻边界联动)。浏览器回归 `npm run test:linked-boundaries` 在真实 Chromium 指针事件中模拟 Windows/macOS 平台映射；不等同于两种操作系统的原生人工验收。
 
 字幕历史属于上层 workspace-ui。onBoundaryChange 报告一次单击；onBoundaryGesture 返回工作区发放的 change/end 句柄，AudioBoundary 只保留指针/键盘生命周期。pointerdown 前 begin，pointerup/cancel/lostpointercapture/blur 后 end；方向键同键 repeat 到 keyup/blur 合并一次。取消保留已经发生的草稿修改。historyEpoch 在工作区恢复时终止 capture/旧按键，工作区令牌同步失效，迟到事件不能覆盖撤销。回调撤除（隐藏、忙碌、弹窗、无权限等）同样结束手势。时间轴不拥有字幕历史、文档副本或保存状态。
 
