@@ -1,6 +1,6 @@
 import { formatMessage, t } from '../i18n';
 import { useLocale } from "../i18n/react";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type RefObject, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject, type ReactNode } from 'react';
 import type { Cue } from '../contracts/subtitles';
 import type { ProjectStyle } from '../contracts/styles';
 import { CueColumnFilter } from './CueColumnFilter';
@@ -33,18 +33,18 @@ interface Props {
   searchEnabled: boolean;
   searchEpoch: number;
   onReplace: (request: ReplaceCueRequest, signal: AbortSignal) => Promise<ReplaceFeedback>;
-  timeShiftEnabled: boolean;
-  onTimeShift: () => void;
+  timeAdjustmentEnabled: boolean;
+  onTimeAdjustment: () => void;
   workspace: RefObject<HTMLElement | null>;
   qc?: { open: boolean; label: string; panel: ReactNode; onToggle: () => void; onClose: () => void };
   glossary?: { open: boolean; panel: ReactNode; onToggle: () => void; onClose: () => void };
-  revealCueId?: { id: string; request: number } | null;
+  revealRequest?: { id: string } | null;
   initialRevealCueId?: string;
 }
 
 export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, onSelect, onContextSelect, onAction,
-  editable, hasVideo, shortcutOverrides, searchEnabled, searchEpoch, onReplace, timeShiftEnabled, onTimeShift, workspace,
-  qc, glossary, revealCueId, initialRevealCueId, filtering, onSelectMatching }: Props) {
+  editable, hasVideo, shortcutOverrides, searchEnabled, searchEpoch, onReplace, timeAdjustmentEnabled, onTimeAdjustment, workspace,
+  qc, glossary, revealRequest, initialRevealCueId, filtering, onSelectMatching }: Props) {
   useLocale();
   const [menu, setMenu] = useState<{ x: number; y: number; cueId: string; keyboard: boolean } | null>(null);
   const menuCue = menu ? cues.find(cue => cue.id === menu.cueId) : undefined;
@@ -59,7 +59,13 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
   const reveal = rowWindow.reveal;
   // Initial project restoration must not replay when the QC panel toggles later.
   useEffect(() => { if (initialRevealCueId) reveal(initialRevealCueId); }, []);
-  useEffect(() => { if (revealCueId) reveal(revealCueId.id); }, [revealCueId, qc?.open]);
+  // A narrow side panel can hide the table. Consume each explicit request only once.
+  const revealed = useRef<typeof revealRequest>(null);
+  useLayoutEffect(() => {
+    if (!revealRequest || revealed.current === revealRequest || !pane.current?.clientWidth) return;
+    revealed.current = revealRequest;
+    if (selectedId === revealRequest.id) reveal(revealRequest.id);
+  }, [revealRequest, selectedId, qc?.open, glossary?.open]);
   useEffect(() => {
     if (selectedId && (filtering.active || filtering.clearedForNavigation)) reveal(selectedId);
   }, [selectedId, filtering.active, filtering.clearedForNavigation]);
@@ -76,19 +82,23 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
   const selectedSet = new Set(selectedIds);
   const names = new Map(styles.map(style => [style.id, style.name]));
   const actions = <div className="cue-list-actions">
-    {filtering.active && <>
-      <span className="cue-filter-count" role="status">{t('workspaceUi.filterRowCount', { count: filtering.matching.length, total: cues.length })}</span>
-      <button type="button" disabled={!searchEnabled || !filtering.matching.length} onClick={onSelectMatching}>{t('workspaceUi.selectMatchingRows', { count: filtering.matching.length })}</button>
-      <button type="button" onClick={filtering.clear}>{t('workspaceUi.clearFilters')}</button>
-    </>}
-    <button type="button" data-time-shift aria-haspopup="dialog" disabled={!timeShiftEnabled} onClick={event => {
-      event.currentTarget.focus({ preventScroll: true }); onTimeShift();
-    }}>{t('workspaceUi.timeShift')}</button>
-    <button data-cue-search aria-label={t('workspaceUi.findSubtitles')} aria-expanded={search.open} aria-pressed={search.open}
-      disabled={!searchEnabled} onClick={search.toggle}>{t('workspaceUi.find')}</button>
+    <div className="cue-table-tools">
+      {filtering.active && <>
+        <span className="cue-filter-count" role="status">{t('workspaceUi.filterRowCount', { count: filtering.matching.length, total: cues.length })}</span>
+        <button type="button" disabled={!searchEnabled || !filtering.matching.length} onClick={onSelectMatching}>{t('workspaceUi.selectMatchingRows', { count: filtering.matching.length })}</button>
+        <button type="button" onClick={filtering.clear}>{t('workspaceUi.clearFilters')}</button>
+      </>}
+      <button type="button" data-time-adjustment aria-haspopup="dialog" disabled={!timeAdjustmentEnabled} onClick={event => {
+        event.currentTarget.focus({ preventScroll: true }); onTimeAdjustment();
+      }}>{t('workspaceUi.timeAdjustment')}</button>
+      <button data-cue-search aria-label={t('workspaceUi.findSubtitles')} aria-expanded={search.open} aria-pressed={search.open}
+        disabled={!searchEnabled} onClick={search.toggle}>{t('workspaceUi.find')}</button>
+    </div>
     {qc && <button data-cue-qc aria-label={t('workspaceUi.subtitleQualityCheck')} aria-expanded={qc.open} aria-pressed={qc.open}
+      onKeyDown={event => { if (qc.open && event.key === 'Escape') qc.onClose(); }}
       disabled={!searchEnabled} onClick={qc.onToggle}>{qc.label}</button>}
     {glossary && <button data-glossary aria-label={t('workspaceUi.glossary')} aria-expanded={glossary.open} aria-pressed={glossary.open}
+      onKeyDown={event => { if (glossary.open && event.key === 'Escape') glossary.onClose(); }}
       disabled={!searchEnabled} onClick={glossary.onToggle}>{t('workspaceUi.glossary')}</button>}
   </div>;
   const table = <table style={{ minWidth: Math.max(cueTableMinimumWidth(widths), headingMinimumWidth) }} aria-rowcount={cues.length + 1}
@@ -135,7 +145,7 @@ export function CueTable({ cues, styles, selectedId, currentTime, selectedIds, o
     <div className="table-scroll" ref={scroll} data-windowed={rowWindow.enabled || undefined}>{table}{filtering.active && !filtering.matching.length && <p className="empty">{t('workspaceUi.filterNoRows')} <button type="button" onClick={filtering.clear}>{t('workspaceUi.clearFilters')}</button></p>}{!cues.length && <p className="empty">{t("workspaceUi.noSubtitlesYetChooseStartAndEndTimes")}</p>}</div>
     </div>{qc?.open && qc.panel}{glossary?.open && glossary.panel}</div>
     {menu && menuCue && searchEnabled && <CueContextMenu x={menu.x} y={menu.y} keyboard={menu.keyboard} editable={editable}
-      canMerge={selectedSet.size > 1 && selectedSet.has(menuCue.id)} hasVideo={hasVideo} overrides={shortcutOverrides}
+      targetCount={selectedSet.has(menuCue.id) ? selectedSet.size : 1} hasVideo={hasVideo} overrides={shortcutOverrides}
       onClose={closeMenu} onAction={action => onAction(action, menuCue)} />}
   </section>;
 }

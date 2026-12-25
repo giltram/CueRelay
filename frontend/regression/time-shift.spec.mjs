@@ -8,7 +8,7 @@ const rows = page => page.locator('tbody tr[data-cue-id]');
 const times = page => rows(page).locator('.time-cell');
 
 test('workspace time shift project saves explicitly and restores a draft', async ({ page }) => {
-  const title = '时间平移';
+  const title = '时间调整';
   const launch = button(page, title);
   const dialog = page.getByRole('dialog', { name: title, exact: true });
   const apply = button(dialog, '应用平移');
@@ -38,6 +38,8 @@ test('workspace time shift project saves explicitly and restores a draft', async
   await qcResponse;
   await expect(page.locator('.qc-status')).not.toHaveText('正在检查…');
   await launch.click();
+  await expect(dialog.getByRole('tab', { name: '整体平移', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await page.screenshot({ path: test.info().outputPath('time-adjustment-shift-zh.png') });
   await expect(dialog.getByLabel('平移范围')).toHaveValue('selected');
   await expect(dialog.getByRole('status')).toHaveText('将平移 0 行');
   await dialog.getByLabel('时间偏移（毫秒）').fill('+7000');
@@ -88,7 +90,7 @@ test.describe('English local workspace', () => {
   test.use({ locale: 'en-US', viewport: { width: 360, height: 740 } });
 
   test('workspace time shift local retains selection, focus and history', async ({ page }) => {
-    const title = 'Shift times';
+    const title = 'Time adjustment';
     const launch = button(page, title);
     const dialog = page.getByRole('dialog', { name: title, exact: true });
     const offset = textbox(dialog, 'Time offset (milliseconds)');
@@ -135,6 +137,7 @@ test.describe('English local workspace', () => {
 
     await launch.press('Enter');
     await expect(offset).toBeFocused();
+    await page.screenshot({ path: test.info().outputPath('time-adjustment-shift-en-360.png') });
     expect(await dialog.evaluate(element => {
       const bounds = element.getBoundingClientRect();
       return bounds.left >= 0 && bounds.right <= innerWidth && element.scrollWidth <= element.clientWidth;

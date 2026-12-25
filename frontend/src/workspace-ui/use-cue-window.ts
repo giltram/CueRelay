@@ -128,6 +128,8 @@ export function useCueWindow(rows: Cue[], scroll: RefObject<HTMLDivElement | nul
     if (top !== null && Math.abs(container.scrollTop - top) > .5) {
       container.scrollTop = top;
     }
+    // Collapsed borders and spacers can put a measured row just beyond the estimated edge.
+    if (!changed && targetIndex >= 0) revealMounted(container, rows[targetIndex].id);
     readViewport(container);
     if (!enabled) {
       // All native rows are mounted: retain their measurements and the current DOM reading position
@@ -156,11 +158,16 @@ export function useCueWindow(rows: Cue[], scroll: RefObject<HTMLDivElement | nul
       setMeasurement(value => value + 1);
       return;
     }
+    revealMounted(container, id);
+  }
+
+  function revealMounted(container: HTMLDivElement, id: string) {
     const row = elements.current.get(id);
     if (!row) return;
     const viewport = container.getBoundingClientRect(), rect = row.getBoundingClientRect();
-    if (rect.top < viewport.top || rect.height > container.clientHeight) container.scrollTop += rect.top - viewport.top;
-    else if (rect.bottom > viewport.bottom) container.scrollTop += rect.bottom - viewport.bottom;
+    const bottom = viewport.top + container.clientHeight;
+    if (rect.top < viewport.top || rect.height > container.clientHeight) container.scrollTop += Math.floor(rect.top - viewport.top);
+    else if (rect.bottom > bottom) container.scrollTop += Math.ceil(rect.bottom - bottom);
   }
   return { enabled, offsets, indices, registerRow, reveal,
     onFocus(id: string | null) { setFocusedId(id); },

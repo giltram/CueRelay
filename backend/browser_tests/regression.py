@@ -408,6 +408,12 @@ class WorkspaceRegressionTests(RegressionFixture):
     def test_english_language_preserves_editor_state(self):
         self.run_browser('english language preserves editor state')
 
+    def test_workspace_post_processing_project(self):
+        self.run_browser('workspace post processing project')
+
+    def test_workspace_post_processing_local(self):
+        self.run_browser('workspace post processing local')
+
     def test_workspace_time_shift_project(self):
         self.run_browser('workspace time shift project')
 

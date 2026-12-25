@@ -38,7 +38,7 @@ const collect = () => page.evaluate(async () => (await import('/src/diagnostics/
 const batches = report => report.events.filter(e => e.module === 'editor' && e.data.batch);
 async function travel(key) { await main.focus(); await page.keyboard.press(key); }
 async function shift(scope = 'all', offset = '+10') {
-  await page.getByRole('button', { name: '时间平移', exact: true }).click();
+  await page.getByRole('button', { name: '时间调整', exact: true }).click();
   await page.getByLabel('时间偏移（毫秒）', { exact: true }).fill(offset);
   await page.getByLabel('平移范围', { exact: true }).selectOption(scope === 'selection' ? 'selected' : scope);
   await page.locator('dialog button[type=submit]').click(); await page.locator('dialog').waitFor({ state: 'detached' });

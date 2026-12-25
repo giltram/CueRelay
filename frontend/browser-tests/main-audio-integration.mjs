@@ -107,7 +107,7 @@ try {
   assert.deepEqual(await rowTimes(0), original);
   await page.getByLabel('字幕中文文本').fill('音频交互保存回归');
   await page.getByRole('button', { name: '保存项目', exact: true }).click();
-  await page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true }).waitFor();
+  await page.getByText('正文已保存，时间未应用。', { exact: true }).waitFor();
   let saved = (await api(path)).project;
   assert.equal(saved.document.cues[0].start_ms, 1200);
   assert.equal(saved.document.cues[0].end_ms, 3400);
@@ -124,7 +124,7 @@ try {
   assert.deepEqual(await rowTimes(0), ['0:00:01.20', '0:00:03.50']);
   assert.equal(await page.getByRole('button', { name: '选择第 2 行', exact: true }).getAttribute('aria-pressed'), 'true');
   await page.getByRole('button', { name: '保存项目', exact: true }).click();
-  await page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true }).waitFor();
+  await page.getByText('项目已保存。', { exact: true }).waitFor();
   saved = (await api(path)).project;
   assert.equal(saved.document.cues[0].start_ms, 1200); assert.equal(saved.document.cues[0].end_ms, 3500);
   check('音频点击仅改草稿；保存不含未提交时间；个人覆盖键提交并下一行；设置页面阻止提交与删行');

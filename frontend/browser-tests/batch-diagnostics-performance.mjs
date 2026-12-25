@@ -71,7 +71,7 @@ try{
  await page.getByRole('button',{name:'查找字幕',exact:true}).click();await page.locator('main.editor-workbench').focus();
  s.undoReplace=await stage(page,cdp,network,async()=>{await page.keyboard.press('Control+z');await page.waitForFunction(()=>document.querySelector('textarea[aria-label="字幕中文文本"]')?.value.includes('性能测量'))});
  const oldStart=await page.locator('.cue-fields input').first().inputValue();
- await page.getByRole('button',{name:'时间平移',exact:true}).click();await page.getByLabel('时间偏移（毫秒）',{exact:true}).fill('+10');await page.getByLabel('平移范围',{exact:true}).selectOption('all');
+ await page.getByRole('button',{name:'时间调整',exact:true}).click();await page.getByLabel('时间偏移（毫秒）',{exact:true}).fill('+10');await page.getByLabel('平移范围',{exact:true}).selectOption('all');
  s.shift=await stage(page,cdp,network,()=>clickUntil(page,'dialog button[type=submit]','shift'));
  assert.notEqual(await page.locator('.cue-fields input').first().inputValue(),oldStart);
  await page.locator('main.editor-workbench').focus();s.undoShift=await stage(page,cdp,network,async()=>{await page.keyboard.press('Control+z');await page.waitForFunction(value=>document.querySelector('.cue-fields input')?.value===value,oldStart)});

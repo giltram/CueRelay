@@ -1,12 +1,14 @@
 # 已实现功能测试覆盖矩阵
 
-入口快照：2026-12-25，统一入口现有 **69 场景 + 23 个独立浏览器专项**（此前62 + 设置导入导出3 + 表头筛选1 + TXT持久化/冲突2 + ASS源报告1）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
+入口快照：2026-12-25，统一入口现有 **71 场景 + 23 个独立浏览器专项**（此前62 + 设置导入导出3 + 表头筛选1 + TXT持久化/冲突2 + ASS源报告1 + 时间轴后处理2）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
 
 范围以 [架构入口的当前实现](architecture.md#当前可运行入口)、模块 README、`frontend/src/navigation/routes.ts` 和 `backend/application/urls.py` 为准。当前是手动保存的整文档 revision、内存撤销历史及本机恢复副本；实时协作、审核、租约、事件重放和服务端修改历史尚未实现，不列为功能缺口。
 
 2026-12-25：`all`已纳入近期新增/修复的11项专项及Benchmark单元/类型检查；运行结果与历史失败独立记录于 [本轮记录](plans/current-regression-integration.md)。69个统一场景保持不变，23项浏览器脚本不折算为数据库E2E，CI继续暂停。
 
 当前完整验收已实际通过：69/69统一场景、23/23专项、322/322后端（Nginx已执行，无skip）、809/809前端单元、14/14 Benchmark及10/10脚本检查；类型、构建、ASS引擎和系统/迁移检查通过。Django392/392、Playwright92/92，无失败/错误/skip/flaky/retry。源码在整轮中不变；执行、缓存说明和清理证据见 [最终结果](plans/current-regression-integration.md#最终完整结果2026-12-25)。下表仍按实际边界区分fixture/本地媒体与项目落库。
+
+2026-12-25 后续时间轴后处理新增2个隔离统一入口，现71个；本轮局部验证与前述完整验收分开记录，见[实施记录](plans/timeline-post-processing.md)。
 
 ## 如何阅读与维护
 
@@ -44,6 +46,7 @@
 | 文本/播放头拆分、裁剪；项目拆分会保存完整快照 | R/editing-persistence.spec.mjs：非空播放头拆分真实拒绝无变更→清空后真split一次revision并刷新→播放头入出点裁剪显式保存刷新；R/workspace.spec.mjs 继续验证文本拆分/撤销不反向保存 | B/editing-operations.mjs、project-split-checks.mjs、boundary-click-checks.mjs：真实 codec + 可控 HTTP，播放头/裁剪/失败保持；由对应专项脚本组合调用 | D/ass_format/test_splitting.py、D/projects/test_splitting.py、D/http_api/tests.py；F/workspace-ui/line-edits.test.ts、playhead-boundary.test.ts | 空文本播放头拆分与裁剪代表闭环已补齐；所有帧前后分割和边界排列由下层/专项保护，本轮unknown-writes补真实拆分丢响应，其他分割/故障组合未穷举 |
 | 复制、剪切、粘贴、选择字段覆盖 | R/editing-persistence.spec.mjs 的 clipboard：context授权实际Chromium剪贴板、复制/剪切/粘贴、非法时间覆盖拒绝且保留字段→仅文字/样式覆盖→显式保存刷新；完整请求/GET快照、ASS隐藏字段导出与最终ORM核对 | B/subtitle-line-menu.mjs：真实 Python clipboard codec、选择/覆盖弹窗/失败保留；项目 HTTP 是 fixture | D/ass_format/test_clipboard.py、D/http_api/test_clipboard.py；F/workspace-ui/line-edits.test.ts、line-selection.test.ts；F/media/video-frame.test.ts | 浏览器context授权不代表外部应用交换或OS权限；原生文本框剪贴板/撤权与其他MIME组合由专项/人工验收 |
 | 合并字幕行：非连续多选、首行身份/元数据、整批校验 | R/cue-merge.spec.mjs 的项目例：真实预检、ASS 往返、保存/刷新、归档门禁、预览/QC/查找联动 | 同文件本地例：真实格式 HTTP + 浏览器状态，含非法/放弃/隐藏事务取消，不验证项目持久化 | F/subtitle-model/cue-merge.test.ts；F/workspace-ui/line-selection.test.ts；D/ass_format/test_compatibility.py | 有限样本没有证明所有 ASS 元数据组合；大批合并仍受既有格式预算 |
+| 时间轴后处理：同样式分组、重叠/延伸/间隙/四方向吸附 | R/time-post-processing.spec.mjs：真实项目手动保存；本地英文窄屏选区、取消、预览与历史 | B/linked-boundaries.mjs 补充联动草稿保护；关键帧四方向控件走真实本地索引 | F/subtitle-model/timeline-post-processing.test.ts：22项含5000行、确定性混合安全组合；诊断时间样本 | 真实长片和人工视觉/听感验收未执行；新功能未重跑完整71场景套件 |
 | 批量时间平移：选择/全文、未应用输入保护、一次历史 | R/time-shift.spec.mjs 的项目例：显式保存、草稿恢复、QC/预览 | 同文件本地例：选择、焦点、历史、英文窄屏/键盘/IME，走真实格式 HTTP | F/subtitle-model/time-shift.test.ts；F/workspace-ui/workspace-changes.test.ts | 覆盖声明的时间规则；没有跨浏览器/真实长片全量操作验收 |
 | 查找/当前替换/全部替换、字面匹配、格式标签边界、IME | R/subtitle-replace.spec.mjs 项目例：验证媒体后编辑、保留原始时间、显式保存恢复稿、QC/预览 | 同文件本地例：IME、原生 undo、整批历史、预检失败原子性；B/subtitle-search.mjs：查找节点/当前命中/导航恢复（HTTP fixture） | F/workspace-ui/cue-search.test.ts、cue-replacement.test.ts | 复杂输入/浏览器查找冲突主要由专项脚本验证；不扩展为正则或语义查找功能 |
 | 内存撤销/重做、输入/手势分组、100 步、保存基准独立 | R/workspace.spec.mjs 的 `save refresh and history`，加 R/time-shift.spec.mjs、subtitle-replace.spec.mjs、cue-merge.spec.mjs：编辑/拆分/保存后撤销与刷新新基线 | B/workspace-history.mjs、workspace-history-projects.mjs：文本/手势/本地样式、隐藏恢复、原生历史边界；HTTP fixture | F/workspace-ui/edit-history.test.ts、history-styles.test.ts、commit-timing.test.ts、workspace-changes.test.ts | 不是服务器历史/跨刷新撤销；所有手势和原生输入事件组合未纳入 45 场景 |
@@ -75,12 +78,13 @@
 
 ## 统一真实回归场景快照
 
-以下是代码入口数量，不是本次运行结果。`backend/browser_tests/regression.py` 当前有 69 个 `test_*` 入口；按对应 Playwright 文件分组如下。它们共享真实后端编排，但本地分支只验证格式 HTTP / 浏览器状态，故不能按“62 个功能都已落库验证”理解。
+以下是代码入口数量，不是本次运行结果。`backend/browser_tests/regression.py` 当前有 71 个 `test_*` 入口；按对应 Playwright 文件分组如下。它们共享真实后端编排，但本地分支只验证格式 HTTP / 浏览器状态，故不能按“62 个功能都已落库验证”理解。
 
 | 场景文件 | 场景数 | 主要范围 |
 | --- | ---: | --- |
 | [workspace.spec.mjs](../frontend/regression/workspace.spec.mjs) | 7 | 保存/刷新/历史、409 本地保护、三项样式竞争、术语 fork、英文偏好 |
 | [srt.spec.mjs](../frontend/regression/srt.spec.mjs) | 3 | 本地导入/下载、项目创建/保存、英文窄屏/会话失效 |
+| [time-post-processing.spec.mjs](../frontend/regression/time-post-processing.spec.mjs) | 2 | 时间轴后处理：项目显式保存、本地英文窄屏预览/取消/草稿/历史 |
 | [time-shift.spec.mjs](../frontend/regression/time-shift.spec.mjs) | 2 | 项目与本地时间平移 |
 | [subtitle-replace.spec.mjs](../frontend/regression/subtitle-replace.spec.mjs) | 2 | 项目与本地替换 |
 | [cue-merge.spec.mjs](../frontend/regression/cue-merge.spec.mjs) | 2 | 项目与本地合并 |
@@ -101,7 +105,7 @@
 | [cue-filters.spec.mjs](../frontend/regression/cue-filters.spec.mjs) | 1 | 480行跨窗口筛选、平移/替换、完整保存刷新与ASS下载 |
 | [txt-filling.spec.mjs](../frontend/regression/txt-filling.spec.mjs) | 2 | 真实角色映射、保存/JSONB恢复/撤回/继续，409保留个人来源和远端正文 |
 | [ass-report.spec.mjs](../frontend/regression/ass-report.spec.mjs) | 1 | 创建与本地导入的真实报告、失败保留/修复换文件 |
-| 合计 | **69** | 当前代码入口数量；本轮实际结果见新增功能实施记录 |
+| 合计 | **71** | 当前代码入口数量；本轮实际结果见新增功能实施记录 |
 
 核对方法：对照路由/API、模块 README 与测试断言，检查 `route.fulfill` / `route.fetch` / 纯 codec 调用以判别边界，并核对 Django 入口与 Playwright 场景。选择器一一对应的可执行检查为 `scripts/test_regression_selection.py`；此前45个入口/场景一一对应检查、该轮定向10/10及完整冷缓存45/45曾实际执行通过（不作为本轮52场景结果）；耗时、失败修正历史与证据见 testing.md，历史35/35不替代本轮验收。独立专项、真片源、Firefox/WebKit独立实际结果另列；真实Safari、真实 OS 权限/辅助技术和完整网络故障矩阵均不能由统一套件的通过推定已验收。GitHub Actions 仍暂缓。
 
@@ -159,3 +163,7 @@
 | 离线报告归属、特殊媒体ID和服务协议 | vad-report | 临时合成报告/媒体，真实HTTP字节、HEAD/Range、点段/特殊ID与旧路径；不读取私人素材 |
 
 `all`前置检查另外执行`benchmark.test.mjs`的14项Node测试和独立Benchmark TypeScript检查，覆盖窗口/评分/缓存回放、清单ID与报告安全嵌入。真实三片质量评测仍属独立人工/素材验收，不自动读取本机素材目录。Nginx、平台/长片/原生权限/崩溃等未验收边界仍按上表与测试手册声明。
+
+2026-12-25 时间轴后处理弹窗修订：`time-post-processing.spec.mjs` 原两个隔离入口增加中英文四尺寸、字段错误/关闭规则、关键帧状态和19行明细滚动验证；纯算法24项覆盖范围相关跳过统计。全前端834项及定向浏览器2/2通过，完整记录见 [后处理计划](plans/timeline-post-processing.md#弹窗布局与校验修订2026-12-25)。
+
+2026-12-25 统一时间调整入口：更新现有平移/后处理/筛选与专项脚本的入口定位；两个表单经同一Modal页签独立应用。最终定向5/5真实数据库Chromium场景通过，覆盖默认焦点、键盘页签、切换未应用参数、四尺寸及筛选240行完整保存/导出。记录见 [统一入口](plans/timeline-post-processing.md#统一时间调整入口2026-12-25)。

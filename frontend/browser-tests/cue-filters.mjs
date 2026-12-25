@@ -46,7 +46,7 @@ async function create(locale = 'zh-CN', width = 1440) {
 try {
   const f = await create(), { page: p } = f, main = p.locator('main.editor-workbench');
   const text = p.getByLabel('字幕中文文本', { exact: true }), start = p.getByRole('textbox', { name: '入点', exact: true });
-  await p.getByLabel('导入本地视频', { exact: true }).setInputFiles(videoFile); await expect(button(p, '时间平移')).toBeEnabled();
+  await p.getByLabel('导入本地视频', { exact: true }).setInputFiles(videoFile); await expect(button(p, '时间调整')).toBeEnabled();
   const timeBefore = await p.locator('video').evaluate(el => el.currentTime);
   await contains(p, 'keep'); await expect(count(p)).toHaveText('240 / 480 行');
   assert.equal(await p.locator('video').evaluate(el => el.currentTime), timeBefore); assert(await rows(p).count() < 240);
@@ -82,8 +82,9 @@ try {
   await button(popup(p), '清除此列筛选').click(); await p.keyboard.press('Escape'); await expect(popup(p)).toHaveCount(0);
   await expect(textFilter(p)).toHaveAttribute('aria-label', '字幕文本筛选（已生效）');
   checks.push('style OR/column AND, zero selection, option search isolation, active accessibility and no seek');
-  await button(p, '选择这 240 行').click(); await button(p, '时间平移').click();
-  const shift = p.getByRole('dialog', { name: '时间平移', exact: true }); await expect(shift.getByRole('status')).toHaveText('将平移 240 行');
+  await button(p, '选择这 240 行').click(); await button(p, '时间调整').click();
+  await expect(p.locator('.cue-style label')).toHaveText('样式（240 行）');
+  const shift = p.getByRole('dialog', { name: '时间调整', exact: true }); await expect(shift.getByRole('status')).toHaveText('将平移 240 行');
   await shift.getByLabel('时间偏移（毫秒）').fill('+10'); await button(shift, '应用平移').click(); await button(p, '保存项目').click();
   await expect.poll(() => f.saves.length).toBe(1); const saved = f.saves[0]; assert.equal(saved.cues.length, 480); assert.deepEqual(saved.cues.map(c => c.id), fixture.cues.map(c => c.id));
   for (let i = 0; i < saved.cues.length; i++) assert.equal(saved.cues[i].start_ms, fixture.cues[i].start_ms + (fixture.cues[i].text.startsWith('KEEP') ? 10 : 0));
@@ -141,6 +142,20 @@ try {
   await smallStart.fill('0:00:00.00'); await textFilter(sp).click();
   await popup(sp).getByLabel('正文内容', { exact: true }).selectOption('empty'); await sp.keyboard.press('Escape');
   // A hidden target selected from QC must lift restrictions and remain visible.
+  for (const width of [1280, 1152]) {
+    await sp.setViewportSize({ width, height: 720 });
+    const qc = button(sp, '字幕质量检查'), glossary = button(sp, '术语表');
+    await qc.click();
+    for (const toggle of [qc, glossary]) await expect(toggle).toBeInViewport({ ratio: 1 });
+    await sp.screenshot({ path: join(artifacts, `filtered-qc-${width}.png`) });
+    await sp.keyboard.press('Escape');
+    await expect(qc).toHaveAttribute('aria-expanded', 'false');
+    await glossary.click();
+    await expect(glossary).toBeInViewport({ ratio: 1 });
+    await glossary.click();
+    await expect(count(sp)).toHaveText('3 / 5 行');
+  }
+  await sp.setViewportSize({ width: 1440, height: 1000 });
   await button(sp, '字幕质量检查').click();
   const hiddenIssue = sp.locator('.qc-issue').filter({ hasText: '第 3 行' }).first();
   await expect(hiddenIssue).toBeVisible(); await hiddenIssue.click();

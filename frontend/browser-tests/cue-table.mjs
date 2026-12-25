@@ -14,6 +14,7 @@ const video = join(artifacts, 'video.mp4');
 execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=160x90:r=10:d=5', '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=5', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', video]);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 } });
+page.setDefaultTimeout(10000);
 const errors = [], unexpected = [];
 page.on('pageerror', error => errors.push(String(error)));
 try {
@@ -39,7 +40,7 @@ try {
   assert.equal(await page.locator('.cue-list > .section-heading').count(), 0);
   assert.equal((await page.locator('.cue-table-heading').boundingBox()).height, 32);
   assert.equal(await page.locator('.cue-table-heading .count').count(), 0);
-  assert.equal(await page.locator('.cue-text-heading > span').textContent(), '字幕文本');
+  assert.equal(await page.locator('.cue-text-heading > .cue-column-title > span[aria-hidden]').textContent(), '字幕文本');
   const headingCells = await page.locator('.cue-heading-cell').all();
   for (let index = 0; index < headingCells.length; index++) {
     const heading = await headingCells[index].boundingBox(), cell = await rows.first().locator('td').nth(index).boundingBox();
@@ -204,8 +205,9 @@ try {
   await page.getByLabel('字幕中文文本').fill('调整列宽后继续编辑');
   almost(await widthOf(4), 96);
   await sameTab(page.getByRole('link', { name: '项目列表', exact: true }));
-  await page.getByRole('heading', { name: '项目', exact: true }).waitFor();
-  await page.goBack(); await rows.first().waitFor();
+  const leave = page.getByRole('dialog', { name: '离开工作区', exact: true });
+  await leave.getByRole('button', { name: '取消', exact: true }).click();
+  await rows.first().waitFor();
   almost(await widthOf(4), 96);
   assert.equal(await page.getByLabel('字幕中文文本').inputValue(), '调整列宽后继续编辑');
   assert(await page.evaluate(() => document.querySelector('video') === window.__gridVideo));

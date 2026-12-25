@@ -85,8 +85,8 @@ try {
     const beforeClick = await snapshot();
     const box = await text.boundingBox();
     const points = [
-      ['label-row whitespace', box.x + box.width / 2, box.y - 8],
-      ['label gap', box.x + box.width / 2, box.y - 1],
+      ['label gap', box.x - 4, box.y + box.height / 2],
+      ['field row gap', box.x + box.width / 2, box.y - 2],
       ['left margin', box.x - 2, box.y + box.height / 2],
       ['right margin', box.x + box.width + 2, box.y + box.height / 2],
       ['bottom margin', box.x + box.width / 2, box.y + box.height + 2],
@@ -120,8 +120,8 @@ try {
       const beforeClick = await snapshot();
       const box = await control.boundingBox();
       const points = [
-        ['label-row whitespace', box.x + box.width / 2, box.y - 8],
-        ['label gap', box.x + box.width / 2, box.y - 1],
+        ['label gap', box.x - 4, box.y + box.height / 2],
+        ['audio panel gap', box.x + box.width / 2, box.y - 3],
         ['left margin', box.x - 2, box.y + box.height / 2],
         ['right margin', box.x + box.width + 2, box.y + box.height / 2],
         ['bottom margin', box.x + box.width / 2, box.y + box.height + 1],
@@ -234,7 +234,14 @@ try {
   const refreshFocusChoice = async binding => {
     await page.bringToFront();
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-    await page.waitForFunction(binding => document.querySelector('[aria-label="字幕中文文本"]').title.startsWith(binding), binding);
+    await page.waitForFunction(binding => {
+      const editor = document.querySelector('main');
+      editor.focus();
+      const event = new KeyboardEvent('keydown', { code: 'Tab', key: 'Tab', bubbles: true, cancelable: true });
+      editor.dispatchEvent(event);
+      editor.focus();
+      return event.defaultPrevented === (binding === 'Tab');
+    }, binding);
   };
   await refreshFocusChoice('Ctrl+Space');
   assert.deepEqual(await snapshot(), retained);
@@ -260,7 +267,7 @@ try {
   await text.dispatchEvent('compositionstart');
   assert.equal(await dispatchTab(text, { code: 'Space', key: ' ', ctrlKey: true }), false);
   await text.dispatchEvent('compositionend');
-  for (const control of [start, end, locate]) {
+  for (const control of [start, end, page.getByLabel('字幕样式')]) {
     assert.equal(await dispatchTab(control, { code: 'Space', key: ' ', ctrlKey: true }), false);
   }
   await page.keyboard.press('Control+Space'); assert(await focused(main));

@@ -2,13 +2,14 @@ import { t } from "../i18n";
 import { useLocale } from "../i18n/react";
 import { useEffect, useRef, type ReactNode } from 'react';
 
-export function Modal({ title, children, onClose, showCloseButton = true }: { title: string; children: ReactNode; onClose?: () => void; showCloseButton?: boolean }) {
+export function Modal({ title, children, onClose, showCloseButton = true, initialFocusSelector }: { title: string; children: ReactNode; onClose?: () => void; showCloseButton?: boolean; initialFocusSelector?: string }) {
   useLocale();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current!;
     const previous = document.activeElement as HTMLElement | null;
     dialog.showModal();
+    if (initialFocusSelector) dialog.querySelector<HTMLElement>(initialFocusSelector)?.focus();
     return () => { dialog.close(); previous?.focus(); };
   }, []);
   return <dialog className="account-dialog" ref={ref} aria-label={title} onCancel={event => {

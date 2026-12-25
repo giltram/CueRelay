@@ -4,6 +4,7 @@ export interface TextSample { cueId: string; beforeText: string; afterText: stri
 interface BatchCount { affectedCueCount: number; safetyTruncated?: true }
 export type BatchChange = BatchCount & (
   | { kind: 'time_shift'; scope: 'all' | 'selection'; offsetMs: number; samples: TimingSample[] }
+  | { kind: 'timing_post_processing'; samples: TimingSample[] }
   | { kind: 'replace_all'; query: string; replacement: string; replacementCount: number; samples: TextSample[] }
 );
 export interface BatchOperation { operationId: string; change: BatchChange; safetyTruncated?: true }

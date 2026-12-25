@@ -77,3 +77,14 @@ it('explains intentional sampling separately from safety truncation and historic
   expect(report.summary.recentBatchChanges).toEqual(['撤销时间平移：实际修改 5000 行，保留 8 行样本，4992 行未采集（操作 original）。']);
   expect(report.summary.missingInformation.join('')).not.toMatch(/字段已脱敏或截断|记录因预算或保留时间淘汰/);
 });
+
+it('exports the timing-only post-processing batch summary', async () => {
+  cleanup = provideAccountStatus(7, () => account);
+  vi.mocked(diagnostics.collect).mockResolvedValueOnce({ events: [{ id: 'post', tabId: 'tab', sessionId: 'session', elapsedMs: 1, sequence: 1, timestamp: '2026-12-25T00:00:00Z', module: 'editor', action: 'batch_edit', outcome: 'changed', context: { page: 'local' },
+    data: { operationId: 'post', batch: { kind: 'timing_post_processing', direction: 'apply', affectedCueCount: 5000, sampledCueCount: 1, omittedCueCount: 4999,
+      samples: [{ cueId: 'a', before: { start_ms: 0, end_ms: 1000 }, after: { start_ms: 0, end_ms: 1080 } }] } } }],
+    coverage: { storage: 'indexeddb', storageFailure: null, accountIsolated: true, evicted: 0, truncated: 0, limits: LIMITS } });
+  const report = await diagnosticReport();
+  expect(JSON.stringify(report)).toContain('时间轴后处理');
+  expect(report.events[0].data.batch).toMatchObject({ kind: 'timing_post_processing', affectedCueCount: 5000, omittedCueCount: 4999 });
+});

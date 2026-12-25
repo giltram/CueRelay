@@ -72,7 +72,7 @@ async function cleanAndSaved() {
     await button(page, '选择第 1 行').click();
     await expect(text(page)).toBeEnabled();
     await text(page).fill('saved edit'); await button(page, '保存项目').click();
-    await expect(page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true })).toBeVisible();
+    await expect(page.getByText('项目已保存。', { exact: true })).toBeVisible();
     await home(page).click(); await expect(page).toHaveURL(origin + '/');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await page.goBack(); await expect(text(page)).toHaveValue('saved edit');
@@ -124,7 +124,7 @@ async function newlyCreatedProject() {
     await page.keyboard.press('Control+Shift+z');
     await expect(rows).toHaveCount(2);
     await button(page, '保存项目').click();
-    await expect(page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true })).toBeVisible();
+    await expect(page.getByText('项目已保存。', { exact: true })).toBeVisible();
     await expect(button(page, '保存项目')).toBeDisabled();
     assert.equal(f.saves.length, 1);
     assert.deepEqual(state.project.document.cues[0], initial);
@@ -174,10 +174,13 @@ async function timingAndDiscard() {
   try {
     const { page } = f;
     await f.openProject();
-    await text(page).fill('saved document, pending timing');
     await page.getByLabel('入点', { exact: true }).fill('0:00:00.10');
+    await expect(page.getByText('正文已保存，时间未应用。', { exact: true })).toBeVisible();
+    await expect(button(page, '保存项目')).toBeDisabled();
+    await text(page).fill('saved document, pending timing');
+    await expect(page.getByText('字幕未保存，时间未应用。', { exact: true })).toBeVisible();
     await button(page, '保存项目').click();
-    await expect(page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true })).toBeVisible();
+    await expect(page.getByText('正文已保存，时间未应用。', { exact: true })).toBeVisible();
     await home(page).click(); await expect(guard(page)).toBeVisible();
     await expect(button(page, '保存并离开')).toBeDisabled();
     await expect(guard(page)).toContainText('尚未应用的时间输入');

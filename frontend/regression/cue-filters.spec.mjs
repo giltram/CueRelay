@@ -10,8 +10,8 @@ test('filtered project edits persist full document and export hidden events unch
   await expect(page.locator('.cue-filter-count')).toHaveText('240 / 480 行');
   expect(await rows(page).count()).toBeLessThan(240);
   await button(page, '选择这 240 行').click();
-  await button(page, '时间平移').click();
-  const shift = page.getByRole('dialog', { name: '时间平移', exact: true });
+  await button(page, '时间调整').click();
+  const shift = page.getByRole('dialog', { name: '时间调整', exact: true });
   await expect(shift.getByRole('status')).toHaveText('将平移 240 行');
   await shift.getByLabel('时间偏移（毫秒）').fill('+10');
   await button(shift, '应用平移').click();

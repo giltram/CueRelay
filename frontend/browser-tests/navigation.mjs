@@ -95,7 +95,7 @@ try {
   await page.locator('.audio-stage').focus(); await page.keyboard.press('KeyG');
   await page.getByRole('button', { name: '选择第 1 行', exact: true }).click();
   await page.getByRole('button', { name: '保存项目', exact: true }).click();
-  await page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true }).waitFor();
+  await page.getByText('项目已保存。', { exact: true }).waitFor();
   await setAudioMode(page, 'waveform');
   await page.locator('video').evaluate(video => { video.currentTime = 1.25; });
   await page.waitForFunction(() => Math.abs(document.querySelector('video').currentTime - 1.25) < 0.01);

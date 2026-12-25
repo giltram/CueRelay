@@ -479,3 +479,11 @@ EditorWorkbench/媒体层通过显式事件和只读状态 getter 接入；编�
 `workspace-ui → media/vad → {media/audio/LocalAudioSource, onnxruntime-web/wasm}` 仅本地分段检测，独立按需单线程 Worker 输出原容器秒区间。`workspace-ui/auto-timing` 负责10ms量化、跳过已有行重叠和5000行原子限额；EditorWorkbench 只编排启动/候选应用，以原 use-edit-history 单步追加、保留选择/时间/TXT。没有服务器API、DTO或保存语义变化；候选不持久化，不计未保存文档。完整契约见 [VAD模块](../frontend/src/media/vad/README.md)、[实施验证](plans/silero-vad.md)。
 
 2026-12-20 迟到 PATCH 与报告媒体补修：App 把同字段版本检查扩展至 PATCH 自身等待期，复用权威 GET 重试与账号门禁，不新增状态所有权或依赖边。离线报告与 serve 约定使用查询参数传递原字符串媒体 ID，保留旧路径兼容及自有键白名单。独立失败复现和验证见 [实施记录](plans/late-settings-and-dot-media-fixes.md)。
+
+2026-12-25 时间轴后处理：`workspace-ui/TimePostProcessingForm → subtitle-model/timeline-post-processing → {contracts, timing, cue-order}` 提供按 style_id 的独立纯预览。工作台复用本地关键帧索引、草稿保护和单步批量历史；不改变 QC 相邻规则、ASS顺序、API或保存语义。共享边界原子吸附、复杂重叠冻结，完整候选验证后接纳。契约见[字幕模型](../frontend/src/subtitle-model/README.md)、[工作区](../frontend/src/workspace-ui/README.md#时间轴后处理)与[实施记录](plans/timeline-post-processing.md)。
+
+时间轴后处理弹窗由自身拥有可滚动内容和常驻操作区；共享 `postProcessingFields` 声明驱动UI及纯转换的生效规则校验。统计跳过项仅涉及处理范围，不改变时间转换和选区保护。字段错误与全局草稿/快照/安全错误分开显示。
+
+2026-12-25 时间操作统一入口：`CueTable → EditorWorkbench → TimeAdjustmentDialog → page-ui/Modal` 统一弹窗与焦点边界，`TimeShiftForm` / `TimePostProcessingForm` 是互斥表单。工作台单一可空mode控制开启及快捷键保护；只在规则页签按需加载关键帧索引，两项纯转换、历史与保存协议保持独立。Modal 可选 initialFocusSelector 明确首次焦点，未传入的调用者行为不变。
+
+2026-12-25 工作区审查 01–05：`EditorWorkbench` 复用现有编辑历史、时间草稿与 QC 门禁，向 `CueTable → useCueWindow` 发出单次定位请求。表头操作独立于列滚动，菜单和样式共用选区，TXT 入口提示由 `useTxtFilling` 管理。无新增模块依赖或持久化协议。见[工作区编辑反馈](../frontend/src/workspace-ui/README.md#工作区编辑反馈)与[验证记录](plans/workspace-ui-review-1-5.md)。

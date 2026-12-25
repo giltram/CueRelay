@@ -92,6 +92,7 @@ try {
   await row('C').click({ modifiers: [multiModifier] }); assert.deepEqual(await selected(), ['A', 'C']);
   await row('B').click({ modifiers: ['Shift'] }); assert.deepEqual(await selected(), ['B', 'C']);
   await row('B').click({ button: 'right' }); assert.deepEqual(await selected(), ['B', 'C']);
+  assert.match(await page.getByRole('menuitem').last().innerText(), /删除选中的 2 行/);
   assert(await page.getByRole('menu').evaluate(el => el === document.activeElement));
   assert.equal(await page.getByRole('menuitem').evaluateAll(items => items.some(el => el === document.activeElement)), false);
   await page.keyboard.press('ArrowUp');
@@ -99,6 +100,9 @@ try {
   await page.keyboard.press('Home');
   assert(await page.getByRole('menuitem').first().evaluate(el => el === document.activeElement));
   await page.keyboard.press('Escape'); assert(await main.evaluate(el => el === document.activeElement));
+  await row('D').click({ button: 'right' });
+  assert.match(await page.getByRole('menuitem').last().innerText(), /删除当前字幕行/);
+  await page.keyboard.press('Escape');
   await row('A').click(); await start.fill('0:');
   await menu('A', '重复字幕行'); await count(5);
   await undo(); await count(4); assert.equal(await start.inputValue(), '0:'); assert.deepEqual(await selected(), ['A']);
@@ -109,6 +113,7 @@ try {
   for (const modifier of [multiModifier, 'Shift']) {
     await row('A').click(); await row('C').click({ modifiers: [modifier] });
     const selection = modifier === 'Shift' ? ['A', 'B', 'C'] : ['A', 'C'];
+    assert.equal(await page.locator('.cue-style label').innerText(), `样式（${selection.length} 行）`);
     await start.fill('0:'); await end.fill('');
     await style.selectOption(fixture.styles[1].id);
     assert.deepEqual(await selected(), selection);
@@ -143,7 +148,7 @@ try {
   assert(copied.includes(',,C\r\nDialogue:')); assert(copied.endsWith(',,A'));
   await menu('C', '重复字幕行'); await count(6); assert.equal((await selected()).length, 2);
   await undo(); await count(4); assert.deepEqual(await selected(), ['A', 'C']);
-  await menu('C', '删除当前字幕行'); await count(2); await undo(); await count(4);
+  await menu('C', '删除选中的 2 行'); await count(2); await undo(); await count(4);
   checks.push('native clipboard serializes ASS in document order; duplicate/delete batch and undo preserve multi-selection');
 
   await row('A').click();
@@ -237,7 +242,7 @@ try {
   checks.push('browser clipboard permission denial leaves every selected line intact');
 
   await row('A').click(); await row('D').click({ modifiers: ['Shift'] });
-  await menu('D', '删除当前字幕行'); await count(0);
+  await menu('D', '删除选中的 4 行'); await count(0);
   await writeClipboard('empty paste'); await main.focus(); await page.keyboard.press('Control+v'); await count(1);
   assert.equal(await rows.locator('.cue-text').textContent(), 'empty paste');
   await undo(); await count(0); await undo(); await count(4);

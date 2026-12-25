@@ -53,6 +53,13 @@ try {
   const multiline = await checkMultilineWindow(browser, process.env.CUE_WINDOW_URL || 'http://127.0.0.1:5173');
   await page.goto(`${process.env.CUE_WINDOW_URL || 'http://127.0.0.1:5173'}/workspace/local`);
   await row(1).waitFor();
+  await row(1).click();
+  for (let i = 0; i < 26; i++) await page.keyboard.press('g');
+  await visible(27);
+  assert.equal(await row(27).getAttribute('aria-pressed'), 'true');
+  assert(await main.evaluate(el => el === document.activeElement));
+  await scroll.evaluate(el => { el.scrollTop = 0; }); await row(1).waitFor();
+  await row(1).click();
   assert(await mounted() < 100);
   assert.equal(await page.locator('.cue-list table').getAttribute('aria-rowcount'), '2001');
   await page.getByRole('button', { name: '查找字幕', exact: true }).click();
@@ -71,6 +78,9 @@ try {
   await input.fill('字幕 1999'); // Typing must not change selection.
   await scroll.evaluate(el => { el.scrollTop = el.scrollHeight; });
   await row(1999).click({ modifiers: ['Shift'] });
+  await row(1999).click({ button: 'right' });
+  assert.match(await page.getByRole('menuitem').last().innerText(), /删除选中的 1999 行/);
+  await page.keyboard.press('Escape');
   await main.focus(); await page.keyboard.press('Control+Delete');
   await page.locator('.cue-list table[aria-rowcount="2"]').waitFor();
   assert.equal(await text.inputValue(), longLine.repeat(20));

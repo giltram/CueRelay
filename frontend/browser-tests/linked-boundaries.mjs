@@ -109,6 +109,15 @@ try {
     assert.deepEqual(await times(), original); assert.deepEqual(await view(), originalView);
     await undo(); assert.equal(await start.inputValue(), '0:00:03.00'); await expectPreview(3);
     await redo(); await expectPreview(3.5);
+    // Post-processing must preserve the complete linked timing draft on cancel.
+    await page.getByRole('button', { name: '时间调整', exact: true }).click();
+    await page.getByRole('tab', { name: '按规则整理', exact: true }).click();
+    const post = page.getByRole('dialog', { name: '时间调整', exact: true });
+    assert.equal(await post.getByRole('button', { name: '应用后处理', exact: true }).isDisabled(), true);
+    assert.match(await post.getByRole('alert').textContent(), /时间草稿/);
+    await post.getByRole('button', { name: '取消', exact: true }).click();
+    assert.equal(await start.inputValue(), '0:00:03.50'); await expectPreview(3.5);
+
     await main.focus(); await page.keyboard.press('KeyG');
     assert.deepEqual((await times()).slice(0, 4), ['0:00:01.00', '0:00:03.50', '0:00:03.50', '0:00:05.00']);
     await undo(); assert.deepEqual(await times(), original); await expectPreview(3.5);

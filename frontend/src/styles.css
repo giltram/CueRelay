@@ -201,23 +201,32 @@ summary { cursor: pointer; font-size: 13px; }
 .cue-fields { display: grid; grid-template-columns: minmax(152px, 1fr) minmax(152px, 1fr) minmax(128px, 1fr); align-items: center; gap: 8px; overflow-x: auto; }
 .time-point, .cue-style { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; }
 .time-point input { font-size: 16px; font-variant-numeric: tabular-nums; padding: 4px 8px; }
-.cue-style select { height: 34px; padding: 4px 8px; }
+.cue-style select { min-width: 86px; height: 34px; padding: 4px 8px; }
 .subtitle-input { display: flex; align-items: flex-start; margin: 4px 0; gap: 8px; font-size: 12px; }
 .subtitle-input > label, .time-point > label, .cue-style > label { flex-shrink: 0; white-space: nowrap; font-size: inherit; }
 .subtitle-input > label { padding-top: 4px; }
 .subtitle-input > label:lang(zh-CN) { width: 2em; white-space: normal; }
 .subtitle-input textarea { font-size: 14px; min-height: 48px; max-height: 160px; padding: 2px 8px; }
+.timing-draft-actions { display: grid; order: 1; flex: none; gap: 2px; text-align: center; color: #806528; }
+.timing-draft-actions button { min-height: 28px; padding: 2px 8px; font-size: 13px; color: var(--accent); }
 .cue-list { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: var(--subtitle-min-height, 144px); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
 .section-heading { display: flex; flex-shrink: 0; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 12px; }
 .section-heading > span, .count { color: var(--text-muted); font-size: 12px; font-weight: 400; }
-.cue-table-heading { flex-shrink: 0; min-width: 0; background: var(--subtle); }
-.cue-heading-scroll { margin-right: var(--cue-scrollbar-gutter, 0px); overflow-x: auto; scrollbar-width: none; }
-.cue-heading-grid { display: grid; width: 100%; min-width: max-content; height: 32px; align-items: stretch; font-size: 12px; color: var(--text-muted); }
+.cue-table-heading { display: flex; flex-shrink: 0; min-width: 0; background: var(--subtle); }
+.cue-heading-scroll { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.cue-heading-grid { display: grid; width: calc(100% + var(--cue-heading-overflow, 0px)); min-width: max-content; height: 32px; align-items: stretch; font-size: 12px; color: var(--text-muted); }
 .cue-heading-cell { display: flex; position: relative; align-items: center; padding: 2px 6px; }
-.cue-text-heading { justify-content: space-between; gap: 16px; white-space: nowrap; }
-.cue-list-actions { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.cue-list-actions button { white-space: nowrap; }
-.cue-list-actions button { min-height: 28px; padding: 2px 8px; }
+.cue-text-heading { white-space: nowrap; }
+.cue-list-actions, .cue-table-tools { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+.cue-list-actions { max-width: 70%; padding: 2px 6px; }
+.cue-table-tools { overflow-x: auto; scrollbar-width: thin; }
+.cue-list-actions button { flex: none; min-height: 28px; padding: 2px 8px; }
+.cue-list-actions button:focus-visible { outline-offset: -2px; }
+@container (max-width: 760px) {
+  .cue-table-heading { flex-direction: column; }
+  .cue-heading-scroll { flex: none; }
+  .cue-list-actions { max-width: 100%; justify-content: flex-end; }
+}
 .cue-search-bar { display: grid; flex-shrink: 0; gap: 4px; padding: 0 12px 4px; }
 .cue-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .cue-search-row :is(input, textarea) { flex: 1 1 100px; min-width: 0; min-height: 28px; padding: 2px 8px; font: inherit; font-size: 13px; }
@@ -436,3 +445,47 @@ main > .ass-compatibility-report { max-height: 280px; }
 .cue-filter-count { font-size: 12px; color: var(--text-muted); }
 
 .auto-timing-notice { display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; }
+
+/* Post-processing owns its scroll region; summary and actions never scroll away. */
+.account-dialog:has(.time-post-form) { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; overflow: hidden; }
+.account-dialog[open]:has(.time-post-form) { display: flex; flex-direction: column; }
+.account-dialog:has(.time-post-form) .dialog-heading { flex-shrink: 0; margin-bottom: 12px; }
+.time-post-form { display: flex; flex-direction: column; min-height: 0; overflow: hidden; font-size: 13px; }
+.time-post-form p { margin: 0; }
+.time-post-body { overflow: auto; min-height: 0; padding: 0 4px 12px 0; display: grid; gap: 16px; }
+.time-post-form .time-post-scope { flex-direction: row; align-items: center; gap: 12px; }
+.time-post-scope select { min-width: 0; flex: 1; }
+.time-post-form fieldset { min-width: 0; margin: 0; padding: 8px 12px 0; border: 0; border-top: 1px solid var(--border); }
+.time-post-form legend { padding: 0 4px; }
+.time-post-form .time-post-rule { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-weight: 600; cursor: pointer; }
+.time-post-form .time-post-rule input { flex: none; width: 16px; height: 16px; margin: 0; padding: 0; }
+.time-post-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.time-post-fields > div { min-width: 0; }
+.time-post-fields label { min-width: 0; gap: 4px; }
+.time-post-fields .header-error { display: block; margin-top: 4px; line-height: 1.4; font-size: 12px; }
+.time-post-fields input { width: 100%; min-width: 0; box-sizing: border-box; padding: 4px 8px; }
+.time-post-fields input[aria-invalid="true"] { border-color: #9b4535; }
+.time-post-form fieldset > p { margin-top: 8px; }
+.time-post-skip-hint { display: block; margin-top: 4px; }
+.time-post-footer { flex-shrink: 0; display: grid; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+.time-post-footer .controls { flex-wrap: wrap; }
+.time-post-details { list-style: none; margin: 8px 0 0; padding: 0; overflow-wrap: anywhere; }
+.time-post-details li { padding: 8px 0; border-top: 1px solid var(--border); }
+.time-post-details li > .hint { margin-left: 8px; }
+.time-post-change { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.time-post-change del { color: var(--text-muted); }
+@media (max-width: 440px) {
+  .account-dialog:has(.time-post-form) { padding: 16px; }
+  .time-post-form fieldset { padding-inline: 4px; }
+}
+
+/* Both time tools share one entry and modal, with independent forms. */
+.account-dialog:has(.time-adjustment-content) { box-sizing: border-box; max-height: calc(100dvh - 24px); overflow: hidden; }
+.account-dialog[open]:has(.time-adjustment-content) { display: flex; flex-direction: column; }
+.account-dialog:has(.time-adjustment-content) .dialog-heading { flex-shrink: 0; margin-bottom: 12px; }
+.time-adjustment-content { display: flex; flex-direction: column; min-height: 0; }
+.time-adjustment-tabs { display: flex; flex-shrink: 0; gap: 16px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.time-adjustment-tabs button { padding: 8px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--text-muted); }
+.time-adjustment-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--text); }
+.time-adjustment-panel { display: flex; flex-direction: column; min-height: 0; }
+.time-adjustment-panel .time-shift-form { overflow: auto; }

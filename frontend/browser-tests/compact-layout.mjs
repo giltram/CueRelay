@@ -16,6 +16,10 @@ execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i
   'color=c=black:s=160x90:r=10:d=8', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=8',
   '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', file]);
 const bytes = readFileSync(file), documentFixture = uiDocument();
+const permissions = JSON.parse(readFileSync(new URL('../../shared/member-permissions.json', import.meta.url)));
+const { enabled, thresholds, leftoverKeywords, punctuationPairs } = JSON.parse(readFileSync(new URL('../../shared/qc-rules.json', import.meta.url)));
+const qcRules = { qc_rules: { version: 1, rules: { enabled, thresholds, leftoverKeywords, punctuationPairs } } };
+const speakerRules = { speaker_rules: { version: 1, rules: [] } };
 documentFixture.cues = Array.from({ length: 40 }, (_, index) => ({ id: `cue-${index}`, start_ms: index * 100,
   end_ms: index * 100 + 100, style_id: documentFixture.styles[0].id, text: `字幕 ${index + 1}` }));
 let project = { id: 7, organization_id: 1, name: '布局验证项目', description: '', status: 'active', revision: 3,
@@ -45,6 +49,11 @@ await context.route('**/api/**', async route => {
         '/api/organizations/1/projects/7/glossary': { association_version: 1, table: null, uses_organization_default: true, archived: project.status === 'archived', entries: [], total: 0, page: 1, has_more: false, empty: true },
     '/api/organizations/1/projects': { projects: [], total: 0, page: 1, has_more: false },
     '/api/organizations/1/members': { members: [] },
+    '/api/organizations/1/member-permissions': { revision: 1, permissions },
+    '/api/organizations/1/qc-rules': qcRules,
+    '/api/organizations/1/projects/7/qc-rules': qcRules,
+    '/api/organizations/1/speaker-rules': speakerRules,
+    '/api/organizations/1/projects/7/speaker-rules': speakerRules,
   };
   if (fixtures[path]) return route.fulfill({ json: fixtures[path] });
   unexpected.push(`${request.method()} ${path}`); return route.abort();
@@ -69,14 +78,20 @@ try {
   assert.equal(await page.getByRole('button', { name: '导出诊断信息', exact: true }).count(), 0);
   assert(await page.getByRole('button', { name: '保存项目', exact: true }).isDisabled());
   const compactHeight = await listHeight();
-  // The 12px header reduction and 52px editor reduction belong to the subtitle list.
-  const previousSizing = await page.addStyleTag({ content: '.app-header { flex-basis:56px; height:56px } .workbench { flex-basis:clamp(400px,54dvh,560px) }' });
-  const previousHeight = await listHeight(); await previousSizing.evaluate(style => style.remove());
-  assert(Math.abs(compactHeight - previousHeight - 64) < 1);
+  // Current sizing gives the audio panel part of the old header savings.
+  assert(compactHeight >= 360, 'desktop list should still fit the heading and at least nine rows');
   await page.getByLabel('导入本地视频').setInputFiles(file);
   await header.getByText('字幕已保存。', { exact: true }).waitFor();
   assert.equal(await listHeight(), compactHeight);
-  await page.getByRole('button', { name: '选择第 1 行', exact: true }).click(); await text.fill('布局测试的未保存字幕');
+  await page.getByRole('button', { name: '选择第 1 行', exact: true }).click();
+  const end = page.getByRole('textbox', { name: '出点', exact: true });
+  const audioHeight = (await page.locator('.audio-timeline').boundingBox()).height;
+  await end.fill('0:00:00.08');
+  await page.getByRole('button', { name: '应用并下一行' }).waitFor();
+  assert.equal(await listHeight(), compactHeight);
+  assert.equal((await page.locator('.audio-timeline').boundingBox()).height, audioHeight);
+  await end.fill('0:00:00.10');
+  await text.fill('布局测试的未保存字幕');
   await header.getByText('存在尚未保存的字幕修改，请点击保存项目。', { exact: true }).waitFor();
   assert.equal(await listHeight(), compactHeight);
   await page.getByRole('button', { name: '保存项目', exact: true }).click();
@@ -86,7 +101,7 @@ try {
   await page.waitForFunction(() => document.querySelector('.file-actions .primary')?.disabled);
   assert.equal(await listHeight(), compactHeight); await compactHeader();
   await page.screenshot({ path: join(artifacts, 'workspace-1440.png') });
-  checks.push(`1440×900: 44px header, one field row, subtitle list gains 64px from sizing alone (${previousHeight} → ${compactHeight}); verification/edit/error/save cause no height change`);
+  checks.push(`1440×900: 44px header, one field row, ${compactHeight}px list stays stable across verification, timing draft, edits, errors and saves`);
 
   for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 600 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport); await compactHeader(); await oneFieldRow();
@@ -114,14 +129,15 @@ try {
   assert.equal(await header.getByText('诊断信息导出失败，请重试。', { exact: true }).count(), 0);
   await page.screenshot({ path: join(artifacts, 'personal-settings.png'), fullPage: true });
   await sameTab(page.getByRole('link', { name: '组织设置', exact: true }));
-  await page.getByLabel('组织名称').waitFor(); await compactHeader(); assert.equal(await exportButton.count(), 0);
+  await page.getByRole('textbox', { name: '组织名称', exact: true }).waitFor(); await compactHeader(); assert.equal(await exportButton.count(), 0);
   await page.goBack(); await exportButton.waitFor(); await page.goBack(); await main.waitFor({ state: 'visible' });
   assert.equal(await text.inputValue(), '布局测试的未保存字幕');
   checks.push('personal settings owns diagnostics entry and download retry; settings feedback stays in header; organization page has no export; retained workspace messages/state stay isolated');
 
   for (const route of ['/organizations/1/projects', '/organizations/1/projects/7/settings', '/missing']) {
     const view = await context.newPage(); await view.goto(`${origin}${route}`);
-    await view.locator('.app-header').waitFor(); assert.equal((await view.locator('.app-header').boundingBox()).height, 44);
+    await view.waitForLoadState('networkidle');
+    assert.equal(await view.locator('.app-header:visible').evaluate(el => el.getBoundingClientRect().height), 44);
     assert.equal(await view.getByRole('button', { name: '导出诊断信息', exact: true }).count(), 0); await view.close();
   }
   const anonymous = await browser.newContext({ locale: 'zh-CN' });

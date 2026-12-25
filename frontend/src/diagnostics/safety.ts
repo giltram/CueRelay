@@ -64,7 +64,7 @@ export function safeData(input: EventData): EventData {
 
 /** Project once before JSON encoding; raw long strings never reach the byte counter. */
 export function safeBatch(input: BatchEvent): BatchEvent | undefined {
-  if (!['time_shift', 'replace_all'].includes(input.kind)
+  if (!['time_shift', 'timing_post_processing', 'replace_all'].includes(input.kind)
     || !['apply', 'undo', 'redo'].includes(input.direction)
     || !Number.isSafeInteger(input.affectedCueCount) || input.affectedCueCount < 1) return;
   let changed = false;
@@ -73,10 +73,10 @@ export function safeBatch(input: BatchEvent): BatchEvent | undefined {
   };
   const samples = input.samples.slice(0, Math.min(8, input.affectedCueCount));
   let result: BatchChange;
-  if (input.kind === 'time_shift') {
-    if (!['all', 'selection'].includes(input.scope) || !Number.isSafeInteger(input.offsetMs)) return;
+  if (input.kind === 'time_shift' || input.kind === 'timing_post_processing') {
+    if (input.kind === 'time_shift' && (!['all', 'selection'].includes(input.scope) || !Number.isSafeInteger(input.offsetMs))) return;
     const timing = (value: TimingSample['before']) => ({ start_ms: value.start_ms, end_ms: value.end_ms });
-    result = { kind: 'time_shift', scope: input.scope, offsetMs: input.offsetMs, affectedCueCount: input.affectedCueCount,
+    result = { ...(input.kind === 'time_shift' ? { kind: input.kind, scope: input.scope, offsetMs: input.offsetMs } : { kind: input.kind }), affectedCueCount: input.affectedCueCount,
       samples: (samples as TimingSample[]).map(sample => ({ cueId: text(sample.cueId, 100), before: timing(sample.before), after: timing(sample.after) })) };
   } else {
     if (!Number.isSafeInteger(input.replacementCount) || input.replacementCount < 1) return;

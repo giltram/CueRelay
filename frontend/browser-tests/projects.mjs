@@ -75,7 +75,7 @@ try {
   await page.getByRole('button', { name: '选择第 1 行', exact: true }).click();
   await page.getByLabel('字幕中文文本').fill('首次保存的项目字幕');
   await page.getByRole('button', { name: '保存项目', exact: true }).click();
-  await shown(page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true }));
+  await shown(page.getByText('项目已保存。', { exact: true }));
   let project = (await api(base)).projects.find(value => value.name === title);
   const detail = (await api(`${base}/${project.id}`)).project;
   assert.equal(detail.document.cues[0].text, '首次保存的项目字幕');
@@ -135,7 +135,7 @@ try {
   await page.getByRole('button', { name: '选择第 1 行', exact: true }).click();
   await page.getByLabel('字幕中文文本').fill('重新加载后保存');
   await page.getByRole('button', { name: '保存项目', exact: true }).click();
-  await shown(page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true }));
+  await shown(page.getByText('项目已保存。', { exact: true }));
   check('旧快照不能覆盖新版本、冲突时可导出取消；重载需明确放弃；错误视频不可编辑');
 
   await toList();
@@ -170,7 +170,7 @@ try {
   await memberPage.getByRole('button', { name: '选择第 1 行', exact: true }).click();
   await memberPage.getByLabel('字幕中文文本').fill('普通成员的字幕修改');
   await memberPage.getByRole('button', { name: '保存项目', exact: true }).click();
-  await memberPage.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true }).waitFor();
+  await memberPage.getByText('项目已保存。', { exact: true }).waitFor();
   await memberContext.close();
   check('member 无项目管理入口，校验片源后仍能保存字幕');
 

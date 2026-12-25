@@ -8,6 +8,21 @@ import { createTxtFillingHarness } from './txt-filling-fixture.mjs';
 const { artifacts, videoFile, bytes, origin, browser, modifier, button, rows, rowButton, picker, upload, history, readDrafts, fixture, source, area, selectText, enter } = await createTxtFillingHarness();
 
 try {
+  const entry = await fixture();
+  await entry.page.goto(origin + '/workspace/local');
+  const hint = entry.page.getByText('请先选择一条空字幕，再进入填轴模式。', { exact: true });
+  for (const change of ['select', 'clear']) {
+    await rowButton(entry.page, 'new-existing').click();
+    await button(entry.page, '填轴模式').click();
+    await expect(hint).toBeVisible();
+    await expect(picker(entry.page)).toHaveCount(0);
+    if (change === 'select') await rowButton(entry.page, 'new-early').click();
+    else await entry.page.getByLabel('字幕中文文本').fill('');
+    await expect(hint).toHaveCount(0);
+  }
+  await button(entry.page, '填轴模式').click();
+  await expect(picker(entry.page)).toBeVisible();
+  await entry.context.close();
   const f = await fixture(), { page } = f;
   await enter(f);
   await expect(page.locator('.audio-stage')).toHaveCount(0);

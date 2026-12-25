@@ -44,7 +44,7 @@ import { isLineAction } from './line-actions';
 import { useLineCommands } from './use-line-commands';
 import type { PasteField } from '../project-data/ass-api';
 import { PasteOverDialog } from './PasteOverDialog';
-import { TimeShiftDialog, type TimeShiftScope } from './TimeShiftDialog';
+import { TimeShiftForm, type TimeShiftScope } from './TimeShiftForm';
 import { useTxtFilling } from './use-txt-filling';
 import { TxtFillingPanel, type TxtFillingPanelHandle } from './TxtFillingPanel';
 import { txtCurrentTarget } from '../subtitle-model/txt-filling';
@@ -68,6 +68,10 @@ import type { DraftContent, WorkspaceDraft } from '../workspace-drafts/model';
 import { useWorkspaceDraft, type SavedTxtRecovery } from './use-workspace-draft';
 import { unappliedTiming, workspaceChanges } from './workspace-changes';
 import { sameSnapshotValue } from '../subtitle-model/snapshot-equality';
+import { TimeAdjustmentDialog, type TimeAdjustmentMode } from './TimeAdjustmentDialog';
+import { TimePostProcessingForm } from './TimePostProcessingForm';
+import { batchSamples } from '../subtitle-model/batch-samples';
+import type { PostProcessingPreview } from '../subtitle-model/timeline-post-processing';
 import { shiftCueTimes } from '../subtitle-model/time-shift';
 import { replaceCueText, type ReplaceCueRequest, type ReplaceFailure, type ReplaceFeedback } from './cue-replacement';
 
@@ -149,7 +153,10 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const [referenceLocateRequest, setReferenceLocateRequest] = useState(0);
   useEffect(() => { if (!referenceCues) setReferenceCollapsed(false); }, [referenceCues]);
   const [duration, setDuration] = useState(0);
-  const keyframes = useVideoKeyframes(mediaFile, (showKeyframes || showVideoKeyframes) && visible);
+  const [timeAdjustmentMode, setTimeAdjustmentMode] = useState<TimeAdjustmentMode | null>(null);
+  const postProcessingOpen = timeAdjustmentMode === 'rules';
+  const timeShiftOpen = timeAdjustmentMode === 'shift';
+  const keyframes = useVideoKeyframes(mediaFile, (showKeyframes || showVideoKeyframes || postProcessingOpen) && visible);
   const audioAudition = useAudioAudition(mediaFile, video, visible);
   const cancelAudition = audioAudition.stop;
   const [error, setErrorState] = useMessageState('');
@@ -160,7 +167,6 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   }, []);
   const [busy, setBusy] = useState(false);
   const [stylesOpen, setStylesOpen] = useState(false);
-  const [timeShiftOpen, setTimeShiftOpen] = useState(false);
   const [hasImportedDocument, setHasImportedDocument] = useState(false);
   const [savedRevision, setSavedRevision] = useState(project?.revision ?? 0);
   const [savedDocument, setSavedDocument] = useState(project?.document);
@@ -193,11 +199,11 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   const styleSelectId = useId();
   const transforming = useRef(false);
   const lineCommands = useLineCommands({ current: edits.current, apply: applyLineEdit, overwrite: overwriteLineFields,
-    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !timeShiftOpen, editable: canEdit,
+    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !timeAdjustmentMode, editable: canEdit,
     pending: transforming, composing, onBusy: setBusy, file: mediaFile, video, duration });
   const pasteOver = lineCommands.over;
   const controlsAvailable = visible && !shortcutsPaused && !busy && !pendingImport && !stylesOpen && !pasteOver;
-  const controlsEnabled = controlsAvailable && !timeShiftOpen;
+  const controlsEnabled = controlsAvailable && !timeAdjustmentMode;
   const savedTxtRecovery = useMemo<SavedTxtRecovery | undefined>(() => {
     if (!isProject || !savedDocument || !onCheckDraftRevision || unsaved || edits.state.txtFilling
       || readOnly || !controlsEnabled) return undefined;
@@ -212,9 +218,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       } };
   }, [isProject, savedDocument, savedRevision, onCheckDraftRevision, unsaved, edits.state, readOnly, controlsEnabled]);
   const draft = useWorkspaceDraft(draftScope, draftContent, savedTxtRecovery);
-  const filling = useTxtFilling({ speakerRules: project?.speaker_rules, current: edits.current, edit: edits.edit, navigate: edits.navigate, blocked: !controlsEnabled,
+  const filling = useTxtFilling({ selected, speakerRules: project?.speaker_rules, current: edits.current, edit: edits.edit, navigate: edits.navigate, blocked: !controlsEnabled,
     finish: edits.finish, travel: edits.travel, pending: transforming, onBusy: setBusy,
-    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen && canEdit,
+    active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeAdjustmentMode && canEdit,
     stop: cancelAudition, play: cue => audioAudition.start(auditionRange('selection', cue.start_ms, cue.end_ms, duration)) });
   const filtering = useCueFilters(edits, filling.enabled);
   const fillingTargetId = filling.choosing || !edits.state.txtFilling ? filling.startCueId
@@ -240,7 +246,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     } catch { setError(msg('workspaceUi.vadLimit')); }
   }
 
-  const canOpenTimeShift = !filling.enabled && controlsAvailable && canEdit && Boolean(document?.cues.length);
+  const canAdjustTime = !filling.enabled && controlsAvailable && canEdit && Boolean(document?.cues.length);
   const restoreTextCursor = useRef<number | null>(null);
   useEffect(() => {
     if (busy || restoreTextCursor.current === null || !textEditor.current) return;
@@ -250,25 +256,25 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     textEditor.current.setSelectionRange(cursor, cursor);
   }, [busy, selectedId]);
   useEffect(() => { if (!visible) { video?.pause(); cancelAudition(); setStylesOpen(false); lineCommands.close(); } }, [visible, video]);
-  useEffect(() => { if (!canOpenTimeShift) setTimeShiftOpen(false); }, [canOpenTimeShift]);
+  useEffect(() => { if (!canAdjustTime) { setTimeAdjustmentMode(null); } }, [canAdjustTime]);
   useEffect(() => {
     if (!controlsEnabled) edits.finish();
   }, [controlsEnabled]);
   const selectedIds = useMemo(() => selectedLineIds(edits.state), [edits.state]);
   const selectedStyleId = document ? selectedLineStyle(document, selectedIds) : '';
   // Inspection/export operates on the retained document, even after session expiry.
-  const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeShiftOpen;
+  const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeAdjustmentMode;
   const glossaryEnabled = qcEnabled && !shortcutsPaused && !filling.enabled;
   const qc = useSubtitleQc(document, project?.media.duration_ms ?? (duration > 0 ? duration : null), qcEnabled, project?.qc_rules?.rules ?? defaultQcRules, mediaOwnerId !== undefined ? styleRequest : undefined, project?.organization_id, project?.id);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const termInsertion = useTermInsertion({ cueId: selectedId, text: selected?.text ?? '', epoch: edits.epoch,
     editor: textEditor, enabled: canEdit && glossaryEnabled && !busy && Boolean(selected), isComposing: () => composing.current,
     onEdit: text => updateCue({ text }) });
-  const [qcReveal, setQcReveal] = useState<{ id: string; request: number } | null>(null);
+  const [revealRequest, setRevealRequest] = useState<{ id: string } | null>(null);
   function closeQc() { qc.close(); workbench.current?.focus({ preventScroll: true }); }
   function selectQcCue(cue: Cue) {
     selectCueFromTable(cue);
-    setQcReveal(previous => ({ id: cue.id, request: (previous?.request ?? 0) + 1 }));
+    setRevealRequest({ id: cue.id });
     workbench.current?.focus({ preventScroll: true });
   }
   const textFocusBinding = effectiveBindings('toggle-text-focus', shortcutOverrides)[0];
@@ -494,8 +500,25 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     return { count: result.count };
   }
 
+  function applyPostProcessing(preview: PostProcessingPreview, original: AssDocument, ids: string[], snapshotToken: object) {
+    if (!postProcessingOpen || !canAdjustTime || transforming.current) return;
+    const state = edits.current();
+    if (state !== snapshotToken || state.document !== original || selectedLineIds(state).join('\0') !== ids.join('\0') || !preview.changes.length) return;
+    const active = original.cues.find(cue => cue.id === state.selectedId);
+    if (unappliedTiming(state, active)) return;
+    const updated = preview.document.cues.find(cue => cue.id === state.selectedId);
+    const samples = batchSamples(original.cues, preview.document.cues, preview.changes.length, (before, after) => ({
+      cueId: after.id, before: { start_ms: before.start_ms, end_ms: before.end_ms },
+      after: { start_ms: after.start_ms, end_ms: after.end_ms },
+    }));
+    const next = { ...state, document: preview.document,
+      ...(updated ? { startText: formatTime(updated.start_ms), endText: formatTime(updated.end_ms) } : {}) };
+    edits.batch(next, { kind: 'timing_post_processing', affectedCueCount: preview.changes.length, samples });
+    setHasEdits(true); cancelAudition(); setTimeAdjustmentMode(null);
+  }
+
   function applyTimeShift(scope: TimeShiftScope, offsetMs: number) {
-    if (!timeShiftOpen || !canOpenTimeShift || transforming.current) return;
+    if (!timeShiftOpen || !canAdjustTime || transforming.current) return;
     const state = edits.current();
     if (!state.document) return;
     const active = state.document.cues.find(cue => cue.id === state.selectedId);
@@ -512,7 +535,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       setHasEdits(true);
       cancelAudition();
     }
-    setTimeShiftOpen(false);
+    setTimeAdjustmentMode(null);
   }
 
   function commitAndAdvance() {
@@ -521,6 +544,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     diagnostics.record('editor', 'commit_timing', 'start');
     const result = commitTiming(document, selectedId, parseTime(startText), parseTime(endText), () => `new-${crypto.randomUUID()}`, edits.current().linkedTiming);
     edits.edit(withSelection({ ...edits.current(), document: result.document }, result.selected));
+    setRevealRequest({ id: result.selected.id });
     setHasEdits(true); cancelAudition();
     diagnostics.record('editor', 'commit_timing', 'success');
   }
@@ -628,7 +652,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       if (event.target instanceof Element && event.target.closest('[data-cue-qc], [data-glossary], [data-reference-subtitles], [data-reference-toggle], [data-workspace-drafts]')) return;
       const candidate = !event.repeat && timingActions.find(action => effectiveBindings(action, shortcutOverrides).includes(bindingFor(event)));
       const blocked = !controlsEnabled || transforming.current;
-      if (candidate && blocked) noteIgnored('editor', stylesOpen || timeShiftOpen || shortcutsPaused ? 'modal_or_paused' : !visible ? 'hidden' : 'busy');
+      if (candidate && blocked) noteIgnored('editor', stylesOpen || timeAdjustmentMode || shortcutsPaused ? 'modal_or_paused' : !visible ? 'hidden' : 'busy');
       if (blocked) return;
       if (canEdit && selected && !window.document.fullscreenElement
         && handleSubtitleFocusShortcut(event, composing.current, workbench.current, textEditor.current, textFocusBinding)) return;
@@ -722,7 +746,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       setSavedRevision(result.project.revision); setSavedDocument(saved);
       setCheckedRevision(null);
       diagnostics.record('editor', 'save', 'success', { revision: result.project.revision });
-      setSaveMessage(msg("workspaceUi.projectSavedUnappliedTimeInputsAreNotIncluded"));
+      setSaveMessage(msg("workspaceUi.projectSaved"));
       const current = edits.current();
       return !workspaceChanges(current, saved).unsaved;
     } finally { setBusy(false); }
@@ -764,7 +788,10 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     setExportFormat(format);
     const report = await qc.run('export');
     if (!report) return;
-    if (format === 'srt' || report.issues.length || report.formatError) { setGlossaryOpen(false); qc.show(); }
+    // Time fields can change during inspection without changing the document under review.
+    const state = edits.current();
+    const draft = unappliedTiming(state, state.document?.cues.find(cue => cue.id === state.selectedId));
+    if (format === 'srt' || draft || report.issues.length || report.formatError) { setGlossaryOpen(false); qc.show(); }
     else await downloadDraft();
   }
   useImperativeHandle(ref, () => ({
@@ -780,7 +807,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       // Blank space and ordinary mouse buttons return to timing shortcuts.
       // Form controls, labels and focusable timing surfaces keep their own focus.
       const target = event.target as Element;
-      if (event.detail <= 0 || target.closest('[data-txt-filling], dialog, [data-cue-search], [data-cue-qc], [data-glossary], [data-reference-subtitles], [data-reference-toggle], [data-workspace-drafts], [data-time-shift]')) return;
+      if (event.detail <= 0 || target.closest('[data-txt-filling], dialog, [data-cue-search], [data-cue-qc], [data-glossary], [data-reference-subtitles], [data-reference-toggle], [data-workspace-drafts], [data-time-adjustment]')) return;
       const button = target.closest('button');
       const control = target.closest('input, textarea, select, label, a, summary, video, [tabindex], [contenteditable]');
       if (button ? button.getAttribute('role') !== 'slider' : !control || control === event.currentTarget) {
@@ -847,6 +874,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       {srtImported && <HeaderNotice role="status">{t('srt.importNotice')}</HeaderNotice>}
       {project && (readOnly || mediaVerified) && <HeaderNotice>{readOnly
         ? project.status === 'archived' ? t("workspaceUi.archivedProjectsCanOnlyBeViewedAndExported") : project.effective_permissions?.edit_subtitles === false ? t('workspaceUi.subtitlePermissionRevoked') : t("workspaceUi.projectAccessCouldNotBeVerifiedYouCan")
+        : pendingTiming ? t(documentChanged ? 'workspaceUi.unsavedWithTimingDraft' : 'workspaceUi.savedWithTimingDraft')
         : saveMessage || (!documentChanged ? t("workspaceUi.subtitlesSaved") : t("workspaceUi.thereAreUnsavedSubtitleChangesClickSaveProject"))}</HeaderNotice>}
       {saveMessage && (!project || !mediaVerified || readOnly) && <HeaderNotice>{saveMessage}</HeaderNotice>}
       {pendingImport && (
@@ -879,8 +907,8 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           }}
           editable={canEdit && !filling.enabled} hasVideo={Boolean(video && mediaFile && duration)} shortcutOverrides={shortcutOverrides}
           workspace={workbench} searchEnabled={controlsEnabled && !filling.enabled} searchEpoch={edits.epoch} onReplace={applyCueReplacement}
-          timeShiftEnabled={canOpenTimeShift} onTimeShift={() => setTimeShiftOpen(true)}
-          initialRevealCueId={initialCue?.id} revealCueId={qcReveal}
+          timeAdjustmentEnabled={canAdjustTime} onTimeAdjustment={() => setTimeAdjustmentMode('shift')}
+          initialRevealCueId={initialCue?.id} revealRequest={revealRequest}
           glossary={project && styleRequest && mediaOwnerId !== undefined ? { open: glossaryOpen,
             onToggle: () => { qc.close(); setGlossaryOpen(value => !value); }, onClose: () => setGlossaryOpen(false),
             panel: <GlossaryPanel key={`${mediaOwnerId}:${project.organization_id}:${project.id}`} request={styleRequest}
@@ -944,8 +972,10 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
                 <TimePointControl key={`end:${edits.epoch}:${selectedId}`} label={t("workspaceUi.end")} value={endText}
                   onChange={(value, native) => changeTimeDraft('end', value, 'end', native)} />
                 <div className="cue-style">
-                  <label htmlFor={styleSelectId}>{t("workspaceUi.style")}</label>
-                  <select id={styleSelectId} aria-label={t("workspaceUi.subtitleStyle")} disabled={!selectedIds.length} value={selectedStyleId}
+                  <label id={styleSelectId + '-label'} htmlFor={styleSelectId}>{selectedIds.length > 1
+                    ? t('workspaceUi.styleForLines', { count: selectedIds.length }) : t('workspaceUi.style')}</label>
+                  <select id={styleSelectId} aria-label={t("workspaceUi.subtitleStyle")} aria-describedby={selectedIds.length > 1 ? styleSelectId + '-label' : undefined}
+                    disabled={!selectedIds.length} value={selectedStyleId}
                     onChange={event => run(() => updateSelectedStyle(event.target.value))}>
                     {!selectedStyleId && <option value="" disabled>{selectedIds.length ? t("workspaceUi.mixedStyles") : t("workspaceUi.selectSubtitles")}</option>}
                     {document?.styles.map(style => <option key={style.id} value={style.id}>{style.name}</option>)}
@@ -953,6 +983,20 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
                 </div>
               </div>
               <div className="subtitle-input">
+                {/* Keep Apply reachable before the text editor's Tab shortcut. */}
+                {pendingTiming && <div className="timing-draft-actions">
+                  <span role="status">{t('workspaceUi.pendingTiming')}</span>
+                  <button type="button" disabled={!controlsEnabled || (!selected && Boolean(document?.cues.length))}
+                    onClick={() => {
+                      if (composing.current || transforming.current) return;
+                      run(() => {
+                        commitAndAdvance();
+                        workbench.current?.focus({ preventScroll: true });
+                      });
+                    }}>
+                    {t('workspaceUi.applyAndAdvance')}
+                  </button>
+                </div>}
                 <label htmlFor={textEditorId}>{t("workspaceUi.subtitleText")}</label>
                 <textarea id={textEditorId} key={`text:${edits.epoch}:${selectedId}`} ref={textEditor} aria-label={t("workspaceUi.subtitleTextInput")} rows={2} disabled={!selected} value={selected?.text || ''}
                   onSelect={termInsertion.remember} onBlur={termInsertion.remember}
@@ -963,8 +1007,15 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       </>} />
 
       {pasteOver && <PasteOverDialog busy={busy} error={error} onClose={() => lineCommands.close()} onApply={fields => run(() => lineCommands.applyOver(fields))} />}
-      {timeShiftOpen && canOpenTimeShift && <TimeShiftDialog selectedCount={selectedIds.length} totalCount={document?.cues.length ?? 0}
-        pendingTiming={pendingTiming} onClose={() => setTimeShiftOpen(false)} onApply={applyTimeShift} />}
+      {timeAdjustmentMode && canAdjustTime && document && <TimeAdjustmentDialog mode={timeAdjustmentMode}
+        onModeChange={setTimeAdjustmentMode} onClose={() => setTimeAdjustmentMode(null)}>
+        {timeShiftOpen ? <TimeShiftForm selectedCount={selectedIds.length} totalCount={document.cues.length}
+          pendingTiming={pendingTiming} onClose={() => setTimeAdjustmentMode(null)} onApply={applyTimeShift} />
+          : <TimePostProcessingForm document={document} snapshotToken={edits.state} selectedIds={selectedIds}
+            pendingTiming={pendingTiming} context={{ minimumDurationMs: (project?.qc_rules?.rules ?? defaultQcRules).thresholds.minimumDurationMs,
+              durationMs: project?.media.duration_ms ?? (duration > 0 ? duration : null), keyframes }}
+            onClose={() => setTimeAdjustmentMode(null)} onApply={applyPostProcessing} />}
+      </TimeAdjustmentDialog>}
       {!project && stylesOpen && document && <ProjectStyleManager document={document} cueRows={cueRows} selectedCueId={selectedId} editable={canEdit}
         persisted={false} request={styleRequest} organizationId={styleOrganizationId} canCreateTemplate={canCreateTemplate}
         onApply={changeStyles} onClose={() => setStylesOpen(false)} />}

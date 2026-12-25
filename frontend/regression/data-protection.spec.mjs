@@ -181,7 +181,7 @@ test('workspace lost save response preserves draft and recovers explicitly', asy
   const saved = await intercepted.promise;
   await expect(page.getByRole('alert')).toContainText('未收到服务器响应，操作结果未知；请重载确认后再重试。');
   await expect(button(page, '保存项目')).toBeEnabled();
-  await expect(page.getByText('项目已保存。尚未应用的时间输入不包含在本次保存中。', { exact: true })).toHaveCount(0);
+  await expect(page.getByText(/^(项目已保存。|正文已保存，时间未应用。)$/)).toHaveCount(0);
   await expect(text(page)).toHaveValue(fixtures.committedText);
   await expect(start(page)).toHaveValue(rawStart);
   expect(await records(page)).toEqual([stored]);

@@ -76,3 +76,5 @@ IndexedDB 的 `control.active` 绑定已确认的 owner、库内 fence 和可选
 `cuerelay-diagnostics-v1` 的物理版本从 1–4 升至 5。已有 store 和 `control.active` 原地保留，旧行在升级事务提交前完成清理。旧连接响应 `versionchange` 关闭，旧客户端打开旧物理版本时收到 `VersionError` 并进入降级路径。若首次发现的认证标记与旧 control 代次不同，则按换代清理，即使账号 ID 相同。打开较慢时仍沿用 recorder 的两秒降级时限，已超时的会话确认失去更改 fence 的权限。正常读写继续检查 fence、白名单和字节预算，只在实际纠正行时写回。Chrome 回归 `batch-diagnostics-storage.mjs` 检查冻结写入器、交替空 `collect`、重开和预算；`batch-diagnostics-identity.mjs` 组合真实 Django 登录/退出与冻结旧页，检查轮换、迟到写、组织过滤和实际导出，并用真实匿名会话响应验证登录前、后的两种到达顺序。
 
 已打开的旧标签页刷新后才会采用新投影。迁移范围限 IndexedDB 中的记录，已下载的文件保留下载时的内容。
+
+时间轴后处理通过 `contracts/batch-edit.timing_post_processing` 复用批量路径，只保留去重修改行数及最多八个前后时间样本。安全投影、8KiB预算、undo/redo及中文导出摘要与既有时间平移一致，不收集文档或规则输入副本。

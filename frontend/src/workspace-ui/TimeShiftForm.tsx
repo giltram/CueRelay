@@ -2,7 +2,6 @@ import { useId, useRef, useState } from 'react';
 import type { MessageDescriptor } from '../contracts/messages';
 import { formatMessage, msg, t } from '../i18n';
 import { useLocale } from '../i18n/react';
-import { Modal } from '../page-ui/Modal';
 
 export type TimeShiftScope = 'selected' | 'all';
 
@@ -14,7 +13,7 @@ interface Props {
   onApply: (scope: TimeShiftScope, offsetMs: number) => MessageDescriptor | void;
 }
 
-export function TimeShiftDialog({ selectedCount, totalCount, pendingTiming, onClose, onApply }: Props) {
+export function TimeShiftForm({ selectedCount, totalCount, pendingTiming, onClose, onApply }: Props) {
   useLocale();
   const id = useId();
   const composing = useRef(false);
@@ -24,7 +23,7 @@ export function TimeShiftDialog({ selectedCount, totalCount, pendingTiming, onCl
   const count = scope === 'selected' ? selectedCount : totalCount;
   const canApply = count > 0 && !pendingTiming && Boolean(offset.trim());
 
-  return <Modal title={t('workspaceUi.timeShift')} onClose={() => { if (!composing.current) onClose(); }} showCloseButton={false}>
+  return (
     <form className="time-shift-form"
       onCompositionStart={event => { event.stopPropagation(); composing.current = true; }}
       onCompositionEnd={event => { event.stopPropagation(); composing.current = false; }}
@@ -63,5 +62,5 @@ export function TimeShiftDialog({ selectedCount, totalCount, pendingTiming, onCl
         <button type="button" onClick={onClose}>{t('workspaceUi.cancel')}</button>
       </div>
     </form>
-  </Modal>;
+  );
 }

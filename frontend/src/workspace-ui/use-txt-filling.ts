@@ -14,6 +14,7 @@ import { timingShortcut, type ShortcutOverrides } from './timing-shortcuts';
 import { txtReadingViewport, txtSelectionOffsets, type TxtFragmentSelection } from './txt-filling-selection';
 
 interface Options {
+  selected?: Cue;
   speakerRules?: SpeakerRules;
   current: () => EditState;
   edit: (state: EditState, inputKey?: string) => void;
@@ -40,6 +41,9 @@ export function useTxtFilling(options: Options) {
   const [choosing, setChoosing] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [error, setError] = useMessageState('');
+  // Entry errors describe the ordinary editor target. In-mode errors belong to the TXT session.
+  const hasText = Boolean(options.selected?.text.trim());
+  useEffect(() => { if (!enabled) setError(''); }, [enabled, options.selected?.id, hasText]);
   const root = useRef<HTMLDivElement>(null);
   const historyTravel = useRef<'undo' | 'redo' | null>(null);
   const releasedSelection = useRef<TxtFragmentSelection | null>(null);
@@ -72,7 +76,7 @@ export function useTxtFilling(options: Options) {
       const cue = before.document.cues.find(cue => cue.id === before.selectedId);
       if (!before.txtFilling || replace) {
         if (!cue) throw new FillingError('target');
-        if (cue.text.trim()) throw new FillingError('nonempty');
+        if (cue.text.trim()) { setError(msg('workspaceUi.fillingChooseEmptyLine')); return; }
         opening.current = before;
       } else {
         // Refresh leaves ordinary selection empty. Resume the saved TXT destination until

@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { formatMessage, t } from '../i18n';
 import { useLocale } from '../i18n/react';
 import { CueColumnResizeHandle } from './CueColumnResizeHandle';
-import { cueColumns, cueRowNumberWidth, type CueColumn, type CueColumnWidths } from './cue-column-widths';
+import { cueColumns, cueRowNumberWidth, cueTableMinimumWidth, type CueColumn, type CueColumnWidths } from './cue-column-widths';
 
 /** Persistent heading: shares widths and horizontal scrolling with the native table below. */
 export function CueTableHeading({ widths, scroll, actions, styleFilter, textFilter, onResize, onMinimumWidth }: {
@@ -12,13 +12,12 @@ export function CueTableHeading({ widths, scroll, actions, styleFilter, textFilt
   useLocale();
   const viewport = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLSpanElement>(null);
-  const buttons = useRef<HTMLDivElement>(null);
   const position = useRef(0);
   const fixedWidth = cueRowNumberWidth + cueColumns.reduce((sum, column) => sum + widths[column.id], 0);
 
   useEffect(() => {
     const heading = viewport.current!, body = scroll.current!;
-    const label = title.current!, controls = buttons.current!;
+    const label = title.current!;
     const fromHeading = () => {
       position.current = heading.scrollLeft;
       if (body.clientWidth) body.scrollLeft = position.current;
@@ -29,16 +28,18 @@ export function CueTableHeading({ widths, scroll, actions, styleFilter, textFilt
       heading.scrollLeft = position.current;
     };
     const measure = () => {
-      onMinimumWidth(Math.ceil(fixedWidth + label.getBoundingClientRect().width + controls.getBoundingClientRect().width + 28));
-      // Match the body's reserved vertical scrollbar gutter without adding a second scrollbar row.
+      // Actions and side panels reserve different widths. Give both scrollports the same travel.
+      const titleWidth = fixedWidth + Math.ceil(label.getBoundingClientRect().width) + 12;
+      const overflow = Math.max(0, titleWidth - heading.clientWidth, cueTableMinimumWidth(widths) - body.clientWidth);
       if (body.clientWidth) {
-        heading.style.setProperty('--cue-scrollbar-gutter', `${body.offsetWidth - body.clientWidth}px`);
+        onMinimumWidth(body.clientWidth + overflow);
+        heading.style.setProperty('--cue-heading-overflow', `${overflow}px`);
         body.scrollLeft = position.current;
       }
       heading.scrollLeft = position.current;
     };
     const observer = new ResizeObserver(measure);
-    [heading, body, label, controls].forEach(element => observer.observe(element));
+    [heading, body, label].forEach(element => observer.observe(element));
     heading.addEventListener('scroll', fromHeading, { passive: true });
     body.addEventListener('scroll', fromBody, { passive: true });
     measure();
@@ -47,7 +48,7 @@ export function CueTableHeading({ widths, scroll, actions, styleFilter, textFilt
       heading.removeEventListener('scroll', fromHeading);
       body.removeEventListener('scroll', fromBody);
     };
-  }, [fixedWidth, onMinimumWidth, scroll]);
+  }, [fixedWidth, widths, onMinimumWidth, scroll]);
 
   return <div className="cue-table-heading">
     <div className="cue-heading-scroll" ref={viewport}>
@@ -59,9 +60,9 @@ export function CueTableHeading({ widths, scroll, actions, styleFilter, textFilt
         </div>)}
         <div className="cue-heading-cell cue-text-heading">
           <span ref={title} className="cue-column-title"><span aria-hidden="true">{t('workspaceUi.subtitleText')}</span>{textFilter}</span>
-          <div ref={buttons}>{actions}</div>
         </div>
       </div>
     </div>
+    {actions}
   </div>;
 }

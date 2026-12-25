@@ -128,7 +128,7 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 
 ## 字幕表渲染与滚动
 
-`CueTableHeading` 在同一 32px 行显示列名及时间平移/查找/QC/术语表，不显示字幕总数，不再显示独立字幕标题栏。表头位于搜索及表格滚动区之外，窄屏允许横向滚动；QC/术语表隐藏正文时仍保留按钮。它只拥有表头 DOM 测量及双向横向滚动同步，列宽仍由 CueTable 唯一持有；原生表格保留零高度的辅助技术列标题。列名与正文共用 cue-column-widths，按钮沿用原回调及禁用条件，不修改业务状态。
+`CueTableHeading` 在桌面同一 32px 行显示列名及时间调整/查找/QC/术语表。列名与表体按同一横向滚动距离对齐，操作区独立于列滚动。容器宽度 ≤760px 时操作移至第二行，筛选工具可横滚，QC 和术语表始终留在右侧。它只拥有表头 DOM 测量及双向横向滚动同步，列宽仍由 CueTable 唯一持有；原生表格保留零高度的辅助技术列标题。列名与正文共用 cue-column-widths，按钮沿用原回调及禁用条件，不修改业务状态。
 
 工作区顶栏下方、上下区域之间的间距均为 4px。合并表头相较上一版再节省 30px；桌面累计向上方工作区和音频区最小高度分配 58px，由 `styles.css` 的 `--audio-height-gain` 声明。其他页面间距及窄屏音频高度不变。字幕区 144px 最小高度及拖动分栏边界保持不变。
 
@@ -154,7 +154,7 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 
 问题点击复用 selectCueFromTable：选中现有 ID、取消试听、暂停视频并定位已应用入点，同时只滚动字幕表自身。无视频也可选行，超片长继续沿用原定位错误；同一行重选保留时间草稿，换行沿用原草稿处理。QC 不另建字幕编辑器、播放器或历史状态。面板按钮保留原生键盘行为并隔离打轴按键；面板内 Esc 或再次点击 QC 关闭。Ctrl/Cmd+F 在窄屏先显示原表格，再在渲染后聚焦原查找框；列宽、查找、选择及表格实例均保留。
 
-普通导出选择 `.ass` 后先执行 export 阶段检查，无问题直接下载，有问题在同一 QC 面板查看并继续导出。仅 error 禁用继续按钮，均对应原格式无效条件；warning/info 可继续。检查服务失败显示未完成，仍允许原导出器作最终校验。QC/导出只依赖保留文档及工作区可见性、导入/样式/粘贴面板状态，不受账号会话或编辑快捷键暂停限制；术语查询/插入仍保持原账号门禁。`WorkbenchHandle.exportDraft` 保持直接备份下载，离开/重载保护弹窗不被二次 QC 流程劫持。每种格式仅由对应后端序列化器输出，文件名规则共用。会话失效后的普通导出/警告继续/格式错误阻止见 `browser-tests/workspace-review-regressions.mjs`。
+普通导出选择 `.ass` 后先执行 export 阶段检查，无问题且没有时间草稿时直接下载。有时间草稿时也先显示 QC 面板，检查结束时重新读取编辑历史的当前值，避免漏掉检查期间新产生的时间输入。仅 error 禁用继续按钮，均对应原格式无效条件；warning/info 可继续。检查服务失败显示未完成，仍允许原导出器作最终校验。QC/导出只依赖保留文档及工作区可见性、导入/样式/粘贴面板状态，不受账号会话或编辑快捷键暂停限制；术语查询/插入仍保持原账号门禁。`WorkbenchHandle.exportDraft` 保持直接备份下载，离开/重载保护弹窗不被二次 QC 流程劫持。每种格式仅由对应后端序列化器输出，文件名规则共用。会话失效后的普通导出/警告继续/格式错误阻止见 `browser-tests/workspace-review-regressions.mjs`。
 
 依赖：`EditorWorkbench → {use-subtitle-qc, SubtitleQcPanel, CueTable}`，`use-subtitle-qc → {subtitle-qc, project-data/ass-api}`，`subtitle-qc → {contracts, subtitle-model}`。纯规则和阈值见 [subtitle-qc](../subtitle-qc/README.md)；没有新保存模型、偏好、实时协作或运行时依赖。
 
@@ -264,7 +264,7 @@ line-styles.ts 只拥有共同样式投影和按 ID 不可变分配，依赖 con
 
 ## 批量时间平移
 
-字幕表的「时间平移」使用共享 Modal，打开时聚焦偏移输入，关闭后回到入口。默认范围为选中行，空选择时须显式改选全部字幕。弹窗显示目标行数，使用带符号的整毫秒和 10ms 网格。Modal 打开期间暂停工作区快捷键及时间轴编辑，输入法确认不会提交表单。入口沿用工作区可见性、可编辑权限、项目片源校验、忙碌与其他弹窗门禁。
+字幕表只有「时间调整」入口，`TimeAdjustmentDialog` 复用共享 Modal，顶部「整体平移 / 按规则整理」页签分别挂载 `TimeShiftForm` / `TimePostProcessingForm`。每次打开默认整体平移并聚焦偏移输入，关闭后回到统一入口。页签支持左右方向键及Home/End；切换不修改文档，并重置离开表单的未应用参数。EditorWorkbench 用一个可空 mode 状态互斥管理两种操作，选区/草稿/历史仍由工作台拥有。默认范围为选中行，空选择时须显式改选全部字幕。弹窗显示目标行数，使用带符号的整毫秒和 10ms 网格。Modal 打开期间暂停工作区快捷键及时间轴编辑，输入法确认不会提交表单。入口沿用工作区可见性、可编辑权限、项目片源校验、忙碌与其他弹窗门禁。
 
 EditorWorkbench 复用本机草稿和 QC 的 `unappliedTiming` 判断，有未应用的时间输入时停在弹窗并保留原始输入。通过 `subtitle-model/time-shift` 校验整批后调用一次 `edits.edit`，以原 cue ID 保留活动行、多选和连选锚点。只有活动行实际移动时才更新两个时间输入。撤销与重做同步恢复文档、选择及时间输入，零偏移保留已有历史分支。平移复用文档变更触发的本机草稿、QC 失效与 ASS Track 更新。已知视频时长沿用现有 QC 提示，播放位置保持原值。项目仍通过「保存项目」提交。
 
@@ -339,3 +339,16 @@ EditorWorkbench 显式传入项目 qc_rules.rules（本地使用系统默认）�
 粘贴覆盖与联动草稿：codec 响应 `overwritten_ids` 明确实际覆盖的行，包含值未改变的目标；`overwriteTimingDrafts` 仅以选中字段替换这些行的活动/联动端点，保留未覆盖端点，并删除与文档一致的联动草稿。少于选中行数的剪贴板不会重置未覆盖活动行的时间输入；整个操作继续使用一步编辑历史。回归见 linked-boundaries 单测和浏览器专项。
 
 旧剪贴板覆盖响应缺少有效实际目标时，由 project-data 在接纳前明确报错，工作区不改变文档、活动输入、联动草稿或弹窗；升级服务端后可以原样重试。linked-boundaries 浏览器专项覆盖无草稿及联动草稿场景。
+
+## 时间轴后处理
+
+「时间调整 → 按规则整理」中的 `TimePostProcessingForm` 复用原权限、片源、忙碌、TXT填轴、草稿（包括 linkedTiming）保护。打开默认选区，空选区不回退全文；显式全文包含隐藏行。四项默认仅开短间隙；仅生效规则校验非负整数10ms参数，错误就近关联字段；关闭后保留原输入，重新开启重新校验。弹窗内容独立滚动，底部修改行数和操作区常驻；统计仅显示生效规则，明细按原行号显示变化端点。原快照与选区冻结，实时预览不写文档；文档/选区变化禁止接纳，权限变化关闭弹窗。应用直接接纳当前纯转换预览，经现有一次 `edits.batch` 保留当前行、多选、锚点、同步时间输入；不 seek、不自动保存。撤销/重做、草稿、QC、ASS更新沿现有路径。
+
+打开期间按需启用同一 `useVideoKeyframes` 本地索引，未就绪/不可用禁用吸附但不阻断其他规则。`EditorWorkbench → TimePostProcessingForm → subtitle-model/timeline-post-processing → {contracts, subtitle-model/timing,cue-order}`，底层不依赖UI或播放器。诊断 `timing_post_processing` 只投影实际修改数及最多八条时间样本。浏览器回归 `regression/time-post-processing.spec.mjs` 通过 `test_workspace_post_processing_project/local` 两个隔离入口执行，覆盖中文项目显式保存与英文窄屏本地预览、取消、草稿、选择和历史。
+
+## 工作区编辑反馈
+
+- `EditorWorkbench` 用 `workspaceChanges` 区分文档修改和时间草稿。草稿出现时显示应用按钮，与打轴区提交键共用 `commitAndAdvance`。保存和导出保持原快照语义。
+- 成功推进和 QC 跳转均向 `CueTable` 发送一次定位请求。表格隐藏时等面板关闭再消费，已消费的请求不会在开关面板时重放。`useCueWindow` 先按高度估算定位，再用挂载行的实际边界校正。
+- 样式显示实际选区数量。菜单目标在选区外时，按命令执行前的单行重选规则显示删除范围。首次打开或新建 TXT 要求空行，进入失败提示随目标或空白状态改变清除，模式内防覆盖逻辑独立。
+- 浏览器验证入口见[审查修复记录](../../../docs/plans/workspace-ui-review-1-5.md)。

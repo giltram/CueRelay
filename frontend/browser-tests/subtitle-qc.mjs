@@ -220,7 +220,9 @@ try {
   checks.push('projects: QC works before video verification/when archived; uses unsaved in-memory edits without saving; guard backup download and cancel preserve the draft');
 
   const clean = await context.newPage(), cleanDocument = uiDocument(['Dialogue']);
-  cleanDocument.cues = [{ id: 'new-clean', start_ms: 1000, end_ms: 3000, text: '正常字幕', style_id: cleanDocument.styles[0].id }];
+  cleanDocument.cues = Array.from({ length: 40 }, (_, index) => ({ id: `new-clean-${index}`, start_ms: index * 3000 + 1000,
+    end_ms: index * 3000 + 3000, text: `正常字幕 ${index + 1}`, style_id: cleanDocument.styles[0].id }));
+  clean.setDefaultTimeout(10000);
   await clean.route('**/api/ass/empty', route => route.fulfill({ json: { document: cleanDocument } }));
   await clean.goto(`${origin}/workspace/local`);
   await clean.getByRole('button', { name: '选择第 1 行', exact: true }).waitFor();
@@ -228,6 +230,40 @@ try {
   await clean.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
   assert(readFileSync(await (await direct).path(), 'utf8').includes('正常字幕'));
   assert.equal(await clean.getByRole('complementary', { name: '字幕质量检查' }).count(), 0);
+  const end = clean.getByRole('textbox', { name: '出点', exact: true });
+  const apply = clean.getByRole('button', { name: '应用并下一行' });
+  const cleanPanel = clean.locator('.subtitle-qc-panel');
+  const exportMenu = clean.getByRole('combobox', { name: '导出', exact: true });
+  const cleanRow = n => clean.getByRole('button', { name: `选择第 ${n} 行`, exact: true });
+  await cleanRow(1).click();
+  await end.fill('0:'); await apply.click();
+  assert.equal(await end.inputValue(), '0:');
+  assert.equal(await cleanRow(1).getAttribute('aria-pressed'), 'true');
+  await end.fill('0:00:02.50'); await end.press('Enter');
+  await clean.getByText('时间未应用', { exact: true }).waitFor();
+  await exportMenu.selectOption('ass');
+  await cleanPanel.getByText(/存在未提交的时间输入/).waitFor();
+  const originalFile = clean.waitForEvent('download');
+  await cleanPanel.getByRole('button', { name: '继续导出 ASS' }).click();
+  assert(readFileSync(await (await originalFile).path(), 'utf8').includes('0:00:01.00,0:00:03.00'));
+  await clean.getByRole('button', { name: '字幕质量检查' }).click();
+  await end.press('Tab');
+  await clean.keyboard.press('Tab');
+  assert(await apply.evaluate(el => el === document.activeElement));
+  await clean.keyboard.press('Enter');
+  assert.equal(await apply.count(), 0);
+  assert(await clean.locator('main.editor-workbench').evaluate(el => el === document.activeElement));
+  assert.equal(await cleanRow(2).getAttribute('aria-pressed'), 'true');
+  const applied = clean.waitForEvent('download');
+  await exportMenu.selectOption('ass');
+  assert(readFileSync(await (await applied).path(), 'utf8').includes('0:00:01.00,0:00:02.50'));
+  assert.equal(await cleanPanel.count(), 0);
+  const cleanMain = clean.locator('main.editor-workbench');
+  await cleanMain.focus();
+  for (let i = 2; i <= 40; i++) await clean.keyboard.press('g');
+  assert.equal(await cleanRow(41).getAttribute('aria-pressed'), 'true');
+  assert(await cleanRow(41).evaluate(el => el.closest('tr').getBoundingClientRect().bottom <= el.closest('.table-scroll').getBoundingClientRect().bottom + 1));
+  checks.push('pending timing warns on clean export, explicit apply advances, next download includes the new time, appended row is visible');
   await clean.close(); checks.push('clean export downloads directly without an extra panel or confirmation');
 
   const performance = await page.evaluate(async () => {

@@ -14,14 +14,19 @@ const groups: CueMenuAction[][] = [
   ['cut-lines', 'copy-lines', 'paste-lines', 'paste-lines-over', 'delete-row'],
 ];
 interface Props {
-  x: number; y: number; keyboard: boolean; editable: boolean; canMerge: boolean; hasVideo: boolean; overrides: ShortcutOverrides;
+  x: number; y: number; keyboard: boolean; editable: boolean; targetCount: number; hasVideo: boolean; overrides: ShortcutOverrides;
   onAction: (action: CueMenuAction) => void; onClose: () => void;
 }
-export function CueContextMenu({ x, y, keyboard, editable, canMerge, hasVideo, overrides, onAction, onClose }: Props) {
+export function CueContextMenu({ x, y, keyboard, editable, targetCount, hasVideo, overrides, onAction, onClose }: Props) {
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ left: x, top: y });
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  function actionLabel(action: CueMenuAction) {
+    if (action === 'merge-lines') return t('workspaceUi.mergeSubtitleLines');
+    if (action === 'delete-row' && targetCount > 1) return t('workspaceUi.deleteSelectedLines', { count: targetCount });
+    return shortcutName(action);
+  }
   const shortcutLabel = (action: Exclude<CueMenuAction, 'merge-lines'>) => {
     const bindings = effectiveBindings(action, overrides);
     const binding = bindings.find(value => mac ? !value.includes('Ctrl+') : !value.includes('Meta+')) ?? bindings[0] ?? '';
@@ -71,9 +76,9 @@ export function CueContextMenu({ x, y, keyboard, editable, canMerge, hasVideo, o
     }}>
     {groups.map((group, index) => <div role="group" key={index}>
       {group.map(action => <button key={action} role="menuitem" disabled={(action !== 'copy-lines' && !editable)
-          || (action === 'merge-lines' && !canMerge) || (action !== 'delete-row' && needsVideoFrame(action) && !hasVideo)}
+          || (action === 'merge-lines' && targetCount < 2) || (action !== 'delete-row' && needsVideoFrame(action) && !hasVideo)}
         onClick={() => { onClose(); onAction(action); }}>
-        <span>{action === 'merge-lines' ? t('workspaceUi.mergeSubtitleLines') : shortcutName(action)}</span>
+        <span>{actionLabel(action)}</span>
         {action !== 'merge-lines' && <kbd>{shortcutLabel(action)}</kbd>}
       </button>)}
     </div>)}
