@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
-import { AssImportError, importAss } from './ass-api';
+import { AssImportError, importAss, pasteAssLines } from './ass-api';
 import { applyLanguage, formatMessage } from '../i18n';
+import type { AssDocument } from '../contracts/subtitles';
 import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
 
 afterEach(() => vi.unstubAllGlobals());
 const source = readFileSync(new URL('../../../backend/ass_format/fixtures/compatibility/text-and-metadata.ass', import.meta.url), 'utf8');
-const document = { schema_version: 2, source, script: testScript, styles: [testStyle('Default')], cues: [] };
+const document: AssDocument = { schema_version: 2, source, script: testScript, styles: [testStyle('Default')], cues: [] };
 
 it('rejects malformed UTF-8 bytes before sending an import request', async () => {
   const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
@@ -53,4 +54,22 @@ it('retains structured compatibility locations, limits and request ID for render
   expect(formatMessage(error)).toContain('\\k20');
   applyLanguage('zh-CN');
   expect(formatMessage(error)).toContain('第 19 行');
+});
+
+it('rejects missing or invalid overwrite targets before accepting a successful clipboard response', async () => {
+  const cues = ['a', 'b'].map(id => ({ id, start_ms: 1000, end_ms: 3000, style_id: 'Default', text: id }));
+  const original = { ...document, cues };
+  for (const overwritten_ids of [undefined, null, [], 'a', [null], ['missing'], ['a', 'a'], ['']]) {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ document: original, selected_ids: ['a', 'b'], overwritten_ids })));
+    await expect(pasteAssLines(original, 'text', 'a', ['a', 'b'], ['start_ms'])).rejects.toThrow();
+  }
+});
+it('accepts exact equal-value or partial targets, and legacy insert responses without targets', async () => {
+  const original = { ...document, cues: [{ id: 'a', start_ms: 1000, end_ms: 3000, style_id: 'Default', text: 'same' }] };
+  for (const fields of [['start_ms'], ['text']] as const) {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ document: original, selected_ids: ['a'], overwritten_ids: ['a'] })));
+    expect((await pasteAssLines(original, 'text', 'a', ['a'], [...fields])).overwritten_ids).toEqual(['a']);
+  }
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ document: original, selected_ids: ['a'] })));
+  expect((await pasteAssLines(original, 'text', 'a', ['a'], null)).overwritten_ids).toEqual([]);
 });

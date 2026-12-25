@@ -1,3 +1,4 @@
+import {clip} from './evaluate.mjs';
 import {SpeechSegmenter,DEFAULT_PARAMETERS} from '../../src/media/vad/segments.ts';
 export {DEFAULT_PARAMETERS};
 export function replay(frames,end,parameters=DEFAULT_PARAMETERS) {
@@ -22,3 +23,10 @@ export function candidates() {
 export const rank=(a,b)=>b.quality.usableRate-a.quality.usableRate ||
   (a.quality.counts.split.refRate+a.quality.counts.complex.refRate)-(b.quality.counts.split.refRate+b.quality.counts.complex.refRate) ||
   b.quality.f1-a.quality.f1 || a.order-b.order;
+
+export function selectTuningSample(samples) {
+  const tuning=samples.filter(s=>s.role==='tune');
+  const sample=tuning.find(s=>clip(s.parsed.rows,s.startMs,s.duration*1000).length);
+  if(!sample)throw Error('没有评分窗口内含有效参考的调参样本: '+tuning.map(s=>`${s.id} [${s.startMs}, ${s.duration*1000})ms`).join(', '));
+  return sample;
+}

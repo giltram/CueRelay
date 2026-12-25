@@ -335,3 +335,7 @@ EditorWorkbench 显式传入项目 qc_rules.rules（本地使用系统默认）�
 实验入口默认隐藏。个人设置保存 show_auto_timing 后，App 显式传入 showAutoTiming（省略默认false）；只有开启才渲染启动按钮与候选提示。关闭加入 useVad 的 active 门禁，终止在途 Worker 并清理未应用候选，已应用字幕不受影响。不新增工作区设置存储或依赖账号实现。
 
 `useVad` 拥有暂存候选/进度/Worker；工作区可编辑、片源已加载且项目已验证时启用。普通编辑不阻塞检测，应用时重新针对当前完整 document 排除重叠；整条候选与已有字幕（包括空行、默认行）重叠就跳过，不切割或覆盖。时间草稿/填轴模式下禁用启动和应用，候选保留到取消/应用/生命周期清理；保留选择、TXT关联和原时间输入，不隐式应用草稿。应用一次 edits.edit，整批撤销/重做，无自动保存；空结果不创建历史，5000行超限整批禁用。切换文档基线或撤销/重做的epoch会清理候选。候选仅当前会话，不写IndexedDB。公开纯转换 auto-timing.ts 和浏览器 browser-tests/auto-timing.mjs 覆盖主流程；模型约束见 media/vad/README.md。
+
+粘贴覆盖与联动草稿：codec 响应 `overwritten_ids` 明确实际覆盖的行，包含值未改变的目标；`overwriteTimingDrafts` 仅以选中字段替换这些行的活动/联动端点，保留未覆盖端点，并删除与文档一致的联动草稿。少于选中行数的剪贴板不会重置未覆盖活动行的时间输入；整个操作继续使用一步编辑历史。回归见 linked-boundaries 单测和浏览器专项。
+
+旧剪贴板覆盖响应缺少有效实际目标时，由 project-data 在接纳前明确报错，工作区不改变文档、活动输入、联动草稿或弹窗；升级服务端后可以原样重试。linked-boundaries 浏览器专项覆盖无草稿及联动草稿场景。

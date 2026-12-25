@@ -9,6 +9,17 @@ class ClipboardTests(unittest.TestCase):
         self.document = parse_ass((Path(__file__).with_name('fixtures') / 'basic.ass').read_text())
         self.ids = [cue['id'] for cue in self.document['cues']]
 
+    def test_overwritten_ids_report_actual_targets_even_for_equal_values(self):
+        text = copy_lines(self.document, [self.ids[0]])
+        result = paste_lines(self.document, text, self.ids[1], list(reversed(self.ids)), ['start_ms'])
+        self.assertEqual(result['overwritten_ids'], [self.ids[0]])
+        self.assertEqual(result['document'], self.document)
+        self.assertEqual(result['selected_ids'], list(reversed(self.ids)))
+        result = paste_lines(self.document, 'one\ntwo', self.ids[1], [self.ids[1]], ['text'])
+        self.assertEqual(result['overwritten_ids'], self.ids[1:3])
+        result = paste_lines(self.document, text, self.ids[0], [self.ids[0]])
+        self.assertEqual(result['overwritten_ids'], [])
+
     def test_copy_paste_preserves_hidden_metadata_commas_and_order(self):
         text = copy_lines(self.document, self.ids)
         self.assertIn('译者,0000,0000,0000,,', text)

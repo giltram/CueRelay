@@ -82,10 +82,20 @@ export async function copyAssLines(document: AssDocument, ids: string[]): Promis
   return (await response.json()).text;
 }
 
-export async function pasteAssLines(document: AssDocument, text: string, active_id: string | null, ids: string[], fields: PasteField[] | null): Promise<{ document: AssDocument; selected_ids: string[] }> {
+export async function pasteAssLines(document: AssDocument, text: string, active_id: string | null, ids: string[], fields: PasteField[] | null): Promise<{ document: AssDocument; selected_ids: string[]; overwritten_ids: string[] }> {
   const response = await checked(await diagnosticFetch('/api/ass/clipboard', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ document, text, active_id, ids, fields }),
   }));
   const result = await response.json();
-  return { ...result, document: documentV2(result.document) };
+  const next = documentV2(result.document);
+  // Overwrites must identify even equal-value writes; inferring targets loses drafts.
+  const targets: unknown = result.overwritten_ids;
+  const originalIds = new Set(document.cues.map(cue => cue.id));
+  const nextIds = new Set(next.cues.map(cue => cue.id));
+  if (fields !== null && (!Array.isArray(targets) || !targets.length
+    || !targets.every(id => typeof id === 'string' && id.length > 0 && originalIds.has(id) && nextIds.has(id))
+    || new Set(targets).size !== targets.length)) {
+    throw new MessageError(describe("projectData.clipboardOverwriteTargetsRequired", "剪贴板响应缺少有效覆盖目标；请同步升级前后端后重试。当前稿件和草稿已保留。"));
+  }
+  return { ...result, document: next, overwritten_ids: fields === null ? [] : targets as string[] };
 }

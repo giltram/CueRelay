@@ -1,0 +1,93 @@
+{
+  "baseline": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+  "scope": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "before": {
+    "r1": "2 new transport tests failed; legacy 200 browser received no alert",
+    "r2": "two-page delayed committed PATCH left checkbox checked after newer false GET",
+    "r3": "second tune incorrectly described as participating"
+  },
+  "after": {
+    "frontend": {
+      "files": 88,
+      "tests": 809,
+      "exit": 0
+    },
+    "finalClipboardFrontend": {
+      "tests": 7,
+      "exit": 0
+    },
+    "typecheck": 0,
+    "benchmarkTypecheck": 0,
+    "i18n": {
+      "entries": 1181,
+      "exit": 0
+    },
+    "build": {
+      "modules": 387,
+      "exit": 0
+    },
+    "benchmarkUnit": {
+      "tests": 13,
+      "exit": 0
+    },
+    "clipboardUnit": {
+      "tests": 11,
+      "exit": 0
+    },
+    "clipboardHttp": {
+      "tests": 3,
+      "exit": 0
+    },
+    "browsers": {
+      "linkedBoundaries": 0,
+      "autoTimingPreference": 0,
+      "settingsResponseRaces": 0,
+      "audioAudition": 0,
+      "syntheticReport": 0,
+      "version": "151.0.7922.34"
+    },
+    "realModelSyntheticCli": {
+      "exit": 0,
+      "tuningId": "inside",
+      "candidates": 41,
+      "precision": 0,
+      "invalidWindowExit": 1,
+      "htmlJsonMatches": true
+    },
+    "relativeImportScan": {
+      "files": 326,
+      "edges": 1122,
+      "cycles": false,
+      "productionImportsBenchmark": false,
+      "scope": "relative literal static/type/dynamic imports and Worker URL; excludes computed imports and external packages"
+    },
+    "nodeSyntax": 0,
+    "diffCheck": 0
+  },
+  "cleanup": {
+    "ownedVitePid": 91043,
+    "signal": "SIGTERM",
+    "exit": 143,
+    "testBrowsersClosed": true,
+    "note": "owned server session terminated by SIGTERM; no test process remains"
+  },
+  "preservation": {
+    "existingWorkingTreeChangesRetained": true,
+    "originalReviewsAndEvidenceNotEdited": true,
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "pullRequest": false
+  },
+  "limitations": [
+    "HTTP fixtures, not database persistence proof",
+    "simulated Win32/MacIntel, not native Windows",
+    "no full backend/full real-database E2E/private media/real env/original benchmark media",
+    "no cross-browser or manual listening/long-media performance/vertical-zoom run",
+    "unobserved later remote writes still converge on existing focus/poll refresh"
+  ]
+}

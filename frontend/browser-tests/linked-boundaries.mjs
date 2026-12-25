@@ -5,7 +5,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { uiDocument } from './ass-codec.mjs';
+import { codec, uiDocument } from './ass-codec.mjs';
 import { unavailableAssPreview } from './ass-preview-fixture.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'cuerelay-linked-boundaries-'));
@@ -14,7 +14,7 @@ execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i
   '-f', 'lavfi', '-i', 'sine=frequency=1000:sample_rate=48000:duration=10', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', file]);
 const empty = uiDocument(); empty.cues = [];
 const document = { ...empty, cues: [[1000, 3000], [3000, 5000], [4000, 6000], [7500, 8500]].map(([start_ms, end_ms], i) =>
-  ({ id: `line-${i}`, start_ms, end_ms, style_id: empty.styles[0].id, text: `line ${i}` })) };
+  ({ id: `new-line-${i}`, start_ms, end_ms, style_id: empty.styles[0].id, text: `line ${i}` })) };
 const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : process.env.BROWSER_TEST_CHANNEL, headless: true });
 const errors = [], unexpected = [];
 const results = [];
@@ -22,7 +22,9 @@ let currentPage;
 try {
   for (const [platform, modifier, wrong] of [['Win32', 'Control', 'Meta'], ['MacIntel', 'Meta', 'Control']]) {
     const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 } });
+    await context.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { readText: async () => 'Dialogue: 0,0:00:01.50,0:00:02.60,Default,,0,0,0,,replacement' } }));
     await context.addInitScript(platform => Object.defineProperty(navigator, 'platform', { get: () => platform }), platform);
+    let legacyClipboard=false;
     await context.route('**/api/**', async route => {
       if (await unavailableAssPreview(route)) return;
       const path = new URL(route.request().url()).pathname;
@@ -32,6 +34,11 @@ try {
         '/api/me/settings': { handbook_seen: true, audio_display_mode: 'spectrum', show_keyframes: false, show_video_keyframes: false, shortcut_overrides: {}, mouse_sets_cue_boundary: true },
         '/api/ass/empty': { document: empty }, '/api/ass/import': { document },
       };
+      if (path === '/api/ass/clipboard') {
+        const result = codec('clipboard', route.request().postDataJSON());
+        if(legacyClipboard)delete result.body.overwritten_ids;
+        return route.fulfill({ status: result.status, json: result.body });
+      }
       if (fixtures[path]) return route.fulfill({ json: fixtures[path] });
       unexpected.push(`${route.request().method()} ${path}`); await route.abort();
     });
@@ -62,7 +69,7 @@ try {
     async function undo() { await main.focus(); await page.keyboard.press('Control+z'); }
     async function redo() { await main.focus(); await page.keyboard.press('Control+Shift+z'); }
     async function expectPreview(leftEnd) {
-      const interval = page.locator('[data-cue-id="line-0"].audio-cue-interval');
+      const interval = page.locator('[data-cue-id="new-line-0"].audio-cue-interval');
       const [a, b] = await view();
       const endPercent = await interval.evaluate(el => parseFloat(el.style.left) + parseFloat(el.style.width));
       assert(Math.abs(endPercent - (leftEnd - a) / (b - a) * 100) < .01);
@@ -107,6 +114,48 @@ try {
     await undo(); assert.deepEqual(await times(), original); await expectPreview(3.5);
     await undo(); await expectPreview(3);
 
+    // One clipboard row overwrites only the first of two selected rows. Pending
+    // counterpart end and active start must survive; G and history preserve both edits.
+    await drag('start', 3.5, modifier);
+    await main.focus(); await page.keyboard.press('Control+Shift+v');
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('checkbox', { name: '正文', exact: true }).uncheck();
+    await dialog.getByRole('checkbox', { name: '入点', exact: true }).check();
+    legacyClipboard=true;
+    await dialog.getByRole('button', { name: '粘贴覆盖', exact: true }).click();
+    await dialog.getByRole('alert').waitFor();
+    assert.deepEqual(await times(), original);
+    assert.equal(await start.inputValue(), '0:00:03.50'); await expectPreview(3.5);
+    legacyClipboard=false;
+    await dialog.getByRole('button', { name: '粘贴覆盖', exact: true }).click();
+    await dialog.waitFor({ state: 'hidden' });
+    assert.equal(await start.inputValue(), '0:00:03.50');
+    assert.deepEqual((await times()).slice(0, 4), ['0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00']);
+    await main.focus(); await page.keyboard.press('KeyG');
+    assert.deepEqual((await times()).slice(0, 4), ['0:00:01.50', '0:00:03.50', '0:00:03.50', '0:00:05.00']);
+    await undo(); await redo();
+    assert.deepEqual((await times()).slice(0, 4), ['0:00:01.50', '0:00:03.50', '0:00:03.50', '0:00:05.00']);
+    await undo(); await undo(); await undo();
+    assert.deepEqual(await times(), original);
+
+    // A legacy 200 without actual targets must leave document, draft and dialog intact.
+    await selectPair(1);
+    legacyClipboard=true;
+    await main.focus(); await page.keyboard.press('Control+Shift+v');
+    await dialog.getByRole('checkbox', { name: '正文', exact: true }).uncheck();
+    await dialog.getByRole('checkbox', { name: '入点', exact: true }).check();
+    await dialog.getByRole('button', { name: '粘贴覆盖', exact: true }).click();
+    await dialog.getByRole('alert').waitFor();
+    assert.deepEqual(await times(), original);
+    assert.equal(await start.inputValue(), '0:00:01.00');
+    legacyClipboard=false;
+    await dialog.getByRole('button', { name: '粘贴覆盖', exact: true }).click();
+    await dialog.waitFor({ state: 'hidden' });
+    await main.focus(); await page.keyboard.press('KeyG');
+    assert.equal((await times())[0], '0:00:01.50');
+    await undo(); await undo();
+    await selectPair();
+
     // A valid active interval cannot partially commit an inverted counterpart.
     await drag('start', .5, modifier);
     await main.focus(); await page.keyboard.press('KeyG');
@@ -138,7 +187,7 @@ try {
     // Ordinary right-button end drag still affects only the active draft.
     await drag('end', 3.4, undefined, { button: 'right' });
     assert.equal(await end.inputValue(), '0:00:03.40');
-    const otherStart = await page.locator('[data-cue-id="line-1"].audio-cue-interval').evaluate(el => parseFloat(el.style.left));
+    const otherStart = await page.locator('[data-cue-id="new-line-1"].audio-cue-interval').evaluate(el => parseFloat(el.style.left));
     assert(Math.abs(otherStart - 30) < .01); await undo();
 
     // Persist pending counterparts without applying the document; restore without multi-selection.
@@ -147,7 +196,7 @@ try {
       const open = indexedDB.open('cuerelay-workspace-drafts');
       open.onsuccess = () => {
         const db = open.result, request = db.transaction('drafts').objectStore('drafts').getAll();
-        request.onsuccess = () => { db.close(); resolve(request.result.some(record => record.timing?.cueId === 'line-1'
+        request.onsuccess = () => { db.close(); resolve(request.result.some(record => record.timing?.cueId === 'new-line-1'
           && record.timing.startText === '0:00:03.50' && record.timing?.linkedTiming?.[0]?.endMs === 3500)); };
       };
     }));
@@ -158,7 +207,7 @@ try {
     assert.deepEqual(await times(), original);
     await main.focus(); await page.keyboard.press('KeyG');
     assert.deepEqual((await times()).slice(0, 4), ['0:00:01.00', '0:00:03.50', '0:00:03.50', '0:00:05.00']);
-    results.push({ platform, modifier, multiSelectionHighlight: true, gaps: true, preview: true, commit: true, undoRedo: true, cancellation: true, recovery: true });
+    results.push({ platform, modifier, multiSelectionHighlight: true, gaps: true, preview: true, commit: true, undoRedo: true, pasteOverHistory: true, cancellation: true, recovery: true });
     await context.close();
   }
   assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);

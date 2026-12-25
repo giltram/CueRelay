@@ -1,0 +1,11 @@
+{
+  "protectedFiles": 386,
+  "changed": [],
+  "testedFiles": {
+    "frontend/src/App.tsx": "fa5ca5e739aea8c5aa357f6f9cb5969d2fd2c53a0810f2bff45288adfa2a7ea2",
+    "frontend/benchmark/vad/report.mjs": "6df015deeb753f37a2e72356c37c3f810f4ba14cc9d296f4d165ea39659c600f",
+    "frontend/benchmark/vad/serve.mjs": "a5b07a3c70184537212f0157fd08416e979f48e3c6ab491d0d7a758fa9405804",
+    "frontend/benchmark/vad/report-browser.mjs": "a58ad3266ef0bc0b839ba6d426325f08da85100294333a044195c66baa17a25d",
+    "frontend/browser-tests/settings-reread-remount.mjs": "ec773c7968c5ffa8d5e97314079e1f5e13616e788abcee63831307410579da65"
+  }
+}

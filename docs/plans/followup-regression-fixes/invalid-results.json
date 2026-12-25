@@ -1,0 +1,32 @@
+[
+  {
+    "name": "numeric",
+    "exit": 1,
+    "message": [
+      "    at validateSampleIds (file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+      "    at file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/run.mjs:20:1",
+      "",
+      "Node.js v26.4.0"
+    ]
+  },
+  {
+    "name": "dup",
+    "exit": 1,
+    "message": [
+      "    at validateSampleIds (file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/manifest.mjs:10:28)",
+      "    at file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/run.mjs:20:1",
+      "",
+      "Node.js v26.4.0"
+    ]
+  },
+  {
+    "name": "empty",
+    "exit": 1,
+    "message": [
+      "    at validateSampleIds (file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+      "    at file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/run.mjs:20:1",
+      "",
+      "Node.js v26.4.0"
+    ]
+  }
+]

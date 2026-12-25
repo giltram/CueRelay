@@ -1,0 +1,2673 @@
+{
+  "conclusion": "原迟到 PATCH、点段媒体通过。新增可触发的双页写回回归和报告测试服务泄漏。孤立代理项编码是既有边界。",
+  "findings": [
+    {
+      "priority": "P2",
+      "kind": "既有竞态的新触发路径",
+      "file": "frontend/src/App.tsx:115,129-138,149-166",
+      "evidence": [
+        "order-auth-first",
+        "order-again",
+        "order-focus-first",
+        "order-prior",
+        "prior-with-refresh"
+      ]
+    },
+    {
+      "priority": "P3",
+      "kind": "测试工具新增",
+      "file": "frontend/benchmark/vad/report-browser.mjs:36-40,70",
+      "evidence": [
+        "launch"
+      ]
+    },
+    {
+      "priority": "P3",
+      "kind": "既有",
+      "file": "frontend/benchmark/vad/report.mjs:41",
+      "evidence": [
+        "cli-edge",
+        "media-edge",
+        "media-lone",
+        "media-prior-lone"
+      ]
+    }
+  ],
+  "integrity": {
+    "head": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+    "diffSHA256": "b9bfcb27d2d81a4359bded2cc72c8d50cb23db4728b54ff2f007674e63ae8312",
+    "indexSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": [
+      " M backend/ass_format/README.md",
+      " M backend/ass_format/clipboard.py",
+      " M backend/ass_format/test_clipboard.py",
+      " M backend/http_api/test_clipboard.py",
+      " M docs/architecture.md",
+      " M docs/subtitle-line-operations.md",
+      " M frontend/benchmark/vad/README.md",
+      " M frontend/benchmark/vad/benchmark.test.mjs",
+      " M frontend/benchmark/vad/evaluate.mjs",
+      " M frontend/benchmark/vad/report.mjs",
+      " M frontend/benchmark/vad/run.mjs",
+      " M frontend/benchmark/vad/search.mjs",
+      " M frontend/benchmark/vad/serve.mjs",
+      " M frontend/benchmark/vad/subtitles.mjs",
+      " M frontend/browser-tests/auto-timing-preference.mjs",
+      " M frontend/browser-tests/linked-boundaries.mjs",
+      " M frontend/package.json",
+      " M frontend/src/App.tsx",
+      " M frontend/src/account-ui/PersonalPanel.tsx",
+      " M frontend/src/account-ui/README.md",
+      " M frontend/src/contracts/message-keys.ts",
+      " M frontend/src/i18n/locales/en/projectData.json",
+      " M frontend/src/i18n/locales/zh-CN/projectData.json",
+      " M frontend/src/media/audio/README.md",
+      " M frontend/src/media/audio/audition-controller.test.ts",
+      " M frontend/src/media/audio/audition-controller.ts",
+      " M frontend/src/project-data/README.md",
+      " M frontend/src/project-data/ass-api.test.ts",
+      " M frontend/src/project-data/ass-api.ts",
+      " M frontend/src/workspace-ui/EditorWorkbench.tsx",
+      " M frontend/src/workspace-ui/README.md",
+      " M frontend/src/workspace-ui/linked-boundaries.test.ts",
+      " M frontend/src/workspace-ui/linked-boundaries.ts",
+      " M frontend/src/workspace-ui/use-line-commands.ts",
+      "?? docs/plans/followup-regression-fixes.md",
+      "?? docs/plans/followup-regression-fixes/baseline.json",
+      "?? docs/plans/followup-regression-fixes/check-cli.mjs",
+      "?? docs/plans/followup-regression-fixes/cleanup.json",
+      "?? docs/plans/followup-regression-fixes/dup.json",
+      "?? docs/plans/followup-regression-fixes/graph.py",
+      "?? docs/plans/followup-regression-fixes/integrity.json",
+      "?? docs/plans/followup-regression-fixes/invalid-results.json",
+      "?? docs/plans/followup-regression-fixes/invalid-window.json",
+      "?? docs/plans/followup-regression-fixes/mixed.json",
+      "?? docs/plans/followup-regression-fixes/numeric.json",
+      "?? docs/plans/followup-regression-fixes/results.json",
+      "?? docs/plans/incremental-review-fixes.md",
+      "?? docs/plans/incremental-review-fixes/benchmark-synthetic.json",
+      "?? docs/plans/incremental-review-fixes/imports.json",
+      "?? docs/plans/incremental-review-fixes/python-imports.json",
+      "?? docs/plans/incremental-review-fixes/results.json",
+      "?? docs/plans/late-settings-and-dot-media-fixes.md",
+      "?? docs/plans/late-settings-and-dot-media-fixes/audit-reference.mjs",
+      "?? docs/plans/late-settings-and-dot-media-fixes/before.json",
+      "?? docs/plans/late-settings-and-dot-media-fixes/cleanup.json",
+      "?? docs/plans/late-settings-and-dot-media-fixes/codec-matrix.py",
+      "?? docs/plans/late-settings-and-dot-media-fixes/commands.jsonl",
+      "?? docs/plans/late-settings-and-dot-media-fixes/final-suite.mjs",
+      "?? docs/plans/late-settings-and-dot-media-fixes/generate.py",
+      "?? docs/plans/late-settings-and-dot-media-fixes/graph.py",
+      "?? docs/plans/late-settings-and-dot-media-fixes/integrity.json",
+      "?? docs/plans/late-settings-and-dot-media-fixes/negative-cli.json",
+      "?? docs/plans/late-settings-and-dot-media-fixes/negative-cli.py",
+      "?? docs/plans/late-settings-and-dot-media-fixes/results.json",
+      "?? docs/plans/late-settings-and-dot-media-fixes/run-check.py",
+      "?? docs/plans/late-settings-and-dot-media-fixes/setup-isolation.py",
+      "?? docs/plans/late-settings-and-dot-media-fixes/status.txt",
+      "?? docs/plans/late-settings-and-dot-media-fixes/synthetic-results.json",
+      "?? docs/plans/recheck-followup-fixes.md",
+      "?? docs/plans/recheck-followup-fixes/imports.json",
+      "?? docs/plans/recheck-followup-fixes/results.json",
+      "?? docs/reviews/code-review-incremental-48b0237-d821afa.md",
+      "?? docs/reviews/code-review-incremental-48b0237-d821afa/results.json",
+      "?? docs/reviews/followup-regression-fixes-review.md",
+      "?? docs/reviews/followup-regression-fixes-review/results.json",
+      "?? docs/reviews/incremental-review-fixes-recheck-d821afa.md",
+      "?? docs/reviews/incremental-review-fixes-recheck-d821afa/results.json",
+      "?? docs/reviews/recheck-followup-fixes-review-d821afa.md",
+      "?? docs/reviews/recheck-followup-fixes-review-d821afa/results.json",
+      "?? frontend/benchmark/vad/manifest.mjs",
+      "?? frontend/benchmark/vad/report-browser.mjs",
+      "?? frontend/browser-tests/settings-reread-remount.mjs"
+    ],
+    "filesCompared": 1447,
+    "digest": "9d5a8b941bdeaeeb400e363a366fcf7d4d7c9187291929460386b44418cf6c77",
+    "protectedFiles": 437,
+    "protectedDigest": "1912a2b531c7f435821896c20a2a2d4e8b8fa2f7ebb862d7d829f7ee7d3a8bed",
+    "algorithm": "SHA256(json.dumps(path_to_sha256, sort_keys=True).encode())",
+    "prewriteEqual": true,
+    "copyDifferences": [
+      "frontend/vite.config.ts"
+    ],
+    "priorMatched": {
+      "frontend/src/App.tsx": "812b82cf2a4a637ef89d7fbbf49e36e74f46b7fc9bda95180e59914758f96e13",
+      "frontend/benchmark/vad/report.mjs": "2b9b988ae0b82a150bb481840641f3ee23506846e2de91ccedf1b05afead08fc"
+    },
+    "testedMatched": {
+      "frontend/src/App.tsx": "fa5ca5e739aea8c5aa357f6f9cb5969d2fd2c53a0810f2bff45288adfa2a7ea2",
+      "frontend/benchmark/vad/report.mjs": "6df015deeb753f37a2e72356c37c3f810f4ba14cc9d296f4d165ea39659c600f",
+      "frontend/benchmark/vad/serve.mjs": "a5b07a3c70184537212f0157fd08416e979f48e3c6ab491d0d7a758fa9405804",
+      "frontend/benchmark/vad/report-browser.mjs": "a58ad3266ef0bc0b839ba6d426325f08da85100294333a044195c66baa17a25d",
+      "frontend/browser-tests/settings-reread-remount.mjs": "ec773c7968c5ffa8d5e97314079e1f5e13616e788abcee63831307410579da65"
+    },
+    "probes": {
+      "repo/frontend/browser-tests/review-order.mjs": "7999660160966ea953e3db40547c122f97f3a4ecd9e8a5d6eb8d07d3f977a7ce",
+      "repo/frontend/review-media.mjs": "c10b3749e2c5fecfa650fdd23fe3572f861b8b9e6731e1d1a4b84637c4dd4975",
+      "launch.py": "92a48f0ab13cd1beb94eca0103955720e5f42dc3b10193275fa2623899eedf13"
+    },
+    "diffCheck": 0
+  },
+  "execution": {
+    "root": "/private/tmp/cuerelay-late-review-GLD3OPeH",
+    "env": "export TMPDIR=$T/tmp PYTHONDONTWRITEBYTECODE=1 CUERELAY_API_TARGET=http://127.0.0.1:1 npm_config_cache=$T/npm-cache BROWSER_TEST_CHANNEL=bundled",
+    "vite": "...{ envFile: false }, cacheDir: process.env.T + \"/vite-cache\" in copy, separate temporary server caches",
+    "reference": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+    "commands": {
+      "remount": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "npm run test:settings-reread-remount",
+        "exit": 1,
+        "logSHA256": "f24cd43a164dd6cc545f45c1ee10c6df7aab67c57fff833e1c8006862a4afe56",
+        "log": [
+          "",
+          "> cuerelay-workbench@0.1.0 test:settings-reread-remount",
+          "> node browser-tests/settings-reread-remount.mjs",
+          "",
+          "node:net:2145",
+          "      const error = new UVExceptionWithHostPort(rval, 'listen', address, port);",
+          "                    ^",
+          "",
+          "Error: listen EPERM: operation not permitted 127.0.0.1",
+          "    at Server.setupListenHandle [as _listen2] (node:net:2145:21)",
+          "    at listenInCluster (node:net:2224:12)",
+          "    at node:net:2448:7",
+          "    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {",
+          "  code: 'EPERM',",
+          "  errno: -1,",
+          "  syscall: 'listen',",
+          "  address: '127.0.0.1'",
+          "}",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "graph": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo",
+        "command": ".venv/bin/python /private/tmp/cuerelay-late-review-GLD3OPeH/graph.py",
+        "exit": 0,
+        "logSHA256": "6f0adcf53210542b01153b5beaff13c8ac7e9b723d928a78de0abb7ae324a369",
+        "log": [
+          "py repo 162 444 up [] added ",
+          "ts repo 327 1126 up [] added "
+        ]
+      },
+      "codec": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo",
+        "command": "env PYTHONPATH=backend .venv/bin/python -m unittest ass_format.test_clipboard",
+        "exit": 0,
+        "logSHA256": "01f751b137328f97b5d440a4fc354b498d90b679c59f8ef3510d4161e8e01b0a",
+        "log": [
+          "...........",
+          "----------------------------------------------------------------------",
+          "Ran 11 tests in 0.058s",
+          "",
+          "OK"
+        ]
+      },
+      "matrix": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo",
+        "command": "env PYTHONPATH=backend .venv/bin/python /private/tmp/cuerelay-late-review-GLD3OPeH/codec-matrix.py",
+        "exit": 0,
+        "logSHA256": "de13e2c2aff65564ebccec5c4c4cf50079eed2a6ab9e36aa034aca01d677192c",
+        "log": [
+          "300 combinations verified"
+        ]
+      },
+      "synth": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo",
+        "command": "python3 /private/tmp/cuerelay-late-review-GLD3OPeH/generate.py",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-settings-reread-remount.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check browser-tests/settings-reread-remount.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-auto-timing-preference.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check browser-tests/auto-timing-preference.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-linked-boundaries.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check browser-tests/linked-boundaries.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-benchmark.test.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/benchmark.test.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-evaluate.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/evaluate.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-manifest.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/manifest.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-report.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/report.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-report-browser.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/report-browser.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-run.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/run.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-search.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/search.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-serve.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/serve.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "syntax-subtitles.mjs": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --check benchmark/vad/subtitles.mjs",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "tsc": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node_modules/.bin/tsc --noEmit",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "bench-tsc": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node_modules/.bin/tsc --noEmit -p benchmark/vad/tsconfig.json",
+        "exit": 0,
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": []
+      },
+      "bench": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node --test benchmark/vad/benchmark.test.mjs",
+        "exit": 0,
+        "logSHA256": "99cf10fc62fae439c9c018edbc217b6d5d68c48b2d26c4505a6b45942f7c2d4b",
+        "log": [
+          "✔ exact, slight shifts and 50/100/200ms usable thresholds (1.1685ms)",
+          "✔ touching and tiny accidental crossings do not create chains (0.484875ms)",
+          "✔ merge split complex, nesting, short utterance and unique ownership (0.169209ms)",
+          "✔ union coverage never double-counts overlapping speakers (0.073958ms)",
+          "✔ empty prediction is zero, no reference is N/A (0.065167ms)",
+          "✔ window invariance and clipped boundaries never become perfect (0.149209ms)",
+          "✔ cache content/version/browser changes invalidate; truncated cache rejected (0.329333ms)",
+          "✔ cache replay agrees with default production segmenter incl tail, pauses, hard cuts (0.732542ms)",
+          "✔ ASS BOM format commas comments tags and empty; SRT supported (0.685042ms)",
+          "✔ report safely embeds hostile filenames as JSON data (0.506583ms)",
+          "✔ format dispatch accepts mixed-case SRT and ASS extensions (0.26725ms)",
+          "✔ tuning selection requires references inside the scoring window (0.265959ms)",
+          "✔ serialized aggregate preserves zero predictions and excludes unscored samples (0.324125ms)",
+          "✔ manifest IDs are nonempty unique strings before any media access (0.376667ms)",
+          "ℹ tests 14",
+          "ℹ suites 0",
+          "ℹ pass 14",
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 80.097041"
+        ]
+      },
+      "unit": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "npm test -- run --cache=false",
+        "exit": 0,
+        "logSHA256": "b133f399a7cc18bc830d5a545b7edf58cd53da53b40694e7ff6639464b0fcd8c",
+        "log": [
+          "",
+          "> cuerelay-workbench@0.1.0 pretest",
+          "> npm run i18n:check",
+          "",
+          "",
+          "> cuerelay-workbench@0.1.0 i18n:check",
+          "> node scripts/check-i18n.mjs",
+          "",
+          "Validated zh-CN, en: 1181 resource entries; semantic keys, placeholders, plural categories, backend reasons and generated key types.",
+          "",
+          "> cuerelay-workbench@0.1.0 test",
+          "> vitest run --cache=false",
+          "",
+          "The `envFile` option is deprecated, please use `envDir: false` instead.",
+          "",
+          " RUN  v5.0.5 /private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+          "",
+          "",
+          " Test Files  88 passed (88)",
+          "      Tests  809 passed (809)",
+          "   Start at  12:50:18",
+          "   Duration  2.42s (tests 43%, transform 41%, import 14%, worker 2%)",
+          "",
+          "    Isolate  88 workers spawned · ~85ms startup each (spawn + environment, per file)",
+          "             at least ~664ms faster with isolate: false — reuses workers across files instead of one per file",
+          ""
+        ]
+      },
+      "build": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "npm run build",
+        "exit": 0,
+        "logSHA256": "9928b3edbdab82f94aec72030f1d57a3eba9ebfc148e9e42f1c601a78baff7bb",
+        "log": [
+          "",
+          "> cuerelay-workbench@0.1.0 build",
+          "> npm run i18n:check && tsc --noEmit && vite build",
+          "",
+          "",
+          "> cuerelay-workbench@0.1.0 i18n:check",
+          "> node scripts/check-i18n.mjs",
+          "",
+          "Validated zh-CN, en: 1181 resource entries; semantic keys, placeholders, plural categories, backend reasons and generated key types.",
+          "The `envFile` option is deprecated, please use `envDir: false` instead.",
+          "vite v8.3.5 building client environment for production...",
+          "transforming...",
+          "✓ 387 modules transformed.",
+          "rendering chunks...",
+          "computing gzip size...",
+          "dist/index.html                                                                                 0.54 kB │ gzip:     0.34 kB",
+          "dist/open-source/texts/fonts.txt                                                                0.74 kB │ gzip:     0.46 kB",
+          "dist/open-source/texts/guid-typescript.txt                                                      0.77 kB │ gzip:     0.50 kB",
+          "dist/open-source/texts/libass-upstream.txt                                                      0.97 kB │ gzip:     0.64 kB",
+          "dist/open-source/texts/onnxruntime-common.txt                                                   1.07 kB │ gzip:     0.65 kB",
+          "dist/open-source/texts/onnxruntime-web.txt                                                      1.07 kB │ gzip:     0.65 kB",
+          "dist/open-source/texts/onnxruntime.txt                                                          1.07 kB │ gzip:     0.65 kB",
+          "dist/open-source/texts/silero-vad.txt                                                           1.07 kB │ gzip:     0.66 kB",
+          "dist/open-source/texts/i18next.txt                                                              1.08 kB │ gzip:     0.66 kB",
+          "dist/open-source/texts/react-i18next.txt                                                        1.08 kB │ gzip:     0.66 kB",
+          "dist/open-source/texts/react-dom.txt                                                            1.08 kB │ gzip:     0.66 kB",
+          "dist/open-source/texts/react.txt                                                                1.08 kB │ gzip:     0.66 kB",
+          "dist/open-source/texts/scheduler.txt                                                            1.08 kB │ gzip:     0.66 kB",
+          "dist/open-source/texts/platform.txt                                                             1.09 kB │ gzip:     0.67 kB",
+          "dist/open-source/texts/fft.js.txt                                                               1.10 kB │ gzip:     0.67 kB",
+          "dist/open-source/texts/noble-hashes.txt                                                         1.10 kB │ gzip:     0.69 kB",
+          "dist/open-source/texts/html-parse-stringify.txt                                                 1.15 kB │ gzip:     0.71 kB",
+          "dist/open-source/texts/jassub.txt                                                               1.16 kB │ gzip:     0.71 kB",
+          "dist/open-source/texts/throughput.txt                                                           1.29 kB │ gzip:     0.76 kB",
+          "dist/open-source/texts/lfa-ponyfill.txt                                                         1.29 kB │ gzip:     0.76 kB",
+          "dist/open-source/texts/brotli-upstream.txt                                                      1.30 kB │ gzip:     0.82 kB",
+          "dist/open-source/texts/dlg-upstream.txt                                                         1.43 kB │ gzip:     0.85 kB",
+          "dist/open-source/texts/protobufjs-aspromise.txt                                                 1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/texts/protobufjs-base64.txt                                                    1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/texts/protobufjs-codegen.txt                                                   1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/texts/protobufjs-eventemitter.txt                                              1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/texts/protobufjs-fetch.txt                                                     1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/texts/protobufjs-float.txt                                                     1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/texts/protobufjs-path.txt                                                      1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/texts/protobufjs-pool.txt                                                      1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/texts/protobufjs-utf8.txt                                                      1.47 kB │ gzip:     0.80 kB",
+          "dist/open-source/sources/throughput-1.0.2.tar.gz                                                1.57 kB",
+          "dist/open-source/sources/guid-typescript-1.0.9.tar.gz                                           1.78 kB",
+          "dist/open-source/texts/protobufjs.txt                                                           1.93 kB │ gzip:     1.04 kB",
+          "dist/open-source/texts/unicode.txt                                                              1.99 kB │ gzip:     1.07 kB",
+          "dist/open-source/sources/protobufjs-pool-1.1.0.tar.gz                                           2.53 kB",
+          "dist/open-source/sources/protobufjs-aspromise-1.1.2.tar.gz                                      2.56 kB",
+          "dist/open-source/sources/protobufjs-path-1.1.2.tar.gz                                           2.65 kB",
+          "dist/open-source/sources/protobufjs-base64-1.1.2.tar.gz                                         3.19 kB",
+          "dist/open-source/sources/protobufjs-eventemitter-1.1.1.tar.gz                                   3.34 kB",
+          "dist/open-source/texts/aegisub.txt                                                              3.62 kB │ gzip:     1.08 kB",
+          "dist/open-source/sources/protobufjs-codegen-2.0.5.tar.gz                                        3.66 kB",
+          "dist/open-source/texts/OFL-1.1.txt                                                              4.30 kB │ gzip:     1.93 kB",
+          "dist/open-source/sources/protobufjs-fetch-1.1.1.tar.gz                                          4.45 kB",
+          "dist/assets/file-hash.worker-DXtSE5fD.js                                                        5.13 kB",
+          "dist/open-source/texts/react-source-upstream.txt                                                5.25 kB │ gzip:     1.62 kB",
+          "dist/open-source/texts/scheduler-source-upstream.txt                                            5.25 kB │ gzip:     1.62 kB",
+          "dist/open-source/sources/protobufjs-float-1.0.2.tar.gz                                          5.98 kB",
+          "dist/open-source/sources/fft.js-4.0.4.tar.gz                                                    6.39 kB",
+          "dist/open-source/index.html                                                                     8.39 kB │ gzip:     2.28 kB",
+          "dist/open-source/index.zh-CN.html                                                               8.39 kB │ gzip:     2.28 kB",
+          "dist/open-source/index.en.html                                                                  8.94 kB │ gzip:     2.16 kB",
+          "dist/open-source/texts/harfbuzz-upstream.txt                                                    9.04 kB │ gzip:     3.50 kB",
+          "dist/open-source/texts/freetype-upstream.txt                                                    9.14 kB │ gzip:     3.90 kB",
+          "dist/open-source/texts/abslink.txt                                                              9.40 kB │ gzip:     3.46 kB",
+          "dist/open-source/sources/scheduler-0.28.0.tar.gz                                                9.98 kB",
+          "dist/open-source/sources/protobufjs-utf8-1.1.2.tar.gz                                          10.55 kB",
+          "dist/open-source/texts/flatbuffers.txt                                                         11.35 kB │ gzip:     3.95 kB",
+          "dist/open-source/texts/long.txt                                                                11.35 kB │ gzip:     3.95 kB",
+          "dist/open-source/sources/html-parse-stringify-4.0.1.tar.gz                                     12.83 kB",
+          "dist/open-source/sources/platform-1.3.6.tar.gz                                                 13.95 kB",
+          "dist/open-source/sources/rvfc-polyfill-1.0.8.tar.gz                                            14.01 kB",
+          "dist/open-source/sources/abslink-1.3.1.tar.gz                                                  15.60 kB",
+          "dist/open-source/texts/mediabunny.txt                                                          16.72 kB │ gzip:     5.32 kB",
+          "dist/open-source/sources/lfa-ponyfill-1.1.1.tar.gz                                             16.82 kB",
+          "dist/open-source/release.json                                                                  21.84 kB │ gzip:     5.31 kB",
+          "dist/assets/ort-wasm-simd-threaded-BbYCYElJ.mjs                                                24.27 kB",
+          "dist/open-source/sources/react-19.3.1.tar.gz                                                   26.30 kB",
+          "dist/open-source/texts/fribidi-upstream.txt                                                    26.66 kB │ gzip:     9.55 kB",
+          "dist/open-source/sources/long-5.3.2.tar.gz                                                     27.81 kB",
+          "dist/assets/jassub-worker-rtd6KI2y.js                                                          29.77 kB",
+          "dist/open-source/LICENSE.txt                                                                   35.82 kB │ gzip:    12.39 kB",
+          "dist/open-source/texts/rvfc-polyfill.txt                                                       35.82 kB │ gzip:    12.39 kB",
+          "dist/open-source/texts/jassub-wasm-upstream.txt                                                41.98 kB │ gzip:    14.09 kB",
+          "dist/assets/fonts-pE_hQFbP.js                                                                  48.56 kB",
+          "dist/open-source/sources/flatbuffers-25.9.23.tar.gz                                            56.81 kB",
+          "dist/assets/worker-_5lvd79F.js                                                                 63.18 kB",
+          "dist/open-source/sources/onnxruntime-common-1.24.3.tar.gz                                     111.82 kB",
+          "dist/open-source/sources/react-i18next-18.0.1.tar.gz                                          134.27 kB",
+          "dist/open-source/sources/noble-hashes-2.0.1.tar.gz                                            142.07 kB",
+          "dist/open-source/sources/i18next-27.1.2.tar.gz                                                145.50 kB",
+          "dist/assets/default-jVcJgvWm.woff2                                                            145.97 kB",
+          "dist/assets/audition.worker-CC2cE-qI.js                                                       177.48 kB",
+          "dist/assets/audio.worker-Da1QudLg.js                                                          186.27 kB",
+          "dist/assets/vad.worker-CVz39jV5.js                                                            250.38 kB",
+          "dist/assets/keyframes.worker-BzT2haML.js                                                      322.26 kB",
+          "dist/open-source/texts/onnxruntime-third-party.txt                                            325.05 kB │ gzip:    45.72 kB",
+          "dist/open-source/sources/libass-fbe73bf18bd98e3ba14ce6d5e4bd1ba202a25ef4.tar.gz               379.62 kB",
+          "dist/open-source/THIRD_PARTY_NOTICES.txt                                                      561.95 kB │ gzip:   107.00 kB",
+          "dist/open-source/sources/protobufjs-7.6.6.tar.gz                                              642.31 kB",
+          "dist/open-source/sources/brotli-028fb5a23661f123017c060daa546b55cf4bde29.tar.gz               646.47 kB",
+          "dist/open-source/sources/dlg-395ccad2c1e0daae535c4d20bb0a3f2424648e17.tar.gz                  837.07 kB",
+          "dist/open-source/sources/react-dom-19.3.1.tar.gz                                            1,408.89 kB",
+          "dist/open-source/sources/jassub-2.5.23.tar.gz                                               2,052.93 kB",
+          "dist/assets/jassub-worker-CkfUMbe_.wasm                                                     2,110.10 kB │ gzip:   908.71 kB",
+          "dist/open-source/sources/fribidi-68162babff4f39c4e2dc164a5e825af93bda9983.tar.gz            2,144.20 kB",
+          "dist/assets/jassub-worker-modern-Bwy5Vua-.wasm                                              2,189.91 kB │ gzip:   930.78 kB",
+          "dist/open-source/sources/mediabunny-1.62.0.tar.gz                                           2,260.21 kB",
+          "dist/open-source/sources/freetype-0a0221a1347e2f1e07c395263540026e9a0aa7c7.tar.gz           2,517.88 kB",
+          "dist/assets/NotoSansSC-Regular-1QBZ4P5s.otf                                                 8,331.33 kB",
+          "dist/open-source/sources/scheduler-source-1d34f91dfde6bba84d08b683aaba164c7194dacb.tar.gz  10,252.63 kB",
+          "dist/open-source/sources/react-source-61aa00df822d0eb76d0362eb8b6fdd3527693efe.tar.gz      10,260.90 kB",
+          "dist/open-source/sources/cuerelay-source.tar.gz                                            11,668.81 kB",
+          "dist/assets/ort-wasm-simd-threaded-1QYQn1Hs.wasm                                           12,361.74 kB │ gzip: 3,197.89 kB",
+          "dist/open-source/sources/jassub-wasm-482a2fed6c8976550f09383e90d92b6ac3360fc9.tar.gz       13,741.13 kB",
+          "dist/open-source/sources/onnxruntime-web-1.24.3.tar.gz                                     30,643.01 kB",
+          "dist/open-source/sources/harfbuzz-30485ee8c3d43c553afb9d78b9924cb71c8d2f19.tar.gz          36,331.25 kB",
+          "dist/assets/index-_HuCHCU-.css                                                                 45.62 kB │ gzip:     9.60 kB",
+          "dist/assets/index-CTqujIQG.js                                                               1,207.18 kB │ gzip:   375.04 kB",
+          "",
+          "✓ built in 10.34s",
+          "[plugin builtin:vite-reporter] ",
+          "(!) Some chunks are larger than 500 kB after minification. Consider:",
+          "- Using dynamic import() to code-split the application",
+          "- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting",
+          "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+          "\u001b[33m[PLUGIN_TIMINGS] \u001b[0mJavaScript callbacks ran for 10.1s of this 10.3s build (97%).",
+          "The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):",
+          "  - plugin open-source-release buildStart (92%, 9.6s, 1 call)",
+          "Additional callback time came from the callbacks below and from callbacks under 1s.",
+          "2 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:",
+          "  - plugin vite:worker-import-meta-url transform (6 calls)",
+          "  - plugin vite:asset load (3 calls)",
+          "See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.",
+          ""
+        ]
+      },
+      "remount-retry": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "npm run test:settings-reread-remount",
+        "exit": 0,
+        "logSHA256": "749c66eaca7137016f5197dba9fa04040ea867474d638b49ab0158206e587a87",
+        "log": [
+          "",
+          "> cuerelay-workbench@0.1.0 test:settings-reread-remount",
+          "> node browser-tests/settings-reread-remount.mjs",
+          "",
+          "{\"scenario\":\"same-field\",\"remounted\":{\"experimental\":false,\"audio\":\"spectrum\"},\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":4,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"same-field\",\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":4,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"retry-failure\",\"remounted\":{\"experimental\":false,\"audio\":\"spectrum\"},\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":4,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"retry-failure\",\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":4,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"late-patch\",\"remounted\":{\"experimental\":false,\"audio\":\"spectrum\"},\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":2,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"late-patch\",\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":2,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"late-patch-cross-field\",\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"shortcut_overrides\":{},\"mouse_sets_cue_boundary\":false}],\"reads\":1,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"waveform\",\"mouse_sets_cue_boundary\":false,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"late-patch-account\",\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":2,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"waveform\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"cross-field\",\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"shortcut_overrides\":{},\"mouse_sets_cue_boundary\":false}],\"reads\":3,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"waveform\",\"mouse_sets_cue_boundary\":false,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"refresh-order\",\"remounted\":{\"experimental\":false,\"audio\":\"spectrum\"},\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":6,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"refresh-order\",\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":6,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}",
+          "{\"scenario\":\"account\",\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":4,\"preferences\":{\"1\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"waveform\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},\"2\":{\"language_preference\":\"zh-CN\",\"handbook_seen\":true,\"shortcut_overrides\":{},\"audio_display_mode\":\"spectrum\",\"mouse_sets_cue_boundary\":true,\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false}}}"
+        ]
+      },
+      "report": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node benchmark/vad/report-browser.mjs",
+        "exit": 0,
+        "logSHA256": "46675e5955b0ba05851afe70022ce2f12747a177954bbbe45cb577c0403d711c",
+        "log": [
+          "{\"id\":\"outside\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=outside\",\"duration\":1,\"error\":0}}",
+          "{\"id\":\"inside<&\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=inside%3C%26\",\"duration\":1,\"error\":0}}",
+          "{\"id\":\"second\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=second\",\"duration\":1,\"error\":0}}",
+          "{\"id\":\"hold\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=hold\",\"duration\":1,\"error\":0}}",
+          "{\"id\":\"unrated\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=unrated\",\"duration\":1,\"error\":0}}",
+          "{\"id\":\".\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=.\",\"duration\":1,\"error\":0}}",
+          "{\"id\":\"..\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=..\",\"duration\":1,\"error\":0}}",
+          "{\"id\":\"__proto__\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=__proto__\",\"duration\":1,\"error\":0}}",
+          "{\"id\":\"甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>\",\"loaded\":{\"src\":\"http://127.0.0.1:53723/media?id=%E7%94%B2%F0%9F%8D%83%20%26%22%25%3F%23%2F%3C%2Fscript%3E%3Cb%20id%3D%22marker%22%3Ex%3C%2Fb%3E\",\"duration\":1,\"error\":0}}",
+          "{\"tuningId\":\"inside<&\",\"findings\":\"outside：缺少有效对白参考，未评分。\\n\\ninside<&：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。\\n\\nsecond：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。未参与本轮选择。\\n\\nhold：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。这是独立留出结果，不参与选择；可用率变化 0.0 个百分点。\\n\\nunrated：清单指定不评分。\\n\\n.：清单指定不评分。\\n\\n..：清单指定不评分。\\n\\n__proto__：清单指定不评分。\\n\\n甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>：清单指定不评分。\",\"errors\":[]}"
+        ]
+      },
+      "browser-suite": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node browser-tests/review-suite.mjs",
+        "exit": 0,
+        "logSHA256": "3ba022ff0f490b6f1cfe0de4bb1912a5a56761d1c313182c3be62bc404294107",
+        "log": [
+          "PASS saved choice remote-first: fresh remote preference wins, including two later refreshes",
+          "PASS saved choice initial-first: fresh remote preference wins, including two later refreshes",
+          "PASS choice lifecycle: pending/failed choice survives hydration; successful retry yields to remote refresh",
+          "PASS initial GET: login + language save finishes hydration and preserves unrelated server fields",
+          "PASS audio PATCH: old full response cannot overwrite a later successful language save",
+          "PASS shortcuts PATCH: old full response cannot overwrite a later successful language save",
+          "PASS language PATCH: old full response preserves a later successful audio save",
+          "SUITE settings-response-races 0",
+          "PASS personal: saved export, invalid file, selective import, conflict retention, unrelated drafts preserved",
+          "PASS personal language import replaces a failed optimistic language choice",
+          "PASS personal imported fields are consumed once; later saves survive section remount and a fresh import still applies",
+          "PASS organization: type check, permissions opt-in, only selected panel refreshes",
+          "PASS glossary: explicit overwrite help, selected request, ambiguous originals disabled without blocking other groups",
+          "PASS late pre-save GET preserves saved name/description, newer drafts and the next save revision without false conflicts",
+          "PASS project imports preserve name/description drafts and block remote overwrites until explicit review",
+          "PASS project refresh failure retains drafts and revision-only changes still allow conflict-free saves",
+          "PASS project: merge summary, desktop/mobile layout, metadata draft preserved, archived export only",
+          "{\"artifacts\":\"/private/tmp/cuerelay-late-review-GLD3OPeH/tmp/cuerelay-settings-transfer-ui-KV74fX\",\"writes\":18,\"errors\":[],\"unexpected\":[]}",
+          "SUITE settings-transfer 0",
+          "{",
+          "  \"browser\": \"147.0.7727.101\",",
+          "  \"pendingControlsDisabled\": true,",
+          "  \"submittedVersionConfirmed\": true,",
+          "  \"failedDraftPreserved\": true,",
+          "  \"editingRestored\": true,",
+          "  \"errors\": [],",
+          "  \"unexpected\": []",
+          "}",
+          "SUITE personal-settings-pending 0",
+          "{\"browser\":\"151.0.7922.34\",\"results\":[{\"platform\":\"Win32\",\"modifier\":\"Control\",\"multiSelectionHighlight\":true,\"gaps\":true,\"preview\":true,\"commit\":true,\"undoRedo\":true,\"pasteOverHistory\":true,\"cancellation\":true,\"recovery\":true},{\"platform\":\"MacIntel\",\"modifier\":\"Meta\",\"multiSelectionHighlight\":true,\"gaps\":true,\"preview\":true,\"commit\":true,\"undoRedo\":true,\"pasteOverHistory\":true,\"cancellation\":true,\"recovery\":true}],\"artifacts\":\"/private/tmp/cuerelay-late-review-GLD3OPeH/tmp/cuerelay-linked-boundaries-mm9Rom\",\"errors\":[],\"unexpected\":[]}",
+          "SUITE linked-boundaries 0",
+          "PASS {",
+          "  \"browser\": \"151.0.7922.34\",",
+          "  \"artifacts\": \"/private/tmp/cuerelay-late-review-GLD3OPeH/tmp/cuerelay-audition-4uQejm\",",
+          "  \"offline\": [",
+          "    {",
+          "      \"start\": 0.01,",
+          "      \"end\": 0.011,",
+          "      \"outside\": 0,",
+          "      \"error\": 0",
+          "    },",
+          "    {",
+          "      \"start\": 1.99,",
+          "      \"end\": 2.03,",
+          "      \"outside\": 0,",
+          "      \"error\": 0",
+          "    },",
+          "    {",
+          "      \"start\": 0.123,",
+          "      \"end\": 15.123,",
+          "      \"outside\": 0,",
+          "      \"error\": 0",
+          "    }",
+          "  ],",
+          "  \"stall\": {",
+          "    \"before\": 0.224,",
+          "    \"after\": 0.304,",
+          "    \"out\": 0.25,",
+          "    \"peak\": 0.125,",
+          "    \"afterOutPeak\": 0,",
+          "    \"blocks\": 170,",
+          "    \"phase\": \"finished\"",
+          "  },",
+          "  \"liveEnd\": [",
+          "    {",
+          "      \"originalEnd\": 1200,",
+          "      \"finalEnd\": 650,",
+          "      \"insideError\": 0,",
+          "      \"insideFrames\": 31104,",
+          "      \"firstMismatch\": null,",
+          "      \"afterOutPeak\": 0,",
+          "      \"phase\": \"finished\"",
+          "    },",
+          "    {",
+          "      \"originalEnd\": 800,",
+          "      \"finalEnd\": 1200,",
+          "      \"insideError\": 0,",
+          "      \"insideFrames\": 57503,",
+          "      \"firstMismatch\": null,",
+          "      \"afterOutPeak\": 0,",
+          "      \"phase\": \"finished\"",
+          "    }",
+          "  ],",
+          "  \"lifecycle\": true,",
+          "  \"loopSelection\": true,",
+          "  \"liveBoundaryEdits\": true,",
+          "  \"workbench\": true,",
+          "  \"shortcutFocus\": {",
+          "    \"mouseButtons\": true,",
+          "    \"rightClickFromInput\": true,",
+          "    \"sliderEnterAndSpace\": true,",
+          "    \"nativeTabActivation\": true,",
+          "    \"typingAndComposition\": true,",
+          "    \"timeButtonsRemoved\": true,",
+          "    \"errors\": []",
+          "  }",
+          "}",
+          "SUITE audio-audition 0"
+        ]
+      },
+      "invalid-numeric": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/numeric.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "ad6c7c6cf7fa7e433d26874c28d29b379cb81f16bd89005e8250eaa503ae5733",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8",
+          "      throw new Error(`清单第 ${index + 1} 项：ID 必须是非空字符串`);",
+          "            ^",
+          "",
+          "Error: 清单第 2 项：ID 必须是非空字符串",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "invalid-boolean": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/boolean.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "ad6c7c6cf7fa7e433d26874c28d29b379cb81f16bd89005e8250eaa503ae5733",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8",
+          "      throw new Error(`清单第 ${index + 1} 项：ID 必须是非空字符串`);",
+          "            ^",
+          "",
+          "Error: 清单第 2 项：ID 必须是非空字符串",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "invalid-null": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/null.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "ad6c7c6cf7fa7e433d26874c28d29b379cb81f16bd89005e8250eaa503ae5733",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8",
+          "      throw new Error(`清单第 ${index + 1} 项：ID 必须是非空字符串`);",
+          "            ^",
+          "",
+          "Error: 清单第 2 项：ID 必须是非空字符串",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "invalid-obj": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/obj.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "ad6c7c6cf7fa7e433d26874c28d29b379cb81f16bd89005e8250eaa503ae5733",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8",
+          "      throw new Error(`清单第 ${index + 1} 项：ID 必须是非空字符串`);",
+          "            ^",
+          "",
+          "Error: 清单第 2 项：ID 必须是非空字符串",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "invalid-arr": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/arr.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "ad6c7c6cf7fa7e433d26874c28d29b379cb81f16bd89005e8250eaa503ae5733",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8",
+          "      throw new Error(`清单第 ${index + 1} 项：ID 必须是非空字符串`);",
+          "            ^",
+          "",
+          "Error: 清单第 2 项：ID 必须是非空字符串",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "invalid-blank": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/blank.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "ad6c7c6cf7fa7e433d26874c28d29b379cb81f16bd89005e8250eaa503ae5733",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8",
+          "      throw new Error(`清单第 ${index + 1} 项：ID 必须是非空字符串`);",
+          "            ^",
+          "",
+          "Error: 清单第 2 项：ID 必须是非空字符串",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "invalid-empty": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/empty.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "ad6c7c6cf7fa7e433d26874c28d29b379cb81f16bd89005e8250eaa503ae5733",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8",
+          "      throw new Error(`清单第 ${index + 1} 项：ID 必须是非空字符串`);",
+          "            ^",
+          "",
+          "Error: 清单第 2 项：ID 必须是非空字符串",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "invalid-dup": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/dup.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "824d20931a67bedef9ec894c850557194e6ace505d5dd37fb658b0f8810af818",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:10",
+          "    if (ids.has(id)) throw new Error(`清单第 ${index + 1} 项：重复 ID ${JSON.stringify(id)}`);",
+          "                           ^",
+          "",
+          "Error: 清单第 2 项：重复 ID \"ok\"",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:10:28)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "invalid-missing": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/missing-input VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/missing.json node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "252601ad78e4d1286263481f2a6708b14b47cf6952cfa4c48785cc51e19063dd",
+        "log": [
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8",
+          "      throw new Error(`清单第 ${index + 1} 项：ID 必须是非空字符串`);",
+          "            ^",
+          "",
+          "Error: 清单第 1 项：ID 必须是非空字符串",
+          "    at validateSampleIds (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:20:1",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "mixed": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/mixed.json VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/synth node benchmark/vad/run.mjs",
+        "exit": 0,
+        "logSHA256": "9eabc2fdb908beea776fe77bb21cc6da4e84f4a1be0b0f1bcb53acab3c979d09",
+        "log": [
+          "{\"id\":\"outside\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"boundary\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"hold\",\"video\":\"beta.mp4\",\"subtitle\":\"beta.AsS\",\"duration\":3,\"styles\":{\"s\":2},\"valid\":2,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"second\",\"video\":\"beta.mp4\",\"subtitle\":\"beta.AsS\",\"duration\":3,\"styles\":{\"s\":2},\"valid\":2,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"unrated\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"empty\",\"video\":\"beta.mp4\",\"subtitle\":\"beta.AsS\",\"duration\":3,\"styles\":{\"s\":2},\"valid\":0,\"excluded\":2,\"anomalies\":[],\"warning\":\"缺少有效对白参考，未评分；如已补充对白请更新清单样式及角色\"}",
+          "{\"id\":\"__proto__\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\".\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"..\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "真实推理开始 outside",
+          "完成 outside { hit: false, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 boundary { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 hold { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 甲🍃 &\"%?#/</script><b id=\"marker\">x</b> { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 second { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 unrated { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 empty { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 __proto__ { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 . { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 .. { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "{",
+          "  \"report\": \"/private/tmp/cuerelay-late-review-GLD3OPeH/repo/.local-vad-benchmark/report.html\",",
+          "  \"search\": {",
+          "    \"tuningId\": \"甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>\",",
+          "    \"candidates\": 41,",
+          "    \"elapsedMs\": 0.5529170000002068,",
+          "    \"selected\": {",
+          "      \"enter\": 0.5,",
+          "      \"exit\": 0.35,",
+          "      \"silence\": 0.3,",
+          "      \"minimum\": 0.25,",
+          "      \"pre\": 0.08,",
+          "      \"post\": 0.12,",
+          "      \"maximum\": 12",
+          "    },",
+          "    \"selectedName\": \"default\",",
+          "    \"defaultRank\": 1,",
+          "    \"rule\": \"仅 甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参\"",
+          "  },",
+          "  \"aggregate\": {",
+          "    \"baseline\": {",
+          "      \"referenceCount\": 5,",
+          "      \"usable200\": 0,",
+          "      \"usableRate\": 0,",
+          "      \"precision\": 0,",
+          "      \"recall\": 0,",
+          "      \"f1\": 0,",
+          "      \"iou\": 0",
+          "    },",
+          "    \"selected\": {",
+          "      \"referenceCount\": 5,",
+          "      \"usable200\": 0,",
+          "      \"usableRate\": 0,",
+          "      \"precision\": 0,",
+          "      \"recall\": 0,",
+          "      \"f1\": 0,",
+          "      \"iou\": 0",
+          "    }",
+          "  }",
+          "}"
+        ]
+      },
+      "windows": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "env VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/windows.json VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/synth node benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSHA256": "53614221b6d98e7fa4f8c979893bcf86f2b2df68d8bfd02a519ef734ad3dbb45",
+        "log": [
+          "{\"id\":\"outside\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"boundary\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "完成 outside { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "完成 boundary { hit: true, elapsedMs: 550.3000000119209, predictions: 0 }",
+          "file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/search.mjs:30",
+          "  if(!sample)throw Error('没有评分窗口内含有效参考的调参样本: '+tuning.map(s=>`${s.id} [${s.startMs}, ${s.duration*1000})ms`).join(', '));",
+          "                   ^",
+          "",
+          "Error: 没有评分窗口内含有效参考的调参样本: outside [2000, 3000)ms, boundary [1900, 3000)ms",
+          "    at selectTuningSample (file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/search.mjs:30:20)",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/run.mjs:82:14",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "auto": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo",
+        "command": "node frontend/browser-tests/auto-timing-preference.mjs",
+        "exit": 0,
+        "logSHA256": "583e51ec254ef0d203c6fa90b570daf882c4fd96b5dd2c8b6ad8be155298ea12",
+        "log": [
+          "{",
+          "  \"artifacts\": \"/private/tmp/cuerelay-late-review-GLD3OPeH/tmp/cuerelay-vad-preference-Agx2Kz\",",
+          "  \"checks\": [",
+          "    \"default hidden\",",
+          "    \"experimental checkbox\",",
+          "    \"failure preserves draft\",",
+          "    \"save and reload\",",
+          "    \"workspace entry\",",
+          "    \"disable cancels worker without editing cues\",",
+          "    \"stale GET respects saved opt-in\",",
+          "    \"disable hides entry\",",
+          "    \"account isolation\",",
+          "    \"remote untouched preference omitted\",",
+          "    \"local edited preference survives refresh\",",
+          "    \"untouched delayed PATCH cannot overwrite newer GET\",",
+          "    \"two-page explicit delayed PATCH revalidates\",",
+          "    \"failed revalidation preserves draft\"",
+          "  ],",
+          "  \"errors\": []",
+          "}"
+        ]
+      },
+      "order-late": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node browser-tests/review-order.mjs late",
+        "exit": 0,
+        "logSHA256": "bbeb4e3c8a206386b9710499df135422d93a6ee6914d2722bbe54cd0fb95662c",
+        "log": [
+          "{\"mode\":\"late\",\"trace\":[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",2,[false,\"spectrum\"],[]],[\"release\",\"GET\",[false,\"spectrum\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"spectrum\"]],[\"A\",\"PATCH\",[true,\"spectrum\"],\"sent\"]],\"mounted\":[false,\"spectrum\"],\"expected\":[false,\"spectrum\"],\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":2,\"server\":[true,\"spectrum\"],\"errors\":[],\"events\":[]}"
+        ]
+      },
+      "order-failure": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node browser-tests/review-order.mjs failure",
+        "exit": 0,
+        "logSHA256": "b5d90bbd5b754dbf94a20b7aaf8a4028e9d9277fc91f6584dc4f46a480ddf09c",
+        "log": [
+          "{\"mode\":\"failure\",\"trace\":[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",2,[false,\"spectrum\"],[]],[\"release\",\"GET\",[false,\"spectrum\"],503],[\"preRemount\",[false,\"spectrum\"],[false,\"spectrum\"]],[\"A\",\"PATCH\",[true,\"spectrum\"],\"sent\"]],\"mounted\":[false,\"spectrum\"],\"expected\":[false,\"spectrum\"],\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":2,\"server\":[true,\"spectrum\"],\"errors\":[],\"events\":[]}"
+        ]
+      },
+      "order-auth-first": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node browser-tests/review-order.mjs auth-first",
+        "exit": 1,
+        "logSHA256": "8d3ce813c4440b5f39f464636c8e1231b79477ed30d36f7dce044a2bad79e806",
+        "log": [
+          "{\"mode\":\"auth-first\",\"trace\":[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",2,[false,\"spectrum\"],[]],[\"B\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"B\",\"PATCH\",[false,\"waveform\"],\"sent\"],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"spectrum\"],200],[\"release\",\"GET\",[false,\"waveform\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"waveform\"]],[\"A\",\"PATCH\",[true,\"spectrum\"],\"sent\"]],\"mounted\":[false,\"spectrum\"],\"expected\":[false,\"waveform\"],\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":3,\"server\":[true,\"spectrum\"],\"errors\":[],\"events\":[\"focus\"]}",
+          "[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",2,[false,\"spectrum\"],[]],[\"B\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"B\",\"PATCH\",[false,\"waveform\"],\"sent\"],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"spectrum\"],200],[\"release\",\"GET\",[false,\"waveform\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"waveform\"]],[\"A\",\"PATCH\",[true,\"spectrum\"],\"sent\"]]",
+          "node:internal/modules/run_main:107",
+          "    triggerUncaughtException(",
+          "    ^",
+          "",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "+ actual - expected",
+          "",
+          "+ 'spectrum'",
+          "- 'waveform'",
+          "",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/browser-tests/review-order.mjs:70:9 {",
+          "  generatedMessage: true,",
+          "  code: 'ERR_ASSERTION',",
+          "  actual: 'spectrum',",
+          "  expected: 'waveform',",
+          "  operator: 'strictEqual',",
+          "  diff: 'simple'",
+          "}",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "launch": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "python3 /private/tmp/cuerelay-late-review-GLD3OPeH/launch.py",
+        "exit": 1,
+        "logSHA256": "f3f3f254c53367b63fccffefc472d672a8b26616e770f0da3353b1df6d52024c",
+        "log": [
+          "{\"parent\": 59032, \"exit\": 1, \"after1s\": [\"59050     1 /opt/homebrew/Cellar/node/26.4.0/bin/node /private/tmp/cuerelay-late-review-GLD3OPeH/launch-test/cuerelay-report-http-AuejQT/frontend/benchmark/vad/serve.mjs\"], \"files\": [\"/private/tmp/cuerelay-late-review-GLD3OPeH/launch-test/cuerelay-report-http-AuejQT\"]}",
+          "remaining []",
+          "Traceback (most recent call last):",
+          "  File \"/private/tmp/cuerelay-late-review-GLD3OPeH/launch.py\", line 22, in <module>",
+          "    assert not left,'report service outlived failed test'",
+          "AssertionError: report service outlived failed test"
+        ]
+      },
+      "order-focus-first": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node browser-tests/review-order.mjs focus-first",
+        "exit": 0,
+        "logSHA256": "383649e8b5ea224c44c077ef40b7910d73bd80b172e180cd60d0598af6f2d357",
+        "log": [
+          "{\"mode\":\"focus-first\",\"trace\":[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",2,[false,\"spectrum\"],[]],[\"B\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"B\",\"PATCH\",[false,\"waveform\"],\"sent\"],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"waveform\"],200],[\"release\",\"GET\",[false,\"spectrum\"],200],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"waveform\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"waveform\"]],[\"A\",\"PATCH\",[true,\"waveform\"],\"sent\"]],\"mounted\":[false,\"waveform\"],\"expected\":[false,\"waveform\"],\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":4,\"server\":[true,\"waveform\"],\"errors\":[],\"events\":[\"focus\"]}"
+        ]
+      },
+      "order-prior": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/prior/frontend",
+        "command": "node browser-tests/review-order.mjs prior",
+        "exit": 0,
+        "logSHA256": "e0f79aae5343a308191bf6a257d36245654b54bee9229f4c194c9c304d225b80",
+        "log": [
+          "{\"mode\":\"prior\",\"trace\":[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"beforeFocus\",1,[true,\"spectrum\"],[]],[\"B\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"B\",\"PATCH\",[false,\"waveform\"],\"sent\"],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"waveform\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"waveform\"]],[\"A\",\"PATCH\",[true,\"waveform\"],\"sent\"]],\"mounted\":[false,\"waveform\"],\"expected\":[false,\"waveform\"],\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":2,\"server\":[true,\"waveform\"],\"errors\":[],\"events\":[\"focus\"]}"
+        ]
+      },
+      "media-cli": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node review-media.mjs cli",
+        "exit": 0,
+        "logSHA256": "c3de5b2434e8e3a1779b31cf326061b6b2035cdfa88d76d716bd82749a1b2a7f",
+        "log": [
+          "{\"id\":\"outside\",\"url\":\"http://127.0.0.1:54401/media?id=outside\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"boundary\",\"url\":\"http://127.0.0.1:54401/media?id=boundary\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"hold\",\"url\":\"http://127.0.0.1:54401/media?id=hold\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>\",\"url\":\"http://127.0.0.1:54401/media?id=%E7%94%B2%F0%9F%8D%83%20%26%22%25%3F%23%2F%3C%2Fscript%3E%3Cb%20id%3D%22marker%22%3Ex%3C%2Fb%3E\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"second\",\"url\":\"http://127.0.0.1:54401/media?id=second\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"unrated\",\"url\":\"http://127.0.0.1:54401/media?id=unrated\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"empty\",\"url\":\"http://127.0.0.1:54401/media?id=empty\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"__proto__\",\"url\":\"http://127.0.0.1:54401/media?id=__proto__\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\".\",\"url\":\"http://127.0.0.1:54401/media?id=.\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":false}",
+          "{\"id\":\"..\",\"url\":\"http://127.0.0.1:54401/media?id=..\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":false}",
+          "{\"mode\":\"cli\",\"count\":10,\"errors\":[],\"unknown404\":7,\"post\":405}"
+        ]
+      },
+      "media-chars": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node review-media.mjs chars",
+        "exit": 0,
+        "logSHA256": "a8aea9e634db15c9ada4ded1db40c5f7d603f0030796d297aae7b4dbc4289afc",
+        "log": [
+          "{\"id\":\".\",\"url\":\"http://127.0.0.1:54420/media?id=.\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":0,\"head\":200,\"ranges\":[206,206,416],\"legacy\":false}",
+          "{\"id\":\"..\",\"url\":\"http://127.0.0.1:54420/media?id=..\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":1,\"head\":200,\"ranges\":[206,206,416],\"legacy\":false}",
+          "{\"id\":\".+\",\"url\":\"http://127.0.0.1:54420/media?id=.%2B\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":2,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\".. \",\"url\":\"http://127.0.0.1:54420/media?id=..%20\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":3,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\" .\",\"url\":\"http://127.0.0.1:54420/media?id=%20.\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":4,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"%2e\",\"url\":\"http://127.0.0.1:54420/media?id=%252e\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":5,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"%2E%2E\",\"url\":\"http://127.0.0.1:54420/media?id=%252E%252E\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":6,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"/\",\"url\":\"http://127.0.0.1:54420/media?id=%2F\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":7,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"%2F\",\"url\":\"http://127.0.0.1:54420/media?id=%252F\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":8,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"+\",\"url\":\"http://127.0.0.1:54420/media?id=%2B\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":9,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"%\",\"url\":\"http://127.0.0.1:54420/media?id=%25\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":10,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"a b\",\"url\":\"http://127.0.0.1:54420/media?id=a%20b\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":11,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"a+b\",\"url\":\"http://127.0.0.1:54420/media?id=a%2Bb\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":12,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"a%20b\",\"url\":\"http://127.0.0.1:54420/media?id=a%2520b\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":13,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"甲🍃\",\"url\":\"http://127.0.0.1:54420/media?id=%E7%94%B2%F0%9F%8D%83\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":14,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"'!?/#&=;\",\"url\":\"http://127.0.0.1:54420/media?id=%27!%3F%2F%23%26%3D%3B\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":15,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"x\\r\\ny\",\"url\":\"http://127.0.0.1:54420/media?id=x%0D%0Ay\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":16,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"a\\u0000b\",\"url\":\"http://127.0.0.1:54420/media?id=a%00b\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":17,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"﻿a\",\"url\":\"http://127.0.0.1:54420/media?id=%EF%BB%BFa\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":18,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"a\",\"url\":\"http://127.0.0.1:54420/media?id=a\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":19,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"é\",\"url\":\"http://127.0.0.1:54420/media?id=%C3%A9\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":20,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"é\",\"url\":\"http://127.0.0.1:54420/media?id=e%CC%81\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":21,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"__proto__\",\"url\":\"http://127.0.0.1:54420/media?id=__proto__\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":22,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"constructor\",\"url\":\"http://127.0.0.1:54420/media?id=constructor\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":23,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"toString\",\"url\":\"http://127.0.0.1:54420/media?id=toString\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":24,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"../a\",\"url\":\"http://127.0.0.1:54420/media?id=..%2Fa\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":25,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"a\\\\b\",\"url\":\"http://127.0.0.1:54420/media?id=a%5Cb\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":26,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"7\",\"url\":\"http://127.0.0.1:54420/media?id=7\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":27,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"07\",\"url\":\"http://127.0.0.1:54420/media?id=07\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":28,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"</script><i id=marker>\",\"url\":\"http://127.0.0.1:54420/media?id=%3C%2Fscript%3E%3Ci%20id%3Dmarker%3E\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":29,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"mode\":\"chars\",\"count\":30,\"errors\":[],\"unknown404\":7,\"post\":405}"
+        ]
+      },
+      "media-lone": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node review-media.mjs lone",
+        "exit": 1,
+        "logSHA256": "03ee020627836e8def4a3ed716a49fca7ae79eee0b231520b4954a371a74d986",
+        "log": [
+          "{\"id\":\"safe\",\"url\":\"http://127.0.0.1:54457/media?id=safe\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":0,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"mode\":\"lone\",\"id\":\"raw\\ud800\",\"errors\":[\"URI malformed\"],\"src\":null}",
+          "node:internal/modules/run_main:107",
+          "    triggerUncaughtException(",
+          "    ^",
+          "",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+          "+ actual - expected",
+          "",
+          "+ [",
+          "+   'URI malformed'",
+          "+ ]",
+          "- []",
+          "",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/review-media.mjs:42:11 {",
+          "  generatedMessage: true,",
+          "  code: 'ERR_ASSERTION',",
+          "  actual: [ 'URI malformed' ],",
+          "  expected: [],",
+          "  operator: 'deepStrictEqual',",
+          "  diff: 'simple'",
+          "}",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "media-prior-lone": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node review-media.mjs prior-lone",
+        "exit": 1,
+        "logSHA256": "1df7a5e88e7c4aed329a196728a1e57a69f1d8cd71e78c92a72dbc3b9e31e4ab",
+        "log": [
+          "{\"id\":\"safe\",\"url\":\"http://127.0.0.1:54463/media/safe\",\"duration\":3,\"error\":0,\"bytes\":4602,\"tail\":0,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"mode\":\"prior-lone\",\"id\":\"raw\\ud800\",\"errors\":[\"URI malformed\"],\"src\":null}",
+          "node:internal/modules/run_main:107",
+          "    triggerUncaughtException(",
+          "    ^",
+          "",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+          "+ actual - expected",
+          "",
+          "+ [",
+          "+   'URI malformed'",
+          "+ ]",
+          "- []",
+          "",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/review-media.mjs:42:11 {",
+          "  generatedMessage: true,",
+          "  code: 'ERR_ASSERTION',",
+          "  actual: [ 'URI malformed' ],",
+          "  expected: [],",
+          "  operator: 'deepStrictEqual',",
+          "  diff: 'simple'",
+          "}",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "order-again": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend",
+        "command": "node browser-tests/review-order.mjs auth-first",
+        "exit": 1,
+        "logSHA256": "8d3ce813c4440b5f39f464636c8e1231b79477ed30d36f7dce044a2bad79e806",
+        "log": [
+          "{\"mode\":\"auth-first\",\"trace\":[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",2,[false,\"spectrum\"],[]],[\"B\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"B\",\"PATCH\",[false,\"waveform\"],\"sent\"],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"spectrum\"],200],[\"release\",\"GET\",[false,\"waveform\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"waveform\"]],[\"A\",\"PATCH\",[true,\"spectrum\"],\"sent\"]],\"mounted\":[false,\"spectrum\"],\"expected\":[false,\"waveform\"],\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":3,\"server\":[true,\"spectrum\"],\"errors\":[],\"events\":[\"focus\"]}",
+          "[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",2,[false,\"spectrum\"],[]],[\"B\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"B\",\"PATCH\",[false,\"waveform\"],\"sent\"],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"spectrum\"],200],[\"release\",\"GET\",[false,\"waveform\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"waveform\"]],[\"A\",\"PATCH\",[true,\"spectrum\"],\"sent\"]]",
+          "node:internal/modules/run_main:107",
+          "    triggerUncaughtException(",
+          "    ^",
+          "",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "+ actual - expected",
+          "",
+          "+ 'spectrum'",
+          "- 'waveform'",
+          "",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/browser-tests/review-order.mjs:70:9 {",
+          "  generatedMessage: true,",
+          "  code: 'ERR_ASSERTION',",
+          "  actual: 'spectrum',",
+          "  expected: 'waveform',",
+          "  operator: 'strictEqual',",
+          "  diff: 'simple'",
+          "}",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "cli-edge": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/edge/frontend",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-late-review-GLD3OPeH/synth VAD_MANIFEST=/private/tmp/cuerelay-late-review-GLD3OPeH/surrogate.json node benchmark/vad/run.mjs",
+        "exit": 0,
+        "logSHA256": "c34474510a21ae244643e875fbad0040fa2de5f4a102bb4f6a3d2a541683fd9d",
+        "log": [
+          "{\"id\":\"outside\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"boundary\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"hold\",\"video\":\"beta.mp4\",\"subtitle\":\"beta.AsS\",\"duration\":3,\"styles\":{\"s\":2},\"valid\":2,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"second\",\"video\":\"beta.mp4\",\"subtitle\":\"beta.AsS\",\"duration\":3,\"styles\":{\"s\":2},\"valid\":2,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"unrated\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"empty\",\"video\":\"beta.mp4\",\"subtitle\":\"beta.AsS\",\"duration\":3,\"styles\":{\"s\":2},\"valid\":0,\"excluded\":2,\"anomalies\":[],\"warning\":\"缺少有效对白参考，未评分；如已补充对白请更新清单样式及角色\"}",
+          "{\"id\":\"__proto__\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\".\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"..\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "{\"id\":\"raw\\ud800\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+          "真实推理开始 outside",
+          "完成 outside { hit: false, elapsedMs: 473, predictions: 0 }",
+          "完成 boundary { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 hold { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 甲🍃 &\"%?#/</script><b id=\"marker\">x</b> { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 second { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 unrated { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 empty { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 __proto__ { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 . { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 .. { hit: true, elapsedMs: 473, predictions: 0 }",
+          "完成 raw� { hit: true, elapsedMs: 473, predictions: 0 }",
+          "{",
+          "  \"report\": \"/private/tmp/cuerelay-late-review-GLD3OPeH/edge/.local-vad-benchmark/report.html\",",
+          "  \"search\": {",
+          "    \"tuningId\": \"甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>\",",
+          "    \"candidates\": 41,",
+          "    \"elapsedMs\": 0.5122080000001006,",
+          "    \"selected\": {",
+          "      \"enter\": 0.5,",
+          "      \"exit\": 0.35,",
+          "      \"silence\": 0.3,",
+          "      \"minimum\": 0.25,",
+          "      \"pre\": 0.08,",
+          "      \"post\": 0.12,",
+          "      \"maximum\": 12",
+          "    },",
+          "    \"selectedName\": \"default\",",
+          "    \"defaultRank\": 1,",
+          "    \"rule\": \"仅 甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参\"",
+          "  },",
+          "  \"aggregate\": {",
+          "    \"baseline\": {",
+          "      \"referenceCount\": 5,",
+          "      \"usable200\": 0,",
+          "      \"usableRate\": 0,",
+          "      \"precision\": 0,",
+          "      \"recall\": 0,",
+          "      \"f1\": 0,",
+          "      \"iou\": 0",
+          "    },",
+          "    \"selected\": {",
+          "      \"referenceCount\": 5,",
+          "      \"usable200\": 0,",
+          "      \"usableRate\": 0,",
+          "      \"precision\": 0,",
+          "      \"recall\": 0,",
+          "      \"f1\": 0,",
+          "      \"iou\": 0",
+          "    }",
+          "  }",
+          "}"
+        ]
+      },
+      "media-edge": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/edge/frontend",
+        "command": "node review-cli-edge.mjs lone",
+        "exit": 1,
+        "logSHA256": "762fcc9f5ba12df4372cdb62429d44bada59309e1c55bdaf8fa5b4d15f44b5f1",
+        "log": [
+          "{\"id\":\"outside\",\"url\":\"http://127.0.0.1:54618/media?id=outside\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"boundary\",\"url\":\"http://127.0.0.1:54618/media?id=boundary\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"hold\",\"url\":\"http://127.0.0.1:54618/media?id=hold\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"甲🍃 &\\\"%?#/</script><b id=\\\"marker\\\">x</b>\",\"url\":\"http://127.0.0.1:54618/media?id=%E7%94%B2%F0%9F%8D%83%20%26%22%25%3F%23%2F%3C%2Fscript%3E%3Cb%20id%3D%22marker%22%3Ex%3C%2Fb%3E\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"second\",\"url\":\"http://127.0.0.1:54618/media?id=second\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"unrated\",\"url\":\"http://127.0.0.1:54618/media?id=unrated\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"empty\",\"url\":\"http://127.0.0.1:54618/media?id=empty\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\"__proto__\",\"url\":\"http://127.0.0.1:54618/media?id=__proto__\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":true}",
+          "{\"id\":\".\",\"url\":\"http://127.0.0.1:54618/media?id=.\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":false}",
+          "{\"id\":\"..\",\"url\":\"http://127.0.0.1:54618/media?id=..\",\"duration\":3,\"error\":0,\"bytes\":4601,\"tail\":50,\"head\":200,\"ranges\":[206,206,416],\"legacy\":false}",
+          "{\"mode\":\"lone\",\"id\":\"raw\\ud800\",\"errors\":[\"URI malformed\"],\"src\":null}",
+          "node:internal/modules/run_main:107",
+          "    triggerUncaughtException(",
+          "    ^",
+          "",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+          "+ actual - expected",
+          "",
+          "+ [",
+          "+   'URI malformed'",
+          "+ ]",
+          "- []",
+          "",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/edge/frontend/review-cli-edge.mjs:42:11 {",
+          "  generatedMessage: true,",
+          "  code: 'ERR_ASSERTION',",
+          "  actual: [ 'URI malformed' ],",
+          "  expected: [],",
+          "  operator: 'deepStrictEqual',",
+          "  diff: 'simple'",
+          "}",
+          "",
+          "Node.js v26.4.0"
+        ]
+      },
+      "prior-with-refresh": {
+        "cwd": "/private/tmp/cuerelay-late-review-GLD3OPeH/prior/frontend",
+        "command": "node browser-tests/review-preexisting.mjs auth-first",
+        "exit": 1,
+        "logSHA256": "421ddd6c54669f66a597ce1660715980dab6f5c4ab64d7c8289a105fba3b21f2",
+        "log": [
+          "{\"mode\":\"auth-first\",\"trace\":[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",3,[false,\"spectrum\"],[\"focus\"]],[\"B\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"B\",\"PATCH\",[false,\"waveform\"],\"sent\"],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"spectrum\"],200],[\"release\",\"GET\",[false,\"waveform\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"waveform\"]],[\"A\",\"PATCH\",[true,\"spectrum\"],\"sent\"]],\"mounted\":[false,\"spectrum\"],\"expected\":[false,\"waveform\"],\"patches\":[{\"audio_display_mode\":\"waveform\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":false},{\"audio_display_mode\":\"spectrum\",\"show_keyframes\":true,\"show_video_keyframes\":true,\"show_auto_timing\":true}],\"reads\":4,\"server\":[true,\"spectrum\"],\"errors\":[],\"events\":[\"focus\",\"focus\"]}",
+          "[[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"A\",\"PATCH\",[true,\"waveform\"],\"held\"],[\"A\",\"PATCH\",[false,\"spectrum\"],\"sent\"],[\"A\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"release\",\"PATCH\",[true,\"waveform\"],200],[\"A\",\"GET\",[false,\"spectrum\"],\"held\"],[\"beforeFocus\",3,[false,\"spectrum\"],[\"focus\"]],[\"B\",\"GET\",[false,\"spectrum\"],\"sent\"],[\"B\",\"PATCH\",[false,\"waveform\"],\"sent\"],[\"A\",\"GET\",[false,\"waveform\"],\"held\"],[\"release\",\"GET\",[false,\"spectrum\"],200],[\"release\",\"GET\",[false,\"waveform\"],200],[\"preRemount\",[false,\"spectrum\"],[false,\"waveform\"]],[\"A\",\"PATCH\",[true,\"spectrum\"],\"sent\"]]",
+          "node:internal/modules/run_main:107",
+          "    triggerUncaughtException(",
+          "    ^",
+          "",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          "+ actual - expected",
+          "",
+          "+ 'spectrum'",
+          "- 'waveform'",
+          "",
+          "    at file:///private/tmp/cuerelay-late-review-GLD3OPeH/prior/frontend/browser-tests/review-preexisting.mjs:71:9 {",
+          "  generatedMessage: true,",
+          "  code: 'ERR_ASSERTION',",
+          "  actual: 'spectrum',",
+          "  expected: 'waveform',",
+          "  operator: 'strictEqual',",
+          "  diff: 'simple'",
+          "}",
+          "",
+          "Node.js v26.4.0"
+        ]
+      }
+    },
+    "suite": [
+      "SUITE settings-response-races 0",
+      "SUITE settings-transfer 0",
+      "SUITE personal-settings-pending 0",
+      "SUITE linked-boundaries 0",
+      "SUITE audio-audition 0"
+    ],
+    "auxiliary": {
+      "metadata": "首次读取前轮 additions 当作字典报 AttributeError (Python 1)，按 changes 字典复核成功 (0)",
+      "hashTool": "shasum locale fallback, Python SHA-256 independently checked"
+    }
+  },
+  "settings": {
+    "legend": "二元组为 [show_auto_timing, audio_display_mode]。beforeFocus 记录此时 A 页读取次数、表单与事件。prior-with-refresh 特意提前 focus。",
+    "probes": {
+      "order-late": {
+        "mode": "late",
+        "trace": [
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "release",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "held"
+          ],
+          [
+            "beforeFocus",
+            2,
+            [
+              false,
+              "spectrum"
+            ],
+            []
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            200
+          ],
+          [
+            "preRemount",
+            [
+              false,
+              "spectrum"
+            ],
+            [
+              false,
+              "spectrum"
+            ]
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "spectrum"
+            ],
+            "sent"
+          ]
+        ],
+        "mounted": [
+          false,
+          "spectrum"
+        ],
+        "expected": [
+          false,
+          "spectrum"
+        ],
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 2,
+        "server": [
+          true,
+          "spectrum"
+        ],
+        "errors": [],
+        "events": []
+      },
+      "order-failure": {
+        "mode": "failure",
+        "trace": [
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "release",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "held"
+          ],
+          [
+            "beforeFocus",
+            2,
+            [
+              false,
+              "spectrum"
+            ],
+            []
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            503
+          ],
+          [
+            "preRemount",
+            [
+              false,
+              "spectrum"
+            ],
+            [
+              false,
+              "spectrum"
+            ]
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "spectrum"
+            ],
+            "sent"
+          ]
+        ],
+        "mounted": [
+          false,
+          "spectrum"
+        ],
+        "expected": [
+          false,
+          "spectrum"
+        ],
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 2,
+        "server": [
+          true,
+          "spectrum"
+        ],
+        "errors": [],
+        "events": []
+      },
+      "order-auth-first": {
+        "mode": "auth-first",
+        "trace": [
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "release",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "held"
+          ],
+          [
+            "beforeFocus",
+            2,
+            [
+              false,
+              "spectrum"
+            ],
+            []
+          ],
+          [
+            "B",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "B",
+            "PATCH",
+            [
+              false,
+              "waveform"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            200
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "preRemount",
+            [
+              false,
+              "spectrum"
+            ],
+            [
+              false,
+              "waveform"
+            ]
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "spectrum"
+            ],
+            "sent"
+          ]
+        ],
+        "mounted": [
+          false,
+          "spectrum"
+        ],
+        "expected": [
+          false,
+          "waveform"
+        ],
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 3,
+        "server": [
+          true,
+          "spectrum"
+        ],
+        "errors": [],
+        "events": [
+          "focus"
+        ]
+      },
+      "order-focus-first": {
+        "mode": "focus-first",
+        "trace": [
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "release",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "held"
+          ],
+          [
+            "beforeFocus",
+            2,
+            [
+              false,
+              "spectrum"
+            ],
+            []
+          ],
+          [
+            "B",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "B",
+            "PATCH",
+            [
+              false,
+              "waveform"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            200
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "preRemount",
+            [
+              false,
+              "spectrum"
+            ],
+            [
+              false,
+              "waveform"
+            ]
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "sent"
+          ]
+        ],
+        "mounted": [
+          false,
+          "waveform"
+        ],
+        "expected": [
+          false,
+          "waveform"
+        ],
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 4,
+        "server": [
+          true,
+          "waveform"
+        ],
+        "errors": [],
+        "events": [
+          "focus"
+        ]
+      },
+      "order-prior": {
+        "mode": "prior",
+        "trace": [
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "release",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "beforeFocus",
+            1,
+            [
+              true,
+              "spectrum"
+            ],
+            []
+          ],
+          [
+            "B",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "B",
+            "PATCH",
+            [
+              false,
+              "waveform"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "preRemount",
+            [
+              false,
+              "spectrum"
+            ],
+            [
+              false,
+              "waveform"
+            ]
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "sent"
+          ]
+        ],
+        "mounted": [
+          false,
+          "waveform"
+        ],
+        "expected": [
+          false,
+          "waveform"
+        ],
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 2,
+        "server": [
+          true,
+          "waveform"
+        ],
+        "errors": [],
+        "events": [
+          "focus"
+        ]
+      },
+      "order-again": {
+        "mode": "auth-first",
+        "trace": [
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "release",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "held"
+          ],
+          [
+            "beforeFocus",
+            2,
+            [
+              false,
+              "spectrum"
+            ],
+            []
+          ],
+          [
+            "B",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "B",
+            "PATCH",
+            [
+              false,
+              "waveform"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            200
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "preRemount",
+            [
+              false,
+              "spectrum"
+            ],
+            [
+              false,
+              "waveform"
+            ]
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "spectrum"
+            ],
+            "sent"
+          ]
+        ],
+        "mounted": [
+          false,
+          "spectrum"
+        ],
+        "expected": [
+          false,
+          "waveform"
+        ],
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 3,
+        "server": [
+          true,
+          "spectrum"
+        ],
+        "errors": [],
+        "events": [
+          "focus"
+        ]
+      },
+      "prior-with-refresh": {
+        "mode": "auth-first",
+        "trace": [
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "release",
+            "PATCH",
+            [
+              true,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "held"
+          ],
+          [
+            "beforeFocus",
+            3,
+            [
+              false,
+              "spectrum"
+            ],
+            [
+              "focus"
+            ]
+          ],
+          [
+            "B",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            "sent"
+          ],
+          [
+            "B",
+            "PATCH",
+            [
+              false,
+              "waveform"
+            ],
+            "sent"
+          ],
+          [
+            "A",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            "held"
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "spectrum"
+            ],
+            200
+          ],
+          [
+            "release",
+            "GET",
+            [
+              false,
+              "waveform"
+            ],
+            200
+          ],
+          [
+            "preRemount",
+            [
+              false,
+              "spectrum"
+            ],
+            [
+              false,
+              "waveform"
+            ]
+          ],
+          [
+            "A",
+            "PATCH",
+            [
+              true,
+              "spectrum"
+            ],
+            "sent"
+          ]
+        ],
+        "mounted": [
+          false,
+          "spectrum"
+        ],
+        "expected": [
+          false,
+          "waveform"
+        ],
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 4,
+        "server": [
+          true,
+          "spectrum"
+        ],
+        "errors": [],
+        "events": [
+          "focus",
+          "focus"
+        ]
+      }
+    }
+  },
+  "vad": {
+    "mixedManifest": [
+      {
+        "id": "outside",
+        "match": "alpha",
+        "role": "tune",
+        "styles": [
+          "s"
+        ],
+        "startMs": 2000,
+        "basis": "alpha"
+      },
+      {
+        "id": "boundary",
+        "match": "alpha",
+        "role": "tune",
+        "styles": [
+          "s"
+        ],
+        "startMs": 1900,
+        "basis": "alpha"
+      },
+      {
+        "id": "hold",
+        "match": "beta",
+        "role": "validation",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "beta"
+      },
+      {
+        "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+        "match": "alpha",
+        "role": "tune",
+        "styles": [
+          "s"
+        ],
+        "startMs": 1000,
+        "basis": "alpha"
+      },
+      {
+        "id": "second",
+        "match": "beta",
+        "role": "tune",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "beta"
+      },
+      {
+        "id": "unrated",
+        "match": "alpha",
+        "role": "unscored",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "alpha"
+      },
+      {
+        "id": "empty",
+        "match": "beta",
+        "role": "validation",
+        "styles": [],
+        "startMs": 0,
+        "basis": "beta"
+      },
+      {
+        "id": "__proto__",
+        "match": "alpha",
+        "role": "unscored",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "alpha"
+      },
+      {
+        "id": ".",
+        "match": "alpha",
+        "role": "unscored",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "alpha"
+      },
+      {
+        "id": "..",
+        "match": "alpha",
+        "role": "unscored",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "alpha"
+      }
+    ],
+    "search": {
+      "tuningId": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+      "candidates": 41,
+      "elapsedMs": 0.5529170000002068,
+      "selected": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "selectedName": "default",
+      "defaultRank": 1,
+      "rule": "仅 甲🍃 &\"%?#/</script><b id=\"marker\">x</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+    },
+    "aggregate": {
+      "baseline": {
+        "referenceCount": 5,
+        "usable200": 0,
+        "usableRate": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0
+      },
+      "selected": {
+        "referenceCount": 5,
+        "usable200": 0,
+        "usableRate": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0
+      }
+    },
+    "samples": [
+      {
+        "id": "outside",
+        "rows": 1,
+        "hit": false,
+        "scored": false
+      },
+      {
+        "id": "boundary",
+        "rows": 1,
+        "hit": true,
+        "scored": false
+      },
+      {
+        "id": "hold",
+        "rows": 2,
+        "hit": true,
+        "scored": true
+      },
+      {
+        "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+        "rows": 1,
+        "hit": true,
+        "scored": true
+      },
+      {
+        "id": "second",
+        "rows": 2,
+        "hit": true,
+        "scored": true
+      },
+      {
+        "id": "unrated",
+        "rows": 1,
+        "hit": true,
+        "scored": false
+      },
+      {
+        "id": "empty",
+        "rows": 0,
+        "hit": true,
+        "scored": false
+      },
+      {
+        "id": "__proto__",
+        "rows": 1,
+        "hit": true,
+        "scored": false
+      },
+      {
+        "id": ".",
+        "rows": 1,
+        "hit": true,
+        "scored": false
+      },
+      {
+        "id": "..",
+        "rows": 1,
+        "hit": true,
+        "scored": false
+      }
+    ],
+    "negative": [
+      "numeric output absent",
+      "boolean output absent",
+      "null output absent",
+      "obj output absent",
+      "arr output absent",
+      "blank output absent",
+      "empty output absent",
+      "dup output absent",
+      "missing output absent"
+    ],
+    "extraManifest": "surrogate.json 为 mixed.json 追加第六项副本，ID 设置为 raw\\ud800"
+  },
+  "cleanup": {
+    "failureProbe": {
+      "parent": 59032,
+      "exit": 1,
+      "after1s": [
+        "59050     1 /opt/homebrew/Cellar/node/26.4.0/bin/node /private/tmp/cuerelay-late-review-GLD3OPeH/launch-test/cuerelay-report-http-AuejQT/frontend/benchmark/vad/serve.mjs"
+      ],
+      "files": [
+        "/private/tmp/cuerelay-late-review-GLD3OPeH/launch-test/cuerelay-report-http-AuejQT"
+      ]
+    },
+    "missingBrowserLog": [
+      "node:internal/modules/run_main:107",
+      "    triggerUncaughtException(",
+      "    ^",
+      "",
+      "browserType.launch: Executable doesn't exist at /private/tmp/cuerelay-late-review-GLD3OPeH/launch-test/empty/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+      "╔════════════════════════════════════════════════════════════╗",
+      "║ Looks like Playwright was just installed or updated.       ║",
+      "║ Please run the following command to download new browsers: ║",
+      "║                                                            ║",
+      "║     npx playwright install                                 ║",
+      "║                                                            ║",
+      "║ <3 Playwright Team                                         ║",
+      "╚════════════════════════════════════════════════════════════╝",
+      "    at /private/tmp/cuerelay-late-review-GLD3OPeH/repo/frontend/benchmark/vad/report-browser.mjs:39:30 {",
+      "  log: [],",
+      "  name: 'Error'",
+      "}",
+      "",
+      "Node.js v26.4.0"
+    ],
+    "sandboxPs": "operation not permitted: ps (pipeline returned 0, ps status not captured; ignored)",
+    "approvedPs": [
+      {
+        "exit": 0,
+        "complete": true,
+        "matches": []
+      },
+      {
+        "exit": 0,
+        "complete": true,
+        "matches": []
+      }
+    ],
+    "filter": "ps -axo pid=,ppid=,command= by isolated path or PID 59032,59050",
+    "allSessionsClosed": true,
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "pr": false
+  }
+}

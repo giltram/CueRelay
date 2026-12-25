@@ -1,0 +1,47 @@
+[
+  {
+    "manifest": "numeric",
+    "exit": 1,
+    "outputAbsent": true
+  },
+  {
+    "manifest": "boolean",
+    "exit": 1,
+    "outputAbsent": true
+  },
+  {
+    "manifest": "null",
+    "exit": 1,
+    "outputAbsent": true
+  },
+  {
+    "manifest": "obj",
+    "exit": 1,
+    "outputAbsent": true
+  },
+  {
+    "manifest": "arr",
+    "exit": 1,
+    "outputAbsent": true
+  },
+  {
+    "manifest": "blank",
+    "exit": 1,
+    "outputAbsent": true
+  },
+  {
+    "manifest": "empty",
+    "exit": 1,
+    "outputAbsent": true
+  },
+  {
+    "manifest": "dup",
+    "exit": 1,
+    "outputAbsent": true
+  },
+  {
+    "manifest": "missing",
+    "exit": 1,
+    "outputAbsent": true
+  }
+]

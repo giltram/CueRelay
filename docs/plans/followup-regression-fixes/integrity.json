@@ -1,0 +1,16 @@
+{
+  "baselineCount": 1208,
+  "changedFromInherited": [
+    "frontend/benchmark/vad/report-browser.mjs",
+    "docs/architecture.md",
+    "frontend/benchmark/vad/README.md",
+    "frontend/benchmark/vad/benchmark.test.mjs",
+    "frontend/benchmark/vad/report.mjs",
+    "frontend/benchmark/vad/run.mjs",
+    "frontend/package.json",
+    "frontend/src/App.tsx",
+    "frontend/src/account-ui/README.md",
+    "frontend/src/project-data/ass-api.test.ts"
+  ],
+  "originalReviewAndPlanFilesUnchanged": true
+}

@@ -1,0 +1,326 @@
+{
+  "head": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+  "snapshot30": "3205d8310e65be6a6db29b3417a51f56d3bf0c78eb407bdc08172d4ac7629410",
+  "F1": {
+    "original": {
+      "before": [
+        "ids undefined",
+        "Win32 paste 0:00:03.00 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "Win32 G [ '0:00:01.00', '0:00:03.50', '0:00:03.00', '0:00:05.00' ]",
+        "ids undefined",
+        "MacIntel paste 0:00:03.00 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "MacIntel G [ '0:00:01.00', '0:00:03.50', '0:00:03.00', '0:00:05.00' ]"
+      ],
+      "after": [
+        "ids [ 'new-line-0' ]",
+        "Win32 paste 0:00:03.50 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "Win32 G [ '0:00:01.50', '0:00:03.50', '0:00:03.50', '0:00:05.00' ]",
+        "ids [ 'new-line-0' ]",
+        "MacIntel paste 0:00:03.50 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "MacIntel G [ '0:00:01.50', '0:00:03.50', '0:00:03.50', '0:00:05.00' ]"
+      ]
+    },
+    "activeWithoutDraft": {
+      "old_old": [
+        "ids undefined",
+        "Win32 paste 0:00:01.50 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "Win32 G [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "ids undefined",
+        "MacIntel paste 0:00:01.50 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "MacIntel G [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]"
+      ],
+      "new_new": [
+        "ids [ 'new-line-0' ]",
+        "Win32 paste 0:00:01.50 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "Win32 G [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "ids [ 'new-line-0' ]",
+        "MacIntel paste 0:00:01.50 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "MacIntel G [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]"
+      ],
+      "new_old": [
+        "ids undefined",
+        "Win32 paste 0:00:01.00 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "Win32 G [ '0:00:01.00', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "ids undefined",
+        "MacIntel paste 0:00:01.00 [ '0:00:01.50', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]",
+        "MacIntel G [ '0:00:01.00', '0:00:03.00', '0:00:03.00', '0:00:05.00' ]"
+      ]
+    },
+    "recovery": [
+      "[ 'new-line-0' ]\nWin32 preview ok\nrestored [\n  '0:00:01.50',\n  '0:00:03.00',\n  '0:00:03.00',\n  '0:00:05.00',\n  '0:00:04.00',\n  '0:00:06.00',\n  '0:00:07.50',\n  '0:00:08.50'\n]\napplied [\n  '0:00:01.50',\n  '0:00:03.50',\n  '0:00:03.50',\n  '0:00:05.00',\n  '0:00:04.00',\n  '0:00:06.00',\n  '0:00:07.50',\n  '0:00:08.50'\n]\nredone [\n  '0:00:01.50',\n  '0:00:03.50',\n  '0:00:03.50',\n  '0:00:05.00',\n  '0:00:04.00',\n  '0:00:06.00',\n  '0:00:07.50',\n  '0:00:08.50'\n]\n",
+      "[ 'new-line-0' ]\nMacIntel preview ok\nrestored [\n  '0:00:01.50',\n  '0:00:03.00',\n  '0:00:03.00',\n  '0:00:05.00',\n  '0:00:04.00',\n  '0:00:06.00',\n  '0:00:07.50',\n  '0:00:08.50'\n]\napplied [\n  '0:00:01.50',\n  '0:00:03.50',\n  '0:00:03.50',\n  '0:00:05.00',\n  '0:00:04.00',\n  '0:00:06.00',\n  '0:00:07.50',\n  '0:00:08.50'\n]\nredone [\n  '0:00:01.50',\n  '0:00:03.50',\n  '0:00:03.50',\n  '0:00:05.00',\n  '0:00:04.00',\n  '0:00:06.00',\n  '0:00:07.50',\n  '0:00:08.50'\n]"
+    ]
+  },
+  "F2": {
+    "before": {
+      "untouched": "before true\nsent {\n  audio_display_mode: 'waveform',\n  show_keyframes: true,\n  show_video_keyframes: true,\n  show_auto_timing: true\n} stored true",
+      "delayedExplicit": "stored false after reply true\nremount true\nrefresh true"
+    },
+    "after": {
+      "untouched": "before false\nsent {\n  audio_display_mode: 'waveform',\n  show_keyframes: true,\n  show_video_keyframes: true\n} stored false",
+      "delayedExplicit": "stored false after reply true\nremount true\nrefresh false",
+      "failureRetryOtherPage": "busy failure, retry, second page, reload [\n  {\n    audio_display_mode: 'spectrum',\n    show_keyframes: true,\n    show_video_keyframes: true,\n    show_auto_timing: true\n  },\n  {\n    audio_display_mode: 'spectrum',\n    show_keyframes: true,\n    show_video_keyframes: true,\n    show_auto_timing: true\n  },\n  {\n    audio_display_mode: 'spectrum',\n    show_keyframes: true,\n    show_video_keyframes: true,\n    show_auto_timing: true\n  },\n  {\n    audio_display_mode: 'spectrum',\n    show_keyframes: true,\n    show_video_keyframes: true,\n    show_auto_timing: false\n  },\n  {\n    audio_display_mode: 'spectrum',\n    show_keyframes: true,\n    show_video_keyframes: true\n  }\n] {\n  language_preference: 'zh-CN',\n  handbook_seen: true,\n  shortcut_overrides: {},\n  audio_display_mode: 'spectrum',\n  mouse_sets_cue_boundary: true,\n  show_keyframes: true,\n  show_video_keyframes: true,\n  show_auto_timing: false\n}"
+    }
+  },
+  "F3": {
+    "columns": [
+      "audioTimeSec",
+      "readsByReaderSec",
+      "positionMs",
+      "liveBuffers"
+    ],
+    "before": [
+      [
+        11.102,
+        [
+          [
+            [
+              1,
+              1.5
+            ]
+          ],
+          [
+            [
+              1,
+              1.5
+            ]
+          ],
+          [
+            [
+              1,
+              1.5
+            ]
+          ]
+        ],
+        1000,
+        1
+      ],
+      [
+        11.402,
+        [
+          [
+            [
+              1,
+              1.5
+            ]
+          ],
+          [
+            [
+              1,
+              1.5
+            ]
+          ],
+          [
+            [
+              1,
+              1.5
+            ]
+          ]
+        ],
+        1249.9999999999982,
+        1
+      ]
+    ],
+    "after": [
+      [
+        11.102,
+        [
+          [
+            [
+              1,
+              1.5
+            ]
+          ],
+          [
+            [
+              1,
+              1.8
+            ]
+          ]
+        ],
+        1500.9999999999995,
+        1
+      ],
+      [
+        11.402,
+        [
+          [
+            [
+              1,
+              1.5
+            ]
+          ],
+          [
+            [
+              1,
+              1.8
+            ]
+          ],
+          [
+            [
+              1,
+              1.8
+            ]
+          ]
+        ],
+        1000,
+        1
+      ]
+    ]
+  },
+  "benchmark": {
+    "beforeSingle": {
+      "tuningId": "quiet",
+      "rule": "仅 Dream：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参",
+      "ranking": 41,
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 1,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 1,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      },
+      "samples": [
+        {
+          "id": "quiet",
+          "startMs": 0,
+          "role": "tune",
+          "valid": 1,
+          "scored": true,
+          "precision": 0
+        }
+      ],
+      "html": [
+        "  '汇总（人工行加权，含调参片，仅描述）：默认 0.0% → Dream选定 0.0%；有效人工 1 行。',",
+        "  'quiet：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。',",
+        "  '仅 Dream：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参。候选 41 组，默认排名 1；选中 default；搜索 0.9ms。验证片的结果不参与排序。'"
+      ]
+    },
+    "afterMixed": {
+      "tuningId": "inside",
+      "rule": "仅 Dream：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参",
+      "ranking": 41,
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 3,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 3,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      },
+      "samples": [
+        {
+          "id": "outside",
+          "startMs": 2000,
+          "role": "tune",
+          "valid": 1,
+          "scored": false,
+          "precision": null
+        },
+        {
+          "id": "boundary",
+          "startMs": 1900,
+          "role": "tune",
+          "valid": 1,
+          "scored": false,
+          "precision": null
+        },
+        {
+          "id": "inside",
+          "startMs": 1000,
+          "role": "tune",
+          "valid": 1,
+          "scored": true,
+          "precision": 0
+        },
+        {
+          "id": "second",
+          "startMs": 0,
+          "role": "tune",
+          "valid": 1,
+          "scored": true,
+          "precision": 0
+        },
+        {
+          "id": "hold",
+          "startMs": 0,
+          "role": "validation",
+          "valid": 1,
+          "scored": true,
+          "precision": 0
+        },
+        {
+          "id": "skip",
+          "startMs": 0,
+          "role": "unscored",
+          "valid": 1,
+          "scored": false,
+          "precision": null
+        }
+      ],
+      "html": [
+        "  '汇总（人工行加权，含调参片，仅描述）：默认 0.0% → Dream选定 0.0%；有效人工 3 行。',",
+        "  'outside：缺少有效对白参考，未评分。boundary：缺少有效对白参考，未评分。inside：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。second：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。hold：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。这是独立留出结果，不参与选择；可用率变化 0.0 个百分点。skip：缺少有效对白参考，未评分。',",
+        "  '仅 Dream：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参。候选 41 组，默认排名 1；选中 default；搜索 0.6ms。验证片的结果不参与排序。'"
+      ]
+    },
+    "beforeInvalidLog": [
+      "{\"id\":\"quiet\",\"video\":\"quiet.mp4\",\"subtitle\":\"quiet.srt\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+      "完成 quiet { hit: true, elapsedMs: 454.7000000178814, predictions: 0 }",
+      "TypeError: Cannot read properties of null (reading 'usableRate')"
+    ],
+    "beforeCapsLog": [
+      "{\"id\":\"upper\",\"video\":\"quiet.mp4\",\"subtitle\":\"quiet.SRT\",\"duration\":3,\"styles\":{},\"valid\":0,\"excluded\":0,\"anomalies\":[],\"warning\":\"缺少有效对白参考，未评分；如已补充对白请更新清单样式及角色\"}",
+      "完成 upper { hit: true, elapsedMs: 454.7000000178814, predictions: 0 }",
+      "AssertionError [ERR_ASSERTION]: 至少一个有效调参样本"
+    ],
+    "beforeSingleLog": [
+      "{\"id\":\"quiet\",\"video\":\"quiet.mp4\",\"subtitle\":\"quiet.srt\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+      "完成 quiet { hit: false, elapsedMs: 454.7000000178814, predictions: 0 }",
+      "\"precision\": null,",
+      "\"precision\": null,"
+    ],
+    "afterInvalidLog": [
+      "{\"id\":\"quiet\",\"video\":\"quiet.mp4\",\"subtitle\":\"quiet.srt\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+      "完成 quiet { hit: true, elapsedMs: 451.59999999403954, predictions: 0 }",
+      "Error: 没有评分窗口内含有效参考的调参样本: quiet [2000, 3000)ms"
+    ],
+    "afterCapsLog": [
+      "{\"id\":\"upper\",\"video\":\"quiet.mp4\",\"subtitle\":\"quiet.SRT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+      "完成 upper { hit: true, elapsedMs: 451.59999999403954, predictions: 0 }",
+      "\"precision\": 0,",
+      "\"precision\": 0,"
+    ],
+    "afterSingleLog": [
+      "{\"id\":\"quiet\",\"video\":\"quiet.mp4\",\"subtitle\":\"quiet.srt\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+      "完成 quiet { hit: false, elapsedMs: 451.59999999403954, predictions: 0 }",
+      "\"precision\": 0,",
+      "\"precision\": 0,"
+    ]
+  }
+}

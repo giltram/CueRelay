@@ -10,7 +10,7 @@ import { diagnostics, provideAccountStatus } from './diagnostics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { permits } from './contracts/permissions';
 import { EditorWorkbench, type WorkbenchHandle, type WorkbenchLeaveState } from './workspace-ui/EditorWorkbench';
-import { ApiError, createAccountApi, createDefaultSettings, type Organization, type Settings, type User } from './account-ui/api';
+import { ApiError, createAccountApi, createDefaultSettings, type AccountRequest, type Organization, type Settings, type User } from './account-ui/api';
 import { LoginForm } from './account-ui/LoginForm';
 import { Modal } from './page-ui/Modal';
 import { SettingsPage } from './account-ui/SettingsPage';
@@ -52,6 +52,7 @@ export default function App() {
   const [selectedOrganizationId, setOrganizationId] = useState<number | null>(null);
   const [settings, setSettings] = useState<Settings>(createDefaultSettings);
   const [organizationSettingsReload, setOrganizationSettingsReload] = useState<Record<string, Partial<Record<SettingsSection, number>>>>({});
+  const acceptedSettingsReads = useRef(0);
   const settingsVersions = useRef<Partial<Record<keyof Settings, number>>>({});
   const acceptSavedSettings = useCallback((changes: Partial<Settings>) => {
     for (const field of Object.keys(changes) as (keyof Settings)[]) {
@@ -128,6 +129,7 @@ export default function App() {
     const readSettings = api<Settings>('/me/settings').then(preferences => {
       if (!acceptData('settings')) return;
       report('settings');
+      acceptedSettingsReads.current++;
       // A local write supersedes that field in settings reads already in flight.
       const changes = Object.fromEntries(Object.entries(preferences).filter(([key]) => {
         const field = key as keyof Settings;
@@ -136,6 +138,34 @@ export default function App() {
       setSettings(previous => ({ ...previous, ...changes })); setSettingsReady(true);
     }).catch(reason => { report('settings', reason); });
     await Promise.all([readOrganizations, readSettings]);
+  }, [api]);
+
+  // A committed PATCH snapshot can arrive after another tab's later write.
+  // Re-read overlapping refreshes or same-field saves during PATCH/GET waits
+  // before clearing the panel's draft; request order is not server commit order.
+  const settingsRequest = useCallback<AccountRequest>(async <T,>(path: string, method = 'GET', body?: unknown): Promise<T> => {
+    const version = epoch.current;
+    let reads = acceptedSettingsReads.current;
+    const patchVersions = { ...settingsVersions.current };
+    let result = await api<T>(path, method, body);
+    if (path === '/me/settings' && method === 'PATCH') {
+      if (version !== epoch.current) throw new ApiError('request_superseded', msg('accountUi.theAccountContextChangedPleaseTryAgain'));
+      const fields = Object.keys((body ?? {}) as Partial<Settings>) as (keyof Settings)[];
+      let needsRead = reads !== acceptedSettingsReads.current ||
+        fields.some(field => settingsVersions.current[field] !== patchVersions[field]);
+      while (needsRead) {
+        reads = acceptedSettingsReads.current;
+        const readVersions = { ...settingsVersions.current };
+        result = await api<T>('/me/settings');
+        if (version !== epoch.current) throw new ApiError('request_superseded', msg('accountUi.theAccountContextChangedPleaseTryAgain'));
+        // The old panel may have unmounted while a new panel saved these fields.
+        // Retry only overlapping writes; unrelated forms do not invalidate this read.
+        needsRead = reads !== acceptedSettingsReads.current ||
+          fields.some(field => settingsVersions.current[field] !== readVersions[field]);
+      }
+      if (version !== epoch.current) throw new ApiError('request_superseded', msg('accountUi.theAccountContextChangedPleaseTryAgain'));
+    }
+    return result;
   }, [api]);
 
   const accept = useCallback(async (next: User) => {
@@ -358,7 +388,7 @@ export default function App() {
           canCreate={permits(organization, 'create_style_template')} canEdit={permits(organization, 'edit_style_template')} canDelete={permits(organization, 'delete_style_template')} enabled={Boolean(user && !busy && !transition)} />}
         section={route.kind === 'organization-settings' ? 'organization' : 'personal'} header={header}
         enabled={Boolean(user && !busy && !transition)} ready={route.kind === 'organization-settings' ? organizationsReady : settingsReady}
-        request={api} settings={settings} language={language} navigate={navigate} onSettings={acceptSavedSettings}
+        request={settingsRequest} settings={settings} language={language} navigate={navigate} onSettings={acceptSavedSettings}
         reloadVersions={organizationReload} onOrganizationImported={sections => {
           setOrganizationSettingsReload(previous => {
             const versions = { ...previous[organizationReloadKey] };

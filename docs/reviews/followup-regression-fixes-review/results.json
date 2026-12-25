@@ -1,0 +1,2467 @@
+{
+  "verdict": {
+    "P1": "标准构建与独立类型检查通过",
+    "P2": "原重读路径通过。未接纳刷新的迟到 PATCH 仍会覆盖新保存，HEAD 同样复现。",
+    "P3": "非法 ID 与未评分说明通过。点段 ID 的媒体 URL 有既有缺陷。",
+    "F1-F6/R1-R3": "原触发路径未见回退",
+    "newRegressions": []
+  },
+  "findings": [
+    {
+      "priority": "P2",
+      "introduced": false,
+      "location": "frontend/src/App.tsx:147-161",
+      "evidence": [
+        "late-patch",
+        "late-patch2",
+        "baseline-patch"
+      ],
+      "impact": "未刷新时，先提交后返回的 PATCH 覆盖重挂载后的保存，后续写回 waveform"
+    },
+    {
+      "priority": "P3",
+      "introduced": false,
+      "location": "frontend/benchmark/vad/report.mjs:41",
+      "evidence": [
+        "dom",
+        "dom-valid"
+      ],
+      "impact": "合法 . 和 .. ID 在浏览器中被归一化，无法用 HTTP 加载视频"
+    },
+    {
+      "category": "测试覆盖",
+      "location": "frontend/browser-tests/settings-reread-remount.mjs:65-80",
+      "evidence": [
+        "retry"
+      ],
+      "impact": "主动刷新本身增加 reads，末尾断言无法单独证明自动重读"
+    }
+  ],
+  "integrity": {
+    "head": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+    "diff": "ac3476e1f11ee3377d0289bf9a7db732951bf062e6435481dfbc8211a4b7b723",
+    "index": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": [
+      " M backend/ass_format/README.md",
+      " M backend/ass_format/clipboard.py",
+      " M backend/ass_format/test_clipboard.py",
+      " M backend/http_api/test_clipboard.py",
+      " M docs/architecture.md",
+      " M docs/subtitle-line-operations.md",
+      " M frontend/benchmark/vad/README.md",
+      " M frontend/benchmark/vad/benchmark.test.mjs",
+      " M frontend/benchmark/vad/evaluate.mjs",
+      " M frontend/benchmark/vad/report.mjs",
+      " M frontend/benchmark/vad/run.mjs",
+      " M frontend/benchmark/vad/search.mjs",
+      " M frontend/benchmark/vad/subtitles.mjs",
+      " M frontend/browser-tests/auto-timing-preference.mjs",
+      " M frontend/browser-tests/linked-boundaries.mjs",
+      " M frontend/package.json",
+      " M frontend/src/App.tsx",
+      " M frontend/src/account-ui/PersonalPanel.tsx",
+      " M frontend/src/account-ui/README.md",
+      " M frontend/src/contracts/message-keys.ts",
+      " M frontend/src/i18n/locales/en/projectData.json",
+      " M frontend/src/i18n/locales/zh-CN/projectData.json",
+      " M frontend/src/media/audio/README.md",
+      " M frontend/src/media/audio/audition-controller.test.ts",
+      " M frontend/src/media/audio/audition-controller.ts",
+      " M frontend/src/project-data/README.md",
+      " M frontend/src/project-data/ass-api.test.ts",
+      " M frontend/src/project-data/ass-api.ts",
+      " M frontend/src/workspace-ui/EditorWorkbench.tsx",
+      " M frontend/src/workspace-ui/README.md",
+      " M frontend/src/workspace-ui/linked-boundaries.test.ts",
+      " M frontend/src/workspace-ui/linked-boundaries.ts",
+      " M frontend/src/workspace-ui/use-line-commands.ts",
+      "?? docs/plans/followup-regression-fixes.md",
+      "?? docs/plans/followup-regression-fixes/baseline.json",
+      "?? docs/plans/followup-regression-fixes/check-cli.mjs",
+      "?? docs/plans/followup-regression-fixes/cleanup.json",
+      "?? docs/plans/followup-regression-fixes/dup.json",
+      "?? docs/plans/followup-regression-fixes/graph.py",
+      "?? docs/plans/followup-regression-fixes/integrity.json",
+      "?? docs/plans/followup-regression-fixes/invalid-results.json",
+      "?? docs/plans/followup-regression-fixes/invalid-window.json",
+      "?? docs/plans/followup-regression-fixes/mixed.json",
+      "?? docs/plans/followup-regression-fixes/numeric.json",
+      "?? docs/plans/followup-regression-fixes/results.json",
+      "?? docs/plans/incremental-review-fixes.md",
+      "?? docs/plans/incremental-review-fixes/benchmark-synthetic.json",
+      "?? docs/plans/incremental-review-fixes/imports.json",
+      "?? docs/plans/incremental-review-fixes/python-imports.json",
+      "?? docs/plans/incremental-review-fixes/results.json",
+      "?? docs/plans/recheck-followup-fixes.md",
+      "?? docs/plans/recheck-followup-fixes/imports.json",
+      "?? docs/plans/recheck-followup-fixes/results.json",
+      "?? docs/reviews/code-review-incremental-48b0237-d821afa.md",
+      "?? docs/reviews/code-review-incremental-48b0237-d821afa/results.json",
+      "?? docs/reviews/incremental-review-fixes-recheck-d821afa.md",
+      "?? docs/reviews/incremental-review-fixes-recheck-d821afa/results.json",
+      "?? docs/reviews/recheck-followup-fixes-review-d821afa.md",
+      "?? docs/reviews/recheck-followup-fixes-review-d821afa/results.json",
+      "?? frontend/benchmark/vad/manifest.mjs",
+      "?? frontend/benchmark/vad/report-browser.mjs",
+      "?? frontend/browser-tests/settings-reread-remount.mjs"
+    ],
+    "filesCompared": 1394,
+    "digest": "6239a6fc36ed80605b7f2a7111ef528f9123cb03fec66e6e36f2ace66eb35b2c",
+    "algorithm": "SHA256(json.dumps(pathToSHA256,sort_keys=True)), symlinks hash link text",
+    "beforeEqualsPrewrite": true,
+    "trackedAndNonIgnoredPlusAllDocsReviewsAndPlans": true,
+    "reviewPlanFiles": 384,
+    "logs": 171,
+    "originalEvidence": {
+      "docs/plans/followup-regression-fixes/after-audio-audition.log": "a6ae488c1e1d43d3466d20012ff3e8b19f16e3c7a0dfc5f6ec49180906cd410c",
+      "docs/plans/followup-regression-fixes/after-auto-timing-preference.log": "d9754c8d4a4b589de7aa5491ab62576497ae3c5a39c0a9f9a439366740d4d671",
+      "docs/plans/followup-regression-fixes/after-benchmark-type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "docs/plans/followup-regression-fixes/after-benchmark.log": "26a612aecdabd398703d71e4396b6562a5f779897f233acb9042dbc62add9493",
+      "docs/plans/followup-regression-fixes/after-browser-suite.log": "b253b6d0a99b12ec42a8ec3bf61d3414accdd3e9251a0c05ebc53ffefc15a2c2",
+      "docs/plans/followup-regression-fixes/after-build.log": "0e8b9a576d4a066fc347f8e4e1e8b9a01c859489dfcda418872202cbc962656f",
+      "docs/plans/followup-regression-fixes/after-cli-dom-final.log": "b2627e1b454410c29ec89a7b8f7ef53987bd743605eec121ccc5a9ba64a21b11",
+      "docs/plans/followup-regression-fixes/after-cli-dom.log": "f601798088b097b9bf02c65db70af17fc7bd225be980e40748f025b712a31b06",
+      "docs/plans/followup-regression-fixes/after-cli-mixed-final.log": "39bf178cb20b81a3a99f888d058f6af2909f599e3e8ae0ded6570a8cac0ad2d5",
+      "docs/plans/followup-regression-fixes/after-cli-mixed.log": "365e73745c67e2f9e89455e4960ba80d5a6ee84ddb7597d0d3de2c7aa5b5922e",
+      "docs/plans/followup-regression-fixes/after-codec.log": "aba5ee50d66a7a5b12c97716b34b9c90c7b74b6f582e90a730fceb1bf2fb7aee",
+      "docs/plans/followup-regression-fixes/after-dup.log": "9ac458167b557e09f247b6a92fb46bda2e3d9668ef4c12c840b6dbd49aae6a55",
+      "docs/plans/followup-regression-fixes/after-empty.log": "b1551fa2201b066dc5b24b057b9273a3bac0eadc5653ebebed3122d705cc6415",
+      "docs/plans/followup-regression-fixes/after-graph.log": "ce78207661bddbf53fa0d456e441442fd41eb2bf7f05b8bab5ddc14087ae8ed3",
+      "docs/plans/followup-regression-fixes/after-http.log": "e9996670a5692a7abe33066c5dc309868ab98c40c0d9a93fbe9c17d25f06dd73",
+      "docs/plans/followup-regression-fixes/after-invalid-window.log": "a899ef4752331e2b39f583a819be64d357a58fe42ec62d83aafbeb8f5f5428e4",
+      "docs/plans/followup-regression-fixes/after-linked-boundaries.log": "f023af67611b5a9b73b2f41773d933c1d57490a0c594fae407bc072694e5c00c",
+      "docs/plans/followup-regression-fixes/after-numeric.log": "b1551fa2201b066dc5b24b057b9273a3bac0eadc5653ebebed3122d705cc6415",
+      "docs/plans/followup-regression-fixes/after-personal-settings-pending.log": "75e32421627acbf112a9ce9850936762e8d1ef1273a1498c2664bd257c168c20",
+      "docs/plans/followup-regression-fixes/after-remount-complete.log": "fb7f94f0b3a3f54b8bce435468c3adb4cc1fa6a15ca6b57147e8b421e3e60e1f",
+      "docs/plans/followup-regression-fixes/after-remount-final.log": "cacebd66072f3b3eb38f0f2ac273490602d1610741b3335bbc0ebef1cd025897",
+      "docs/plans/followup-regression-fixes/after-remount-final2.log": "cacebd66072f3b3eb38f0f2ac273490602d1610741b3335bbc0ebef1cd025897",
+      "docs/plans/followup-regression-fixes/after-remount-passed.log": "a3fc18472a6130f53121511f0c10b69408e54440f288b418bf1d9fc81c08d7c8",
+      "docs/plans/followup-regression-fixes/after-remount-verified.log": "589cc68969b732da6c976eee1c421dd4bfa2fcec16dc682f6240dcf2724755cb",
+      "docs/plans/followup-regression-fixes/after-remount.log": "72adcd76402618906cb299cfe1ab321f8558a4902920b705801e0523307ec0ff",
+      "docs/plans/followup-regression-fixes/after-report.log": "1a57c28d7bd8bf3f4e71f1267772cd49f48f9792e63faee27aec328ccd7f8f3c",
+      "docs/plans/followup-regression-fixes/after-settings-response-races.log": "5e76f6a8bc866b0aee750b0ba8a68675dca7398260da080b24ff19361da1e0ce",
+      "docs/plans/followup-regression-fixes/after-settings-transfer.log": "54ac1c3ac21f8cb51ea91f976aab54253bf3b581a196f927314a82f9fb31ed7e",
+      "docs/plans/followup-regression-fixes/after-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "docs/plans/followup-regression-fixes/after-vitest.log": "908103daf717a20075445069b28aa1a6f500a46d052ccf0597f6a56bc7bf391f",
+      "docs/plans/followup-regression-fixes/baseline.json": "df3ba54f6c50c87b06261fc60371dc583fb0e60358f515308ec1650441c4ea26",
+      "docs/plans/followup-regression-fixes/before-build.log": "3d4a23d6145a1d5ffa891afce76e91ee01846b27e49b15e1fd1d5f30eee8c43c",
+      "docs/plans/followup-regression-fixes/before-dup.log": "1a138caab120f6f438ff218c8f3a3cf02806ef560e9b4e6316f8020f9109a6cc",
+      "docs/plans/followup-regression-fixes/before-numeric.log": "574d67efab2bd9f2ccac0ae4cbdb2b6222afe78121d8e936d89b6881bcd7e2b8",
+      "docs/plans/followup-regression-fixes/before-remount.log": "f0da43331042dab22de20fa1c39ae8a23d77b8f87d416c62089a60d51640d27e",
+      "docs/plans/followup-regression-fixes/before-report.log": "8f075f44243df8a60ac84f66a16d7c650091c8940ae51019b336c19d3803f8ee",
+      "docs/plans/followup-regression-fixes/before-tsc.log": "9c6a0e8889abf163cd7869481656c61e1d165d454084084660aac47f953aec3a",
+      "docs/plans/followup-regression-fixes/before-writeback.log": "4b1d1fc344893e34d226d074aa049c4dce9b788cd1fae6c52facda84e18904c8",
+      "docs/plans/followup-regression-fixes/check-cli.mjs": "4f48f532d9fda352db1f92025772303dfa792ab513db5baf9e6076efa75c79c1",
+      "docs/plans/followup-regression-fixes/cleanup.json": "537eff9170a52352518f11c94a81d5df49b205c8f106f1900fb9691a79b58f0e",
+      "docs/plans/followup-regression-fixes/dup.json": "b7ded6c3224fcccd90c37f13480a122251550859500726ba524b325ff6523776",
+      "docs/plans/followup-regression-fixes/final-account.log": "1619a12b6245a8713b5b03f0cce4d631d84ec4924b1e139988c80a617b152688",
+      "docs/plans/followup-regression-fixes/final-build.log": "01d56f5d07cce1d2b470652ac82f33a40c2a64f3251a940bc071215ff4a7550d",
+      "docs/plans/followup-regression-fixes/final-remount.log": "c8ab78a26953b9bf162840496ebfdb5c8aeb49be46d5fe7f2a41ca0cb6f7100b",
+      "docs/plans/followup-regression-fixes/final-settings-reread.log": "458c9fb392d7ec9187d457a8f041ea8ab8bcfc85e45ea48e7184c7ae9fabb1bc",
+      "docs/plans/followup-regression-fixes/graph.py": "80831b970e84927b1a9ac7a4f18975ceeb47082e9cce3b09e247d3527173024d",
+      "docs/plans/followup-regression-fixes/integrity.json": "10c98291ddb2b382f1115e1c26f3bc119acda530ddd0134911e731864c4245c0",
+      "docs/plans/followup-regression-fixes/invalid-results.json": "e65d0de4d575494815abd9e922fe907fba1c77a915a0386daac9202663b4754e",
+      "docs/plans/followup-regression-fixes/invalid-window.json": "ca86b239f9c42c7ef6ba95fc94e0817f2123d06943d38bc570e37289844d9244",
+      "docs/plans/followup-regression-fixes/mixed.json": "40021ef5efee0661cc123af2050f3827175736bfcf22fa3f7aa4671b2cf69874",
+      "docs/plans/followup-regression-fixes/numeric.json": "ef1538ecdd31e60eb038eb1808c6a3a898e74b27f0d68a1400edd1c519a98569",
+      "docs/plans/followup-regression-fixes/results.json": "b34172d7fb39e147949ec8846c9105fa67b9ac17191911f3ee3ffb96d5ee347b",
+      "docs/plans/followup-regression-fixes.md": "e0278c44434f2ef03ecce4d358717585e2afcda612d75b6c6b3ee84f5c3b5f8e",
+      "docs/plans/incremental-review-fixes/audio-baseline-attempt.log": "4e85f5427ab212fd06d0e1704aaa587623da435bf950f1530ae01d23898512a1",
+      "docs/plans/incremental-review-fixes/audio-browser.log": "b43c179b26280caa58c0c4ab827fb07694d9c07ea1859500a2c61878f5263d6e",
+      "docs/plans/incremental-review-fixes/benchmark-before.log": "d11926634c5430d6c77e9b70e856dadf28dee56f62642e6b0dad3efbfad13374",
+      "docs/plans/incremental-review-fixes/benchmark-cli.log": "58b4e5be19e6fe67249e6525d7abe5eb224719c5848ac91780a986310c35f08a",
+      "docs/plans/incremental-review-fixes/benchmark-invalid-window.log": "6cee02335bbf918928ca9b9936089afdfbbd860da3ec20ae60d6f1d87ee151b5",
+      "docs/plans/incremental-review-fixes/benchmark-synthetic.json": "051cded3f61cf001aa870c730d1c62723c6d5aac2e5ecf83768e133244cc2cf3",
+      "docs/plans/incremental-review-fixes/benchmark-unit.log": "28ff07f24c0b32cdf2e3ba55f0d12554632400a8ca54a0c85f75d783cfe2fbc4",
+      "docs/plans/incremental-review-fixes/build.log": "4efa152f051ca78dcdde2dae47ae89fb2da200597b6e6c433b62c61847adde24",
+      "docs/plans/incremental-review-fixes/clipboard-http.log": "ef28db434f815b0f52a3e4c07c44dcbeb445e0a9b4d9d032d5a76b5fbb00a0ff",
+      "docs/plans/incremental-review-fixes/clipboard-unit.log": "5e765c14cb31806ec19aa555dca730c7006c90817928b2b8c24f5e110aab020a",
+      "docs/plans/incremental-review-fixes/f1-before.log": "0cc248db650cfb32c6a48e31383a3c889be44d8e648ce9f0c01ece4d36d59145",
+      "docs/plans/incremental-review-fixes/f1-browser.log": "0b1023c35dee13697b0b93906494a99665ad0b90514bc68c2ee396a8b80b679b",
+      "docs/plans/incremental-review-fixes/f2-before.log": "8b0e70325227081c2e013b3f43b22d004e543768c94664f7d4e5a49e0c57cc41",
+      "docs/plans/incremental-review-fixes/f2-browser.log": "0424471a3b8ddf3a2402f9dc6a8025024575c0c7c04f70b1849895f58358d8ff",
+      "docs/plans/incremental-review-fixes/f3-before.log": "66c29ecaedda57aff49c76113646b2b55485d489c7e6da64d501e2c9d46e6cbe",
+      "docs/plans/incremental-review-fixes/frontend-unit.log": "7c0e7ec65567e9ddeb820b034b74273db135380eca63c45292d32a33c9e6d79d",
+      "docs/plans/incremental-review-fixes/imports.json": "a2d644805551cf8cc186ed66f4fbc0f59fe41c5bbad2f3b2669b0185927d786e",
+      "docs/plans/incremental-review-fixes/python-imports.json": "516ccba37516c19fb19616d0f6368486d045c212e0f66ed3d44237eb184b7ea9",
+      "docs/plans/incremental-review-fixes/results.json": "ba59e216787c349331c4267254b451693f9579606b88218122afc2f2c1665deb",
+      "docs/plans/incremental-review-fixes.md": "d03555726cbd8f97d61134e292b25fba522cafba26645055501254fe06170d2a",
+      "docs/plans/recheck-followup-fixes/audio-browser.log": "ddffbc8307a91f9a30e431088daff043a9b87cea4f432390049323b20faad5ef",
+      "docs/plans/recheck-followup-fixes/benchmark-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "docs/plans/recheck-followup-fixes/benchmark-unit.log": "5eae9fa6d2fd53e5105f6533fc7e2255c5102b594c0c02aad212a7b52e5dfc21",
+      "docs/plans/recheck-followup-fixes/build.log": "8e4c22d40acd00e57140966ef79b4a3d5298d86ed51c16660df9209783ed450c",
+      "docs/plans/recheck-followup-fixes/cli.log": "8a9629e3201582e51e10c5098d1c09862299bb6eba100ea4869460a6acca3b4f",
+      "docs/plans/recheck-followup-fixes/clipboard-frontend-final.log": "0343348e10549565d3bab277dacba119326998c54d580c319840860a5eb75da3",
+      "docs/plans/recheck-followup-fixes/clipboard-http.log": "9b6a59a0d5560fccdfb8a223a651783b1e1624ad5d81d5be170ef555976c1f00",
+      "docs/plans/recheck-followup-fixes/clipboard-unit.log": "747b40c74f541763e048afb661ee5784d5ffea4c0c4446ca99b288a3e78e48e1",
+      "docs/plans/recheck-followup-fixes/frontend-unit.log": "411193bcfb9439a61e217f633c518529262ee0e68c9c6a183841278efe99c178",
+      "docs/plans/recheck-followup-fixes/i18n.log": "8b9a41464be1ddef0bd18816da6f716acbb2c7df81032b634a26542e982c9bab",
+      "docs/plans/recheck-followup-fixes/imports.json": "eb043057d7a3ebcd1a8ae20476554faa8fc60f8721bb5548fa5a92dc043f8942",
+      "docs/plans/recheck-followup-fixes/r1-after.log": "ed9564997772aa3153852ebf3177391a930fdcc00808f7a006d6803434150388",
+      "docs/plans/recheck-followup-fixes/r1-before.log": "4ebc79f0d33a5fc16faf6492e2c95cd4e3db7671296c82eb0c73b072b36491bb",
+      "docs/plans/recheck-followup-fixes/r1-unit-before.log": "4970776d6466735f9bcc444360a38ff226f3b54940daa7f0595dc598bf529777",
+      "docs/plans/recheck-followup-fixes/r2-after.log": "36980c1e163e9dd5c86e03019de554544fdf391d04b667e2caa234423126501a",
+      "docs/plans/recheck-followup-fixes/r2-before.log": "4ed7c86dc7fae6ba6c1a883e6ea5f79cbab576fc153cf52368f04c87ec2981f6",
+      "docs/plans/recheck-followup-fixes/r3-after.log": "2da431191ca2e4446a60bbd45bf8e7f482d42f52bc7c67e936866b35a1014b8e",
+      "docs/plans/recheck-followup-fixes/r3-before.log": "46fa7225dc0d75d0185c98eb45111027bad1204fca5c8a2d9fd17e4a77ff798e",
+      "docs/plans/recheck-followup-fixes/results.json": "3c6c948916a8539a600d8c22619c70f9af03aff245e31e9deb87c1f1705d1656",
+      "docs/plans/recheck-followup-fixes/settings-races.log": "5e76f6a8bc866b0aee750b0ba8a68675dca7398260da080b24ff19361da1e0ce",
+      "docs/plans/recheck-followup-fixes/typecheck.log": "9c6a0e8889abf163cd7869481656c61e1d165d454084084660aac47f953aec3a",
+      "docs/plans/recheck-followup-fixes.md": "ecd8345a0e64cf871b410070f22a4cf15c33d990b7c8eb204a3f5672e671b780",
+      "docs/reviews/code-review-incremental-48b0237-d821afa/results.json": "1798eb264d136d0d02dc3440ac671d5d5fe8d87288d11edff0a7b31bb362b709",
+      "docs/reviews/code-review-incremental-48b0237-d821afa.md": "1e17ecd1358c23c48a53ea6b922de6a52db30604f302fc9beeeb5e35e302f0e4",
+      "docs/reviews/incremental-review-fixes-recheck-d821afa/results.json": "229656afbe4b51f894174ab2af1f723f4b5918fa27d7b470b701d7ecbb8d6acc",
+      "docs/reviews/incremental-review-fixes-recheck-d821afa.md": "02eacb4fc76ee93827dc578eb4fb897aea536f11f4744d9e438061816077e948",
+      "docs/reviews/recheck-followup-fixes-review-d821afa/results.json": "94975cfa91641f8a749cf44b2cd62c99a660f0d8574d7165d693aebb28c563a4",
+      "docs/reviews/recheck-followup-fixes-review-d821afa.md": "9ec69e8c2f17808c80102ed083eae4079f368b48632cccb106c5a6d89eb121ea"
+    },
+    "changes": {
+      "backend/ass_format/README.md": "862b1aacdb230a1452a19aa7b8d60d3e6dd67981b32fd7aa539540af9cce163c",
+      "backend/ass_format/clipboard.py": "d69be6115f30dc7559430c508b846a82bad98d2682dcf8504684352127653bd1",
+      "backend/ass_format/test_clipboard.py": "c4be50f298ac580405504f9d2304333bd99052506d0c6e81e9d2832d039c6761",
+      "backend/http_api/test_clipboard.py": "3e6e15b14c77c99c8c6295e53ab6875888e4c98e5621f642b2f03bddf1eb0402",
+      "docs/architecture.md": "7b3a4e0ae49157bb24a1c783ba0fc267bef36e0a43a5918111bb863bfbccb009",
+      "docs/subtitle-line-operations.md": "1f3571f21d43c6cc5ab60fbe4307e40c914364a60c903b77220050f64052b9a6",
+      "frontend/benchmark/vad/README.md": "99c47a094ebcb8946c901eb193b3aaeab8567e4bb3a8314b3e3a1fac510c2b1c",
+      "frontend/benchmark/vad/benchmark.test.mjs": "20277c6a2916768a0b6e7d432246c73bf4b59ad4dad32592b252f8913bf7b0c8",
+      "frontend/benchmark/vad/evaluate.mjs": "0a85123e2e03d12c9b274427341c70d90ff88743de539d96dd929c3cb96e19d8",
+      "frontend/benchmark/vad/report.mjs": "2b9b988ae0b82a150bb481840641f3ee23506846e2de91ccedf1b05afead08fc",
+      "frontend/benchmark/vad/run.mjs": "a351ac205071aaeae4419992737f004d244ca5153ae204d2807149b068ba88aa",
+      "frontend/benchmark/vad/search.mjs": "4b35976afc49e4dff943b45785b6b50751227510842e3ea5a8560bfe93ebeece",
+      "frontend/benchmark/vad/subtitles.mjs": "33ba1d1d2cfa88290ac4a4f25c5a5752f294312362644a4cfb03324555bce987",
+      "frontend/browser-tests/auto-timing-preference.mjs": "f6d1e082c4023cf7074e4097d9d09c00eeb10234182f9ac0d99522384035d868",
+      "frontend/browser-tests/linked-boundaries.mjs": "e1de8022dc68745d0bfb3e8cc55375fa6611562461cd8d1825d9e77883bebcf8",
+      "frontend/package.json": "48ce7103c10e67e8b6a5c9062d3812d9147c3d52d2d840a1f09cfa97a29aee3a",
+      "frontend/src/App.tsx": "812b82cf2a4a637ef89d7fbbf49e36e74f46b7fc9bda95180e59914758f96e13",
+      "frontend/src/account-ui/PersonalPanel.tsx": "f510b81bfd0d9718cb81d19363374eed9b68870190c5be5acccccc17bde1fbdc",
+      "frontend/src/account-ui/README.md": "fd5f95310a0669ab74ed92a536f14c119d818114b548b122f821fc5b76a93c71",
+      "frontend/src/contracts/message-keys.ts": "73926d773f8fc34be144e6bba9f772252774280fe40ce46087fdfafa54c63b23",
+      "frontend/src/i18n/locales/en/projectData.json": "9cefd1a38979120632c51133a686ecbd7f8cbe58bd98d346c78fc6e700493780",
+      "frontend/src/i18n/locales/zh-CN/projectData.json": "904e83177e8632c42d49620ad4f49d0d93e0411379a1cd9fa5f94add85d6747a",
+      "frontend/src/media/audio/README.md": "f384d08cabf66af4eba6d4dc8f7c910834409a16db0289feac29a4148fa54126",
+      "frontend/src/media/audio/audition-controller.test.ts": "cf5c5a7cecf54a630a23729dc5d176cfef9055b1e717e49573a6609848632e89",
+      "frontend/src/media/audio/audition-controller.ts": "490bed813a1db021b7f1677c70d2724fa95a1fafd01724233119da01963f0d5a",
+      "frontend/src/project-data/README.md": "14f89c3757841e330d71f3f4e26226b8c2e5487a88711685e2140f64c41908e6",
+      "frontend/src/project-data/ass-api.test.ts": "b4d9e33546ad8db2b91d83c71e14f99a2fcd689529cfa6f9810f88337642b34d",
+      "frontend/src/project-data/ass-api.ts": "ca03625d0ebff222bea99c51495d5dd0ae099ab327066cf4ed50166ade8c603a",
+      "frontend/src/workspace-ui/EditorWorkbench.tsx": "dabca9af728c73efe1436436b755884b051ec5be6d53558013d72d9e9317c5bc",
+      "frontend/src/workspace-ui/README.md": "798cb80a76ad98d8cbbda0c286eb04ac23d0a08a58087667930835a6845e5d08",
+      "frontend/src/workspace-ui/linked-boundaries.test.ts": "61d52857d72bf54e394ebb71b9d4eb2ae7a8af8f10900b13dd43d713aa8218ad",
+      "frontend/src/workspace-ui/linked-boundaries.ts": "a0779045cab6aba5acfb754c82ff7ac1a79458146bc0be1947a8a97a8629d97a",
+      "frontend/src/workspace-ui/use-line-commands.ts": "8f96909db52480eb2bad07c9c89aef749fead367cd3048fc8b069f9c5247e120",
+      "docs/plans/followup-regression-fixes.md": "e0278c44434f2ef03ecce4d358717585e2afcda612d75b6c6b3ee84f5c3b5f8e",
+      "docs/plans/followup-regression-fixes/baseline.json": "df3ba54f6c50c87b06261fc60371dc583fb0e60358f515308ec1650441c4ea26",
+      "docs/plans/followup-regression-fixes/check-cli.mjs": "4f48f532d9fda352db1f92025772303dfa792ab513db5baf9e6076efa75c79c1",
+      "docs/plans/followup-regression-fixes/cleanup.json": "537eff9170a52352518f11c94a81d5df49b205c8f106f1900fb9691a79b58f0e",
+      "docs/plans/followup-regression-fixes/dup.json": "b7ded6c3224fcccd90c37f13480a122251550859500726ba524b325ff6523776",
+      "docs/plans/followup-regression-fixes/graph.py": "80831b970e84927b1a9ac7a4f18975ceeb47082e9cce3b09e247d3527173024d",
+      "docs/plans/followup-regression-fixes/integrity.json": "10c98291ddb2b382f1115e1c26f3bc119acda530ddd0134911e731864c4245c0",
+      "docs/plans/followup-regression-fixes/invalid-results.json": "e65d0de4d575494815abd9e922fe907fba1c77a915a0386daac9202663b4754e",
+      "docs/plans/followup-regression-fixes/invalid-window.json": "ca86b239f9c42c7ef6ba95fc94e0817f2123d06943d38bc570e37289844d9244",
+      "docs/plans/followup-regression-fixes/mixed.json": "40021ef5efee0661cc123af2050f3827175736bfcf22fa3f7aa4671b2cf69874",
+      "docs/plans/followup-regression-fixes/numeric.json": "ef1538ecdd31e60eb038eb1808c6a3a898e74b27f0d68a1400edd1c519a98569",
+      "docs/plans/followup-regression-fixes/results.json": "b34172d7fb39e147949ec8846c9105fa67b9ac17191911f3ee3ffb96d5ee347b",
+      "docs/plans/incremental-review-fixes.md": "d03555726cbd8f97d61134e292b25fba522cafba26645055501254fe06170d2a",
+      "docs/plans/incremental-review-fixes/benchmark-synthetic.json": "051cded3f61cf001aa870c730d1c62723c6d5aac2e5ecf83768e133244cc2cf3",
+      "docs/plans/incremental-review-fixes/imports.json": "a2d644805551cf8cc186ed66f4fbc0f59fe41c5bbad2f3b2669b0185927d786e",
+      "docs/plans/incremental-review-fixes/python-imports.json": "516ccba37516c19fb19616d0f6368486d045c212e0f66ed3d44237eb184b7ea9",
+      "docs/plans/incremental-review-fixes/results.json": "ba59e216787c349331c4267254b451693f9579606b88218122afc2f2c1665deb",
+      "docs/plans/recheck-followup-fixes.md": "ecd8345a0e64cf871b410070f22a4cf15c33d990b7c8eb204a3f5672e671b780",
+      "docs/plans/recheck-followup-fixes/imports.json": "eb043057d7a3ebcd1a8ae20476554faa8fc60f8721bb5548fa5a92dc043f8942",
+      "docs/plans/recheck-followup-fixes/results.json": "3c6c948916a8539a600d8c22619c70f9af03aff245e31e9deb87c1f1705d1656",
+      "docs/reviews/code-review-incremental-48b0237-d821afa.md": "1e17ecd1358c23c48a53ea6b922de6a52db30604f302fc9beeeb5e35e302f0e4",
+      "docs/reviews/code-review-incremental-48b0237-d821afa/results.json": "1798eb264d136d0d02dc3440ac671d5d5fe8d87288d11edff0a7b31bb362b709",
+      "docs/reviews/incremental-review-fixes-recheck-d821afa.md": "02eacb4fc76ee93827dc578eb4fb897aea536f11f4744d9e438061816077e948",
+      "docs/reviews/incremental-review-fixes-recheck-d821afa/results.json": "229656afbe4b51f894174ab2af1f723f4b5918fa27d7b470b701d7ecbb8d6acc",
+      "docs/reviews/recheck-followup-fixes-review-d821afa.md": "9ec69e8c2f17808c80102ed083eae4079f368b48632cccb106c5a6d89eb121ea",
+      "docs/reviews/recheck-followup-fixes-review-d821afa/results.json": "94975cfa91641f8a749cf44b2cd62c99a660f0d8574d7165d693aebb28c563a4",
+      "frontend/benchmark/vad/manifest.mjs": "e11d72e22b3e63d8a31e7f75a7bd918547d95b55820bd6946617b72ab1289890",
+      "frontend/benchmark/vad/report-browser.mjs": "94538e02ff98763558e8fdab98653c0cc2b699697324c1dd04b57d98498a2d60",
+      "frontend/browser-tests/settings-reread-remount.mjs": "50423c28840e451daa7201cf895426cffae71d08eda06165b5181da12f96215d"
+    },
+    "additions": [
+      "docs/reviews/followup-regression-fixes-review.md",
+      "docs/reviews/followup-regression-fixes-review/results.json"
+    ]
+  },
+  "execution": {
+    "root": "/private/tmp/cuerelay-audit-moGfAzGY",
+    "env": "TMPDIR=$T/tmp PYTHONDONTWRITEBYTECODE=1 CUERELAY_API_TARGET=http://127.0.0.1:1 npm_config_cache=$T/npm-cache BROWSER_TEST_CHANNEL=bundled. Vite envFile:false, local cacheDir. Copied dependencies and licence cache, .venv symlink.",
+    "runtime": "Node 26.4.0, TypeScript 7.0.2, Vitest 5.0.5, Chromium 151.0.7922.34, Chrome 147.0.7727.101",
+    "commands": [
+      {
+        "id": "graph",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": ".venv/bin/python /private/tmp/cuerelay-audit-moGfAzGY/graph.py",
+        "exit": 0,
+        "logSha256": "ce78207661bddbf53fa0d456e441442fd41eb2bf7f05b8bab5ddc14087ae8ed3"
+      },
+      {
+        "id": "codec",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env PYTHONPATH=backend .venv/bin/python -m unittest ass_format.test_clipboard",
+        "exit": 0,
+        "logSha256": "cb5cf60da919dcdc345f5a156e491cba65625dc5ecd319eb5a2720f875a8fe44"
+      },
+      {
+        "id": "http",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env PYTHONPATH=backend .venv/bin/python -m django test http_api.test_clipboard --settings=application.test_settings -v2",
+        "exit": 0,
+        "logSha256": "78f4dc61bd57b92d89c54120e95015fbb63437e82061fe94775770e829beacc3"
+      },
+      {
+        "id": "tsc",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node_modules/.bin/tsc --noEmit",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "bench-tsc",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node_modules/.bin/tsc --noEmit -p benchmark/vad/tsconfig.json",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "build",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "npm run build",
+        "exit": 0,
+        "logSha256": "5e1525f7c3aa97669237563669885bf364bdc5fc1245bef841886f74096248d7"
+      },
+      {
+        "id": "remount",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "npm run test:settings-reread-remount",
+        "exit": 1,
+        "logSha256": "f24cd43a164dd6cc545f45c1ee10c6df7aab67c57fff833e1c8006862a4afe56"
+      },
+      {
+        "id": "bench",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --test benchmark/vad/benchmark.test.mjs",
+        "exit": 0,
+        "logSha256": "314d8472675a5c00e79147ed0d0e9e6b370af3a1fe1d51d1ec014b2c3a5423fa"
+      },
+      {
+        "id": "unit",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "npm test -- run --cache=false",
+        "exit": 0,
+        "logSha256": "7c3511e06916296926932c688e7e3db0468246d72c329b2b120267e953f87826"
+      },
+      {
+        "id": "remount2",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "npm run test:settings-reread-remount",
+        "exit": 0,
+        "logSha256": "458c9fb392d7ec9187d457a8f041ea8ab8bcfc85e45ea48e7184c7ae9fabb1bc"
+      },
+      {
+        "id": "report",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node benchmark/vad/report-browser.mjs",
+        "exit": 0,
+        "logSha256": "1a57c28d7bd8bf3f4e71f1267772cd49f48f9792e63faee27aec328ccd7f8f3c"
+      },
+      {
+        "id": "auto",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "node frontend/browser-tests/auto-timing-preference.mjs",
+        "exit": 0,
+        "logSha256": "080c710fa46d354b642e26b642e4093ab4caf94228cf8c0576a0a98695b848d9"
+      },
+      {
+        "id": "suite",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node audit-suite.mjs",
+        "exit": 0,
+        "logSha256": "c2fa877e4a08e895453c0fca9708dfa76061c11deac1e8f33d3993e6c049f4eb"
+      },
+      {
+        "id": "synth",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "python3 /private/tmp/cuerelay-audit-moGfAzGY/generate.py",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "invalid-numeric",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/numeric.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "c10d7724449b26c7ce58379ff7b134ada32c0c3cee49699fc1c85014dcd4de00"
+      },
+      {
+        "id": "invalid-boolean",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/boolean.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "c10d7724449b26c7ce58379ff7b134ada32c0c3cee49699fc1c85014dcd4de00"
+      },
+      {
+        "id": "invalid-null",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/null.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "c10d7724449b26c7ce58379ff7b134ada32c0c3cee49699fc1c85014dcd4de00"
+      },
+      {
+        "id": "invalid-obj",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/obj.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "c10d7724449b26c7ce58379ff7b134ada32c0c3cee49699fc1c85014dcd4de00"
+      },
+      {
+        "id": "invalid-arr",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/arr.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "c10d7724449b26c7ce58379ff7b134ada32c0c3cee49699fc1c85014dcd4de00"
+      },
+      {
+        "id": "invalid-blank",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/blank.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "c10d7724449b26c7ce58379ff7b134ada32c0c3cee49699fc1c85014dcd4de00"
+      },
+      {
+        "id": "invalid-empty",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/empty.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "c10d7724449b26c7ce58379ff7b134ada32c0c3cee49699fc1c85014dcd4de00"
+      },
+      {
+        "id": "invalid-dup",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/dup.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "1a1f94214934d146fe6a99ed4c6dbfd6a5c4197dd2ec5ebb7242f04693bb6036"
+      },
+      {
+        "id": "invalid-missing",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/nonexistent VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/missing.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "fa22d66d16c5e3cfc0242366cda48d32841145c26ff85713efa7b940ec697e17"
+      },
+      {
+        "id": "mixed",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/synth VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/mixed.json node frontend/benchmark/vad/run.mjs",
+        "exit": 0,
+        "logSha256": "e546f763ed36401b3ee8182360a8588d9770d9f4c172a37d1a558a80a63c45a6"
+      },
+      {
+        "id": "windows",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/synth VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/windows.json node frontend/benchmark/vad/run.mjs",
+        "exit": 1,
+        "logSha256": "6615164a598a1dd8f160677f552ef51eaf9d49275082cf899b9f7b1ff7e716a6"
+      },
+      {
+        "id": "retry",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node browser-tests/audit.mjs retry",
+        "exit": 0,
+        "logSha256": "02a91ccbf6318dcbf364bc74337aea6884c3cbad4ecd692681c9a3d3976e520b"
+      },
+      {
+        "id": "retry-failure",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node browser-tests/audit.mjs retry-failure",
+        "exit": 0,
+        "logSha256": "1fa7f6a347bab9597f09a87de1da8249e9555aad5a2c4ae4c3fc810e3a26b084"
+      },
+      {
+        "id": "late-patch",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node browser-tests/audit.mjs late-patch",
+        "exit": 1,
+        "logSha256": "be88b19c9fcac57e6d6dc733041c8dae124c49c30728cfae524599bc4f76c21c"
+      },
+      {
+        "id": "dom",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node audit-dom.mjs",
+        "exit": 1,
+        "logSha256": "38d8b319a610ac40daba048db3c975d7615cb0990ae363711513b06bf69ee7e6"
+      },
+      {
+        "id": "baseline-patch",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/head/frontend",
+        "command": "node browser-tests/audit.mjs late-patch",
+        "exit": 1,
+        "logSha256": "9c46a73ef48474b9c10407e7696eb14dee1836d2104167f03f9b112084d65db5"
+      },
+      {
+        "id": "late-patch2",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node browser-tests/audit.mjs late-patch",
+        "exit": 1,
+        "logSha256": "be88b19c9fcac57e6d6dc733041c8dae124c49c30728cfae524599bc4f76c21c"
+      },
+      {
+        "id": "matrix",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env PYTHONPATH=backend .venv/bin/python /private/tmp/cuerelay-audit-moGfAzGY/codec-matrix.py",
+        "exit": 0,
+        "logSha256": "de13e2c2aff65564ebccec5c4c4cf50079eed2a6ab9e36aa034aca01d677192c"
+      },
+      {
+        "id": "clock",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node_modules/.bin/vitest run src/media/audio/audit-clock.test.ts --cache=false",
+        "exit": 0,
+        "logSha256": "6b141124045a3739dd4e9a0ca2bc02dac8bf2ece45db91cef00640fc9f443309"
+      },
+      {
+        "id": "syntax-run.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check benchmark/vad/run.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-manifest.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check benchmark/vad/manifest.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-report.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check benchmark/vad/report.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-report-browser.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check benchmark/vad/report-browser.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-search.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check benchmark/vad/search.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-subtitles.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check benchmark/vad/subtitles.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-evaluate.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check benchmark/vad/evaluate.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-benchmark.test.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check benchmark/vad/benchmark.test.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-settings-reread-remount.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check browser-tests/settings-reread-remount.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-linked-boundaries.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check browser-tests/linked-boundaries.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "syntax-auto-timing-preference.mjs",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node --check browser-tests/auto-timing-preference.mjs",
+        "exit": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "valid",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo",
+        "command": "env VAD_INPUT=/private/tmp/cuerelay-audit-moGfAzGY/synth VAD_MANIFEST=/private/tmp/cuerelay-audit-moGfAzGY/valid.json node frontend/benchmark/vad/run.mjs",
+        "exit": 0,
+        "logSha256": "008066ccc197803b55536373d9b06dfc533368ba3101e40c59c596aa0acf0964"
+      },
+      {
+        "id": "dom-valid",
+        "cwd": "/private/tmp/cuerelay-audit-moGfAzGY/repo/frontend",
+        "command": "node audit-dom.mjs",
+        "exit": 0,
+        "logSha256": "133071fb3c6d37c10cbff445085df3dad9f944b3ac15262afcf27a54f63dfc86"
+      }
+    ],
+    "suite": [
+      {
+        "name": "linked-boundaries",
+        "exit": 0,
+        "command": "node browser-tests/linked-boundaries.mjs",
+        "logSha256": "ab7c135775a7001cbd0e7121ac80b1bea44f6255ef0fe794ea924e1d62243936"
+      },
+      {
+        "name": "settings-response-races",
+        "exit": 0,
+        "command": "node browser-tests/settings-response-races.mjs",
+        "logSha256": "5e76f6a8bc866b0aee750b0ba8a68675dca7398260da080b24ff19361da1e0ce"
+      },
+      {
+        "name": "settings-transfer",
+        "exit": 0,
+        "command": "node browser-tests/settings-transfer.mjs",
+        "logSha256": "7c4607a52acf6321e3f4333eb661275ff51c1e3c3d83ef6bb0a89ece3b072910"
+      },
+      {
+        "name": "personal-settings-pending",
+        "exit": 0,
+        "command": "node browser-tests/personal-settings-pending.mjs",
+        "logSha256": "75e32421627acbf112a9ce9850936762e8d1ef1273a1498c2664bd257c168c20"
+      },
+      {
+        "name": "audio-audition",
+        "exit": 0,
+        "command": "node browser-tests/audio-audition.mjs",
+        "logSha256": "5ae5c43054432a047c8dadf00e4513fd232ba7b744030b626d14021aabcd987a"
+      }
+    ],
+    "suiteOrigin": "{ pid: 23444, url: 'http://127.0.0.1:59651' }",
+    "diffCheck": {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    "build": [
+      "Validated zh-CN, en: 1181 resource entries; semantic keys, placeholders, plural categories, backend reasons and generated key types.",
+      "The `envFile` option is deprecated, please use `envDir: false` instead.",
+      "vite v8.3.5 building client environment for production...",
+      "✓ 387 modules transformed.",
+      "✓ built in 9.08s",
+      "[plugin builtin:vite-reporter] ",
+      "(!) Some chunks are larger than 500 kB after minification. Consider:",
+      "  - plugin open-source-release buildStart (92%, 8.4s, 1 call)",
+      "  - plugin vite:worker-import-meta-url transform (6 calls)",
+      "  - plugin vite:asset load (3 calls)"
+    ],
+    "vitest": " v5.0.5 /private/tmp/cuerelay-audit-moGfAzGY/repo/frontend\n\n\n Test Files  88 passed (88)\n      Tests  809 passed (809)\n   Start at  10:17:51\n   Duration  3.13s (tests 50%, transform 34%, import 14%, worker 2%)\n\n    Isolate  88 workers spawned · ~103ms startup each (spawn + environment, per file)\n             at least ~802ms faster with isolate: false — reuses workers across files instead of one per file",
+    "benchmark": "✔ exact, slight shifts and 50/100/200ms usable thresholds (0.909541ms)\n✔ touching and tiny accidental crossings do not create chains (0.44925ms)\n✔ merge split complex, nesting, short utterance and unique ownership (0.161375ms)\n✔ union coverage never double-counts overlapping speakers (0.076208ms)\n✔ empty prediction is zero, no reference is N/A (0.060292ms)\n✔ window invariance and clipped boundaries never become perfect (0.142375ms)\n✔ cache content/version/browser changes invalidate; truncated cache rejected (0.310584ms)\n✔ cache replay agrees with default production segmenter incl tail, pauses, hard cuts (0.714542ms)\n✔ ASS BOM format commas comments tags and empty; SRT supported (0.701542ms)\n✔ report safely embeds hostile filenames as JSON data (0.729209ms)\n✔ format dispatch accepts mixed-case SRT and ASS extensions (0.305458ms)\n✔ tuning selection requires references inside the scoring window (0.288458ms)\n✔ serialized aggregate preserves zero predictions and excludes unscored samples (0.165708ms)\n✔ manifest IDs are nonempty unique strings before any media access (0.563375ms)\nℹ tests 14\nℹ suites 0\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 72.295042",
+    "codec": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.041s\n\nOK",
+    "http": [
+      "----------------------------------------------------------------------",
+      "Ran 3 tests in 0.012s",
+      "",
+      "OK",
+      "Found 3 test(s).",
+      "Skipping setup of unused database(s): default.",
+      "System check identified no issues (0 silenced)."
+    ],
+    "graph": "py repo 162 444 up [] added \nts repo 327 1125 up [] added",
+    "failures": {
+      "remount": "listen EPERM, approved retry remount2",
+      "ps": "sandbox denied, approved checks twice after suites, 0 matches",
+      "negative": "invalid-* and windows expected exit 1",
+      "confirmed": "late-patch, late-patch2, baseline-patch and dom failed assertions retained",
+      "archive": "tar locale warning, extracted HEAD and ran identical probe"
+    },
+    "probeHashes": {
+      "repo/frontend/audit-suite.mjs": "b8b6e64f0b45453271abab75587e51cce8d3b7dcfe168102b7bd5b654cb308f9",
+      "repo/frontend/browser-tests/audit.mjs": "60a3fb2821802f144ed73f2f75eb61bf540b19d900538756f08e78aa6a9381c8",
+      "head/frontend/browser-tests/audit.mjs": "60a3fb2821802f144ed73f2f75eb61bf540b19d900538756f08e78aa6a9381c8",
+      "repo/frontend/audit-dom.mjs": "faa788b9a9fe0122b95279a9d27b1b086bd991137d978246ad1efefd7dce91ec",
+      "repo/frontend/src/media/audio/audit-clock.test.ts": "325c3eaa028fe1b8e1a40a6dce9fea6f915cb9a112e3a03b700d894ef243f7c3",
+      "codec-matrix.py": "9e8bce4250ce4a9db34cf016fa2d88c25e0c45ebcdb4f93b783ff43f001f0bfb",
+      "generate.py": "01d29240234e4b9a1aedf4b97ed9ef3722f6827e7a5f9ad876fdd9e5c416a966",
+      "graph.py": "765c91ef7afbcba348dabcf2712187f5675c9c494970b0096c8c01752c1b7d5f"
+    }
+  },
+  "clipboard": {
+    "matrix": "300 combinations verified",
+    "browser": {
+      "browser": "151.0.7922.34",
+      "results": [
+        {
+          "platform": "Win32",
+          "modifier": "Control",
+          "multiSelectionHighlight": true,
+          "gaps": true,
+          "preview": true,
+          "commit": true,
+          "undoRedo": true,
+          "pasteOverHistory": true,
+          "cancellation": true,
+          "recovery": true
+        },
+        {
+          "platform": "MacIntel",
+          "modifier": "Meta",
+          "multiSelectionHighlight": true,
+          "gaps": true,
+          "preview": true,
+          "commit": true,
+          "undoRedo": true,
+          "pasteOverHistory": true,
+          "cancellation": true,
+          "recovery": true
+        }
+      ],
+      "artifacts": "/private/tmp/cuerelay-audit-moGfAzGY/tmp/cuerelay-linked-boundaries-Q09BIm",
+      "errors": [],
+      "unexpected": []
+    }
+  },
+  "audio": {
+    "extra": "The `envFile` option is deprecated, please use `envDir: false` instead.\n\n RUN  v5.0.5 /private/tmp/cuerelay-audit-moGfAzGY/repo/frontend\n\n\n Test Files  1 passed (1)\n      Tests  10 passed (10)\n   Start at  10:21:23\n   Duration  86ms (transform 47%, tests 28%, import 18%, worker 7%)",
+    "browser": {
+      "browser": "151.0.7922.34",
+      "artifacts": "/private/tmp/cuerelay-audit-moGfAzGY/tmp/cuerelay-audition-kr3ExG",
+      "offline": [
+        {
+          "start": 0.01,
+          "end": 0.011,
+          "outside": 0,
+          "error": 0
+        },
+        {
+          "start": 1.99,
+          "end": 2.03,
+          "outside": 0,
+          "error": 0
+        },
+        {
+          "start": 0.123,
+          "end": 15.123,
+          "outside": 0,
+          "error": 0
+        }
+      ],
+      "stall": {
+        "before": 0.224,
+        "after": 0.304,
+        "out": 0.25,
+        "peak": 0.125,
+        "afterOutPeak": 0,
+        "blocks": 171,
+        "phase": "finished"
+      },
+      "liveEnd": [
+        {
+          "originalEnd": 1200,
+          "finalEnd": 650,
+          "insideError": 0,
+          "insideFrames": 31104,
+          "firstMismatch": null,
+          "afterOutPeak": 0,
+          "phase": "finished"
+        },
+        {
+          "originalEnd": 800,
+          "finalEnd": 1200,
+          "insideError": 0,
+          "insideFrames": 57503,
+          "firstMismatch": null,
+          "afterOutPeak": 0,
+          "phase": "finished"
+        }
+      ],
+      "lifecycle": true,
+      "loopSelection": true,
+      "liveBoundaryEdits": true,
+      "workbench": true,
+      "shortcutFocus": {
+        "mouseButtons": true,
+        "rightClickFromInput": true,
+        "sliderEnterAndSpace": true,
+        "nativeTabActivation": true,
+        "typingAndComposition": true,
+        "timeButtonsRemoved": true,
+        "errors": []
+      }
+    }
+  },
+  "settings": {
+    "legend": "表单和服务器二元组依次为 show_auto_timing、audio_display_mode。快照冻结于内存路由收到请求时。readsAfter 在额外 focus 之前记录。",
+    "probes": {
+      "retry": {
+        "scenario": "retry",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "first": [
+          true,
+          "waveform"
+        ],
+        "initialRemount": [
+          true,
+          "waveform"
+        ],
+        "second": [
+          false,
+          "spectrum"
+        ],
+        "secondServer": [
+          false,
+          "spectrum"
+        ],
+        "readsBefore": 3,
+        "whileHeld": [
+          false,
+          "spectrum"
+        ],
+        "retry": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        },
+        "after": [
+          false,
+          "spectrum"
+        ],
+        "readsAfter": 4,
+        "remount": [
+          false,
+          "spectrum"
+        ],
+        "server": [
+          false,
+          "spectrum"
+        ],
+        "afterFocus": [
+          false,
+          "spectrum"
+        ],
+        "lastServer": [
+          true,
+          "spectrum"
+        ],
+        "errors": []
+      },
+      "retry-failure": {
+        "scenario": "retry-failure",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "first": [
+          true,
+          "waveform"
+        ],
+        "initialRemount": [
+          true,
+          "waveform"
+        ],
+        "second": [
+          false,
+          "spectrum"
+        ],
+        "secondServer": [
+          false,
+          "spectrum"
+        ],
+        "readsBefore": 3,
+        "whileHeld": [
+          false,
+          "spectrum"
+        ],
+        "retry": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        },
+        "after": [
+          false,
+          "spectrum"
+        ],
+        "readsAfter": 4,
+        "remount": [
+          false,
+          "spectrum"
+        ],
+        "server": [
+          false,
+          "spectrum"
+        ],
+        "afterFocus": [
+          false,
+          "spectrum"
+        ],
+        "lastServer": [
+          true,
+          "spectrum"
+        ],
+        "errors": []
+      },
+      "late-patch": {
+        "scenario": "late-patch",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "first": [
+          true,
+          "waveform"
+        ],
+        "initialRemount": [
+          false,
+          "spectrum"
+        ],
+        "second": [
+          false,
+          "spectrum"
+        ],
+        "secondServer": [
+          false,
+          "spectrum"
+        ],
+        "readsBefore": 1,
+        "after": [
+          true,
+          "spectrum"
+        ],
+        "readsAfter": 1,
+        "remount": [
+          true,
+          "waveform"
+        ],
+        "server": [
+          false,
+          "spectrum"
+        ],
+        "afterFocus": [
+          false,
+          "waveform"
+        ],
+        "lastServer": [
+          true,
+          "waveform"
+        ],
+        "errors": []
+      },
+      "late-patch2": {
+        "scenario": "late-patch",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "first": [
+          true,
+          "waveform"
+        ],
+        "initialRemount": [
+          false,
+          "spectrum"
+        ],
+        "second": [
+          false,
+          "spectrum"
+        ],
+        "secondServer": [
+          false,
+          "spectrum"
+        ],
+        "readsBefore": 1,
+        "after": [
+          true,
+          "spectrum"
+        ],
+        "readsAfter": 1,
+        "remount": [
+          true,
+          "waveform"
+        ],
+        "server": [
+          false,
+          "spectrum"
+        ],
+        "afterFocus": [
+          false,
+          "waveform"
+        ],
+        "lastServer": [
+          true,
+          "waveform"
+        ],
+        "errors": []
+      },
+      "baseline-patch": {
+        "scenario": "late-patch",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "first": [
+          true,
+          "waveform"
+        ],
+        "initialRemount": [
+          false,
+          "spectrum"
+        ],
+        "second": [
+          false,
+          "spectrum"
+        ],
+        "secondServer": [
+          false,
+          "spectrum"
+        ],
+        "readsBefore": 1,
+        "after": [
+          false,
+          "spectrum"
+        ],
+        "readsAfter": 1,
+        "remount": [
+          true,
+          "waveform"
+        ],
+        "server": [
+          false,
+          "spectrum"
+        ],
+        "afterFocus": [
+          true,
+          "waveform"
+        ],
+        "lastServer": [
+          true,
+          "waveform"
+        ],
+        "errors": []
+      }
+    },
+    "stock": [
+      {
+        "scenario": "same-field",
+        "remounted": {
+          "experimental": false,
+          "audio": "spectrum"
+        },
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 5,
+        "preferences": {
+          "1": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          "2": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          }
+        }
+      },
+      {
+        "scenario": "same-field",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 5,
+        "preferences": {
+          "1": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          "2": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          }
+        }
+      },
+      {
+        "scenario": "cross-field",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "shortcut_overrides": {},
+            "mouse_sets_cue_boundary": false
+          }
+        ],
+        "reads": 3,
+        "preferences": {
+          "1": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "waveform",
+            "mouse_sets_cue_boundary": false,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          "2": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          }
+        }
+      },
+      {
+        "scenario": "refresh-order",
+        "remounted": {
+          "experimental": false,
+          "audio": "spectrum"
+        },
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 7,
+        "preferences": {
+          "1": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          "2": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          }
+        }
+      },
+      {
+        "scenario": "refresh-order",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 7,
+        "preferences": {
+          "1": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          "2": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          }
+        }
+      },
+      {
+        "scenario": "account",
+        "patches": [
+          {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          }
+        ],
+        "reads": 4,
+        "preferences": {
+          "1": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "waveform",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          "2": {
+            "language_preference": "zh-CN",
+            "handbook_seen": true,
+            "shortcut_overrides": {},
+            "audio_display_mode": "spectrum",
+            "mouse_sets_cue_boundary": true,
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          }
+        }
+      }
+    ],
+    "auto": {
+      "artifacts": "/private/tmp/cuerelay-audit-moGfAzGY/tmp/cuerelay-vad-preference-a72MoQ",
+      "checks": [
+        "default hidden",
+        "experimental checkbox",
+        "failure preserves draft",
+        "save and reload",
+        "workspace entry",
+        "disable cancels worker without editing cues",
+        "stale GET respects saved opt-in",
+        "disable hides entry",
+        "account isolation",
+        "remote untouched preference omitted",
+        "local edited preference survives refresh",
+        "untouched delayed PATCH cannot overwrite newer GET",
+        "two-page explicit delayed PATCH revalidates",
+        "failed revalidation preserves draft"
+      ],
+      "errors": []
+    },
+    "races": "PASS saved choice remote-first: fresh remote preference wins, including two later refreshes\nPASS saved choice initial-first: fresh remote preference wins, including two later refreshes\nPASS choice lifecycle: pending/failed choice survives hydration; successful retry yields to remote refresh\nPASS initial GET: login + language save finishes hydration and preserves unrelated server fields\nPASS audio PATCH: old full response cannot overwrite a later successful language save\nPASS shortcuts PATCH: old full response cannot overwrite a later successful language save\nPASS language PATCH: old full response preserves a later successful audio save",
+    "transfer": "PASS personal: saved export, invalid file, selective import, conflict retention, unrelated drafts preserved\nPASS personal language import replaces a failed optimistic language choice\nPASS personal imported fields are consumed once; later saves survive section remount and a fresh import still applies\nPASS organization: type check, permissions opt-in, only selected panel refreshes\nPASS glossary: explicit overwrite help, selected request, ambiguous originals disabled without blocking other groups\nPASS late pre-save GET preserves saved name/description, newer drafts and the next save revision without false conflicts\nPASS project imports preserve name/description drafts and block remote overwrites until explicit review\nPASS project refresh failure retains drafts and revision-only changes still allow conflict-free saves\nPASS project: merge summary, desktop/mobile layout, metadata draft preserved, archived export only\n{\"artifacts\":\"/private/tmp/cuerelay-audit-moGfAzGY/tmp/cuerelay-settings-transfer-ui-BlxrFG\",\"writes\":18,\"errors\":[],\"unexpected\":[]}",
+    "pending": {
+      "browser": "147.0.7727.101",
+      "pendingControlsDisabled": true,
+      "submittedVersionConfirmed": true,
+      "failedDraftPreserved": true,
+      "editingRestored": true,
+      "errors": [],
+      "unexpected": []
+    }
+  },
+  "vad": {
+    "invalid": {
+      "invalid-numeric": {
+        "manifest": [
+          {
+            "id": "ok",
+            "match": "alpha",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "alpha"
+          },
+          {
+            "id": 7,
+            "match": "beta",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "beta"
+          }
+        ],
+        "error": "Error: 清单第 2 项：ID 必须是非空字符串",
+        "outputDirExists": false
+      },
+      "invalid-boolean": {
+        "manifest": [
+          {
+            "id": "ok",
+            "match": "alpha",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "alpha"
+          },
+          {
+            "id": true,
+            "match": "beta",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "beta"
+          }
+        ],
+        "error": "Error: 清单第 2 项：ID 必须是非空字符串",
+        "outputDirExists": false
+      },
+      "invalid-null": {
+        "manifest": [
+          {
+            "id": "ok",
+            "match": "alpha",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "alpha"
+          },
+          {
+            "id": null,
+            "match": "beta",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "beta"
+          }
+        ],
+        "error": "Error: 清单第 2 项：ID 必须是非空字符串",
+        "outputDirExists": false
+      },
+      "invalid-obj": {
+        "manifest": [
+          {
+            "id": "ok",
+            "match": "alpha",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "alpha"
+          },
+          {
+            "id": {},
+            "match": "beta",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "beta"
+          }
+        ],
+        "error": "Error: 清单第 2 项：ID 必须是非空字符串",
+        "outputDirExists": false
+      },
+      "invalid-arr": {
+        "manifest": [
+          {
+            "id": "ok",
+            "match": "alpha",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "alpha"
+          },
+          {
+            "id": [
+              "a"
+            ],
+            "match": "beta",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "beta"
+          }
+        ],
+        "error": "Error: 清单第 2 项：ID 必须是非空字符串",
+        "outputDirExists": false
+      },
+      "invalid-blank": {
+        "manifest": [
+          {
+            "id": "ok",
+            "match": "alpha",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "alpha"
+          },
+          {
+            "id": "　 \t\n",
+            "match": "beta",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "beta"
+          }
+        ],
+        "error": "Error: 清单第 2 项：ID 必须是非空字符串",
+        "outputDirExists": false
+      },
+      "invalid-empty": {
+        "manifest": [
+          {
+            "id": "ok",
+            "match": "alpha",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "alpha"
+          },
+          {
+            "id": "",
+            "match": "beta",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "beta"
+          }
+        ],
+        "error": "Error: 清单第 2 项：ID 必须是非空字符串",
+        "outputDirExists": false
+      },
+      "invalid-dup": {
+        "manifest": [
+          {
+            "id": "ok",
+            "match": "alpha",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "alpha"
+          },
+          {
+            "id": "ok",
+            "match": "beta",
+            "role": "tune",
+            "styles": [
+              "s"
+            ],
+            "startMs": 0,
+            "basis": "beta"
+          }
+        ],
+        "error": "Error: 清单第 2 项：重复 ID \"ok\"",
+        "outputDirExists": false
+      },
+      "invalid-missing": {
+        "manifest": [
+          {}
+        ],
+        "error": "Error: 清单第 1 项：ID 必须是非空字符串",
+        "outputDirExists": false
+      }
+    },
+    "windows": "Error: 没有评分窗口内含有效参考的调参样本: outside [2000, 3000)ms, boundary [1900, 3000)ms",
+    "manifest": [
+      {
+        "id": "outside",
+        "match": "alpha",
+        "role": "tune",
+        "styles": [
+          "s"
+        ],
+        "startMs": 2000,
+        "basis": "alpha"
+      },
+      {
+        "id": "boundary",
+        "match": "alpha",
+        "role": "tune",
+        "styles": [
+          "s"
+        ],
+        "startMs": 1900,
+        "basis": "alpha"
+      },
+      {
+        "id": "hold",
+        "match": "beta",
+        "role": "validation",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "beta"
+      },
+      {
+        "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+        "match": "alpha",
+        "role": "tune",
+        "styles": [
+          "s"
+        ],
+        "startMs": 1000,
+        "basis": "alpha"
+      },
+      {
+        "id": "second",
+        "match": "beta",
+        "role": "tune",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "beta"
+      },
+      {
+        "id": "unrated",
+        "match": "alpha",
+        "role": "unscored",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "alpha"
+      },
+      {
+        "id": "empty",
+        "match": "beta",
+        "role": "validation",
+        "styles": [],
+        "startMs": 0,
+        "basis": "beta"
+      },
+      {
+        "id": "__proto__",
+        "match": "alpha",
+        "role": "unscored",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "alpha"
+      },
+      {
+        "id": ".",
+        "match": "alpha",
+        "role": "unscored",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "alpha"
+      },
+      {
+        "id": "..",
+        "match": "alpha",
+        "role": "unscored",
+        "styles": [
+          "s"
+        ],
+        "startMs": 0,
+        "basis": "alpha"
+      }
+    ],
+    "mixed": {
+      "search": {
+        "tuningId": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+        "candidates": 41,
+        "elapsedMs": 0.6410000000000764,
+        "selected": {
+          "enter": 0.5,
+          "exit": 0.35,
+          "silence": 0.3,
+          "minimum": 0.25,
+          "pre": 0.08,
+          "post": 0.12,
+          "maximum": 12
+        },
+        "selectedName": "default",
+        "defaultRank": 1,
+        "rule": "仅 甲🍃 &\"%?#/</script><b id=\"marker\">x</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+      },
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 5,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 5,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      },
+      "samples": [
+        {
+          "id": "outside",
+          "role": "tune",
+          "window": 2000,
+          "subtitle": "alpha.SrT",
+          "hit": false,
+          "rows": 1,
+          "references": 0,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "boundary",
+          "role": "tune",
+          "window": 1900,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 0,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "hold",
+          "role": "validation",
+          "window": 0,
+          "subtitle": "beta.AsS",
+          "hit": true,
+          "rows": 2,
+          "references": 2,
+          "scored": true,
+          "selected": true
+        },
+        {
+          "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+          "role": "tune",
+          "window": 1000,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 1,
+          "scored": true,
+          "selected": true
+        },
+        {
+          "id": "second",
+          "role": "tune",
+          "window": 0,
+          "subtitle": "beta.AsS",
+          "hit": true,
+          "rows": 2,
+          "references": 2,
+          "scored": true,
+          "selected": true
+        },
+        {
+          "id": "unrated",
+          "role": "unscored",
+          "window": 0,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 1,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "empty",
+          "role": "validation",
+          "window": 0,
+          "subtitle": "beta.AsS",
+          "hit": true,
+          "rows": 0,
+          "references": 0,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "__proto__",
+          "role": "unscored",
+          "window": 0,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 1,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": ".",
+          "role": "unscored",
+          "window": 0,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 1,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "..",
+          "role": "unscored",
+          "window": 0,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 1,
+          "scored": false,
+          "selected": false
+        }
+      ],
+      "sha256": {
+        "report.html": "795bc73b07555a27237abf65aa9d92a09d7a958ff826c0199f576429a4418639",
+        "results.json": "5070a32c15a5fffd704dfc79e9a24a5c97b3e6170f0509c1601a53911d989370",
+        "media-map.json": "259292cfa622fbcb43e9e33b5fbb8278118b5ec2eeceff6cb2c55e465f6994f6"
+      }
+    },
+    "valid": {
+      "search": {
+        "tuningId": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+        "candidates": 41,
+        "elapsedMs": 0.534541999999874,
+        "selected": {
+          "enter": 0.5,
+          "exit": 0.35,
+          "silence": 0.3,
+          "minimum": 0.25,
+          "pre": 0.08,
+          "post": 0.12,
+          "maximum": 12
+        },
+        "selectedName": "default",
+        "defaultRank": 1,
+        "rule": "仅 甲🍃 &\"%?#/</script><b id=\"marker\">x</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+      },
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 5,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 5,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      },
+      "samples": [
+        {
+          "id": "outside",
+          "role": "tune",
+          "window": 2000,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 0,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "boundary",
+          "role": "tune",
+          "window": 1900,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 0,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "hold",
+          "role": "validation",
+          "window": 0,
+          "subtitle": "beta.AsS",
+          "hit": true,
+          "rows": 2,
+          "references": 2,
+          "scored": true,
+          "selected": true
+        },
+        {
+          "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+          "role": "tune",
+          "window": 1000,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 1,
+          "scored": true,
+          "selected": true
+        },
+        {
+          "id": "second",
+          "role": "tune",
+          "window": 0,
+          "subtitle": "beta.AsS",
+          "hit": true,
+          "rows": 2,
+          "references": 2,
+          "scored": true,
+          "selected": true
+        },
+        {
+          "id": "unrated",
+          "role": "unscored",
+          "window": 0,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 1,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "empty",
+          "role": "validation",
+          "window": 0,
+          "subtitle": "beta.AsS",
+          "hit": true,
+          "rows": 0,
+          "references": 0,
+          "scored": false,
+          "selected": false
+        },
+        {
+          "id": "__proto__",
+          "role": "unscored",
+          "window": 0,
+          "subtitle": "alpha.SrT",
+          "hit": true,
+          "rows": 1,
+          "references": 1,
+          "scored": false,
+          "selected": false
+        }
+      ],
+      "sha256": {
+        "report.html": "2f9942f6db98559dbb93a43c9b912026f446b9797768db05d0d1983137fa7fa5",
+        "results.json": "e8a602033369233006039326e2f2d7d0d41e83e010df9e8a68a5035cbbc38411",
+        "media-map.json": "7a3213d93ae60f75d74c0b8d894fe76cc792153cb7b6970e4105d239af75354a"
+      }
+    },
+    "dom": {
+      "version": "147.0.7727.101",
+      "findings": "outside：缺少有效对白参考，未评分。boundary：缺少有效对白参考，未评分。hold：默认可用 0/2 → 选定 0/2；默认合并涉及 0 行、复杂多对多 0 行。这是独立留出结果，不参与选择；可用率变化 0.0 个百分点。甲🍃 &\"%?#/</script><b id=\"marker\">x</b>：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。second：默认可用 0/2 → 选定 0/2；默认合并涉及 0 行、复杂多对多 0 行。未参与本轮选择。unrated：清单指定不评分。empty：缺少有效对白参考，未评分。__proto__：清单指定不评分。.：清单指定不评分。..：清单指定不评分。",
+      "observations": [
+        {
+          "id": "outside",
+          "loaded": [
+            "http://127.0.0.1:5199/media/outside",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:02.000 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:02.000 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            }
+          ]
+        },
+        {
+          "id": "boundary",
+          "loaded": [
+            "http://127.0.0.1:5199/media/boundary",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:01.900 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:01.900 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            }
+          ]
+        },
+        {
+          "id": "hold",
+          "loaded": [
+            "http://127.0.0.1:5199/media/hold",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            },
+            {
+              "mode": "selected",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            }
+          ]
+        },
+        {
+          "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+          "loaded": [
+            "http://127.0.0.1:5199/media/%E7%94%B2%F0%9F%8D%83%20%26%22%25%3F%23%2F%3C%2Fscript%3E%3Cb%20id%3D%22marker%22%3Ex%3C%2Fb%3E",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:01.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:01.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "loaded": [
+            "http://127.0.0.1:5199/media/second",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            },
+            {
+              "mode": "selected",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            }
+          ]
+        },
+        {
+          "id": "unrated",
+          "loaded": [
+            "http://127.0.0.1:5199/media/unrated",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "loaded": [
+            "http://127.0.0.1:5199/media/empty",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            }
+          ]
+        },
+        {
+          "id": "__proto__",
+          "loaded": [
+            "http://127.0.0.1:5199/media/__proto__",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            }
+          ]
+        },
+        {
+          "id": ".",
+          "loaded": [
+            "http://127.0.0.1:5199/media/",
+            null,
+            4
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            }
+          ]
+        },
+        {
+          "id": "..",
+          "loaded": [
+            "http://127.0.0.1:5199/",
+            null,
+            4
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "network": [
+        "/",
+        "/media/outside",
+        "/media/outside",
+        "/media/boundary",
+        "/media/hold",
+        "/media/%E7%94%B2%F0%9F%8D%83%20%26%22%25%3F%23%2F%3C%2Fscript%3E%3Cb%20id%3D%22marker%22%3Ex%3C%2Fb%3E",
+        "/media/second",
+        "/media/unrated",
+        "/media/empty",
+        "/media/__proto__",
+        "/media/",
+        "/"
+      ]
+    },
+    "validDom": {
+      "version": "147.0.7727.101",
+      "findings": "outside：缺少有效对白参考，未评分。boundary：缺少有效对白参考，未评分。hold：默认可用 0/2 → 选定 0/2；默认合并涉及 0 行、复杂多对多 0 行。这是独立留出结果，不参与选择；可用率变化 0.0 个百分点。甲🍃 &\"%?#/</script><b id=\"marker\">x</b>：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。second：默认可用 0/2 → 选定 0/2；默认合并涉及 0 行、复杂多对多 0 行。未参与本轮选择。unrated：清单指定不评分。empty：缺少有效对白参考，未评分。__proto__：清单指定不评分。",
+      "observations": [
+        {
+          "id": "outside",
+          "loaded": [
+            "http://127.0.0.1:5199/media/outside",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:02.000 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:02.000 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            }
+          ]
+        },
+        {
+          "id": "boundary",
+          "loaded": [
+            "http://127.0.0.1:5199/media/boundary",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:01.900 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:01.900 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            }
+          ]
+        },
+        {
+          "id": "hold",
+          "loaded": [
+            "http://127.0.0.1:5199/media/hold",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            },
+            {
+              "mode": "selected",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            }
+          ]
+        },
+        {
+          "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+          "loaded": [
+            "http://127.0.0.1:5199/media/%E7%94%B2%F0%9F%8D%83%20%26%22%25%3F%23%2F%3C%2Fscript%3E%3Cb%20id%3D%22marker%22%3Ex%3C%2Fb%3E",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:01.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:01.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "loaded": [
+            "http://127.0.0.1:5199/media/second",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            },
+            {
+              "mode": "selected",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+              "error": "入点 {\"n\":0,\"signedMean\":null,\"m"
+            }
+          ]
+        },
+        {
+          "id": "unrated",
+          "loaded": [
+            "http://127.0.0.1:5199/media/unrated",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "loaded": [
+            "http://127.0.0.1:5199/media/empty",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "beta；有效计分窗 0:00:00.000 → 0:00:03.000；缺少有效对白参考，未评分",
+              "error": "N/A：缺少有效对白参考，未评分"
+            }
+          ]
+        },
+        {
+          "id": "__proto__",
+          "loaded": [
+            "http://127.0.0.1:5199/media/__proto__",
+            3,
+            0
+          ],
+          "modes": [
+            {
+              "mode": "baseline",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            },
+            {
+              "mode": "selected",
+              "scope": "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；清单指定不评分",
+              "error": "N/A：清单指定不评分"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "network": [
+        "/",
+        "/media/outside",
+        "/media/outside",
+        "/media/boundary",
+        "/media/hold",
+        "/media/%E7%94%B2%F0%9F%8D%83%20%26%22%25%3F%23%2F%3C%2Fscript%3E%3Cb%20id%3D%22marker%22%3Ex%3C%2Fb%3E",
+        "/media/second",
+        "/media/unrated",
+        "/media/empty",
+        "/media/__proto__"
+      ]
+    },
+    "stock": {
+      "tuningId": "inside<&",
+      "findings": "outside：缺少有效对白参考，未评分。\n\ninside<&：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。\n\nsecond：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。未参与本轮选择。\n\nhold：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。这是独立留出结果，不参与选择；可用率变化 0.0 个百分点。\n\nunrated：清单指定不评分。",
+      "errors": []
+    },
+    "htmlMatchesJsonBoth": true,
+    "route": "Playwright intercepted all HTTP requests in memory using generated report and synthetic media map. No listener on 5199. Both DOM checks used identical assertions."
+  },
+  "cleanup": {
+    "sessionsComplete": true,
+    "ps": "ps -axo pid=,ppid=,command= filtered by isolated path or pid/ppid 23444",
+    "matches": 0,
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "pr": false
+  }
+}

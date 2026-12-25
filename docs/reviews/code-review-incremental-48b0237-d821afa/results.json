@@ -1,0 +1,185 @@
+{
+  "base": "48b02379fe63c938b588907f07d1224ffe879bc3",
+  "head": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+  "tree": "b4d512a0fac69153aa517b0079047e5a6ba33838",
+  "probes": {
+    "F1": {
+      "platforms": [
+        "Win32",
+        "MacIntel"
+      ],
+      "linkedStartMs": 3500,
+      "clipboard": "Dialogue: 0,0:00:01.50,0:00:02.60,Default,,0,0,0,,replacement",
+      "afterPaste": [
+        [
+          "0:00:01.50",
+          "0:00:03.00",
+          "0:00:03.00",
+          "0:00:05.00"
+        ],
+        [
+          "0:00:01.50",
+          "0:00:03.00",
+          "0:00:03.00",
+          "0:00:05.00"
+        ]
+      ],
+      "afterG": [
+        [
+          "0:00:01.00",
+          "0:00:03.50",
+          "0:00:03.00",
+          "0:00:05.00"
+        ],
+        [
+          "0:00:01.00",
+          "0:00:03.50",
+          "0:00:03.00",
+          "0:00:05.00"
+        ]
+      ]
+    },
+    "F2": [
+      "GET opt-in false",
+      "pristine checkbox true",
+      "PATCH {",
+      "  audio_display_mode: 'waveform',",
+      "  show_keyframes: true,",
+      "  show_video_keyframes: true,",
+      "  show_auto_timing: true",
+      "}",
+      "after save true"
+    ],
+    "F3": {
+      "clock": [
+        10,
+        10.551,
+        11.102
+      ],
+      "assertion": [
+        "accepted true",
+        "AssertionError: expected [ [ 1, 1.5 ], [ 1, 1.5 ], [ 1, 1.5 ] ] to deeply equal [ [ 1, 1.5 ], [ 1, 1.8 ], [ 1, 1.8 ] ]"
+      ]
+    },
+    "F4": {
+      "manifest": [
+        {
+          "id": "quiet",
+          "match": "quiet",
+          "styles": [],
+          "role": "tune",
+          "startMs": 2000,
+          "basis": "synthetic"
+        }
+      ],
+      "srt": "1\n00:00:00,200 --> 00:00:01,900\nExample\n",
+      "log": [
+        "{\"id\":\"quiet\",\"video\":\"quiet.mp4\",\"subtitle\":\"quiet.srt\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+        "完成 quiet { hit: true, elapsedMs: 549.3000000119209, predictions: 0 }",
+        "file:///private/tmp/cue-review.FLvO9t14/frontend/benchmark/vad/search.mjs:22",
+        "export const rank=(a,b)=>b.quality.usableRate-a.quality.usableRate ||",
+        "                                   ^",
+        "",
+        "TypeError: Cannot read properties of null (reading 'usableRate')",
+        "    at rank (file:///private/tmp/cue-review.FLvO9t14/frontend/benchmark/vad/search.mjs:22:36)",
+        "    at Array.sort (<anonymous>)",
+        "    at file:///private/tmp/cue-review.FLvO9t14/frontend/benchmark/vad/run.mjs:83:184"
+      ]
+    },
+    "F5": {
+      "lowerCaseRows": 1,
+      "upperCaseRows": 0,
+      "source": "F4"
+    },
+    "F6": {
+      "manifest": [
+        {
+          "id": "quiet",
+          "match": "quiet",
+          "styles": [],
+          "role": "tune",
+          "startMs": 0,
+          "basis": "synthetic"
+        }
+      ],
+      "cacheHit": true,
+      "singlePrecision": 0,
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 1,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 1,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      }
+    }
+  },
+  "django": {
+    "django": {
+      "run": 320,
+      "failures": [],
+      "errors": [],
+      "skipped": [
+        {
+          "test": "test_large_document_import_export_preview_and_authorized_save (http_api.test_proxy_limits.ProxyRequestLimitTests.test_large_document_import_export_preview_and_authorized_save)",
+          "reason": "Set NGINX_BINARY to run the real reverse-proxy regression"
+        }
+      ],
+      "unexpected_successes": []
+    },
+    "stop": 0,
+    "status": 3,
+    "postmaster_pid_exists": false,
+    "source_unchanged": false,
+    "default_cache_unchanged": false
+  },
+  "temporarySourceDelta": [
+    "voice.aiff"
+  ],
+  "browser": [
+    "linked-boundaries 0",
+    "audio-audition 1",
+    "settings-transfer 0",
+    "auto-timing 0",
+    "review-paste 0",
+    "audio-audition 0",
+    "settings-response-races 0",
+    "project-settings 0",
+    "vertical-zoom 1"
+  ],
+  "preference": [
+    "default hidden",
+    "experimental checkbox",
+    "failure preserves draft",
+    "save and reload",
+    "workspace entry",
+    "disable cancels worker without editing cues",
+    "stale GET respects saved opt-in",
+    "disable hides entry",
+    "account isolation"
+  ],
+  "verticalZoom": "locator.evaluate: Error: strict mode violation: locator('.audio-stage').locator('canvas') resolved to 2 elements:",
+  "relativeImports": {
+    "baseline": [
+      461,
+      1502
+    ],
+    "head": [
+      487,
+      1562
+    ],
+    "cycles": []
+  }
+}

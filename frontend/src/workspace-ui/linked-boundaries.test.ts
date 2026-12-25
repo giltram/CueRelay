@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AssDocument } from '../contracts/subtitles';
 import { testScript, testStyle } from '../contracts/subtitles.test-fixtures';
-import { changeBoundaryDraft, linkedBoundaryTargets } from './linked-boundaries';
+import { changeBoundaryDraft, linkedBoundaryTargets, overwriteTimingDrafts } from './linked-boundaries';
 import { createHistory, record, undo, redo, type EditState } from './edit-history';
 import { commitTiming } from './commit-timing';
 import { previewDocument } from './preview-document';
@@ -80,5 +80,26 @@ describe('linked boundary timing drafts', () => {
     const result = commitTiming(document, '0', 1000, 3500, () => 'new', draft.linkedTiming);
     expect(result.selected).toBe(result.document.cues[1]);
     expect(result.selected.start_ms).toBe(3500);
+  });
+});
+
+describe('paste over with pending linked timing', () => {
+  it('keeps untouched ends and the active draft when fewer clipboard rows are supplied', () => {
+    const state = changeBoundaryDraft(initial, 'start', 3500, linkedBoundaryTargets(initial, 'start'));
+    const pasted = { ...document, cues: document.cues.map(c => c.id === '0' ? { ...c, start_ms: 1500 } : c) };
+    const next = overwriteTimingDrafts(state, pasted, ['start_ms'], ['0']);
+    expect(next.startText).toBe('0:00:03.50');
+    expect(next.linkedTiming).toEqual([{ cueId: '0', startMs: 1500, endMs: 3500 }]);
+    const result = commitTiming(pasted, '1', 3500, 5000, () => 'new', next.linkedTiming);
+    expect(result.document.cues.slice(0, 2).map(c => [c.start_ms, c.end_ms])).toEqual([[1500, 3500], [3500, 5000]]);
+  });
+  it('clears explicitly replaced endpoints even when pasted values equal the document', () => {
+    const state = changeBoundaryDraft(initial, 'start', 3500, linkedBoundaryTargets(initial, 'start'));
+    const next = overwriteTimingDrafts(state, document, ['end_ms'], ['0']);
+    expect(next.linkedTiming).toBeUndefined(); expect(next.startText).toBe(state.startText);
+    const active = overwriteTimingDrafts(state, document, ['start_ms'], ['1']);
+    expect(active.startText).toBe('0:00:03.00'); expect(active.linkedTiming).toEqual(state.linkedTiming);
+    const text = overwriteTimingDrafts(state, document, ['text'], ['0', '1']);
+    expect(text.startText).toBe(state.startText); expect(text.linkedTiming).toEqual(state.linkedTiming);
   });
 });

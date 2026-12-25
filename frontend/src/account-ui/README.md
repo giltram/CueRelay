@@ -67,3 +67,11 @@ toggle-text-focus 使用同一 shortcut_overrides，默认 Tab，只能在「字
 关键帧显示（2026-12-04）：Settings.show_keyframes / createDefaultSettings 默认 true。个人设置在「显示设置」表单提供「显示音频关键帧并吸附」和「显示视频进度条关键帧」两个独立复选框（show_keyframes / show_video_keyframes），均默认 true，与 audio_display_mode 共用显式保存按钮；该表单只回传这三个提交字段的服务端值，快捷键/语言保存不触及它们。App 原有字段版本、focus/visibility/30 秒检查和账号切换默认值继续生效，显式传至 EditorWorkbench，再共用媒体 hook 读取索引；音频开关控制波形/频谱及关键帧吸附，视频开关仅控制普通/全屏视频进度标记，互不影响。未增加工具栏、阈值配置、Storage 或跨页广播。
 
 自动打空轴实验入口（2026-12-19）：个人「显示设置」的「显示自动打空轴按钮（实验功能，效果不稳定，谨慎尝试）」默认关闭，与显示偏好共用保存按钮，仅回传本次提交字段。App 按原字段版本合并 show_auto_timing，刷新/账号切换沿用既有默认及检查流程；失败保留草稿。v1设置文件不导入导出该实验开关，导入显示分组不改变它。入口及生命周期由工作区消费，个人设置不依赖VAD实现。见 [实施记录](../../../docs/plans/experimental-auto-timing.md)。
+
+实验开关的未编辑状态（2026-12-19）：PersonalPanel 以 undefined 表示没有本地编辑，显示值直接跟随已接纳 settings；显式 boolean 草稿跨普通 GET 保留。显示保存只在存在本地编辑时提交并回传 show_auto_timing，成功清除草稿、失败保留；避免旧设置页仅保存音频模式时重新开启远端已关闭入口。其他显示字段的原有保存契约不变。
+
+跨页显式竞写（2026-12-19）：App 给 SettingsPage 的 request 在 /me/settings PATCH 期间若有已接纳设置刷新，成功后重新 GET 权威值再交面板发布本次字段；重读期间再有刷新则重试读取。失败保留显式草稿，账号 epoch 变更拒绝旧结果。字段版本继续阻挡保存前发出的旧 GET。专项 auto-timing-preference.mjs 使用两页先提交、扣响应夹具覆盖此时序及权威重读失败。
+
+权威重读期间的重挂载保存：App 在每次重读开始冻结本次 PATCH 字段的内存版本；等待期间同字段被新的成功保存推进时丢弃旧快照并重读，无关快捷键/鼠标字段保存不会触发重读。接纳前仍检查账号 epoch 及已接纳刷新次数。PersonalPanel 可卸载，但旧异步响应不得发布比新保存更旧的字段。回归：`browser-tests/settings-reread-remount.mjs`（含第三次 PATCH 内容）。
+
+2026-12-20 迟到 PATCH：App 在发出设置 PATCH 前冻结字段版本；等待期间若同字段已被另一表单成功保存，也进入现有权威 GET 循环。GET 等待期间继续检查字段版本和已接纳读取，账号代次变化仍拒绝旧请求；无关字段保存不触发重读。不能根据请求顺序推断服务端提交顺序。`settings-reread-remount` 在任何主动刷新前捕获并扣住自动 GET，验证重挂载及第三次仅改实验开关的请求体，另覆盖重读失败和 PATCH/GET 两种跨字段、账号对照。

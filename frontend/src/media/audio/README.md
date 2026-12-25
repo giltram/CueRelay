@@ -71,3 +71,5 @@ AudioExtractionError 兼容 Error 并保留 descriptor；控制器状态和 Work
 ## 自动打空轴消费者
 
 `media/vad/vad.worker.ts` 用独立 LocalAudioSource 分段读取同一 File 主音轨，不占用分析或试听 Worker、不共享缓存。VAD 在独立 Worker 下混与重采样；本模块的原声道/PTS契约不变。见 [VAD契约](../vad/README.md)。
+
+循环轮次交界：updateEnd 在旧渲染截止已过而 tick 尚未运行时，先记录新出点，再按新范围启动下一轮；新范围为空则结束。单次试听仍按旧截止结束，不被迟到延长恢复。确定性假时钟回归见 audition-controller.test.ts。

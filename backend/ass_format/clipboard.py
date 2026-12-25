@@ -84,6 +84,7 @@ def paste_lines(document, text, active_id, ids, fields=None):
                          'start_ms': cue['start_ms'], 'end_ms': cue['end_ms'],
                          'text': cue['text'], 'style_id': style_id})
 
+    overwritten_ids = []
     cues = list(document['cues'])
     if fields is None:
         cues[active_index:active_index] = incoming
@@ -93,8 +94,9 @@ def paste_lines(document, text, active_id, ids, fields=None):
         targets = ([i for i, cue in enumerate(cues) if cue['id'] in selected] if len(selected) > 1
                    else list(range(active_index, len(cues))))
         for index, cue in zip(targets, incoming):
+            overwritten_ids.append(cues[index]['id'])
             cues[index] = {**cues[index], **{field: cue[field] for field in fields}}
         result = {**document, 'cues': cues}
         result_ids = ids
     serialize_ass(result)
-    return {'document': result, 'selected_ids': result_ids}
+    return {'document': result, 'selected_ids': result_ids, 'overwritten_ids': overwritten_ids}

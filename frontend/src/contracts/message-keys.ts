@@ -320,6 +320,7 @@ export type MessageKey =
   | "projectData.aStyleNeededByLocalEditsOrUndo"
   | "projectData.assConversionFailedHttpValue"
   | "projectData.assFilesMustNotExceed1mibTheOriginal"
+  | "projectData.clipboardOverwriteTargetsRequired"
   | "projectData.onlyUtf8AssWithOrWithoutBom"
   | "projectData.styleOperationFailed"
   | "projectData.thisSubtitleDocumentRequiresTheV2StyleContract"

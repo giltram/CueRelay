@@ -13,7 +13,7 @@ import { copyAssLines, exportAss, pasteAssLines, type PasteField } from '../proj
 interface Options {
   current: () => EditState;
   apply: (before: EditState, result: LineEditResult) => void;
-  overwrite: (before: EditState, document: AssDocument, fields: PasteField[]) => void;
+  overwrite: (before: EditState, document: AssDocument, fields: PasteField[], overwrittenIds: string[]) => void;
   active: boolean; editable: boolean;
   pending: RefObject<boolean>;
   composing: RefObject<boolean>;
@@ -105,7 +105,7 @@ export function useLineCommands({ current, apply, overwrite, active, editable, p
     try {
       const result = await pasteAssLines(state.document, text, state.selectedId!, selectedLineIds(state), fields);
       if (current() !== state || !availability.current.active || !availability.current.editable) return;
-      overwrite(state, shareLineReferences(state.document, result.document), fields);
+      overwrite(state, shareLineReferences(state.document, result.document), fields, result.overwritten_ids);
       setOver(null);
     } finally { pending.current = false; onBusy(false); }
   }

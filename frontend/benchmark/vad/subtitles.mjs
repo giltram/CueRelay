@@ -6,7 +6,7 @@ const time=s=>{
 export function parseSubtitles(text,extension,styles) {
   const rows=[],excluded=[],warnings=[],styleCounts={};
   text=text.replace(/^\uFEFF/,'');
-  if(extension==='.srt') {
+  if(extension.toLowerCase()==='.srt') {
     for(const [i,block] of text.trim().split(/\r?\n\s*\r?\n/).entries()) {
       const lines=block.split(/\r?\n/), index=lines.findIndex(l=>l.includes('-->'));
       if(index<0){if(block.trim())warnings.push('SRT 块无时间码 '+(i+1));continue;}

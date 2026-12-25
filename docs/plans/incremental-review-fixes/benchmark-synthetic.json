@@ -1,0 +1,57 @@
+{
+  "search": {
+    "tuningId": "inside",
+    "candidates": 41,
+    "elapsedMs": 1.0221249999995052,
+    "selected": {
+      "enter": 0.5,
+      "exit": 0.35,
+      "silence": 0.3,
+      "minimum": 0.25,
+      "pre": 0.08,
+      "post": 0.12,
+      "maximum": 12
+    },
+    "selectedName": "default",
+    "defaultRank": 1,
+    "rule": "仅 Dream：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+  },
+  "aggregate": {
+    "baseline": {
+      "referenceCount": 1,
+      "usable200": 0,
+      "usableRate": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "iou": 0
+    },
+    "selected": {
+      "referenceCount": 1,
+      "usable200": 0,
+      "usableRate": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "iou": 0
+    }
+  },
+  "samples": [
+    {
+      "id": "outside",
+      "subtitle": "quiet.SRT",
+      "references": 1,
+      "baselineScored": false,
+      "baselinePrecision": null,
+      "predictions": 0
+    },
+    {
+      "id": "inside",
+      "subtitle": "quiet.SRT",
+      "references": 1,
+      "baselineScored": true,
+      "baselinePrecision": 0,
+      "predictions": 0
+    }
+  ]
+}

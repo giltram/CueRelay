@@ -50,7 +50,7 @@ Aegisub 规则依据：[插入实现](https://github.com/TypesettingTools/Aegisu
 - `use-line-commands.ts`：异步帧 / 剪贴板编排、快照与权限有效性、粘贴覆盖弹窗生命周期；不持有第二份可编辑文档。
 - `CueTable → CueContextMenu`：展示与菜单焦点；`EditorWorkbench` 显式传选择、可用性、操作回调，并唯一组合历史、媒体和持久化。
 - `line-actions.ts`：命令身份。shared/timing-shortcuts.json 唯一声明标签与默认，设置自动枚举，前后端校验一致；旧显式绑定优先于新增默认。输入框、IME、长按保留原有过滤。
-- `project-data/ass-api → POST /api/ass/clipboard → ass_format/clipboard → codec`：无状态转换，不访问 Session / 组织 / 项目 / 数据库。copy 请求 `{document, ids}` 返回 `{text}`；paste 请求 `{document, text, active_id, ids, fields}` 返回 `{document, selected_ids}`，`fields=null` 表示插入，其他为四项非空子集。空文档插入使用 active_id=null、ids=[]。字段集合错误 400；格式错误 422；请求体超限 413。
+- `project-data/ass-api → POST /api/ass/clipboard → ass_format/clipboard → codec`：无状态转换，不访问 Session / 组织 / 项目 / 数据库。copy 请求 `{document, ids}` 返回 `{text}`；paste 请求 `{document, text, active_id, ids, fields}` 返回 `{document, selected_ids, overwritten_ids}`，`fields=null` 表示插入，其他为四项非空子集。空文档插入使用 active_id=null、ids=[]。字段集合错误 400；格式错误 422；请求体超限 413。
 - 通用 `Modal` 从 account-ui 下移到 `page-ui`，实现不变，所有调用者显式导入共享展示模块，避免工作区为覆盖弹窗反向依赖账号界面（账号设置已依赖工作区快捷键叶子）。
 
 ## 验证

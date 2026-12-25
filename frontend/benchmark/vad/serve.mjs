@@ -10,11 +10,16 @@ const server=createServer(async(req,res)=>{
   try {
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
     if(req.headers.host!==`127.0.0.1:${port}`&&req.headers.host!==`localhost:${port}`){res.writeHead(403).end();return;}
-    const path=new URL(req.url,'http://127.0.0.1').pathname;
+    const url=new URL(req.url,'http://127.0.0.1'),path=url.pathname;
     let file,type;
     if(path==='/'||path==='/report.html'){file=resolve(out,'report.html');type='text/html; charset=utf-8';}
     else if(path==='/results.json'){file=resolve(out,'results.json');type='application/json';}
-    else if(path.startsWith('/media/')){file=map[decodeURIComponent(path.slice(7))];type='video/mp4';}
+    else if(path==='/media'||path.startsWith('/media/')){
+      // Query IDs survive URL dot-segment normalization; retain older report URLs.
+      const id=path==='/media'?url.searchParams.get('id'):decodeURIComponent(path.slice(7));
+      if(id!==null&&Object.hasOwn(map,id))file=map[id];
+      type='video/mp4';
+    }
     if(!file){res.writeHead(404).end();return;}
     const {size}=await stat(file);let start=0,end=size-1,status=200;
     if(req.headers.range){const m=req.headers.range.match(/^bytes=(\d+)-(\d*)$/);if(!m){res.writeHead(416).end();return;}start=+m[1];end=m[2]?Math.min(+m[2],end):end;status=206;if(start>end){res.writeHead(416,{'Content-Range':`bytes */${size}`}).end();return;}}

@@ -4,5 +4,6 @@
   "onlyUtf8AssWithOrWithoutBom": "Only UTF-8 ASS (with or without BOM) is supported. Keep the original and save a copy with UTF-8 encoding before retrying.",
   "thisSubtitleDocumentRequiresTheV2StyleContract": "This subtitle document requires the v2 style contract. Upgrade both frontend and backend and run database migrations. Your draft has been kept.",
   "aStyleNeededByLocalEditsOrUndo": "A style needed by local edits or undo history was deleted. Automatic merging is unavailable; your inputs have been kept. Export a backup and check project styles.",
-  "styleOperationFailed": "Style operation failed"
+  "styleOperationFailed": "Style operation failed",
+  "clipboardOverwriteTargetsRequired": "The clipboard response has no valid overwrite targets. Upgrade both frontend and backend, then retry. Your document and drafts have been kept."
 }

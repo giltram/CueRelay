@@ -1,0 +1,7 @@
+{
+  "files": 326,
+  "edges": 1122,
+  "cycles": false,
+  "productionImportsBenchmark": false,
+  "scope": "relative literal static/type/dynamic imports and Worker URL; excludes computed imports and external packages"
+}

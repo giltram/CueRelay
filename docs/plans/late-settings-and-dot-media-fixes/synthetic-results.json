@@ -1,0 +1,6062 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-20T04:43:21.360Z",
+  "environment": {
+    "browser": "147.0.7727.101",
+    "cpu": "Apple M3 Pro",
+    "logicalCpus": 11,
+    "platform": "darwin",
+    "ramBytes": 19327352832,
+    "memory": "未实测进程/原生/WASM峰值驻留",
+    "inference": "Silero v6.2 / ORT WASM 单线程；每片新 Worker，含模型加载，本地浏览器资源可能热缓存"
+  },
+  "implementation": [
+    [
+      "src/media/vad/inference.ts",
+      "c382f122921f1bd4da82f1e500691c72456c83782a65bad9bfb829cee1985f56"
+    ],
+    [
+      "src/media/vad/resample.ts",
+      "d4b64d89b0ea68bdb2c2cbc2c445652fbb8272c855282871678a2fadebcde963"
+    ],
+    [
+      "src/media/audio/local-audio.ts",
+      "bd4c10f8e90b72b245b12160c0c08738a43159c478926003f1f70be46a842d2f"
+    ],
+    [
+      "public/vad/silero-v6.2.onnx",
+      "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
+    ],
+    [
+      "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm",
+      "be0e129949062ad50290ef94683fac8be5bb6156f709e030b7a5f1661a2f6c17"
+    ],
+    [
+      "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs",
+      "5687566b1bc1c8cf628d76c2ddb16b2a3b81a7997273d4666564880495088e57"
+    ],
+    [
+      "package-lock.json",
+      "a7b6b85f053d6254fd14a077109c81144d835fb7af37056d9481fb22f60f4ab2"
+    ]
+  ],
+  "samples": [
+    {
+      "id": "outside",
+      "match": "alpha",
+      "role": "tune",
+      "styles": [
+        "s"
+      ],
+      "startMs": 2000,
+      "basis": "alpha",
+      "video": "alpha.mp4",
+      "subtitle": "alpha.SrT",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "SRT": 1
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": false,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.08162500000003092,
+        "replayMs": 0.009000000000014552,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": false,
+        "reference": [],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": false,
+        "reference": [],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      }
+    },
+    {
+      "id": "boundary",
+      "match": "alpha",
+      "role": "tune",
+      "styles": [
+        "s"
+      ],
+      "startMs": 1900,
+      "basis": "alpha",
+      "video": "alpha.mp4",
+      "subtitle": "alpha.SrT",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "SRT": 1
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.1840420000000904,
+        "replayMs": 0.008834000000206288,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": false,
+        "reference": [],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": false,
+        "reference": [],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      }
+    },
+    {
+      "id": "hold",
+      "match": "beta",
+      "role": "validation",
+      "styles": [
+        "s"
+      ],
+      "startMs": 0,
+      "basis": "beta",
+      "video": "beta.mp4",
+      "subtitle": "beta.AsS",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 3,
+            "start": 200,
+            "end": 1000,
+            "style": "s"
+          },
+          {
+            "id": 4,
+            "start": 1100,
+            "end": 2700,
+            "style": "s"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "s": 2
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.10874999999987267,
+        "replayMs": 0.009792000000061307,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": true,
+        "reference": [
+          {
+            "id": 3,
+            "start": 200,
+            "end": 1000,
+            "style": "s",
+            "clippedStart": false,
+            "clippedEnd": false
+          },
+          {
+            "id": 4,
+            "start": 1100,
+            "end": 2700,
+            "style": "s",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "cases": [
+          {
+            "type": "miss",
+            "refs": [
+              0
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 200
+          },
+          {
+            "type": "miss",
+            "refs": [
+              1
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 1100
+          }
+        ],
+        "quality": {
+          "referenceCount": 2,
+          "predictionCount": 0,
+          "referenceMs": 2400,
+          "predictedMs": 0,
+          "intersectionMs": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0,
+          "coverage": 0.8,
+          "continuousBaseline": {
+            "precision": 0.8,
+            "recall": 1,
+            "f1": 0.8888888888888888,
+            "iou": 0.8
+          },
+          "usable50": 0,
+          "usable100": 0,
+          "usable200": 0,
+          "usableRate": 0,
+          "entry": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "exit": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "counts": {
+            "one": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "miss": {
+              "groups": 2,
+              "refs": 2,
+              "preds": 0,
+              "refRate": 1,
+              "predRate": 0
+            },
+            "falsePositive": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "merge": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "split": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "complex": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            }
+          },
+          "scenes": {
+            "single": {
+              "reference": 2,
+              "usable": 0,
+              "rate": 0
+            },
+            "overlap": {
+              "reference": 0,
+              "usable": 0,
+              "rate": null
+            }
+          }
+        }
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": true,
+        "reference": [
+          {
+            "id": 3,
+            "start": 200,
+            "end": 1000,
+            "style": "s",
+            "clippedStart": false,
+            "clippedEnd": false
+          },
+          {
+            "id": 4,
+            "start": 1100,
+            "end": 2700,
+            "style": "s",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "cases": [
+          {
+            "type": "miss",
+            "refs": [
+              0
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 200
+          },
+          {
+            "type": "miss",
+            "refs": [
+              1
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 1100
+          }
+        ],
+        "quality": {
+          "referenceCount": 2,
+          "predictionCount": 0,
+          "referenceMs": 2400,
+          "predictedMs": 0,
+          "intersectionMs": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0,
+          "coverage": 0.8,
+          "continuousBaseline": {
+            "precision": 0.8,
+            "recall": 1,
+            "f1": 0.8888888888888888,
+            "iou": 0.8
+          },
+          "usable50": 0,
+          "usable100": 0,
+          "usable200": 0,
+          "usableRate": 0,
+          "entry": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "exit": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "counts": {
+            "one": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "miss": {
+              "groups": 2,
+              "refs": 2,
+              "preds": 0,
+              "refRate": 1,
+              "predRate": 0
+            },
+            "falsePositive": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "merge": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "split": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "complex": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            }
+          },
+          "scenes": {
+            "single": {
+              "reference": 2,
+              "usable": 0,
+              "rate": 0
+            },
+            "overlap": {
+              "reference": 0,
+              "usable": 0,
+              "rate": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+      "match": "alpha",
+      "role": "tune",
+      "styles": [
+        "s"
+      ],
+      "startMs": 1000,
+      "basis": "alpha",
+      "video": "alpha.mp4",
+      "subtitle": "alpha.SrT",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "SRT": 1
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.09270799999990231,
+        "replayMs": 0.010041000000001077,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": true,
+        "reference": [
+          {
+            "id": 1,
+            "start": 1000,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": true,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "cases": [
+          {
+            "type": "miss",
+            "refs": [
+              0
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 1000
+          }
+        ],
+        "quality": {
+          "referenceCount": 1,
+          "predictionCount": 0,
+          "referenceMs": 900,
+          "predictedMs": 0,
+          "intersectionMs": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0,
+          "coverage": 0.45,
+          "continuousBaseline": {
+            "precision": 0.45,
+            "recall": 1,
+            "f1": 0.6206896551724138,
+            "iou": 0.45
+          },
+          "usable50": 0,
+          "usable100": 0,
+          "usable200": 0,
+          "usableRate": 0,
+          "entry": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "exit": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "counts": {
+            "one": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "miss": {
+              "groups": 1,
+              "refs": 1,
+              "preds": 0,
+              "refRate": 1,
+              "predRate": 0
+            },
+            "falsePositive": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "merge": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "split": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "complex": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            }
+          },
+          "scenes": {
+            "single": {
+              "reference": 1,
+              "usable": 0,
+              "rate": 0
+            },
+            "overlap": {
+              "reference": 0,
+              "usable": 0,
+              "rate": null
+            }
+          }
+        }
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": true,
+        "reference": [
+          {
+            "id": 1,
+            "start": 1000,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": true,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "cases": [
+          {
+            "type": "miss",
+            "refs": [
+              0
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 1000
+          }
+        ],
+        "quality": {
+          "referenceCount": 1,
+          "predictionCount": 0,
+          "referenceMs": 900,
+          "predictedMs": 0,
+          "intersectionMs": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0,
+          "coverage": 0.45,
+          "continuousBaseline": {
+            "precision": 0.45,
+            "recall": 1,
+            "f1": 0.6206896551724138,
+            "iou": 0.45
+          },
+          "usable50": 0,
+          "usable100": 0,
+          "usable200": 0,
+          "usableRate": 0,
+          "entry": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "exit": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "counts": {
+            "one": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "miss": {
+              "groups": 1,
+              "refs": 1,
+              "preds": 0,
+              "refRate": 1,
+              "predRate": 0
+            },
+            "falsePositive": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "merge": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "split": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "complex": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            }
+          },
+          "scenes": {
+            "single": {
+              "reference": 1,
+              "usable": 0,
+              "rate": 0
+            },
+            "overlap": {
+              "reference": 0,
+              "usable": 0,
+              "rate": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "second",
+      "match": "beta",
+      "role": "tune",
+      "styles": [
+        "s"
+      ],
+      "startMs": 0,
+      "basis": "beta",
+      "video": "beta.mp4",
+      "subtitle": "beta.AsS",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 3,
+            "start": 200,
+            "end": 1000,
+            "style": "s"
+          },
+          {
+            "id": 4,
+            "start": 1100,
+            "end": 2700,
+            "style": "s"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "s": 2
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.7680419999999231,
+        "replayMs": 0.015333999999938897,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": true,
+        "reference": [
+          {
+            "id": 3,
+            "start": 200,
+            "end": 1000,
+            "style": "s",
+            "clippedStart": false,
+            "clippedEnd": false
+          },
+          {
+            "id": 4,
+            "start": 1100,
+            "end": 2700,
+            "style": "s",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "cases": [
+          {
+            "type": "miss",
+            "refs": [
+              0
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 200
+          },
+          {
+            "type": "miss",
+            "refs": [
+              1
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 1100
+          }
+        ],
+        "quality": {
+          "referenceCount": 2,
+          "predictionCount": 0,
+          "referenceMs": 2400,
+          "predictedMs": 0,
+          "intersectionMs": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0,
+          "coverage": 0.8,
+          "continuousBaseline": {
+            "precision": 0.8,
+            "recall": 1,
+            "f1": 0.8888888888888888,
+            "iou": 0.8
+          },
+          "usable50": 0,
+          "usable100": 0,
+          "usable200": 0,
+          "usableRate": 0,
+          "entry": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "exit": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "counts": {
+            "one": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "miss": {
+              "groups": 2,
+              "refs": 2,
+              "preds": 0,
+              "refRate": 1,
+              "predRate": 0
+            },
+            "falsePositive": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "merge": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "split": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "complex": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            }
+          },
+          "scenes": {
+            "single": {
+              "reference": 2,
+              "usable": 0,
+              "rate": 0
+            },
+            "overlap": {
+              "reference": 0,
+              "usable": 0,
+              "rate": null
+            }
+          }
+        }
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": true,
+        "reference": [
+          {
+            "id": 3,
+            "start": 200,
+            "end": 1000,
+            "style": "s",
+            "clippedStart": false,
+            "clippedEnd": false
+          },
+          {
+            "id": 4,
+            "start": 1100,
+            "end": 2700,
+            "style": "s",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "cases": [
+          {
+            "type": "miss",
+            "refs": [
+              0
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 200
+          },
+          {
+            "type": "miss",
+            "refs": [
+              1
+            ],
+            "preds": [],
+            "overlapping": false,
+            "start": 1100
+          }
+        ],
+        "quality": {
+          "referenceCount": 2,
+          "predictionCount": 0,
+          "referenceMs": 2400,
+          "predictedMs": 0,
+          "intersectionMs": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0,
+          "coverage": 0.8,
+          "continuousBaseline": {
+            "precision": 0.8,
+            "recall": 1,
+            "f1": 0.8888888888888888,
+            "iou": 0.8
+          },
+          "usable50": 0,
+          "usable100": 0,
+          "usable200": 0,
+          "usableRate": 0,
+          "entry": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "exit": {
+            "n": 0,
+            "signedMean": null,
+            "mae": null,
+            "median": null,
+            "p90": null,
+            "p95": null,
+            "values": []
+          },
+          "counts": {
+            "one": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "miss": {
+              "groups": 2,
+              "refs": 2,
+              "preds": 0,
+              "refRate": 1,
+              "predRate": 0
+            },
+            "falsePositive": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "merge": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "split": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            },
+            "complex": {
+              "groups": 0,
+              "refs": 0,
+              "preds": 0,
+              "refRate": 0,
+              "predRate": 0
+            }
+          },
+          "scenes": {
+            "single": {
+              "reference": 2,
+              "usable": 0,
+              "rate": 0
+            },
+            "overlap": {
+              "reference": 0,
+              "usable": 0,
+              "rate": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unrated",
+      "match": "alpha",
+      "role": "unscored",
+      "styles": [
+        "s"
+      ],
+      "startMs": 0,
+      "basis": "alpha",
+      "video": "alpha.mp4",
+      "subtitle": "alpha.SrT",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "SRT": 1
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.19449999999983447,
+        "replayMs": 0.013958999999886146,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": false,
+        "reference": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": false,
+        "reference": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      }
+    },
+    {
+      "id": "empty",
+      "match": "beta",
+      "role": "validation",
+      "styles": [],
+      "startMs": 0,
+      "basis": "beta",
+      "video": "beta.mp4",
+      "subtitle": "beta.AsS",
+      "duration": 3,
+      "parsed": {
+        "rows": [],
+        "excluded": [
+          {
+            "id": 3,
+            "style": "s",
+            "reason": "未选择样式"
+          },
+          {
+            "id": 4,
+            "style": "s",
+            "reason": "未选择样式"
+          }
+        ],
+        "warnings": [],
+        "styleCounts": {
+          "s": 2
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "warning": "缺少有效对白参考，未评分；如已补充对白请更新清单样式及角色",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.20183299999985138,
+        "replayMs": 0.002207999999882304,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": false,
+        "reference": [],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": false,
+        "reference": [],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      }
+    },
+    {
+      "id": "__proto__",
+      "match": "alpha",
+      "role": "unscored",
+      "styles": [
+        "s"
+      ],
+      "startMs": 0,
+      "basis": "alpha",
+      "video": "alpha.mp4",
+      "subtitle": "alpha.SrT",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "SRT": 1
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.12887500000010732,
+        "replayMs": 0.00204200000007404,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": false,
+        "reference": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": false,
+        "reference": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      }
+    },
+    {
+      "id": ".",
+      "match": "alpha",
+      "role": "unscored",
+      "styles": [
+        "s"
+      ],
+      "startMs": 0,
+      "basis": "alpha",
+      "video": "alpha.mp4",
+      "subtitle": "alpha.SrT",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "SRT": 1
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.22358299999996234,
+        "replayMs": 0.005458999999973457,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": false,
+        "reference": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": false,
+        "reference": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      }
+    },
+    {
+      "id": "..",
+      "match": "alpha",
+      "role": "unscored",
+      "styles": [
+        "s"
+      ],
+      "startMs": 0,
+      "basis": "alpha",
+      "video": "alpha.mp4",
+      "subtitle": "alpha.SrT",
+      "duration": 3,
+      "parsed": {
+        "rows": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT"
+          }
+        ],
+        "excluded": [],
+        "warnings": [],
+        "styleCounts": {
+          "SRT": 1
+        }
+      },
+      "anomalies": [],
+      "codecs": [
+        {
+          "type": "video",
+          "codec": "h264"
+        },
+        {
+          "type": "audio",
+          "codec": "aac"
+        }
+      ],
+      "mediaHash": "35a59e1816ddd2175e502ba74354a160376df32c6d44a875a0116379ba847dad",
+      "cache": {
+        "hit": true,
+        "key": "8de1dc6f317fd77e693a490b723bf525d1d58c2212a709738d998fafa2338a74",
+        "readMs": 0.1874159999999847,
+        "replayMs": 0.0022910000000138098,
+        "baselineConsistent": true
+      },
+      "performance": {
+        "elapsedMs": 496,
+        "speed": 6.048387096774194,
+        "maxTimerGapMs": 17.099999994039536
+      },
+      "baseline": {
+        "scored": false,
+        "reference": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      },
+      "fullPredictions": [],
+      "selected": {
+        "scored": false,
+        "reference": [
+          {
+            "id": 1,
+            "start": 200,
+            "end": 1900,
+            "style": "SRT",
+            "clippedStart": false,
+            "clippedEnd": false
+          }
+        ],
+        "predictions": [],
+        "quality": null,
+        "cases": []
+      }
+    }
+  ],
+  "ranking": [
+    {
+      "name": "default",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 0,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "silence 0.1",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.1,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 1,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "silence 0.15",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.15,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 2,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "silence 0.2",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.2,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 3,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "silence 0.4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.4,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 4,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "silence 0.5",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.5,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 5,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "silence 0.6",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.6,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 6,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "minimum 0.08",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.08,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 7,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "minimum 0.12",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.12,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 8,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "minimum 0.18",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.18,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 9,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "minimum 0.32",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.32,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 10,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "minimum 0.4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.4,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 11,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "maximum 4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 12,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "maximum 6",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 6
+      },
+      "order": 13,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "maximum 8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 14,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "maximum 10",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 10
+      },
+      "order": 15,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "maximum 15",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 15
+      },
+      "order": 16,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "threshold 0.4",
+      "parameters": {
+        "enter": 0.4,
+        "exit": 0.25,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 17,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "threshold 0.6",
+      "parameters": {
+        "enter": 0.6,
+        "exit": 0.4,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 18,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "threshold 0.7",
+      "parameters": {
+        "enter": 0.7,
+        "exit": 0.5,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "order": 19,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "padding 0",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0,
+        "post": 0,
+        "maximum": 12
+      },
+      "order": 20,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "padding 0.04",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.04,
+        "post": 0.06,
+        "maximum": 12
+      },
+      "order": 21,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "padding 0.12",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.12,
+        "post": 0.18,
+        "maximum": 12
+      },
+      "order": 22,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.1/0.08/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.1,
+        "minimum": 0.08,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 23,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.1/0.08/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.1,
+        "minimum": 0.08,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 24,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.1/0.18/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.1,
+        "minimum": 0.18,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 25,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.1/0.18/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.1,
+        "minimum": 0.18,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 26,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.1/0.4/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.1,
+        "minimum": 0.4,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 27,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.1/0.4/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.1,
+        "minimum": 0.4,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 28,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.2/0.08/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.2,
+        "minimum": 0.08,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 29,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.2/0.08/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.2,
+        "minimum": 0.08,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 30,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.2/0.18/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.2,
+        "minimum": 0.18,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 31,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.2/0.18/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.2,
+        "minimum": 0.18,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 32,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.2/0.4/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.2,
+        "minimum": 0.4,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 33,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.2/0.4/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.2,
+        "minimum": 0.4,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 34,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.4/0.08/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.4,
+        "minimum": 0.08,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 35,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.4/0.08/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.4,
+        "minimum": 0.08,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 36,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.4/0.18/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.4,
+        "minimum": 0.18,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 37,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.4/0.18/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.4,
+        "minimum": 0.18,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 38,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.4/0.4/4",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.4,
+        "minimum": 0.4,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 4
+      },
+      "order": 39,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    },
+    {
+      "name": "joint 0.4/0.4/8",
+      "parameters": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.4,
+        "minimum": 0.4,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 8
+      },
+      "order": 40,
+      "quality": {
+        "referenceCount": 1,
+        "predictionCount": 0,
+        "referenceMs": 900,
+        "predictedMs": 0,
+        "intersectionMs": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0,
+        "coverage": 0.45,
+        "continuousBaseline": {
+          "precision": 0.45,
+          "recall": 1,
+          "f1": 0.6206896551724138,
+          "iou": 0.45
+        },
+        "usable50": 0,
+        "usable100": 0,
+        "usable200": 0,
+        "usableRate": 0,
+        "entry": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "exit": {
+          "n": 0,
+          "signedMean": null,
+          "mae": null,
+          "median": null,
+          "p90": null,
+          "p95": null,
+          "values": []
+        },
+        "counts": {
+          "one": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "miss": {
+            "groups": 1,
+            "refs": 1,
+            "preds": 0,
+            "refRate": 1,
+            "predRate": 0
+          },
+          "falsePositive": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "merge": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "split": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          },
+          "complex": {
+            "groups": 0,
+            "refs": 0,
+            "preds": 0,
+            "refRate": 0,
+            "predRate": 0
+          }
+        },
+        "scenes": {
+          "single": {
+            "reference": 1,
+            "usable": 0,
+            "rate": 0
+          },
+          "overlap": {
+            "reference": 0,
+            "usable": 0,
+            "rate": null
+          }
+        }
+      }
+    }
+  ],
+  "search": {
+    "tuningId": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+    "candidates": 41,
+    "elapsedMs": 0.5666669999998248,
+    "selected": {
+      "enter": 0.5,
+      "exit": 0.35,
+      "silence": 0.3,
+      "minimum": 0.25,
+      "pre": 0.08,
+      "post": 0.12,
+      "maximum": 12
+    },
+    "selectedName": "default",
+    "defaultRank": 1,
+    "rule": "仅 甲🍃 &\"%?#/</script><b id=\"marker\">x</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+  },
+  "aggregate": {
+    "baseline": {
+      "referenceCount": 5,
+      "usable200": 0,
+      "usableRate": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "iou": 0
+    },
+    "selected": {
+      "referenceCount": 5,
+      "usable200": 0,
+      "usableRate": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "iou": 0
+    }
+  }
+}

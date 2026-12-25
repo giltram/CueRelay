@@ -1,0 +1,6 @@
+{
+  "files": 162,
+  "edges": 433,
+  "cycles": [],
+  "scope": "Python AST import/from; relative imports; excludes runtime computed imports"
+}

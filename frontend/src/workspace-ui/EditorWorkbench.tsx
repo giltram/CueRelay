@@ -35,7 +35,7 @@ import { useProjectPosition } from './use-project-position';
 import { bindingFor, timingActions, effectiveBindings, isEditingShortcut, timingShortcut, type ShortcutOverrides } from './timing-shortcuts';
 import { handleSubtitleFocusShortcut } from './subtitle-focus';
 import { commitTiming } from './commit-timing';
-import { applyTimingDrafts, changeBoundaryDraft, linkedBoundaryTargets } from './linked-boundaries';
+import { applyTimingDrafts, changeBoundaryDraft, linkedBoundaryTargets, overwriteTimingDrafts } from './linked-boundaries';
 import { playheadBoundary } from './playhead-boundary';
 import { deleteLines, type LineEditResult } from './line-edits';
 import { lineSelection, selectedLineIds, type SelectionModifiers } from './line-selection';
@@ -589,11 +589,8 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     applyLineEdit(state, deleteLines(state.document, selectedLineIds(state), orderCues(state.document.cues)));
   }
 
-  function overwriteLineFields(before: EditState, document: AssDocument, fields: PasteField[]) {
-    const active = document.cues.find(cue => cue.id === before.selectedId)!;
-    const next = { ...before, document,
-      startText: fields.includes('start_ms') ? formatTime(active.start_ms) : before.startText,
-      endText: fields.includes('end_ms') ? formatTime(active.end_ms) : before.endText };
+  function overwriteLineFields(before: EditState, document: AssDocument, fields: PasteField[], overwrittenIds: string[]) {
+    const next = overwriteTimingDrafts(before, document, fields, overwrittenIds);
     if (sameEdit(before, next)) return;
     edits.edit(next); setHasEdits(true); cancelAudition();
   }

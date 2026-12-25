@@ -1,0 +1,2289 @@
+{
+  "verdict": {
+    "R1": "旧响应拒绝、重试和恢复通过，新增测试导致构建失败",
+    "R2": "双页原例通过，重读晚于重新挂载后同字段保存时回退",
+    "R3": "唯一字符串 ID 通过，既有异常见报告",
+    "F1-F6": "原触发路径通过"
+  },
+  "findings": [
+    "P1 新增 TS2345 阻断 npm run build",
+    "P2 新增 重读快照覆盖后续同页已保存值",
+    "P3 既有 自定义 ID 重复或非字符串",
+    "P3 既有 unscored 原因误报"
+  ],
+  "integrity": {
+    "initial": {
+      "utc": "2026-12-20T00:50:24.990547+00:00",
+      "head": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+      "diff": "c4674fc7e2d24a4406d6adb8b3c67ac90fa21039617d9cba3a299479005d33cc",
+      "index": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": {
+        " M backend/ass_format/README.md": "862b1aacdb230a1452a19aa7b8d60d3e6dd67981b32fd7aa539540af9cce163c",
+        " M backend/ass_format/clipboard.py": "d69be6115f30dc7559430c508b846a82bad98d2682dcf8504684352127653bd1",
+        " M backend/ass_format/test_clipboard.py": "c4be50f298ac580405504f9d2304333bd99052506d0c6e81e9d2832d039c6761",
+        " M backend/http_api/test_clipboard.py": "3e6e15b14c77c99c8c6295e53ab6875888e4c98e5621f642b2f03bddf1eb0402",
+        " M docs/architecture.md": "bb97f8d4c193946485a0281428389e26155914e8c6451f304e01a2f0c2d5dff5",
+        " M docs/subtitle-line-operations.md": "1f3571f21d43c6cc5ab60fbe4307e40c914364a60c903b77220050f64052b9a6",
+        " M frontend/benchmark/vad/README.md": "497e56c515861e0a66a8b9577a403177ad9f0d635f73745cebe66518102c1700",
+        " M frontend/benchmark/vad/benchmark.test.mjs": "898d77934cec1027803aa29227c9c24f96fdbb782f8e0472046d63cdbcda13a2",
+        " M frontend/benchmark/vad/evaluate.mjs": "0a85123e2e03d12c9b274427341c70d90ff88743de539d96dd929c3cb96e19d8",
+        " M frontend/benchmark/vad/report.mjs": "01050e44575b74c4f86f197a36e46b742d2ef552dee4542a1c09176fadfc439d",
+        " M frontend/benchmark/vad/run.mjs": "a980e5e78d3d0157809590648faae6463f1ef44d78e43c3f140d6bb3e30f684c",
+        " M frontend/benchmark/vad/search.mjs": "4b35976afc49e4dff943b45785b6b50751227510842e3ea5a8560bfe93ebeece",
+        " M frontend/benchmark/vad/subtitles.mjs": "33ba1d1d2cfa88290ac4a4f25c5a5752f294312362644a4cfb03324555bce987",
+        " M frontend/browser-tests/auto-timing-preference.mjs": "f6d1e082c4023cf7074e4097d9d09c00eeb10234182f9ac0d99522384035d868",
+        " M frontend/browser-tests/linked-boundaries.mjs": "e1de8022dc68745d0bfb3e8cc55375fa6611562461cd8d1825d9e77883bebcf8",
+        " M frontend/src/App.tsx": "eda8e0e678a9ea13d230b93631a0420249c299644276134f8748ee6e4ee919a2",
+        " M frontend/src/account-ui/PersonalPanel.tsx": "f510b81bfd0d9718cb81d19363374eed9b68870190c5be5acccccc17bde1fbdc",
+        " M frontend/src/account-ui/README.md": "1936a6818355a3fae9d4612c46ec672f6e2f9c7188c5dc956ed28de1ba535d28",
+        " M frontend/src/contracts/message-keys.ts": "73926d773f8fc34be144e6bba9f772252774280fe40ce46087fdfafa54c63b23",
+        " M frontend/src/i18n/locales/en/projectData.json": "9cefd1a38979120632c51133a686ecbd7f8cbe58bd98d346c78fc6e700493780",
+        " M frontend/src/i18n/locales/zh-CN/projectData.json": "904e83177e8632c42d49620ad4f49d0d93e0411379a1cd9fa5f94add85d6747a",
+        " M frontend/src/media/audio/README.md": "f384d08cabf66af4eba6d4dc8f7c910834409a16db0289feac29a4148fa54126",
+        " M frontend/src/media/audio/audition-controller.test.ts": "cf5c5a7cecf54a630a23729dc5d176cfef9055b1e717e49573a6609848632e89",
+        " M frontend/src/media/audio/audition-controller.ts": "490bed813a1db021b7f1677c70d2724fa95a1fafd01724233119da01963f0d5a",
+        " M frontend/src/project-data/README.md": "14f89c3757841e330d71f3f4e26226b8c2e5487a88711685e2140f64c41908e6",
+        " M frontend/src/project-data/ass-api.test.ts": "ce180a7d36961978a21d53fd04e673945f42a15bc0529b421dd5931a5d0ef68d",
+        " M frontend/src/project-data/ass-api.ts": "ca03625d0ebff222bea99c51495d5dd0ae099ab327066cf4ed50166ade8c603a",
+        " M frontend/src/workspace-ui/EditorWorkbench.tsx": "dabca9af728c73efe1436436b755884b051ec5be6d53558013d72d9e9317c5bc",
+        " M frontend/src/workspace-ui/README.md": "798cb80a76ad98d8cbbda0c286eb04ac23d0a08a58087667930835a6845e5d08",
+        " M frontend/src/workspace-ui/linked-boundaries.test.ts": "61d52857d72bf54e394ebb71b9d4eb2ae7a8af8f10900b13dd43d713aa8218ad",
+        " M frontend/src/workspace-ui/linked-boundaries.ts": "a0779045cab6aba5acfb754c82ff7ac1a79458146bc0be1947a8a97a8629d97a",
+        " M frontend/src/workspace-ui/use-line-commands.ts": "8f96909db52480eb2bad07c9c89aef749fead367cd3048fc8b069f9c5247e120",
+        "?? docs/plans/incremental-review-fixes.md": "d03555726cbd8f97d61134e292b25fba522cafba26645055501254fe06170d2a",
+        "?? docs/plans/incremental-review-fixes/benchmark-synthetic.json": "051cded3f61cf001aa870c730d1c62723c6d5aac2e5ecf83768e133244cc2cf3",
+        "?? docs/plans/incremental-review-fixes/imports.json": "a2d644805551cf8cc186ed66f4fbc0f59fe41c5bbad2f3b2669b0185927d786e",
+        "?? docs/plans/incremental-review-fixes/python-imports.json": "516ccba37516c19fb19616d0f6368486d045c212e0f66ed3d44237eb184b7ea9",
+        "?? docs/plans/incremental-review-fixes/results.json": "ba59e216787c349331c4267254b451693f9579606b88218122afc2f2c1665deb",
+        "?? docs/plans/recheck-followup-fixes.md": "ecd8345a0e64cf871b410070f22a4cf15c33d990b7c8eb204a3f5672e671b780",
+        "?? docs/plans/recheck-followup-fixes/imports.json": "eb043057d7a3ebcd1a8ae20476554faa8fc60f8721bb5548fa5a92dc043f8942",
+        "?? docs/plans/recheck-followup-fixes/results.json": "3c6c948916a8539a600d8c22619c70f9af03aff245e31e9deb87c1f1705d1656",
+        "?? docs/reviews/code-review-incremental-48b0237-d821afa.md": "1e17ecd1358c23c48a53ea6b922de6a52db30604f302fc9beeeb5e35e302f0e4",
+        "?? docs/reviews/code-review-incremental-48b0237-d821afa/results.json": "1798eb264d136d0d02dc3440ac671d5d5fe8d87288d11edff0a7b31bb362b709",
+        "?? docs/reviews/incremental-review-fixes-recheck-d821afa.md": "02eacb4fc76ee93827dc578eb4fb897aea536f11f4744d9e438061816077e948",
+        "?? docs/reviews/incremental-review-fixes-recheck-d821afa/results.json": "229656afbe4b51f894174ab2af1f723f4b5918fa27d7b470b701d7ecbb8d6acc",
+        "?? frontend/benchmark/vad/report-browser.mjs": "cb3b5a2d62cf3aea520fab144cfc1b1ed7a31dadbfad82973093d65047766256"
+      }
+    },
+    "afterUtc": "2026-12-20T00:59:05.051756+00:00",
+    "headDiffIndexAndChangedFilesIdentical": true,
+    "copy": {
+      "count": 1207,
+      "diff": [],
+      "digest": "ffe45e4a8ada4501d1dd6cbb850d68022eb0977585f24cde6d0b6b7b081e4cc9"
+    },
+    "digestRule": "sha256(concat(sorted path UTF-8 + NUL + raw sha256(file))) excluding this review",
+    "ignoredEvidence": "Supplementary scan after initial snapshot. [sha256, mtime_ns, ctime_ns], all prior to start and unchanged at final comparison.",
+    "ignoredLogs": {
+      "docs/plans/incremental-review-fixes/audio-baseline-attempt.log": [
+        "4e85f5427ab212fd06d0e1704aaa587623da435bf950f1530ae01d23898512a1",
+        1797692408116659494,
+        1797692408116668577
+      ],
+      "docs/plans/incremental-review-fixes/audio-browser.log": [
+        "b43c179b26280caa58c0c4ab827fb07694d9c07ea1859500a2c61878f5263d6e",
+        1797692408116078276,
+        1797692408116086943
+      ],
+      "docs/plans/incremental-review-fixes/benchmark-before.log": [
+        "d11926634c5430d6c77e9b70e856dadf28dee56f62642e6b0dad3efbfad13374",
+        1797692342220516564,
+        1797692342220516564
+      ],
+      "docs/plans/incremental-review-fixes/benchmark-cli.log": [
+        "58b4e5be19e6fe67249e6525d7abe5eb224719c5848ac91780a986310c35f08a",
+        1797692342221620457,
+        1797692342221626957
+      ],
+      "docs/plans/incremental-review-fixes/benchmark-invalid-window.log": [
+        "6cee02335bbf918928ca9b9936089afdfbbd860da3ec20ae60d6f1d87ee151b5",
+        1797692342221852127,
+        1797692342221863877
+      ],
+      "docs/plans/incremental-review-fixes/benchmark-unit.log": [
+        "28ff07f24c0b32cdf2e3ba55f0d12554632400a8ca54a0c85f75d783cfe2fbc4",
+        1797692342221372744,
+        1797692342221379203
+      ],
+      "docs/plans/incremental-review-fixes/build.log": [
+        "4efa152f051ca78dcdde2dae47ae89fb2da200597b6e6c433b62c61847adde24",
+        1797692408116510116,
+        1797692408116515825
+      ],
+      "docs/plans/incremental-review-fixes/clipboard-http.log": [
+        "ef28db434f815b0f52a3e4c07c44dcbeb445e0a9b4d9d032d5a76b5fbb00a0ff",
+        1797692408116317363,
+        1797692408116323988
+      ],
+      "docs/plans/incremental-review-fixes/clipboard-unit.log": [
+        "5e765c14cb31806ec19aa555dca730c7006c90817928b2b8c24f5e110aab020a",
+        1797692342222090714,
+        1797692342222098381
+      ],
+      "docs/plans/incremental-review-fixes/f1-before.log": [
+        "0cc248db650cfb32c6a48e31383a3c889be44d8e648ce9f0c01ece4d36d59145",
+        1797692342219674717,
+        1797692342219674717
+      ],
+      "docs/plans/incremental-review-fixes/f1-browser.log": [
+        "0b1023c35dee13697b0b93906494a99665ad0b90514bc68c2ee396a8b80b679b",
+        1797692342220985405,
+        1797692342220991988
+      ],
+      "docs/plans/incremental-review-fixes/f2-before.log": [
+        "8b0e70325227081c2e013b3f43b22d004e543768c94664f7d4e5a49e0c57cc41",
+        1797692342219993097,
+        1797692342219993097
+      ],
+      "docs/plans/incremental-review-fixes/f2-browser.log": [
+        "0424471a3b8ddf3a2402f9dc6a8025024575c0c7c04f70b1849895f58358d8ff",
+        1797692342221116782,
+        1797692342221123074
+      ],
+      "docs/plans/incremental-review-fixes/f3-before.log": [
+        "66c29ecaedda57aff49c76113646b2b55485d489c7e6da64d501e2c9d46e6cbe",
+        1797692342220238476,
+        1797692342220238476
+      ],
+      "docs/plans/incremental-review-fixes/frontend-unit.log": [
+        "7c0e7ec65567e9ddeb820b034b74273db135380eca63c45292d32a33c9e6d79d",
+        1797692342220754943,
+        1797692342220764901
+      ],
+      "docs/plans/recheck-followup-fixes/audio-browser.log": [
+        "ddffbc8307a91f9a30e431088daff043a9b87cea4f432390049323b20faad5ef",
+        1797694387409203743,
+        1797694387409203743
+      ],
+      "docs/plans/recheck-followup-fixes/benchmark-typecheck.log": [
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        1797693520292759392,
+        1797693520292759392
+      ],
+      "docs/plans/recheck-followup-fixes/benchmark-unit.log": [
+        "5eae9fa6d2fd53e5105f6533fc7e2255c5102b594c0c02aad212a7b52e5dfc21",
+        1797693520456828743,
+        1797693520456828743
+      ],
+      "docs/plans/recheck-followup-fixes/build.log": [
+        "8e4c22d40acd00e57140966ef79b4a3d5298d86ed51c16660df9209783ed450c",
+        1797694332210057579,
+        1797694332210057579
+      ],
+      "docs/plans/recheck-followup-fixes/cli.log": [
+        "8a9629e3201582e51e10c5098d1c09862299bb6eba100ea4869460a6acca3b4f",
+        1797694324909529208,
+        1797694324909529208
+      ],
+      "docs/plans/recheck-followup-fixes/clipboard-frontend-final.log": [
+        "0343348e10549565d3bab277dacba119326998c54d580c319840860a5eb75da3",
+        1797694489504766802,
+        1797694489504766802
+      ],
+      "docs/plans/recheck-followup-fixes/clipboard-http.log": [
+        "9b6a59a0d5560fccdfb8a223a651783b1e1624ad5d81d5be170ef555976c1f00",
+        1797693520861375100,
+        1797693520861375100
+      ],
+      "docs/plans/recheck-followup-fixes/clipboard-unit.log": [
+        "747b40c74f541763e048afb661ee5784d5ffea4c0c4446ca99b288a3e78e48e1",
+        1797693520554827757,
+        1797693520554827757
+      ],
+      "docs/plans/recheck-followup-fixes/frontend-unit.log": [
+        "411193bcfb9439a61e217f633c518529262ee0e68c9c6a183841278efe99c178",
+        1797693506032555542,
+        1797693506032555542
+      ],
+      "docs/plans/recheck-followup-fixes/i18n.log": [
+        "8b9a41464be1ddef0bd18816da6f716acbb2c7df81032b634a26542e982c9bab",
+        1797694501914836785,
+        1797694501914836785
+      ],
+      "docs/plans/recheck-followup-fixes/r1-after.log": [
+        "ed9564997772aa3153852ebf3177391a930fdcc00808f7a006d6803434150388",
+        1797694414509250166,
+        1797694414509250166
+      ],
+      "docs/plans/recheck-followup-fixes/r1-before.log": [
+        "4ebc79f0d33a5fc16faf6492e2c95cd4e3db7671296c82eb0c73b072b36491bb",
+        1797693419247465589,
+        1797693419247465589
+      ],
+      "docs/plans/recheck-followup-fixes/r1-unit-before.log": [
+        "4970776d6466735f9bcc444360a38ff226f3b54940daa7f0595dc598bf529777",
+        1797693431657639179,
+        1797693431657639179
+      ],
+      "docs/plans/recheck-followup-fixes/r2-after.log": [
+        "36980c1e163e9dd5c86e03019de554544fdf391d04b667e2caa234423126501a",
+        1797694524609239466,
+        1797694524609239466
+      ],
+      "docs/plans/recheck-followup-fixes/r2-before.log": [
+        "4ed7c86dc7fae6ba6c1a883e6ea5f79cbab576fc153cf52368f04c87ec2981f6",
+        1797693369401618727,
+        1797693369401618727
+      ],
+      "docs/plans/recheck-followup-fixes/r3-after.log": [
+        "2da431191ca2e4446a60bbd45bf8e7f482d42f52bc7c67e936866b35a1014b8e",
+        1797693549912321850,
+        1797693549912321850
+      ],
+      "docs/plans/recheck-followup-fixes/r3-before.log": [
+        "46fa7225dc0d75d0185c98eb45111027bad1204fca5c8a2d9fd17e4a77ff798e",
+        1797693422437939121,
+        1797693422437939121
+      ],
+      "docs/plans/recheck-followup-fixes/settings-races.log": [
+        "5e76f6a8bc866b0aee750b0ba8a68675dca7398260da080b24ff19361da1e0ce",
+        1797694352588428077,
+        1797694352588428077
+      ],
+      "docs/plans/recheck-followup-fixes/typecheck.log": [
+        "9c6a0e8889abf163cd7869481656c61e1d165d454084084660aac47f953aec3a",
+        1797694480741660119,
+        1797694480741660119
+      ]
+    }
+  },
+  "execution": {
+    "runtime": "Node 26.4.0, TypeScript 7.0.2, Vitest 5.0.5",
+    "cwd": "isolated copy, frontend for frontend tests/build. Root for cli, auto-timing-preference and Python. review-* scripts temporary.",
+    "servers": "envFile:false, temporary cacheDir/outDir, 127.0.0.1 dynamic ports, proxy target 127.0.0.1:1 for App, HTTP fixtures, TMPDIR under copy",
+    "commands": [
+      {
+        "name": "codec",
+        "exit": 0,
+        "command": ".venv/bin/python -m unittest ass_format.test_clipboard"
+      },
+      {
+        "name": "http",
+        "exit": 0,
+        "command": ".venv/bin/python -m django test http_api.test_clipboard --settings=application.test_settings -v2"
+      },
+      {
+        "name": "i18n",
+        "exit": 0,
+        "command": "node scripts/check-i18n.mjs"
+      },
+      {
+        "name": "bench",
+        "exit": 0,
+        "command": "node --test benchmark/vad/benchmark.test.mjs"
+      },
+      {
+        "name": "types",
+        "exit": 1,
+        "command": "node_modules/.bin/tsc --noEmit"
+      },
+      {
+        "name": "btypes",
+        "exit": 0,
+        "command": "node_modules/.bin/tsc --noEmit -p benchmark/vad/tsconfig.json"
+      },
+      {
+        "name": "vitest",
+        "exit": 0,
+        "command": "node_modules/.bin/vitest run --config review.config.mts --cache=false"
+      },
+      {
+        "name": "build",
+        "exit": 0,
+        "command": "node --input-type=module -e import {build} from 'vite'; await build({envFile:false,cacheDir:'../build-cache',build:{outDir:'../build-out'}})"
+      },
+      {
+        "name": "npm-build",
+        "exit": 1,
+        "command": "npm run build"
+      },
+      {
+        "name": "linked-boundaries",
+        "exit": 0,
+        "command": "node browser-tests/linked-boundaries.mjs"
+      },
+      {
+        "name": "settings-response-races",
+        "exit": 0,
+        "command": "node browser-tests/settings-response-races.mjs"
+      },
+      {
+        "name": "settings-transfer",
+        "exit": 0,
+        "command": "node browser-tests/settings-transfer.mjs"
+      },
+      {
+        "name": "personal-settings-pending",
+        "exit": 0,
+        "command": "node browser-tests/personal-settings-pending.mjs"
+      },
+      {
+        "name": "report-browser",
+        "exit": 0,
+        "command": "node benchmark/vad/report-browser.mjs"
+      },
+      {
+        "name": "cli-mixed",
+        "exit": 0,
+        "command": "VAD_INPUT=$T/synth VAD_MANIFEST=$T/mixed.json node frontend/benchmark/vad/run.mjs"
+      },
+      {
+        "name": "cli-invalid",
+        "exit": 1,
+        "command": "VAD_INPUT=$T/synth VAD_MANIFEST=$T/invalid.json node frontend/benchmark/vad/run.mjs"
+      },
+      {
+        "name": "cli-single",
+        "exit": 0,
+        "command": "VAD_INPUT=$T/synth VAD_MANIFEST=$T/single.json node frontend/benchmark/vad/run.mjs"
+      },
+      {
+        "name": "cli-dup",
+        "exit": 0,
+        "command": "VAD_INPUT=$T/synth VAD_MANIFEST=$T/dup.json node frontend/benchmark/vad/run.mjs"
+      },
+      {
+        "name": "cli-numeric",
+        "exit": 0,
+        "command": "VAD_INPUT=$T/synth VAD_MANIFEST=$T/numeric.json node frontend/benchmark/vad/run.mjs"
+      },
+      {
+        "name": "audio-audition",
+        "exit": 0,
+        "command": "node browser-tests/audio-audition.mjs"
+      },
+      {
+        "name": "preference",
+        "exit": 0,
+        "command": "node frontend/browser-tests/auto-timing-preference.mjs"
+      },
+      {
+        "name": "review-race",
+        "exit": 0,
+        "command": "node browser-tests/review-race.mjs"
+      },
+      {
+        "name": "review-html",
+        "exit": 0,
+        "command": "node browser-tests/review-html.mjs"
+      },
+      {
+        "name": "review-writeback",
+        "exit": 1,
+        "command": "node browser-tests/review-writeback.mjs"
+      },
+      {
+        "name": "review-clip",
+        "exit": 0,
+        "command": "node browser-tests/review-clip.mjs"
+      },
+      {
+        "name": "extras",
+        "exit": 1,
+        "command": "node_modules/.bin/vitest run --config review.config.mts --cache=false review-clock.test.ts review-transport.test.ts"
+      },
+      {
+        "name": "extras",
+        "exit": 0,
+        "command": "node_modules/.bin/vitest run --config review.config.mts --cache=false review-clock.test.ts review-transport.test.ts"
+      },
+      {
+        "name": "review-controls",
+        "exit": 0,
+        "command": "node browser-tests/review-controls.mjs"
+      },
+      {
+        "name": "direct-types",
+        "exit": 1,
+        "command": "cd frontend && node_modules/.bin/tsc --noEmit",
+        "identicalOutputToCopy": true
+      },
+      {
+        "name": "syntax",
+        "exit": 0,
+        "command": "node --check <file>",
+        "files": [
+          "frontend/benchmark/vad/benchmark.test.mjs",
+          "frontend/benchmark/vad/evaluate.mjs",
+          "frontend/benchmark/vad/report.mjs",
+          "frontend/benchmark/vad/run.mjs",
+          "frontend/benchmark/vad/search.mjs",
+          "frontend/benchmark/vad/subtitles.mjs",
+          "frontend/browser-tests/auto-timing-preference.mjs",
+          "frontend/browser-tests/linked-boundaries.mjs",
+          "frontend/benchmark/vad/report-browser.mjs"
+        ]
+      },
+      {
+        "name": "diff",
+        "exit": 0,
+        "command": "git diff --check"
+      },
+      {
+        "name": "matrix",
+        "exit": 0,
+        "command": "PYTHONPATH=backend .venv/bin/python -B matrix.py"
+      },
+      {
+        "name": "graph",
+        "exit": 0,
+        "command": "(cd frontend && node scan.mjs >../graph.json) && .venv/bin/python graph.py"
+      }
+    ],
+    "setupFailures": [
+      "suite.sh stock 首次 listen EPERM，后续 preference 未执行，shell 尾部的 preference 1 是前序失败。授权隔离重跑。",
+      "Rolldown 默认 JS 解析 import type 失败，按 ts/tsx/js 传 lang 后完成。",
+      "临时 transport 探针复用已读 Response，2 项失败。每次请求构造新 Response，断言不变，12 项通过。",
+      "ps 沙箱受限，获准按路径与 PID 过滤复查。"
+    ],
+    "unit": {
+      "vitest": [
+        88,
+        809
+      ],
+      "extra": [
+        2,
+        12
+      ],
+      "benchmark": 13,
+      "codec": 11,
+      "http": 3,
+      "databaseSkipped": true,
+      "i18n": 1181,
+      "viteModules": 387
+    },
+    "typeErrors": "src/project-data/ass-api.test.ts(63,32): error TS2345: Argument of type '{ schema_version: number; source: string; script: ScriptSettings; styles: ProjectStyle[]; cues: { id: string; start_ms: number; end_ms: number; style_id: string; text: string; }[]; }' is not assignable to parameter of type 'AssDocument'.\n  Types of property 'schema_version' are incompatible.\n    Type 'number' is not assignable to type '2'.\nsrc/project-data/ass-api.test.ts(70,33): error TS2345: Argument of type '{ schema_version: number; source: string; script: ScriptSettings; styles: ProjectStyle[]; cues: { id: string; start_ms: number; end_ms: number; style_id: string; text: string; }[]; }' is not assignable to parameter of type 'AssDocument'.\n  Types of property 'schema_version' are incompatible.\n    Type 'number' is not assignable to type '2'.\nsrc/project-data/ass-api.test.ts(73,31): error TS2345: Argument of type '{ schema_version: number; source: string; script: ScriptSettings; styles: ProjectStyle[]; cues: { id: string; start_ms: number; end_ms: number; style_id: string; text: string; }[]; }' is not assignable to parameter of type 'AssDocument'.\n  Types of property 'schema_version' are incompatible.\n    Type 'number' is not assignable to type '2'.",
+    "npmBuild": "> cuerelay-workbench@0.1.0 build\n> npm run i18n:check && tsc --noEmit && vite build\n\n\n> cuerelay-workbench@0.1.0 i18n:check\n> node scripts/check-i18n.mjs\n\nValidated zh-CN, en: 1181 resource entries; semantic keys, placeholders, plural categories, backend reasons and generated key types.\nsrc/project-data/ass-api.test.ts(63,32): error TS2345: Argument of type '{ schema_version: number; source: string; script: ScriptSettings; styles: ProjectStyle[]; cues: { id: string; start_ms: number; end_ms: number; style_id: string; text: string; }[]; }' is not assignable to parameter of type 'AssDocument'.\n  Types of property 'schema_version' are incompatible.\n    Type 'number' is not assignable to type '2'.\nsrc/project-data/ass-api.test.ts(70,33): error TS2345: Argument of type '{ schema_version: number; source: string; script: ScriptSettings; styles: ProjectStyle[]; cues: { id: string; start_ms: number; end_ms: number; style_id: string; text: string; }[]; }' is not assignable to parameter of type 'AssDocument'.\n  Types of property 'schema_version' are incompatible.\n    Type 'number' is not assignable to type '2'.\nsrc/project-data/ass-api.test.ts(73,31): error TS2345: Argument of type '{ schema_version: number; source: string; script: ScriptSettings; styles: ProjectStyle[]; cues: { id: string; start_ms: number; end_ms: number; style_id: string; text: string; }[]; }' is not assignable to parameter of type 'AssDocument'.\n  Types of property 'schema_version' are incompatible.\n    Type 'number' is not assignable to type '2'.",
+    "dependencyScan": {
+      "python": {
+        "nodes": 162,
+        "edges": 444,
+        "ordered": 162
+      },
+      "frontend": {
+        "nodes": 326,
+        "edges": 1122,
+        "ordered": 326
+      },
+      "prodToBenchmark": [],
+      "unresolved": [
+        [
+          "src/ass-preview/jassub-renderer.ts",
+          "src/ass-preview/fonts/NotoSansSC-Regular.otf"
+        ],
+        [
+          "src/project-data/ass-api.test.ts",
+          "../backend/ass_format/fixtures/compatibility/text-and-metadata.ass"
+        ],
+        [
+          "src/media/vad/inference.ts",
+          "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs"
+        ]
+      ]
+    }
+  },
+  "R1": {
+    "stock": {
+      "browser": "151.0.7922.34",
+      "results": [
+        {
+          "platform": "Win32",
+          "modifier": "Control",
+          "multiSelectionHighlight": true,
+          "gaps": true,
+          "preview": true,
+          "commit": true,
+          "undoRedo": true,
+          "pasteOverHistory": true,
+          "cancellation": true,
+          "recovery": true
+        },
+        {
+          "platform": "MacIntel",
+          "modifier": "Meta",
+          "multiSelectionHighlight": true,
+          "gaps": true,
+          "preview": true,
+          "commit": true,
+          "undoRedo": true,
+          "pasteOverHistory": true,
+          "cancellation": true,
+          "recovery": true
+        }
+      ],
+      "artifacts": "/private/tmp/cuereview.3Y5We6e9/tmp/cuerelay-linked-boundaries-wDNYZ9",
+      "errors": [],
+      "unexpected": []
+    },
+    "probe": [
+      {
+        "platform": "Win32",
+        "legacyClipboard": true,
+        "fields": [
+          "end_ms"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "Win32",
+        "legacyClipboard": false,
+        "fields": [
+          "end_ms"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "Win32",
+        "legacyClipboard": true,
+        "fields": [
+          "text"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "Win32",
+        "legacyClipboard": false,
+        "fields": [
+          "text"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "Win32",
+        "legacyClipboard": true,
+        "fields": [
+          "start_ms"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "Win32",
+        "legacyClipboard": false,
+        "fields": [
+          "start_ms"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "Win32",
+        "legacyClipboard": true,
+        "fields": null,
+        "ids": [],
+        "status": 200
+      },
+      {
+        "platform": "MacIntel",
+        "legacyClipboard": true,
+        "fields": [
+          "end_ms"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "MacIntel",
+        "legacyClipboard": false,
+        "fields": [
+          "end_ms"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "MacIntel",
+        "legacyClipboard": true,
+        "fields": [
+          "text"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "MacIntel",
+        "legacyClipboard": false,
+        "fields": [
+          "text"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "MacIntel",
+        "legacyClipboard": true,
+        "fields": [
+          "start_ms"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "MacIntel",
+        "legacyClipboard": false,
+        "fields": [
+          "start_ms"
+        ],
+        "ids": [
+          "new-line-0"
+        ],
+        "status": 200
+      },
+      {
+        "platform": "MacIntel",
+        "legacyClipboard": true,
+        "fields": null,
+        "ids": [],
+        "status": 200
+      },
+      {
+        "browser": "151.0.7922.34",
+        "results": [
+          {
+            "platform": "Win32",
+            "restored": [
+              "0:00:01.50",
+              "0:00:03.00",
+              "0:00:03.00",
+              "0:00:05.00"
+            ],
+            "committed": [
+              "0:00:01.50",
+              "0:00:03.50",
+              "0:00:03.50",
+              "0:00:05.00"
+            ],
+            "legacyInsert": true,
+            "undoRedo": true
+          },
+          {
+            "platform": "MacIntel",
+            "restored": [
+              "0:00:01.50",
+              "0:00:03.00",
+              "0:00:03.00",
+              "0:00:05.00"
+            ],
+            "committed": [
+              "0:00:01.50",
+              "0:00:03.50",
+              "0:00:03.50",
+              "0:00:05.00"
+            ],
+            "legacyInsert": true,
+            "undoRedo": true
+          }
+        ],
+        "artifacts": "/private/tmp/cuereview.3Y5We6e9/tmp/cuerelay-linked-boundaries-bNus5C",
+        "errors": [],
+        "unexpected": []
+      }
+    ],
+    "legacyClipboard": "true 表示在纯 codec 生成记录的 ids 之后删除 overwritten_ids 再返回 200",
+    "matrix": {
+      "cases": 300,
+      "selections": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "incoming": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fieldSubsets": 15
+    },
+    "messages": "en, zh-CN × 4 fields × missing, absent in original, absent in result, duplicate"
+  },
+  "R2": {
+    "traceLegend": "released 为 trace 内对应请求从零开始的数组下标。auto、audio 是请求处理时冻结的值。状态数组为 [show_auto_timing,audio_display_mode]。",
+    "controls": [
+      {
+        "name": "completed",
+        "trace": [
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 2
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 1
+          },
+          {
+            "released": 4
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "spectrum",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": false
+            },
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          }
+        ],
+        "errors": [],
+        "final": [
+          false,
+          "spectrum"
+        ]
+      },
+      {
+        "name": "twopage",
+        "trace": [
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "spectrum",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": false
+            },
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 4
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 1
+          },
+          {
+            "released": 6
+          }
+        ],
+        "errors": [],
+        "draft": [
+          true,
+          "waveform"
+        ],
+        "final": [
+          false,
+          "spectrum"
+        ]
+      },
+      {
+        "name": "twopage-ordered",
+        "trace": [
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "spectrum",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": false
+            },
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 4
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 1
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 6
+          },
+          {
+            "released": 8
+          }
+        ],
+        "errors": [],
+        "draft": [
+          true,
+          "waveform"
+        ],
+        "final": [
+          false,
+          "spectrum"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "name": "remount1",
+        "trace": [
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 2
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 1
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "spectrum",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": false
+            },
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "released": 4
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 8
+          }
+        ],
+        "errors": [],
+        "fresh": [
+          true,
+          "waveform"
+        ],
+        "before": [
+          false,
+          "spectrum"
+        ],
+        "after": [
+          true,
+          "spectrum"
+        ],
+        "remount": [
+          true,
+          "waveform"
+        ],
+        "mouse": true,
+        "server": [
+          false,
+          "spectrum"
+        ],
+        "stale": true,
+        "refresh": [
+          false,
+          "waveform"
+        ]
+      },
+      {
+        "name": "remount2",
+        "trace": [
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 2
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 1
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "spectrum",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": false
+            },
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "released": 4
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 8
+          }
+        ],
+        "errors": [],
+        "fresh": [
+          true,
+          "waveform"
+        ],
+        "before": [
+          false,
+          "spectrum"
+        ],
+        "after": [
+          true,
+          "spectrum"
+        ],
+        "remount": [
+          true,
+          "waveform"
+        ],
+        "mouse": true,
+        "server": [
+          false,
+          "spectrum"
+        ],
+        "stale": true,
+        "refresh": [
+          false,
+          "waveform"
+        ]
+      },
+      {
+        "name": "other-field",
+        "trace": [
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 2
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 1
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "shortcut_overrides": {},
+              "mouse_sets_cue_boundary": false
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": false
+          },
+          {
+            "released": 4
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 8
+          }
+        ],
+        "errors": [],
+        "fresh": [
+          true,
+          "waveform"
+        ],
+        "before": [
+          true,
+          "waveform"
+        ],
+        "after": [
+          true,
+          "waveform"
+        ],
+        "remount": [
+          true,
+          "waveform"
+        ],
+        "mouse": false,
+        "server": [
+          true,
+          "waveform"
+        ],
+        "refresh": [
+          true,
+          "waveform"
+        ]
+      },
+      {
+        "name": "ordering",
+        "trace": [
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 2
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 1
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 7
+          },
+          {
+            "released": 6
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": true
+          },
+          {
+            "released": 4
+          },
+          {
+            "released": 10
+          }
+        ],
+        "errors": [],
+        "final": [
+          false,
+          "spectrum"
+        ]
+      },
+      {
+        "name": "account",
+        "trace": [
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "method": "PATCH",
+            "actor": 1,
+            "body": {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 2
+          },
+          {
+            "method": "GET",
+            "actor": 1,
+            "body": null,
+            "auto": true,
+            "audio": "waveform",
+            "held": true
+          },
+          {
+            "released": 1
+          },
+          {
+            "method": "GET",
+            "actor": 2,
+            "body": null,
+            "auto": false,
+            "audio": "spectrum",
+            "held": false
+          },
+          {
+            "released": 4
+          }
+        ],
+        "errors": [],
+        "path": "/",
+        "final": [
+          false,
+          "spectrum"
+        ]
+      }
+    ],
+    "writeback": {
+      "name": "remount-writeback",
+      "trace": [
+        {
+          "method": "GET",
+          "actor": 1,
+          "body": null,
+          "auto": false,
+          "audio": "spectrum",
+          "held": false
+        },
+        {
+          "method": "PATCH",
+          "actor": 1,
+          "body": {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          "auto": true,
+          "audio": "waveform",
+          "held": true
+        },
+        {
+          "method": "GET",
+          "actor": 1,
+          "body": null,
+          "auto": true,
+          "audio": "waveform",
+          "held": true
+        },
+        {
+          "released": 2
+        },
+        {
+          "method": "GET",
+          "actor": 1,
+          "body": null,
+          "auto": true,
+          "audio": "waveform",
+          "held": true
+        },
+        {
+          "released": 1
+        },
+        {
+          "method": "PATCH",
+          "actor": 1,
+          "body": {
+            "audio_display_mode": "spectrum",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": false
+          },
+          "auto": false,
+          "audio": "spectrum",
+          "held": false
+        },
+        {
+          "released": 4
+        },
+        {
+          "method": "GET",
+          "actor": 1,
+          "body": null,
+          "auto": false,
+          "audio": "spectrum",
+          "held": true
+        },
+        {
+          "released": 8
+        },
+        {
+          "method": "PATCH",
+          "actor": 1,
+          "body": {
+            "audio_display_mode": "waveform",
+            "show_keyframes": true,
+            "show_video_keyframes": true,
+            "show_auto_timing": true
+          },
+          "auto": true,
+          "audio": "waveform",
+          "held": false
+        }
+      ],
+      "errors": [],
+      "fresh": [
+        true,
+        "waveform"
+      ],
+      "before": [
+        false,
+        "spectrum"
+      ],
+      "after": [
+        true,
+        "spectrum"
+      ],
+      "remount": [
+        true,
+        "waveform"
+      ],
+      "mouse": true,
+      "server": [
+        false,
+        "spectrum"
+      ],
+      "stale": true,
+      "refresh": [
+        false,
+        "waveform"
+      ],
+      "persisted": [
+        true,
+        "waveform"
+      ]
+    },
+    "assertion": "[ERR_ASSERTION]: saving only auto after refresh must retain last saved spectrum\n+ actual - expected\n\n+ 'waveform'\n- 'spectrum'",
+    "stock": {
+      "artifacts": "/private/tmp/cuereview.3Y5We6e9/tmp/cuerelay-vad-preference-zvossZ",
+      "checks": [
+        "default hidden",
+        "experimental checkbox",
+        "failure preserves draft",
+        "save and reload",
+        "workspace entry",
+        "disable cancels worker without editing cues",
+        "stale GET respects saved opt-in",
+        "disable hides entry",
+        "account isolation",
+        "remote untouched preference omitted",
+        "local edited preference survives refresh",
+        "untouched delayed PATCH cannot overwrite newer GET",
+        "two-page explicit delayed PATCH revalidates",
+        "failed revalidation preserves draft"
+      ],
+      "errors": []
+    },
+    "settingsRaces": [
+      "PASS saved choice remote-first: fresh remote preference wins, including two later refreshes",
+      "PASS saved choice initial-first: fresh remote preference wins, including two later refreshes",
+      "PASS choice lifecycle: pending/failed choice survives hydration; successful retry yields to remote refresh",
+      "PASS initial GET: login + language save finishes hydration and preserves unrelated server fields",
+      "PASS audio PATCH: old full response cannot overwrite a later successful language save",
+      "PASS shortcuts PATCH: old full response cannot overwrite a later successful language save",
+      "PASS language PATCH: old full response preserves a later successful audio save"
+    ],
+    "pending": {
+      "browser": "147.0.7727.101",
+      "pendingControlsDisabled": true,
+      "submittedVersionConfirmed": true,
+      "failedDraftPreserved": true,
+      "editingRestored": true,
+      "errors": [],
+      "unexpected": []
+    },
+    "transfer": [
+      "PASS personal: saved export, invalid file, selective import, conflict retention, unrelated drafts preserved",
+      "PASS personal language import replaces a failed optimistic language choice",
+      "PASS personal imported fields are consumed once; later saves survive section remount and a fresh import still applies",
+      "PASS organization: type check, permissions opt-in, only selected panel refreshes",
+      "PASS glossary: explicit overwrite help, selected request, ambiguous originals disabled without blocking other groups",
+      "PASS late pre-save GET preserves saved name/description, newer drafts and the next save revision without false conflicts",
+      "PASS project imports preserve name/description drafts and block remote overwrites until explicit review",
+      "PASS project refresh failure retains drafts and revision-only changes still allow conflict-free saves",
+      "PASS project: merge summary, desktop/mobile layout, metadata draft preserved, archived export only",
+      "{\"artifacts\":\"/private/tmp/cuereview.3Y5We6e9/tmp/cuerelay-settings-transfer-ui-LvUkn8\",\"writes\":18,\"errors\":[],\"unexpected\":[]}"
+    ]
+  },
+  "F3": {
+    "clock": {
+      "start": 1000,
+      "end": 1500,
+      "expiredAt": 10.552,
+      "updates": [
+        1200,
+        1500,
+        1700,
+        1000,
+        800
+      ],
+      "loop": [
+        true,
+        false
+      ],
+      "passed": 10
+    },
+    "audio": {
+      "browser": "151.0.7922.34",
+      "artifacts": "/private/tmp/cuereview.3Y5We6e9/tmp/cuerelay-audition-FfUUir",
+      "offline": [
+        {
+          "start": 0.01,
+          "end": 0.011,
+          "outside": 0,
+          "error": 0
+        },
+        {
+          "start": 1.99,
+          "end": 2.03,
+          "outside": 0,
+          "error": 0
+        },
+        {
+          "start": 0.123,
+          "end": 15.123,
+          "outside": 0,
+          "error": 0
+        }
+      ],
+      "stall": {
+        "before": 0.22933333333333333,
+        "after": 0.30933333333333335,
+        "out": 0.25533333333333336,
+        "peak": 0.125,
+        "afterOutPeak": 0,
+        "blocks": 172,
+        "phase": "finished"
+      },
+      "liveEnd": [
+        {
+          "originalEnd": 1200,
+          "finalEnd": 650,
+          "insideError": 0,
+          "insideFrames": 31104,
+          "firstMismatch": null,
+          "afterOutPeak": 0,
+          "phase": "finished"
+        },
+        {
+          "originalEnd": 800,
+          "finalEnd": 1200,
+          "insideError": 0,
+          "insideFrames": 57503,
+          "firstMismatch": null,
+          "afterOutPeak": 0,
+          "phase": "finished"
+        }
+      ],
+      "lifecycle": true,
+      "loopSelection": true,
+      "liveBoundaryEdits": true,
+      "workbench": true,
+      "shortcutFocus": {
+        "mouseButtons": true,
+        "rightClickFromInput": true,
+        "sliderEnterAndSpace": true,
+        "nativeTabActivation": true,
+        "typingAndComposition": true,
+        "timeButtonsRemoved": true,
+        "errors": []
+      }
+    }
+  },
+  "R3": {
+    "mixed": {
+      "manifest": [
+        {
+          "id": "outside",
+          "startMs": 2000,
+          "role": "tune",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        },
+        {
+          "id": "boundary",
+          "startMs": 1900,
+          "role": "tune",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        },
+        {
+          "id": "held",
+          "startMs": 0,
+          "role": "validation",
+          "match": "beta",
+          "styles": [
+            "s"
+          ],
+          "basis": "beta"
+        },
+        {
+          "id": "甲<&\"</script><b id=\"marker\">demo</b>",
+          "startMs": 1000,
+          "role": "tune",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        },
+        {
+          "id": "second",
+          "startMs": 0,
+          "role": "tune",
+          "match": "beta",
+          "styles": [
+            "s"
+          ],
+          "basis": "beta"
+        },
+        {
+          "id": "unrated",
+          "startMs": 0,
+          "role": "unscored",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        }
+      ],
+      "sha256": {
+        "results.json": "544ff4c6b3565ca839fb20afcd9d06ac4265c3cddc8ee1c277f7e430713e3f08",
+        "report.html": "30606b8c0d0e02e55224213bcaf5b8f491e8f6f4604836d0fe274d0046fc786c"
+      },
+      "browser": "147.0.7727.101",
+      "search": {
+        "tuningId": "甲<&\"</script><b id=\"marker\">demo</b>",
+        "candidates": 41,
+        "elapsedMs": 0.8394169999999122,
+        "selected": {
+          "enter": 0.5,
+          "exit": 0.35,
+          "silence": 0.3,
+          "minimum": 0.25,
+          "pre": 0.08,
+          "post": 0.12,
+          "maximum": 12
+        },
+        "selectedName": "default",
+        "defaultRank": 1,
+        "rule": "仅 甲<&\"</script><b id=\"marker\">demo</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+      },
+      "rankingReferenceCounts": [
+        1
+      ],
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 5,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 5,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      },
+      "samples": [
+        {
+          "id": "outside",
+          "file": "alpha.mp4",
+          "sub": "alpha.SrT",
+          "parsed": 1,
+          "windowRefs": 0,
+          "cacheHit": false,
+          "scored": false,
+          "predictions": 0
+        },
+        {
+          "id": "boundary",
+          "file": "alpha.mp4",
+          "sub": "alpha.SrT",
+          "parsed": 1,
+          "windowRefs": 0,
+          "cacheHit": true,
+          "scored": false,
+          "predictions": 0
+        },
+        {
+          "id": "held",
+          "file": "beta.mp4",
+          "sub": "beta.AsS",
+          "parsed": 2,
+          "windowRefs": 2,
+          "cacheHit": true,
+          "scored": true,
+          "predictions": 0
+        },
+        {
+          "id": "甲<&\"</script><b id=\"marker\">demo</b>",
+          "file": "alpha.mp4",
+          "sub": "alpha.SrT",
+          "parsed": 1,
+          "windowRefs": 1,
+          "cacheHit": true,
+          "scored": true,
+          "predictions": 0
+        },
+        {
+          "id": "second",
+          "file": "beta.mp4",
+          "sub": "beta.AsS",
+          "parsed": 2,
+          "windowRefs": 2,
+          "cacheHit": true,
+          "scored": true,
+          "predictions": 0
+        },
+        {
+          "id": "unrated",
+          "file": "alpha.mp4",
+          "sub": "alpha.SrT",
+          "parsed": 1,
+          "windowRefs": 1,
+          "cacheHit": true,
+          "scored": false,
+          "predictions": 0
+        }
+      ],
+      "mediaMap": {
+        "outside": "alpha.mp4",
+        "boundary": "alpha.mp4",
+        "held": "beta.mp4",
+        "甲<&\"</script><b id=\"marker\">demo</b>": "alpha.mp4",
+        "second": "beta.mp4",
+        "unrated": "alpha.mp4"
+      },
+      "dom": {
+        "name": "mixed",
+        "errors": [],
+        "deepEqual": true,
+        "id": "甲<&\"</script><b id=\"marker\">demo</b>",
+        "summary": "汇总（人工行加权，含调参片，仅描述）：默认 0.0% → 甲<&\"</script><b id=\"marker\">demo</b>选定 0.0%；有效人工 5 行。",
+        "search": "仅 甲<&\"</script><b id=\"marker\">demo</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参。候选 41 组，默认排名 1；选中 default；搜索 0.8ms。验证片的结果不参与排序。",
+        "title": "完整排名与参数（甲<&\"</script><b id=\"marker\">demo</b> 决定顺序）",
+        "option": "甲<&\"</script><b id=\"marker\">demo</b> 选定",
+        "findings": [
+          "outside：缺少有效对白参考，未评分。",
+          "boundary：缺少有效对白参考，未评分。",
+          "held：默认可用 0/2 → 选定 0/2；默认合并涉及 0 行、复杂多对多 0 行。这是独立留出结果，不参与选择；可用率变化 0.0 个百分点。",
+          "甲<&\"</script><b id=\"marker\">demo</b>：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。",
+          "second：默认可用 0/2 → 选定 0/2；默认合并涉及 0 行、复杂多对多 0 行。未参与本轮选择。",
+          "unrated：缺少有效对白参考，未评分。"
+        ],
+        "labels": [
+          "outside / 默认",
+          "outside / 甲<&\"</script><b id=\"marker\">demo</b>选定",
+          "boundary / 默认",
+          "boundary / 甲<&\"</script><b id=\"marker\">demo</b>选定",
+          "held / 默认",
+          "held / 甲<&\"</script><b id=\"marker\">demo</b>选定",
+          "甲<&\"</script><b id=\"marker\">demo</b> / 默认",
+          "甲<&\"</script><b id=\"marker\">demo</b> / 甲<&\"</script><b id=\"marker\">demo</b>选定",
+          "second / 默认",
+          "second / 甲<&\"</script><b id=\"marker\">demo</b>选定",
+          "unrated / 默认",
+          "unrated / 甲<&\"</script><b id=\"marker\">demo</b>选定"
+        ],
+        "ranks": 41,
+        "markers": 0,
+        "scopes": [
+          "alpha；有效计分窗 0:00:02.000 → 0:00:03.000；缺少有效对白参考，未评分",
+          "alpha；有效计分窗 0:00:01.900 → 0:00:03.000；缺少有效对白参考，未评分",
+          "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+          "alpha；有效计分窗 0:00:01.000 → 0:00:03.000；有有效对白参考",
+          "beta；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+          "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；缺少有效对白参考，未评分"
+        ]
+      }
+    },
+    "single": {
+      "manifest": [
+        {
+          "id": "独立",
+          "startMs": 0,
+          "role": "tune",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        }
+      ],
+      "sha256": {
+        "results.json": "c7837a35f1da1c034f34875c8daccd3852159d161cff539271a3e7b7057be74c",
+        "report.html": "a6eb47dd68a531ff7d1efc4fcd530161cc4c0b9412bdcf7215ac34ee1b0c2693"
+      },
+      "browser": "147.0.7727.101",
+      "search": {
+        "tuningId": "独立",
+        "candidates": 41,
+        "elapsedMs": 0.9200839999999744,
+        "selected": {
+          "enter": 0.5,
+          "exit": 0.35,
+          "silence": 0.3,
+          "minimum": 0.25,
+          "pre": 0.08,
+          "post": 0.12,
+          "maximum": 12
+        },
+        "selectedName": "default",
+        "defaultRank": 1,
+        "rule": "仅 独立：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+      },
+      "rankingReferenceCounts": [
+        1
+      ],
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 1,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 1,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      },
+      "samples": [
+        {
+          "id": "独立",
+          "file": "alpha.mp4",
+          "sub": "alpha.SrT",
+          "parsed": 1,
+          "windowRefs": 1,
+          "cacheHit": true,
+          "scored": true,
+          "predictions": 0
+        }
+      ],
+      "mediaMap": {
+        "独立": "alpha.mp4"
+      },
+      "dom": {
+        "name": "single",
+        "errors": [],
+        "deepEqual": true,
+        "id": "独立",
+        "summary": "汇总（人工行加权，含调参片，仅描述）：默认 0.0% → 独立选定 0.0%；有效人工 1 行。",
+        "search": "仅 独立：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参。候选 41 组，默认排名 1；选中 default；搜索 0.9ms。验证片的结果不参与排序。",
+        "title": "完整排名与参数（独立 决定顺序）",
+        "option": "独立 选定",
+        "findings": [
+          "独立：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。"
+        ],
+        "labels": [
+          "独立 / 默认",
+          "独立 / 独立选定"
+        ],
+        "ranks": 41,
+        "markers": 0,
+        "scopes": [
+          "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考"
+        ]
+      }
+    },
+    "dup": {
+      "manifest": [
+        {
+          "id": "same",
+          "startMs": 0,
+          "role": "tune",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        },
+        {
+          "id": "same",
+          "startMs": 0,
+          "role": "tune",
+          "match": "beta",
+          "styles": [
+            "s"
+          ],
+          "basis": "beta"
+        }
+      ],
+      "sha256": {
+        "results.json": "667d664108531e44c2bed5fa74e42dc6e24fc5afdcf057ee74af8a0be70db70e",
+        "report.html": "d9fea4a04c31c1826fa0586ebde74e3eb7902dc6619ee52def5756267dce0507"
+      },
+      "browser": "147.0.7727.101",
+      "search": {
+        "tuningId": "same",
+        "candidates": 41,
+        "elapsedMs": 0.8739160000000084,
+        "selected": {
+          "enter": 0.5,
+          "exit": 0.35,
+          "silence": 0.3,
+          "minimum": 0.25,
+          "pre": 0.08,
+          "post": 0.12,
+          "maximum": 12
+        },
+        "selectedName": "default",
+        "defaultRank": 1,
+        "rule": "仅 same：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+      },
+      "rankingReferenceCounts": [
+        1
+      ],
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 3,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 3,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      },
+      "samples": [
+        {
+          "id": "same",
+          "file": "alpha.mp4",
+          "sub": "alpha.SrT",
+          "parsed": 1,
+          "windowRefs": 1,
+          "cacheHit": true,
+          "scored": true,
+          "predictions": 0
+        },
+        {
+          "id": "same",
+          "file": "beta.mp4",
+          "sub": "beta.AsS",
+          "parsed": 2,
+          "windowRefs": 2,
+          "cacheHit": true,
+          "scored": true,
+          "predictions": 0
+        }
+      ],
+      "mediaMap": {
+        "same": "beta.mp4"
+      },
+      "dom": {
+        "name": "dup",
+        "errors": [],
+        "deepEqual": true,
+        "id": "same",
+        "summary": "汇总（人工行加权，含调参片，仅描述）：默认 0.0% → same选定 0.0%；有效人工 3 行。",
+        "search": "仅 same：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参。候选 41 组，默认排名 1；选中 default；搜索 0.9ms。验证片的结果不参与排序。",
+        "title": "完整排名与参数（same 决定顺序）",
+        "option": "same 选定",
+        "findings": [
+          "same：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。",
+          "same：默认可用 0/2 → 选定 0/2；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。"
+        ],
+        "labels": [
+          "same / 默认",
+          "same / same选定",
+          "same / 默认",
+          "same / same选定"
+        ],
+        "ranks": 41,
+        "markers": 0,
+        "scopes": [
+          "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考",
+          "alpha；有效计分窗 0:00:00.000 → 0:00:03.000；有有效对白参考"
+        ]
+      }
+    },
+    "numeric": {
+      "manifest": [
+        {
+          "id": 7,
+          "startMs": 0,
+          "role": "tune",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        }
+      ],
+      "sha256": {
+        "results.json": "74c261d6602dc70ddf3274f8806036cc50f5b084583d089c0019bbac578b1a1b",
+        "report.html": "368aa40a57bed58b50f004be28704e076e837960184d826dc8a496b2d5bca61c"
+      },
+      "browser": "147.0.7727.101",
+      "search": {
+        "tuningId": 7,
+        "candidates": 41,
+        "elapsedMs": 0.8372080000000324,
+        "selected": {
+          "enter": 0.5,
+          "exit": 0.35,
+          "silence": 0.3,
+          "minimum": 0.25,
+          "pre": 0.08,
+          "post": 0.12,
+          "maximum": 12
+        },
+        "selectedName": "default",
+        "defaultRank": 1,
+        "rule": "仅 7：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+      },
+      "rankingReferenceCounts": [
+        1
+      ],
+      "aggregate": {
+        "baseline": {
+          "referenceCount": 1,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        },
+        "selected": {
+          "referenceCount": 1,
+          "usable200": 0,
+          "usableRate": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "iou": 0
+        }
+      },
+      "samples": [
+        {
+          "id": 7,
+          "file": "alpha.mp4",
+          "sub": "alpha.SrT",
+          "parsed": 1,
+          "windowRefs": 1,
+          "cacheHit": true,
+          "scored": true,
+          "predictions": 0
+        }
+      ],
+      "mediaMap": {
+        "7": "alpha.mp4"
+      },
+      "dom": {
+        "name": "numeric",
+        "errors": [
+          "TypeError: Cannot read properties of undefined (reading 'baseline')",
+          "TypeError: Cannot read properties of undefined (reading 'selected')",
+          "TypeError: Cannot read properties of undefined (reading 'selected')"
+        ],
+        "deepEqual": true,
+        "id": 7,
+        "summary": "汇总（人工行加权，含调参片，仅描述）：默认 0.0% → 7选定 0.0%；有效人工 1 行。",
+        "search": "仅 7：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参。候选 41 组，默认排名 1；选中 default；搜索 0.8ms。验证片的结果不参与排序。",
+        "title": "完整排名与参数（7 决定顺序）",
+        "option": "7 选定",
+        "findings": [
+          "7：默认可用 0/1 → 选定 0/1；默认合并涉及 0 行、复杂多对多 0 行。此片参与调参，收益不代表泛化。"
+        ],
+        "labels": [
+          "7 / 默认",
+          "7 / 7选定"
+        ],
+        "ranks": 41,
+        "markers": 0,
+        "scopes": [
+          ""
+        ]
+      }
+    },
+    "invalid": {
+      "manifest": [
+        {
+          "id": "boundary",
+          "startMs": 1900,
+          "role": "tune",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        },
+        {
+          "id": "outside",
+          "startMs": 2000,
+          "role": "tune",
+          "match": "alpha",
+          "styles": [
+            "s"
+          ],
+          "basis": "alpha"
+        }
+      ],
+      "expectedExit": 1,
+      "log": [
+        "{\"id\":\"boundary\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+        "{\"id\":\"outside\",\"video\":\"alpha.mp4\",\"subtitle\":\"alpha.SrT\",\"duration\":3,\"styles\":{\"SRT\":1},\"valid\":1,\"excluded\":0,\"anomalies\":[]}",
+        "完成 boundary { hit: true, elapsedMs: 475.69999998807907, predictions: 0 }",
+        "完成 outside { hit: true, elapsedMs: 475.69999998807907, predictions: 0 }",
+        "Error: 没有评分窗口内含有效参考的调参样本: boundary [1900, 3000)ms, outside [2000, 3000)ms"
+      ]
+    }
+  },
+  "cleanup": {
+    "ownedSuitePids": [
+      9202,
+      9973,
+      10382,
+      11212
+    ],
+    "sessionsExited": true,
+    "matchingProcesses": [],
+    "repoAdditions": [
+      "docs/reviews/recheck-followup-fixes-review-d821afa.md",
+      "docs/reviews/recheck-followup-fixes-review-d821afa/results.json"
+    ],
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "pullRequest": false
+  }
+}

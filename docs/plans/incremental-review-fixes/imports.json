@@ -1,0 +1,7 @@
+{
+  "files": 325,
+  "edges": 1119,
+  "cycles": [],
+  "productionImportsBenchmark": [],
+  "scope": "relative static imports (including types), literal dynamic imports and Worker URLs; excludes computed paths/external packages"
+}

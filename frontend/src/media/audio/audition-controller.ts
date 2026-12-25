@@ -158,11 +158,11 @@ export class AudioAuditionController {
   updateEnd(end: number): boolean {
     const session = this.session;
     if (!session?.followEnd || !Number.isFinite(end)) return false;
-    // Never revive a range whose rendering deadline has already passed between ticks.
-    if (this.state.phase === 'playing' && this.getPosition()! >= session.range.end) {
-      this.finish(session); return true;
-    }
+    // The current pass stays finished; a loop restarts with the latest range.
+    const expired = this.state.phase === 'playing' && this.getPosition()! >= session.range.end;
+    if (expired && !session.loop) { this.finish(session); return true; }
     session.range.end = Math.max(session.range.start, end);
+    if (expired) { this.finish(session); return true; }
     if (session.range.end <= this.getPosition()!) { this.finish(session); return true; }
     if (this.state.phase === 'playing') {
       this.scheduleEnd(session);

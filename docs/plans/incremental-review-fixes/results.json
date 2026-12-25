@@ -1,0 +1,60 @@
+{
+  "head": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+  "findings": {
+    "F1": "confirmed and fixed",
+    "F2": "confirmed and fixed",
+    "F3": "confirmed and fixed",
+    "F4": "confirmed and fixed",
+    "F5": "confirmed and fixed",
+    "F6": "confirmed and fixed"
+  },
+  "checks": {
+    "frontendUnit": {
+      "files": 88,
+      "tests": 807,
+      "exit": 0
+    },
+    "benchmarkUnit": {
+      "tests": 13,
+      "exit": 0
+    },
+    "clipboardPure": {
+      "tests": 11,
+      "exit": 0
+    },
+    "clipboardHTTP": {
+      "tests": 3,
+      "databaseAccess": false,
+      "exit": 0
+    },
+    "typecheck": 0,
+    "benchmarkTypecheck": 0,
+    "i18n": {
+      "entries": 1180,
+      "exit": 0
+    },
+    "build": {
+      "modules": 387,
+      "envFile": false,
+      "output": "temporary directory",
+      "exit": 0
+    },
+    "linkedBrowser": 0,
+    "preferenceBrowser": 0,
+    "audioBrowser": 0,
+    "benchmarkSyntheticCLI": 0,
+    "benchmarkInvalidWindowExpectedExit": 1,
+    "syntax": 0,
+    "diffCheck": 0
+  },
+  "limits": [
+    "vertical-zoom not rerun; known old ambiguous canvas selector",
+    "no full database/backend/browser suite",
+    "no native Windows or manual listening"
+  ],
+  "cleanup": {
+    "taskServicesExited": true,
+    "existingServicesTouched": false
+  },
+  "originalReviewFilesModified": false
+}

@@ -96,7 +96,7 @@ Cue 可额外包含 source_id：仅 new 行可引用模板内原始 Dialogue 的
 
 ## 字幕行剪贴板
 
-`copy_lines(document, ids) -> str` / `paste_lines(document, text, active_id, ids, fields=None) -> {document, selected_ids}` 在 clipboard.py；标准 ASS Dialogue / 普通文本互通，复用 codec 验证，插入时以 new 行可选 ass_fields 保留五项有界字符串，不替换 source/styles/script；覆盖仅修改四项结构化字段并保留目标隐藏元数据。新行和完整输出继续受 1MiB / 5000 事件限制。无网络/存储依赖，格式与顺序回归在 test_clipboard.py。完整契约见 [字幕行操作](../../docs/subtitle-line-operations.md)。
+`copy_lines(document, ids) -> str` / `paste_lines(document, text, active_id, ids, fields=None) -> {document, selected_ids, overwritten_ids}` 在 clipboard.py；标准 ASS Dialogue / 普通文本互通，复用 codec 验证，插入时以 new 行可选 ass_fields 保留五项有界字符串，不替换 source/styles/script；覆盖仅修改四项结构化字段并保留目标隐藏元数据。新行和完整输出继续受 1MiB / 5000 事件限制。无网络/存储依赖，格式与顺序回归在 test_clipboard.py。完整契约见 [字幕行操作](../../docs/subtitle-line-operations.md)。
 
 合并字幕行由前端计算候选快照，沿用 `serialize_ass` 预检整份 ASS。首条 cue 的原始 ID 或 `source_id` 继续定位模板记录，新行的 `ass_fields` 继续按原优先级覆盖字段。格式限制和 Comment 槽位规则同普通导出。见 [合并字幕行](../../docs/subtitle-line-operations.md#合并字幕行)。
 
@@ -105,3 +105,5 @@ Cue 可额外包含 source_id：仅 new 行可引用模板内原始 Dialogue 的
 ## 中英文展示边界（2026-11-15）
 
 纯格式错误继续保留 code/message/line/category，并增量附带稳定 reason/params。message_contracts 仅为标准库叶子，无 Django/React/可变语言状态；同一问题在浏览器当前语言展示，不改变 ASS 文法、字段、阈值或导入导出字节语义。完整维护/语言验收流程见 [国际化文档](../../docs/internationalization.md)。
+
+纯剪贴板粘贴响应补充 `overwritten_ids`：按文档顺序列出实际被字段覆盖的行（即使字段值相同），插入模式返回空列表；原 selected_ids 语义不变。调用者用实际目标同步本地未应用字段，不能以值差异或原选择推断覆盖范围。无数据库/保存/revision 副作用；回归 test_clipboard.py。

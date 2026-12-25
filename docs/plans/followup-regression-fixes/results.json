@@ -1,0 +1,627 @@
+{
+  "head": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+  "isolatedRoot": "/private/tmp/cuerelay-final-fixes-j2dv_ths/repo",
+  "runtime": {
+    "node": "26.4.0",
+    "browser": [
+      "Chromium 151.0.7922.34",
+      "Chrome 147.0.7727.101"
+    ]
+  },
+  "scope": [
+    "P1 fixture literal type",
+    "P2 stale reread across remount and later save",
+    "P3 manifest IDs",
+    "P3 unscored reason",
+    "README stale Dream wording"
+  ],
+  "baselineFailures": {
+    "type": {
+      "exit": 1,
+      "log": "before-tsc.log",
+      "errors": 3
+    },
+    "standardBuild": {
+      "exit": 1,
+      "log": "before-build.log"
+    },
+    "writeback": {
+      "exit": 1,
+      "log": "before-writeback.log",
+      "observed": [
+        {
+          "scenario": "same-field",
+          "remounted": {
+            "experimental": true,
+            "audio": "waveform"
+          },
+          "patches": [
+            {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            {
+              "audio_display_mode": "spectrum",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": false
+            },
+            {
+              "audio_display_mode": "waveform",
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            }
+          ],
+          "reads": 4,
+          "preferences": {
+            "1": {
+              "language_preference": "zh-CN",
+              "handbook_seen": true,
+              "shortcut_overrides": {},
+              "audio_display_mode": "waveform",
+              "mouse_sets_cue_boundary": true,
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": true
+            },
+            "2": {
+              "language_preference": "zh-CN",
+              "handbook_seen": true,
+              "shortcut_overrides": {},
+              "audio_display_mode": "spectrum",
+              "mouse_sets_cue_boundary": true,
+              "show_keyframes": true,
+              "show_video_keyframes": true,
+              "show_auto_timing": false
+            }
+          }
+        }
+      ]
+    },
+    "reportReason": {
+      "exit": 1,
+      "log": "before-report.log"
+    },
+    "numericCLI": {
+      "exit": 0,
+      "log": "before-numeric.log",
+      "unexpectedAcceptance": true
+    },
+    "duplicateCLI": {
+      "exit": 0,
+      "log": "before-dup.log",
+      "unexpectedAcceptance": true
+    }
+  },
+  "execution": [
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "log": "final-build.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "tsc --noEmit",
+      "exit": 0,
+      "log": "after-tsc.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "tsc --noEmit -p benchmark/vad/tsconfig.json",
+      "exit": 0,
+      "log": "after-benchmark-type.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "vitest run --cache=false",
+      "exit": 0,
+      "log": "after-vitest.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node --test benchmark/vad/benchmark.test.mjs",
+      "exit": 0,
+      "log": "after-benchmark.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "python -m unittest ass_format.test_clipboard",
+      "exit": 0,
+      "log": "after-codec.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "python -m django test http_api.test_clipboard --settings=application.test_settings -v2",
+      "exit": 0,
+      "log": "after-http.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node frontend/browser-tests/auto-timing-preference.mjs",
+      "exit": 0,
+      "log": "after-auto-timing-preference.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node benchmark/vad/report-browser.mjs",
+      "exit": 0,
+      "log": "after-report.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "VAD_INPUT=<synthetic> VAD_MANIFEST=<mixed> node frontend/benchmark/vad/run.mjs",
+      "exit": 0,
+      "log": "after-cli-mixed-final.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node check-cli.mjs",
+      "exit": 0,
+      "log": "after-cli-dom-final.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "VAD_INPUT=<synthetic> VAD_MANIFEST=<invalid-window> node frontend/benchmark/vad/run.mjs",
+      "exit": 1,
+      "log": "after-invalid-window.log",
+      "expectedFailure": true
+    },
+    {
+      "command": "python graph.py",
+      "exit": 0,
+      "log": "after-graph.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node browser-tests/linked-boundaries.mjs",
+      "exit": 0,
+      "log": "after-linked-boundaries.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node browser-tests/settings-response-races.mjs",
+      "exit": 0,
+      "log": "after-settings-response-races.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node browser-tests/settings-transfer.mjs",
+      "exit": 0,
+      "log": "after-settings-transfer.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node browser-tests/personal-settings-pending.mjs",
+      "exit": 0,
+      "log": "after-personal-settings-pending.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "node browser-tests/audio-audition.mjs",
+      "exit": 0,
+      "log": "after-audio-audition.log",
+      "expectedFailure": false
+    },
+    {
+      "command": "npm run test:settings-reread-remount",
+      "cwd": "isolated frontend",
+      "exit": 0,
+      "log": "final-settings-reread.log"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    {
+      "command": "node --check (6 changed browser/benchmark files)",
+      "exit": 0
+    }
+  ],
+  "invalidIds": [
+    {
+      "name": "numeric",
+      "exit": 1,
+      "message": [
+        "    at validateSampleIds (file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+        "    at file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/run.mjs:20:1",
+        "",
+        "Node.js v26.4.0"
+      ]
+    },
+    {
+      "name": "dup",
+      "exit": 1,
+      "message": [
+        "    at validateSampleIds (file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/manifest.mjs:10:28)",
+        "    at file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/run.mjs:20:1",
+        "",
+        "Node.js v26.4.0"
+      ]
+    },
+    {
+      "name": "empty",
+      "exit": 1,
+      "message": [
+        "    at validateSampleIds (file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/manifest.mjs:8:13)",
+        "    at file:///private/tmp/cuerelay-final-fixes-j2dv_ths/repo/frontend/benchmark/vad/run.mjs:20:1",
+        "",
+        "Node.js v26.4.0"
+      ]
+    }
+  ],
+  "integrity": {
+    "baselineCount": 1208,
+    "changedFromInherited": [
+      "frontend/benchmark/vad/report-browser.mjs",
+      "docs/architecture.md",
+      "frontend/benchmark/vad/README.md",
+      "frontend/benchmark/vad/benchmark.test.mjs",
+      "frontend/benchmark/vad/report.mjs",
+      "frontend/benchmark/vad/run.mjs",
+      "frontend/package.json",
+      "frontend/src/App.tsx",
+      "frontend/src/account-ui/README.md",
+      "frontend/src/project-data/ass-api.test.ts"
+    ],
+    "originalReviewAndPlanFilesUnchanged": true
+  },
+  "environmentFailures": [
+    "Initial browser launch denied by sandbox; reran with reviewed escalation.",
+    "Initial isolated server lacked copied license cache and Python dependency symlink; added existing dependencies, no installation.",
+    "Temporary Vite envFile option triggered TS excess-property error; spread typed temporary configuration retains envFile:false.",
+    "Account test initially waited for a GET during account transition, used wrong button text, then navigated before adoption and assumed wrong entry URL. Corrected against existing contracts; assertions retained.",
+    "Graph scanner initially resolved external ORT symlink as internal; changed to lexical relative path normalization."
+  ],
+  "limits": [
+    "No full backend suite or real database",
+    "No production deployment/mixed versions",
+    "No real media or long media performance",
+    "No native clipboard, native Windows, other browser engines, libass rendering or listening assessment",
+    "Dependency scan uses Python AST and relative import/type/dynamic-import/URL text scanning; excludes computed paths and third-party internals"
+  ],
+  "safety": {
+    "realEnvRead": false,
+    "privateMediaRead": false,
+    "businessDatabaseAccess": false,
+    "dependencyInstallOrUpgrade": false,
+    "committed": false,
+    "pushed": false,
+    "deployed": false,
+    "pullRequest": false
+  },
+  "settingsRegression": [
+    {
+      "scenario": "same-field",
+      "remounted": {
+        "experimental": false,
+        "audio": "spectrum"
+      },
+      "patches": [
+        {
+          "audio_display_mode": "waveform",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        {
+          "audio_display_mode": "spectrum",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        },
+        {
+          "audio_display_mode": "spectrum",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        }
+      ],
+      "reads": 5,
+      "preferences": {
+        "1": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        "2": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        }
+      }
+    },
+    {
+      "scenario": "same-field",
+      "patches": [
+        {
+          "audio_display_mode": "waveform",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        {
+          "audio_display_mode": "spectrum",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        },
+        {
+          "audio_display_mode": "spectrum",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        }
+      ],
+      "reads": 5,
+      "preferences": {
+        "1": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        "2": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        }
+      }
+    },
+    {
+      "scenario": "cross-field",
+      "patches": [
+        {
+          "audio_display_mode": "waveform",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        {
+          "shortcut_overrides": {},
+          "mouse_sets_cue_boundary": false
+        }
+      ],
+      "reads": 3,
+      "preferences": {
+        "1": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "waveform",
+          "mouse_sets_cue_boundary": false,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        "2": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        }
+      }
+    },
+    {
+      "scenario": "refresh-order",
+      "remounted": {
+        "experimental": false,
+        "audio": "spectrum"
+      },
+      "patches": [
+        {
+          "audio_display_mode": "waveform",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        {
+          "audio_display_mode": "spectrum",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        },
+        {
+          "audio_display_mode": "spectrum",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        }
+      ],
+      "reads": 7,
+      "preferences": {
+        "1": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        "2": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        }
+      }
+    },
+    {
+      "scenario": "refresh-order",
+      "patches": [
+        {
+          "audio_display_mode": "waveform",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        {
+          "audio_display_mode": "spectrum",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        },
+        {
+          "audio_display_mode": "spectrum",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        }
+      ],
+      "reads": 7,
+      "preferences": {
+        "1": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        "2": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        }
+      }
+    },
+    {
+      "scenario": "account",
+      "patches": [
+        {
+          "audio_display_mode": "waveform",
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        }
+      ],
+      "reads": 4,
+      "preferences": {
+        "1": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "waveform",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": true
+        },
+        "2": {
+          "language_preference": "zh-CN",
+          "handbook_seen": true,
+          "shortcut_overrides": {},
+          "audio_display_mode": "spectrum",
+          "mouse_sets_cue_boundary": true,
+          "show_keyframes": true,
+          "show_video_keyframes": true,
+          "show_auto_timing": false
+        }
+      }
+    }
+  ],
+  "cleanup": {
+    "matchingOwnedNodeProcesses": [],
+    "allTestSessionsExited": true,
+    "servicesAndBrowsersClosedByFinally": true
+  },
+  "sourceHashes": {
+    "frontend/src/App.tsx": "812b82cf2a4a637ef89d7fbbf49e36e74f46b7fc9bda95180e59914758f96e13",
+    "frontend/src/project-data/ass-api.test.ts": "b4d9e33546ad8db2b91d83c71e14f99a2fcd689529cfa6f9810f88337642b34d",
+    "frontend/browser-tests/settings-reread-remount.mjs": "50423c28840e451daa7201cf895426cffae71d08eda06165b5181da12f96215d",
+    "frontend/benchmark/vad/manifest.mjs": "e11d72e22b3e63d8a31e7f75a7bd918547d95b55820bd6946617b72ab1289890",
+    "frontend/benchmark/vad/report.mjs": "2b9b988ae0b82a150bb481840641f3ee23506846e2de91ccedf1b05afead08fc",
+    "frontend/benchmark/vad/run.mjs": "a351ac205071aaeae4419992737f004d244ca5153ae204d2807149b068ba88aa"
+  },
+  "evidenceHashes": {
+    "after-remount-final2.log": "cacebd66072f3b3eb38f0f2ac273490602d1610741b3335bbc0ebef1cd025897",
+    "after-cli-mixed.log": "365e73745c67e2f9e89455e4960ba80d5a6ee84ddb7597d0d3de2c7aa5b5922e",
+    "after-settings-transfer.log": "54ac1c3ac21f8cb51ea91f976aab54253bf3b581a196f927314a82f9fb31ed7e",
+    "after-graph.log": "ce78207661bddbf53fa0d456e441442fd41eb2bf7f05b8bab5ddc14087ae8ed3",
+    "after-remount-final.log": "cacebd66072f3b3eb38f0f2ac273490602d1610741b3335bbc0ebef1cd025897",
+    "before-build.log": "3d4a23d6145a1d5ffa891afce76e91ee01846b27e49b15e1fd1d5f30eee8c43c",
+    "after-dup.log": "9ac458167b557e09f247b6a92fb46bda2e3d9668ef4c12c840b6dbd49aae6a55",
+    "after-benchmark.log": "26a612aecdabd398703d71e4396b6562a5f779897f233acb9042dbc62add9493",
+    "invalid-results.json": "e65d0de4d575494815abd9e922fe907fba1c77a915a0386daac9202663b4754e",
+    "after-http.log": "e9996670a5692a7abe33066c5dc309868ab98c40c0d9a93fbe9c17d25f06dd73",
+    "before-report.log": "8f075f44243df8a60ac84f66a16d7c650091c8940ae51019b336c19d3803f8ee",
+    "after-report.log": "1a57c28d7bd8bf3f4e71f1267772cd49f48f9792e63faee27aec328ccd7f8f3c",
+    "invalid-window.json": "ca86b239f9c42c7ef6ba95fc94e0817f2123d06943d38bc570e37289844d9244",
+    "final-remount.log": "c8ab78a26953b9bf162840496ebfdb5c8aeb49be46d5fe7f2a41ca0cb6f7100b",
+    "after-remount-verified.log": "589cc68969b732da6c976eee1c421dd4bfa2fcec16dc682f6240dcf2724755cb",
+    "before-numeric.log": "574d67efab2bd9f2ccac0ae4cbdb2b6222afe78121d8e936d89b6881bcd7e2b8",
+    "mixed.json": "40021ef5efee0661cc123af2050f3827175736bfcf22fa3f7aa4671b2cf69874",
+    "after-auto-timing-preference.log": "d9754c8d4a4b589de7aa5491ab62576497ae3c5a39c0a9f9a439366740d4d671",
+    "before-remount.log": "f0da43331042dab22de20fa1c39ae8a23d77b8f87d416c62089a60d51640d27e",
+    "graph.py": "80831b970e84927b1a9ac7a4f18975ceeb47082e9cce3b09e247d3527173024d",
+    "after-invalid-window.log": "a899ef4752331e2b39f583a819be64d357a58fe42ec62d83aafbeb8f5f5428e4",
+    "after-cli-dom.log": "f601798088b097b9bf02c65db70af17fc7bd225be980e40748f025b712a31b06",
+    "after-remount-passed.log": "a3fc18472a6130f53121511f0c10b69408e54440f288b418bf1d9fc81c08d7c8",
+    "after-remount-complete.log": "fb7f94f0b3a3f54b8bce435468c3adb4cc1fa6a15ca6b57147e8b421e3e60e1f",
+    "before-tsc.log": "9c6a0e8889abf163cd7869481656c61e1d165d454084084660aac47f953aec3a",
+    "after-personal-settings-pending.log": "75e32421627acbf112a9ce9850936762e8d1ef1273a1498c2664bd257c168c20",
+    "final-settings-reread.log": "458c9fb392d7ec9187d457a8f041ea8ab8bcfc85e45ea48e7184c7ae9fabb1bc",
+    "after-codec.log": "aba5ee50d66a7a5b12c97716b34b9c90c7b74b6f582e90a730fceb1bf2fb7aee",
+    "cleanup.json": "537eff9170a52352518f11c94a81d5df49b205c8f106f1900fb9691a79b58f0e",
+    "final-build.log": "01d56f5d07cce1d2b470652ac82f33a40c2a64f3251a940bc071215ff4a7550d",
+    "before-writeback.log": "4b1d1fc344893e34d226d074aa049c4dce9b788cd1fae6c52facda84e18904c8",
+    "after-audio-audition.log": "a6ae488c1e1d43d3466d20012ff3e8b19f16e3c7a0dfc5f6ec49180906cd410c",
+    "before-dup.log": "1a138caab120f6f438ff218c8f3a3cf02806ef560e9b4e6316f8020f9109a6cc",
+    "after-vitest.log": "908103daf717a20075445069b28aa1a6f500a46d052ccf0597f6a56bc7bf391f",
+    "baseline.json": "df3ba54f6c50c87b06261fc60371dc583fb0e60358f515308ec1650441c4ea26",
+    "after-linked-boundaries.log": "f023af67611b5a9b73b2f41773d933c1d57490a0c594fae407bc072694e5c00c",
+    "after-settings-response-races.log": "5e76f6a8bc866b0aee750b0ba8a68675dca7398260da080b24ff19361da1e0ce",
+    "after-cli-dom-final.log": "b2627e1b454410c29ec89a7b8f7ef53987bd743605eec121ccc5a9ba64a21b11",
+    "dup.json": "b7ded6c3224fcccd90c37f13480a122251550859500726ba524b325ff6523776",
+    "after-build.log": "0e8b9a576d4a066fc347f8e4e1e8b9a01c859489dfcda418872202cbc962656f",
+    "after-empty.log": "b1551fa2201b066dc5b24b057b9273a3bac0eadc5653ebebed3122d705cc6415",
+    "after-benchmark-type.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-cli.mjs": "4f48f532d9fda352db1f92025772303dfa792ab513db5baf9e6076efa75c79c1",
+    "numeric.json": "ef1538ecdd31e60eb038eb1808c6a3a898e74b27f0d68a1400edd1c519a98569",
+    "after-remount.log": "72adcd76402618906cb299cfe1ab321f8558a4902920b705801e0523307ec0ff",
+    "after-numeric.log": "b1551fa2201b066dc5b24b057b9273a3bac0eadc5653ebebed3122d705cc6415",
+    "after-cli-mixed-final.log": "39bf178cb20b81a3a99f888d058f6af2909f599e3e8ae0ded6570a8cac0ad2d5",
+    "after-browser-suite.log": "b253b6d0a99b12ec42a8ec3bf61d3414accdd3e9251a0c05ebc53ffefc15a2c2",
+    "after-tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final-account.log": "1619a12b6245a8713b5b03f0cce4d631d84ec4924b1e139988c80a617b152688",
+    "integrity.json": "10c98291ddb2b382f1115e1c26f3bc119acda530ddd0134911e731864c4245c0"
+  }
+}

@@ -1,4 +1,4 @@
-import type { AssDocument } from '../contracts/subtitles';
+import type { AssDocument, Cue } from '../contracts/subtitles';
 import type { CueBoundaryTarget, CueTimingDraft } from '../contracts/timing-draft';
 import { formatTime, parseTime } from '../media/playback';
 import { validateInterval } from '../subtitle-model/timing';
@@ -51,4 +51,23 @@ export function applyTimingDrafts(document: AssDocument, drafts: readonly CueTim
     return { ...cue, start_ms: draft.startMs, end_ms: draft.endMs };
   });
   return changed ? { ...document, cues } : document;
+}
+
+/** Paste replaces only explicit fields on actual target rows; retain every other draft endpoint. */
+export function overwriteTimingDrafts(state: EditState, document: AssDocument,
+  fields: readonly (keyof Cue)[], overwrittenIds: readonly string[]): EditState {
+  const targets = new Set(overwrittenIds);
+  const cues = new Map(document.cues.map(cue => [cue.id, cue]));
+  const linkedTiming = (state.linkedTiming ?? []).flatMap(draft => {
+    const cue = cues.get(draft.cueId);
+    if (!cue) return [];
+    const next = { ...draft,
+      startMs: targets.has(cue.id) && fields.includes('start_ms') ? cue.start_ms : draft.startMs,
+      endMs: targets.has(cue.id) && fields.includes('end_ms') ? cue.end_ms : draft.endMs };
+    return next.startMs === cue.start_ms && next.endMs === cue.end_ms ? [] : [next];
+  });
+  const active = state.selectedId ? cues.get(state.selectedId) : undefined;
+  return { ...state, document, linkedTiming: linkedTiming.length ? linkedTiming : undefined,
+    startText: active && targets.has(active.id) && fields.includes('start_ms') ? formatTime(active.start_ms) : state.startText,
+    endText: active && targets.has(active.id) && fields.includes('end_ms') ? formatTime(active.end_ms) : state.endText };
 }

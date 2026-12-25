@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {evaluate,clip,union} from './evaluate.mjs';
+import {evaluate,clip,union,aggregate} from './evaluate.mjs';
 import {parseSubtitles} from './subtitles.mjs';
 import {cacheKey,validCache} from './cache.mjs';
-import {replay,DEFAULT_PARAMETERS,candidates} from './search.mjs';
+import {replay,DEFAULT_PARAMETERS,candidates,selectTuningSample} from './search.mjs';
 import {SpeechSegmenter} from '../../src/media/vad/segments.ts';
 const r=(start,end)=>({start,end});
 const ev=(a,b)=>evaluate(a,b,0,10000);
@@ -47,4 +47,35 @@ test('report safely embeds hostile filenames as JSON data',async()=>{
  const html=renderReport({video:'</script><script>alert(1)</script>',subtitle:'<img onerror=alert(1)>'});
  assert(!html.includes('</script><script>alert'));
  assert(html.includes('\\u003c/script>'));
+});
+
+test('format dispatch accepts mixed-case SRT and ASS extensions',()=>{
+ const text='1\n00:00:00,200 --> 00:00:01,900\nExample\n';
+ for(const ext of ['.SRT','.sRt'])assert.deepEqual(parseSubtitles(text,ext,[]),parseSubtitles(text,'.srt',[]));
+ const ass='[Events]\nFormat: Layer, Start, End, Style, Text\nDialogue: 0,0:00:01.00,0:00:02.00,s,hi';
+ assert.deepEqual(parseSubtitles(ass,'.AsS',['s']),parseSubtitles(ass,'.ass',['s']));
+});
+test('tuning selection requires references inside the scoring window',()=>{
+ const sample=(id,startMs,role='tune')=>({id,startMs,role,duration:3,parsed:{rows:[r(200,1900)]}});
+ const invalid=sample('outside',2000),valid=sample('inside',1000);
+ assert.equal(selectTuningSample([invalid,valid]),valid);
+ assert.throws(()=>selectTuningSample([invalid,sample('validation',0,'validation')]),/outside.*2000.*3000/);
+});
+test('serialized aggregate preserves zero predictions and excludes unscored samples',()=>{
+ const zero=ev([r(0,1000)],[]),unscored=ev([],[r(0,1000)]);
+ const total=JSON.parse(JSON.stringify(aggregate([zero,unscored])));
+ for(const k of ['precision','recall','f1','iou','usableRate'])assert.equal(total[k],0);
+ assert.equal(total.referenceCount,1);
+ assert.equal(aggregate([unscored]),null);
+ const mixed=aggregate([zero,ev([r(0,1000)],[r(0,1000)])]);
+ assert.equal(mixed.precision,1);assert.equal(mixed.recall,.5);
+});
+
+
+test('manifest IDs are nonempty unique strings before any media access',async()=>{
+ const {validateSampleIds}=await import('./manifest.mjs');
+ for(const id of [7,null,undefined,'','  ',{},true])assert.throws(()=>validateSampleIds([{id}]),/第 1 项.*非空字符串/);
+ assert.throws(()=>validateSampleIds([{id:'same'},{id:'same'}]),/第 2 项.*重复 ID/);
+ assert.throws(()=>validateSampleIds({}),/数组/);
+ assert.doesNotThrow(()=>validateSampleIds([{id:'甲<&"</script>'},{id:'7'}]));
 });

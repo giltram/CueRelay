@@ -1,0 +1,53 @@
+ M backend/ass_format/README.md
+ M backend/ass_format/clipboard.py
+ M backend/ass_format/test_clipboard.py
+ M backend/http_api/test_clipboard.py
+ M docs/architecture.md
+ M docs/subtitle-line-operations.md
+ M frontend/benchmark/vad/README.md
+ M frontend/benchmark/vad/benchmark.test.mjs
+ M frontend/benchmark/vad/evaluate.mjs
+ M frontend/benchmark/vad/report.mjs
+ M frontend/benchmark/vad/run.mjs
+ M frontend/benchmark/vad/search.mjs
+ M frontend/benchmark/vad/serve.mjs
+ M frontend/benchmark/vad/subtitles.mjs
+ M frontend/browser-tests/auto-timing-preference.mjs
+ M frontend/browser-tests/linked-boundaries.mjs
+ M frontend/package.json
+ M frontend/src/App.tsx
+ M frontend/src/account-ui/PersonalPanel.tsx
+ M frontend/src/account-ui/README.md
+ M frontend/src/contracts/message-keys.ts
+ M frontend/src/i18n/locales/en/projectData.json
+ M frontend/src/i18n/locales/zh-CN/projectData.json
+ M frontend/src/media/audio/README.md
+ M frontend/src/media/audio/audition-controller.test.ts
+ M frontend/src/media/audio/audition-controller.ts
+ M frontend/src/project-data/README.md
+ M frontend/src/project-data/ass-api.test.ts
+ M frontend/src/project-data/ass-api.ts
+ M frontend/src/workspace-ui/EditorWorkbench.tsx
+ M frontend/src/workspace-ui/README.md
+ M frontend/src/workspace-ui/linked-boundaries.test.ts
+ M frontend/src/workspace-ui/linked-boundaries.ts
+ M frontend/src/workspace-ui/use-line-commands.ts
+?? docs/plans/followup-regression-fixes.md
+?? docs/plans/followup-regression-fixes/
+?? docs/plans/incremental-review-fixes.md
+?? docs/plans/incremental-review-fixes/
+?? docs/plans/late-settings-and-dot-media-fixes.md
+?? docs/plans/late-settings-and-dot-media-fixes/
+?? docs/plans/recheck-followup-fixes.md
+?? docs/plans/recheck-followup-fixes/
+?? docs/reviews/code-review-incremental-48b0237-d821afa.md
+?? docs/reviews/code-review-incremental-48b0237-d821afa/
+?? docs/reviews/followup-regression-fixes-review.md
+?? docs/reviews/followup-regression-fixes-review/
+?? docs/reviews/incremental-review-fixes-recheck-d821afa.md
+?? docs/reviews/incremental-review-fixes-recheck-d821afa/
+?? docs/reviews/recheck-followup-fixes-review-d821afa.md
+?? docs/reviews/recheck-followup-fixes-review-d821afa/
+?? frontend/benchmark/vad/manifest.mjs
+?? frontend/benchmark/vad/report-browser.mjs
+?? frontend/browser-tests/settings-reread-remount.mjs

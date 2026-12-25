@@ -1,4 +1,10 @@
+2026-12-20 复审回归补修：App 权威设置重读同时检查本次 PATCH 字段版本，避免分区重挂载的新成功保存被旧读取覆盖；保持账号门禁和跨字段独立。离线 benchmark 在探测前校验唯一非空字符串 ID，报告共用主动不评分原因。无新增生产依赖边或持久协议，见 [修复验证](plans/followup-regression-fixes.md)。
+
 # CueRelay 架构入口
+
+2026-12-19 复审后续 R1–R3：`project-data/ass-api` 接纳覆盖响应前校验实际目标 ID，旧响应明确失败并保留草稿；插入兼容无元数据。App 设置页 PATCH 与已接纳刷新重叠时重新读取权威设置，沿用字段版本及账号隔离。离线工具规则及报告以实际 tuningId 标注选择归属。无新依赖边/持久字段，见 [修复与验证](plans/recheck-followup-fixes.md)。
+
+2026-12-19 增量审查修复：纯 ASS clipboard 响应补充实际 `overwritten_ids`（插入为空），`use-line-commands → linked-boundaries.overwriteTimingDrafts` 按覆盖字段同步对应时间草稿，避免前端重复推断 codec 的行数及目标。PersonalPanel 未编辑实验偏好跟随已接纳设置，只有显式本地编辑才 PATCH/回传该字段；循环试听交界按最新出点重启，单次试听保留原结束语义。离线 benchmark 按评分窗口选 tune、格式分派忽略大小写、汇总复用零预测规则。无新依赖边或持久字段；[验证记录](plans/incremental-review-fixes.md)。
 
 2026-12-19 自动打空轴实验入口：`accounts.PersonalSettings.show_auto_timing` 默认 false，个人显示设置显式保存后由 App 按字段版本接纳并传入工作区；关闭时同步隐藏入口和候选提示，useVad 的 active 门禁清理 Worker。仅增加账号偏好及迁移0010，不改变检测/字幕保存算法；v1设置文件不携带实验开关。契约与验证见 [实施记录](plans/experimental-auto-timing.md)。
 
@@ -469,3 +475,5 @@ EditorWorkbench/媒体层通过显式事件和只读状态 getter 接入；编�
 ## 浏览器自动打空轴（2026-12-19）
 
 `workspace-ui → media/vad → {media/audio/LocalAudioSource, onnxruntime-web/wasm}` 仅本地分段检测，独立按需单线程 Worker 输出原容器秒区间。`workspace-ui/auto-timing` 负责10ms量化、跳过已有行重叠和5000行原子限额；EditorWorkbench 只编排启动/候选应用，以原 use-edit-history 单步追加、保留选择/时间/TXT。没有服务器API、DTO或保存语义变化；候选不持久化，不计未保存文档。完整契约见 [VAD模块](../frontend/src/media/vad/README.md)、[实施验证](plans/silero-vad.md)。
+
+2026-12-20 迟到 PATCH 与报告媒体补修：App 把同字段版本检查扩展至 PATCH 自身等待期，复用权威 GET 重试与账号门禁，不新增状态所有权或依赖边。离线报告与 serve 约定使用查询参数传递原字符串媒体 ID，保留旧路径兼容及自有键白名单。独立失败复现和验证见 [实施记录](plans/late-settings-and-dot-media-fixes.md)。

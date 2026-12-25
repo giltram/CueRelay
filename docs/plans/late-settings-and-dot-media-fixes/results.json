@@ -1,0 +1,391 @@
+{
+  "conclusion": "已独立复现并修复 P2/P3，最终相关检查均通过；失败与重试完整保留",
+  "head": "d821afafb43d45bb2f4fb7fd94daa597f24fc8b2",
+  "isolatedDirectory": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5",
+  "commands": [
+    {
+      "name": "before-p2",
+      "command": "node browser-tests/audit-reference.mjs late-patch",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "before-regression",
+      "command": "node browser-tests/settings-reread-remount.mjs late-patch",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "before-p2-loopback",
+      "command": "node browser-tests/audit-reference.mjs late-patch",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "before-p3",
+      "command": "node benchmark/vad/report-browser.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "before-p2-ready",
+      "command": "node browser-tests/audit-reference.mjs late-patch",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "before-p3-ready",
+      "command": "node benchmark/vad/report-browser.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "before-new-test",
+      "command": "node browser-tests/settings-reread-remount.mjs late-patch",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "before-p3-double-dot",
+      "command": "node benchmark/vad/report-browser.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "fixed-remount",
+      "command": "node browser-tests/settings-reread-remount.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "fixed-p3",
+      "command": "node benchmark/vad/report-browser.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "static",
+      "command": "node_modules/.bin/tsc --noEmit && node_modules/.bin/tsc --noEmit -p benchmark/vad/tsconfig.json && node --test benchmark/vad/benchmark.test.mjs && python \"$T/graph.py\"",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "unit",
+      "command": "npm test -- run --cache=false",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "codec",
+      "command": "cd .. && PYTHONPATH=backend .venv/bin/python -m unittest ass_format.test_clipboard && PYTHONPATH=backend .venv/bin/python -m django test http_api.test_clipboard --settings=application.test_settings -v2 && PYTHONPATH=backend .venv/bin/python \"$T/codec-matrix.py\"",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "static-retry",
+      "command": "node_modules/.bin/tsc --noEmit && node_modules/.bin/tsc --noEmit -p benchmark/vad/tsconfig.json && node --test benchmark/vad/benchmark.test.mjs && python \"$T/graph.py\"",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "build-retry",
+      "command": "npm run build",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "final-remount",
+      "command": "node browser-tests/settings-reread-remount.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "final-p3",
+      "command": "node benchmark/vad/report-browser.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "browser-suite",
+      "command": "node browser-tests/final-suite.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 1
+    },
+    {
+      "name": "auto-preference",
+      "command": "cd .. && node frontend/browser-tests/auto-timing-preference.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "synthetic-generate",
+      "command": "python \"$T/generate.py\"",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "synthetic-cli",
+      "command": "VAD_MANIFEST=\"$T/mixed.json\" VAD_INPUT=\"$T/synth\" node benchmark/vad/run.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "negative-cli",
+      "command": "python \"$T/negative-cli.py\"",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "syntax",
+      "command": "node --check browser-tests/settings-reread-remount.mjs && node --check benchmark/vad/report-browser.mjs && node --check benchmark/vad/report.mjs && node --check benchmark/vad/serve.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    },
+    {
+      "name": "browser-suite-retry",
+      "command": "node browser-tests/final-suite.mjs",
+      "cwd": "/var/folders/cb/g5d9zp7j4hscwq5bclqwmj7w0000gn/T/cuerelay-final-fixes-peu8vle5/repo/frontend",
+      "exit": 0
+    }
+  ],
+  "diffCheck": {
+    "exit": 0,
+    "output": ""
+  },
+  "integrity": {
+    "protectedFiles": 386,
+    "changed": [],
+    "testedFiles": {
+      "frontend/src/App.tsx": "fa5ca5e739aea8c5aa357f6f9cb5969d2fd2c53a0810f2bff45288adfa2a7ea2",
+      "frontend/benchmark/vad/report.mjs": "6df015deeb753f37a2e72356c37c3f810f4ba14cc9d296f4d165ea39659c600f",
+      "frontend/benchmark/vad/serve.mjs": "a5b07a3c70184537212f0157fd08416e979f48e3c6ab491d0d7a758fa9405804",
+      "frontend/benchmark/vad/report-browser.mjs": "a58ad3266ef0bc0b839ba6d426325f08da85100294333a044195c66baa17a25d",
+      "frontend/browser-tests/settings-reread-remount.mjs": "ec773c7968c5ffa8d5e97314079e1f5e13616e788abcee63831307410579da65"
+    }
+  },
+  "cleanup": {
+    "command": "ps -axo pid=,ppid=,command= filtered by unique isolated directory name",
+    "exit": 0,
+    "matches": [],
+    "allExecSessionsCompleted": true
+  },
+  "negativeCLI": [
+    {
+      "manifest": "numeric",
+      "exit": 1,
+      "outputAbsent": true
+    },
+    {
+      "manifest": "boolean",
+      "exit": 1,
+      "outputAbsent": true
+    },
+    {
+      "manifest": "null",
+      "exit": 1,
+      "outputAbsent": true
+    },
+    {
+      "manifest": "obj",
+      "exit": 1,
+      "outputAbsent": true
+    },
+    {
+      "manifest": "arr",
+      "exit": 1,
+      "outputAbsent": true
+    },
+    {
+      "manifest": "blank",
+      "exit": 1,
+      "outputAbsent": true
+    },
+    {
+      "manifest": "empty",
+      "exit": 1,
+      "outputAbsent": true
+    },
+    {
+      "manifest": "dup",
+      "exit": 1,
+      "outputAbsent": true
+    },
+    {
+      "manifest": "missing",
+      "exit": 1,
+      "outputAbsent": true
+    }
+  ],
+  "synthetic": {
+    "search": {
+      "tuningId": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+      "candidates": 41,
+      "elapsedMs": 0.5666669999998248,
+      "selected": {
+        "enter": 0.5,
+        "exit": 0.35,
+        "silence": 0.3,
+        "minimum": 0.25,
+        "pre": 0.08,
+        "post": 0.12,
+        "maximum": 12
+      },
+      "selectedName": "default",
+      "defaultRank": 1,
+      "rule": "仅 甲🍃 &\"%?#/</script><b id=\"marker\">x</b>：直接可用率200ms降序、拆分+复杂人工行比例升序、覆盖F1降序、预定序号；选定后只评一次留出片，绝不反向挑参"
+    },
+    "aggregate": {
+      "baseline": {
+        "referenceCount": 5,
+        "usable200": 0,
+        "usableRate": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0
+      },
+      "selected": {
+        "referenceCount": 5,
+        "usable200": 0,
+        "usableRate": 0,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "iou": 0
+      }
+    },
+    "samples": [
+      {
+        "id": "outside",
+        "hit": false,
+        "subtitle": "alpha.SrT",
+        "scored": false
+      },
+      {
+        "id": "boundary",
+        "hit": true,
+        "subtitle": "alpha.SrT",
+        "scored": false
+      },
+      {
+        "id": "hold",
+        "hit": true,
+        "subtitle": "beta.AsS",
+        "scored": true
+      },
+      {
+        "id": "甲🍃 &\"%?#/</script><b id=\"marker\">x</b>",
+        "hit": true,
+        "subtitle": "alpha.SrT",
+        "scored": true
+      },
+      {
+        "id": "second",
+        "hit": true,
+        "subtitle": "beta.AsS",
+        "scored": true
+      },
+      {
+        "id": "unrated",
+        "hit": true,
+        "subtitle": "alpha.SrT",
+        "scored": false
+      },
+      {
+        "id": "empty",
+        "hit": true,
+        "subtitle": "beta.AsS",
+        "scored": false
+      },
+      {
+        "id": "__proto__",
+        "hit": true,
+        "subtitle": "alpha.SrT",
+        "scored": false
+      },
+      {
+        "id": ".",
+        "hit": true,
+        "subtitle": "alpha.SrT",
+        "scored": false
+      },
+      {
+        "id": "..",
+        "hit": true,
+        "subtitle": "alpha.SrT",
+        "scored": false
+      }
+    ],
+    "outputHashes": {
+      "results.json": "2493688ab1688961a56bf7dc898fcc1d12e0adb9297ea264a33a65ef92c6281d",
+      "media-map.json": "32444c11badbf61f66e7083f13ea46f3131b116ba91b7e5598e6a67c5d4b5358",
+      "report.html": "26ef0bdfd8dc5b4726a1644a8b994d3c6b30f2c1616a41acc53495e8b1eb37b3"
+    }
+  },
+  "boundaries": [
+    "仅内存 API、纯 ASS codec、合成媒体及私有回环服务",
+    "未读真实 .env、私人素材或开发生产库；未安装升级依赖",
+    "依赖扫描不涵盖计算导入或第三方内部；未验证其他浏览器引擎、真实库并发、全后端、生产混部及长片性能"
+  ],
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "pr": false,
+  "evidenceHashes": {
+    "before.json": "bda21cf5ebabd977d1cec0d577254fdd9251575949ba18b4a42f9a108fb66436",
+    "negative-obj.log": "efcac9c330c20be4056a3b2dd4c1d4f2358484724f2b436fc1f1a4fa5df443b1",
+    "negative-numeric.log": "efcac9c330c20be4056a3b2dd4c1d4f2358484724f2b436fc1f1a4fa5df443b1",
+    "audit-reference.mjs": "60a3fb2821802f144ed73f2f75eb61bf540b19d900538756f08e78aa6a9381c8",
+    "before-p3-double-dot.log": "e9372a1b1cbe1efec0a96807b03cd65cc8a472e209eaf0d4652d4d33689ed824",
+    "before-p2-ready.log": "09fe2edebb9c54f707a3617a3835faaca239ea728376bc728ead616d5d56e153",
+    "synthetic-generate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "static-retry.log": "b450b4d3410defd74120987f94748eb87016573d211290de30833f25c6ebb84a",
+    "negative-cli.log": "65f12039272c19e249f38f2fb12cae1beb56ef7a321579109e449b253b799be0",
+    "final-remount.log": "778162b11c4119916fe14bd670083cc31b61a6663903a41ee89c2a15e05f8506",
+    "generate.py": "01d29240234e4b9a1aedf4b97ed9ef3722f6827e7a5f9ad876fdd9e5c416a966",
+    "final-suite.mjs": "9bb43362a7ced64bef902ea157d885029f1ca503230b3389a5f220dd4cd5c705",
+    "synthetic-cli.log": "7835f63b95511b8d940971178ea0d1b2a1a20fbfc2a7570d50ce9d226d5022ec",
+    "browser-suite.log": "2fd5d869b5fa4d9425fd2074d8d06363b062bd7cb148f5243d26f172c68982b6",
+    "before-p3-ready.log": "76f1679cb0a2f758f28323a8cc3885e58c728b65160036e9e6d64414c6f08baf",
+    "graph.py": "67c2c610a27c0cd307979b1b5e369e13adfc5837f44e5873b2c4840236db1489",
+    "negative-missing.log": "c6e03a56008fbd4a0fc0d91fe479d59ce124c7639af1388c43997f120b7e1186",
+    "run-check.py": "f70f8345497b1b7bcff6b1702dc929b05960bec63c50389f52ea8e0cada300a7",
+    "build-retry.log": "44a49432a8bb8522ef59309e9bfae82d353fcb8e2d868dcb867b5c52e6cc8fc9",
+    "commands.jsonl": "9d7a5fb97ddf07acd9b4143b5c3f159e347e1e871e324df454a0630b19e2e158",
+    "setup-isolation.py": "3332c8523c2b73ce9493d1e96dc9de86a2f6e3835820563da0a3830c0b88fad7",
+    "auto-preference.log": "3ad6b396c753acb31efbbe21baa507ff705d34faa91fa3db9a22a753cfbc26c4",
+    "fixed-remount.log": "f3f086a9e8537353a4f80696c937f6857736545bbf7e12daf300a9c26930218d",
+    "cleanup.json": "bc5c0b3f90229c6c54b21a44db11ca3cff9967a7ae544338668228eafa4da9ee",
+    "negative-null.log": "efcac9c330c20be4056a3b2dd4c1d4f2358484724f2b436fc1f1a4fa5df443b1",
+    "negative-empty.log": "efcac9c330c20be4056a3b2dd4c1d4f2358484724f2b436fc1f1a4fa5df443b1",
+    "negative-blank.log": "efcac9c330c20be4056a3b2dd4c1d4f2358484724f2b436fc1f1a4fa5df443b1",
+    "synthetic-results.json": "2493688ab1688961a56bf7dc898fcc1d12e0adb9297ea264a33a65ef92c6281d",
+    "negative-boolean.log": "efcac9c330c20be4056a3b2dd4c1d4f2358484724f2b436fc1f1a4fa5df443b1",
+    "before-new-test.log": "315580823745111282751571179bbd8ee8b043b859860bb19511b66fe344624e",
+    "negative-arr.log": "efcac9c330c20be4056a3b2dd4c1d4f2358484724f2b436fc1f1a4fa5df443b1",
+    "negative-cli.py": "8d73cec1fb95ef11c55ae40738e24b7af523a23abf811ced7c15ea8ec88c2492",
+    "unit.log": "d313c576d9d3d4faed902b57d29c0912a01f26ab6fb03006ef18353f47283376",
+    "before-regression.log": "01823e6fed8f36aa359be22fe1fb66e1c06e03f4659961137a37d0e7b1d9d38f",
+    "negative-dup.log": "451d197fd11be3895b720c5c39a6f397ff495e59d805235d0d7d1840c52c2d2f",
+    "negative-cli.json": "2adfee96f099e0a41c3fea992296b11d0725be612f242948177b5729baad029e",
+    "codec.log": "8144a5c4d7316842ab5c011a38ff199676ffd69724e1a805522a615b1eadd74e",
+    "syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before-p2.log": "01823e6fed8f36aa359be22fe1fb66e1c06e03f4659961137a37d0e7b1d9d38f",
+    "static.log": "1537f7e476cdf9f8b39ad942ff9ce7790bb4081edadadef222248a5a0803cf7c",
+    "before-p3.log": "9e9a0b55e4a83b922cab61c0f9d299cf882e6c0bb312f1785458840a28d970a4",
+    "status.txt": "42b60e7b339e3d5c102ee52f0c6beba8cb9bba93e1554ff791bbc7c0457f6aee",
+    "codec-matrix.py": "9e8bce4250ce4a9db34cf016fa2d88c25e0c45ebcdb4f93b783ff43f001f0bfb",
+    "final-p3.log": "51a6ad52593b00d907e9404524fd3b6471d714d6483e8c4e984d12927ad3754f",
+    "fixed-p3.log": "8fad22a1479c5a8347dd4f97335d58c947c53efc64c46b5e5d7594d49f7f43b6",
+    "before-p2-loopback.log": "a29a06feab0d22f0391d84c72c148b4da9411a7fad7d59ad6fca89e638879217",
+    "browser-suite-retry.log": "b53e2d0297063f64db4c14f137d2cf99b17131f0994030c7820ee5424cbc65d7",
+    "build.log": "8d09a7038f339db031980cb68f5027534377d240af2cf351370080c2462cf1d2",
+    "integrity.json": "f4656ddf711fb5693d1dad70ee5bafc98a332fbb57d269f99a076c3dacf360b6"
+  }
+}

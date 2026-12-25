@@ -67,6 +67,26 @@ describe('sample-bounded scheduling', () => {
 });
 
 describe('independent audition session', () => {
+  it('uses the latest end when an expired loop restarts between timer ticks', async () => {
+    const { context } = audioClock();
+    const sources: AuditionReader[] = [];
+    const controller = new AudioAuditionController(() => { const source = reader(); sources.push(source); return source; }, vi.fn(), () => context);
+    await controller.start({ start: 1000, end: 1500 }, true, { loop: true });
+    Object.assign(context, { currentTime: 10.551 });
+    expect(controller.updateEnd(1800)).toBe(true); await flush();
+    Object.assign(context, { currentTime: 11.402 }); vi.advanceTimersByTime(25); await flush();
+    expect(sources.map(source => vi.mocked(source.read).mock.calls[0])).toEqual([[1, 1.5], [1, 1.8], [1, 1.8]]);
+    controller.dispose();
+  });
+  it('stops an expired loop if the latest end makes the interval empty', async () => {
+    const { context } = audioClock(); const source = reader();
+    const controller = new AudioAuditionController(() => source, vi.fn(), () => context);
+    await controller.start({ start: 1000, end: 1500 }, true, { loop: true });
+    Object.assign(context, { currentTime: 10.551 });
+    controller.updateEnd(900); await flush();
+    expect(controller.state.phase).toBe('finished'); expect(controller.isLooping).toBe(false);
+    controller.dispose();
+  });
   it('repeats the selected range with bounded resources until stopped', async () => {
     const { context, nodes } = audioClock();
     const sources: AuditionReader[] = [];

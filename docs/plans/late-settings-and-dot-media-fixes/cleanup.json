@@ -1,0 +1,6 @@
+{
+  "command": "ps -axo pid=,ppid=,command= filtered by unique isolated directory name",
+  "exit": 0,
+  "matches": [],
+  "allExecSessionsCompleted": true
+}

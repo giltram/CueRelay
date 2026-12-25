@@ -69,3 +69,11 @@ export function evaluate(reference,predictions,start,end,scored=true) {
     usable50:usable(50),usable100:usable(100),usable200:usable(200),usableRate:usable(200)/refs.length,
     entry:stats(one.filter(c=>c.entry!==null).map(c=>c.entry)),exit:stats(one.filter(c=>c.exit!==null).map(c=>c.exit)),counts,scenes}};
 }
+
+/** Duration-weighted totals across scored samples; absent references remain N/A. */
+export function aggregate(evaluations) {
+  const qs=evaluations.filter(e=>e.scored).map(e=>e.quality);
+  const sum=k=>qs.reduce((n,q)=>n+q[k],0),r=sum('referenceMs'),p=sum('predictedMs'),i=sum('intersectionMs');
+  if(!qs.length)return null;
+  return {referenceCount:sum('referenceCount'),usable200:sum('usable200'),usableRate:sum('usable200')/sum('referenceCount'),precision:p?i/p:0,recall:i/r,f1:2*i/(p+r),iou:i/(p+r-i)};
+}
