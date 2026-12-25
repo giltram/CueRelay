@@ -19,7 +19,7 @@ execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi
   'aevalsrc=0.002*sin(2*PI*1000*t)+0.125*sin(2*PI*3000*t):s=48000:d=45',
   '-c:v', 'libx264', '-preset', 'ultrafast', '-af', "volume='if(lt(mod(t,4),2),1,0)':eval=frame",
   '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', file]);
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true });
 const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 } });
 const errors = [], unexpected = [];
 let settings = { shortcut_overrides: {}, audio_display_mode: 'spectrum' };

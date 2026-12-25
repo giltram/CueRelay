@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import defaults from '../../shared/timing-shortcuts.json' with { type: 'json' };
 
 const baseURL = process.env.PERSONAL_SETTINGS_URL || 'http://127.0.0.1:5173';
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_TEST_CHANNEL === 'bundled' ? undefined : 'chrome', headless: true });
 const context = await browser.newContext({ locale: 'zh-CN', baseURL });
 context.setDefaultTimeout(10000);
 const errors = [], unexpected = [];

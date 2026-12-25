@@ -28,7 +28,7 @@ export async function checkRuler(page, directory) {
   await setAudioMode(page, 'spectrum');
   await page.waitForFunction(() => document.querySelector('.audio-timeline').dataset.state === 'ready');
   const stage = page.locator('.audio-stage');
-  const canvas = stage.locator('canvas');
+  const canvas = stage.locator('canvas:not(.audio-keyframes)');
   const bounds = () => page.locator('.audio-timeline').evaluate(el => ({
     start: Number(el.dataset.start), span: Number(el.dataset.end) - Number(el.dataset.start),
   }));
@@ -92,7 +92,7 @@ export async function checkRuler(page, directory) {
   for (const dpr of [3, 1.25, 1]) {
     await session.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: dpr, mobile: false });
     await page.waitForFunction(ratio => {
-      const canvas = document.querySelector('.audio-stage canvas');
+      const canvas = document.querySelector('.audio-stage canvas:not(.audio-keyframes)');
       return window.devicePixelRatio === ratio && canvas.width === Math.round(canvas.getBoundingClientRect().width * ratio);
     }, dpr);
     const result = await snapshot(); noOverlap(result);

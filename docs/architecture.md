@@ -2,6 +2,8 @@
 
 # CueRelay 架构入口
 
+2026-12-25 回归编排扩展：`all`保留69个统一场景，显式专项清单扩至23项，并纳入Benchmark单元/类型检查。清单唯一拥有脚本路径、工作目录与可选共享服务地址；自启动服务专项保持隔离。Vite同时预构建既有ONNX Worker依赖，避免首次检测期间整页重载；官方VAD人声由显式参数传入、缺失或哈希不符即失败，测试层不被产品依赖，无业务API/模型/模块边界变化。CI继续暂停；范围、执行和证据见 [本轮记录](plans/current-regression-integration.md)。
+
 2026-12-19 复审后续 R1–R3：`project-data/ass-api` 接纳覆盖响应前校验实际目标 ID，旧响应明确失败并保留草稿；插入兼容无元数据。App 设置页 PATCH 与已接纳刷新重叠时重新读取权威设置，沿用字段版本及账号隔离。离线工具规则及报告以实际 tuningId 标注选择归属。无新依赖边/持久字段，见 [修复与验证](plans/recheck-followup-fixes.md)。
 
 2026-12-19 增量审查修复：纯 ASS clipboard 响应补充实际 `overwritten_ids`（插入为空），`use-line-commands → linked-boundaries.overwriteTimingDrafts` 按覆盖字段同步对应时间草稿，避免前端重复推断 codec 的行数及目标。PersonalPanel 未编辑实验偏好跟随已接纳设置，只有显式本地编辑才 PATCH/回传该字段；循环试听交界按最新出点重启，单次试听保留原结束语义。离线 benchmark 按评分窗口选 tune、格式分派忽略大小写、汇总复用零预测规则。无新依赖边或持久字段；[验证记录](plans/incremental-review-fixes.md)。

@@ -56,7 +56,7 @@ try {
   await setAudioMode(page, 'waveform');
   await page.waitForFunction(() => document.querySelector('.audio-timeline').dataset.state === 'ready');
   // Read pixels to confirm real waveform peaks and silent sections were drawn, without synthetic placeholder data.
-  report.wavePixels = await page.locator('.audio-stage canvas').evaluate(canvas => {
+  report.wavePixels = await page.locator('.audio-stage canvas:not(.audio-keyframes)').evaluate(canvas => {
     const context = canvas.getContext('2d');
     const ratio = canvas.width / canvas.clientWidth;
     const pixels = context.getImageData(0, Math.round(30 * ratio), canvas.width, canvas.height - Math.round(30 * ratio)).data;
@@ -82,7 +82,7 @@ try {
   report.spectrumScreenshot = join(dir, 'spectrum.png');
   report.spectrumStageScreenshot = join(dir, 'spectrum-stage.png');
   await page.locator('.audio-stage').screenshot({ path: report.spectrumStageScreenshot });
-  report.spectrumPixels = await page.locator('.audio-stage canvas').evaluate(canvas => {
+  report.spectrumPixels = await page.locator('.audio-stage canvas:not(.audio-keyframes)').evaluate(canvas => {
     const context = canvas.getContext('2d');
     const top = 22 * canvas.height / canvas.getBoundingClientRect().height;
     const height = canvas.height - top;
@@ -227,6 +227,10 @@ try {
   assert.equal(await page.getByRole('button', { name: '选择第 2 行', exact: true }).getAttribute('aria-pressed'), 'true');
   const download = page.waitForEvent('download');
   await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('ass');
+  const continueExport = page.getByRole('button', { name: '继续导出 ASS', exact: true });
+  await continueExport.waitFor();
+  assert.equal(await page.getByText('字幕使用 Default 样式，请确认是否符合预期。', { exact: true }).count(), 1);
+  await continueExport.click();
   const exported = await download;
   assert.equal(await exported.failure(), null);
   assert.match(exported.suggestedFilename(), /^cuerelay_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.ass$/);

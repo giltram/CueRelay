@@ -1,14 +1,18 @@
 # 已实现功能测试覆盖矩阵
 
-入口快照：2026-12-05，统一入口现有 **69 场景**（此前62 + 设置导入导出3 + 表头筛选1 + TXT持久化/冲突2 + ASS源报告1）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
+入口快照：2026-12-25，统一入口现有 **69 场景 + 23 个独立浏览器专项**（此前62 + 设置导入导出3 + 表头筛选1 + TXT持久化/冲突2 + ASS源报告1）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
 
 范围以 [架构入口的当前实现](architecture.md#当前可运行入口)、模块 README、`frontend/src/navigation/routes.ts` 和 `backend/application/urls.py` 为准。当前是手动保存的整文档 revision、内存撤销历史及本机恢复副本；实时协作、审核、租约、事件重放和服务端修改历史尚未实现，不列为功能缺口。
 
+2026-12-25：`all`已纳入近期新增/修复的11项专项及Benchmark单元/类型检查；运行结果与历史失败独立记录于 [本轮记录](plans/current-regression-integration.md)。69个统一场景保持不变，23项浏览器脚本不折算为数据库E2E，CI继续暂停。
+
+当前完整验收已实际通过：69/69统一场景、23/23专项、322/322后端（Nginx已执行，无skip）、809/809前端单元、14/14 Benchmark及10/10脚本检查；类型、构建、ASS引擎和系统/迁移检查通过。Django392/392、Playwright92/92，无失败/错误/skip/flaky/retry。源码在整轮中不变；执行、缓存说明和清理证据见 [最终结果](plans/current-regression-integration.md#最终完整结果2026-12-25)。下表仍按实际边界区分fixture/本地媒体与项目落库。
+
 ## 如何阅读与维护
 
-2026-12-05新增统一入口：`run_isolated_regression.py --suite all` 组合前端检查、全部后端（含 `application.settings_transfer.tests`）、69个统一浏览器场景及12个独立专项；`--suite features` 仅新7场景+12专项。新增场景和专项不重复计数。范围及本轮实际结果见 [实施记录](plans/new-feature-regression.md)。
+历史2026-12-05新增统一入口：`run_isolated_regression.py --suite all` 组合前端检查、全部后端（含 `application.settings_transfer.tests`）、69个统一浏览器场景及12个独立专项；`--suite features` 仅新7场景+12专项。新增场景和专项不重复计数。范围及本轮实际结果见 [实施记录](plans/new-feature-regression.md)。
 
-本轮最终完整入口已实际执行：69/69统一场景、12/12专项、773/773单元及8/8脚本检查通过；后端316通过/1项Nginx skip，无失败/错误。逐场真实边界仍按下表区分，不把本地格式HTTP或fixture视为项目落库证明。最终证据与全部未验收边界见 [验收结果](plans/new-feature-regression.md#最终完整验收)。
+历史2026-12-05最终完整入口已实际执行：69/69统一场景、12/12专项、773/773单元及8/8脚本检查通过；后端316通过/1项Nginx skip，无失败/错误。逐场真实边界仍按下表区分，不把本地格式HTTP或fixture视为项目落库证明。最终证据与全部未验收边界见 [验收结果](plans/new-feature-regression.md#最终完整验收)。
 
 - **真实 E2E**：Chromium → Vite 代理 → Django Session/CSRF/API → PostgreSQL。统一入口为 `backend/browser_tests/regression.py` 的 `WorkspaceRegressionTests`，`frontend/regression/playwright.config.mjs` 管理浏览器与 Vite。局部故障注入会另行说明；本地工作区的格式 HTTP / IndexedDB 路径并不验证项目落库。
 - **独立真库脚本**：旧 `browser-tests` 中也有真实后端流程，需单独准备专用播种库、服务和 `BROWSER_TEST_PASSWORD`；不计入上述 69 场景，也不能由统一套件结果推定它们通过。播种入口为 `backend/browser_tests/seed.py`、`seed_projects.py`。
@@ -140,3 +144,18 @@
 | 批量诊断 | 原真实诊断业务错误场景继续保留 | batch-diagnostics、batch-diagnostics-sensitive：历史/计数/采样/下载/脱敏/身份 |
 
 上表专项使用真实浏览器/媒体/IndexedDB及部分无状态格式HTTP，但项目API可能是fixture；它们不证明项目落库或真实OS权限。全部执行状态以实施记录为准。
+
+## 近期新增及修复专项（2026-12-25接入）
+
+以下11项与原12项一起由`all`、`features`及`feature-specialists`逐项调度；实际发现/单项选择由scripts检查守护。
+
+| 功能/风险 | 本次纳入的独立专项 | 验证边界 |
+| --- | --- | --- |
+| 项目设置的旧GET晚于保存返回 | project-settings | HTTP fixture冻结旧快照，检查表单/revision不回退；不证明真库并发 |
+| 设置读写乱序、重挂载和局部busy | settings-response-races、settings-reread-remount、personal-settings-pending | 真实App/DOM与可控HTTP；含迟到PATCH、权威GET、同/跨字段、账号切换及失败保留 |
+| 相邻边界草稿、剪贴板响应/历史 | linked-boundaries | 真实指针、codec、IndexedDB；Win/mac平台映射为模拟，不等于原生Windows |
+| 提交时间、时间轴/频谱、循环试听及垂直缩放 | audio-timeline、audio-audition、vertical-zoom | 合成媒体、真实解码/WebAudio/canvas与交互；时间轴使用本轮专用账号，其余HTTP可为fixture；不证明真实听感/长片性能 |
+| 自动打轴与实验设置 | auto-timing、auto-timing-preference | 前者官方人声/静音+真实Silero/WASM、应用/TXT/历史/取消/权限门禁；后者真实设置UI配合Worker生命周期替身；无新增项目落库闭环 |
+| 离线报告归属、特殊媒体ID和服务协议 | vad-report | 临时合成报告/媒体，真实HTTP字节、HEAD/Range、点段/特殊ID与旧路径；不读取私人素材 |
+
+`all`前置检查另外执行`benchmark.test.mjs`的14项Node测试和独立Benchmark TypeScript检查，覆盖窗口/评分/缓存回放、清单ID与报告安全嵌入。真实三片质量评测仍属独立人工/素材验收，不自动读取本机素材目录。Nginx、平台/长片/原生权限/崩溃等未验收边界仍按上表与测试手册声明。

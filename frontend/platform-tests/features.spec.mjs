@@ -2,19 +2,22 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readFile, writeFile } from 'node:fs/promises';
-import { test, expect } from '../regression/helpers.mjs';
+import { test, expect, fixtures } from '../regression/helpers.mjs';
 
 const execute = promisify(execFile);
 const specialists = JSON.parse(await readFile(new URL('../../scripts/browser-regression/feature-specialists.json', import.meta.url)));
-for (const { script, variable } of specialists.filter(item => !process.env.CUERELAY_FEATURE_SPECIALIST || item.script === process.env.CUERELAY_FEATURE_SPECIALIST)) {
+for (const { script, path, cwd, variable, urlPath } of specialists.filter(item => !process.env.CUERELAY_FEATURE_SPECIALIST || item.script === process.env.CUERELAY_FEATURE_SPECIALIST)) {
   test(`feature specialist: ${script}`, async ({ baseURL }, info) => {
     test.setTimeout(300000);
     let result;
     const started = performance.now();
     try {
-      result = await execute('node', [`browser-tests/${script}.mjs`], {
-        cwd: new URL('..', import.meta.url), timeout: 270000, maxBuffer: 8 * 1024 * 1024,
-        env: { ...process.env, [variable]: baseURL, BROWSER_TEST_CHANNEL: 'bundled' },
+      const env = { ...process.env, BROWSER_TEST_CHANNEL: 'bundled',
+        BROWSER_TEST_USERNAME: fixtures.username, BROWSER_TEST_PASSWORD: fixtures.password };
+      if (variable) env[variable] = urlPath ? new URL(urlPath, baseURL).href : baseURL;
+      result = await execute('node', [path], {
+        cwd: new URL(`../../${cwd}/`, import.meta.url), timeout: 270000, maxBuffer: 8 * 1024 * 1024,
+        env,
       });
       result.code = 0;
     } catch (error) { result = error; }

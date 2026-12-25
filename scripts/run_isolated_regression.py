@@ -24,6 +24,15 @@ FEATURE_ENTRIES = ['test_transfer_personal', 'test_transfer_organization', 'test
                    'test_filtered_document_persistence', 'test_txt_mapping_persistence',
                    'test_txt_save_conflict', 'test_ass_source_report']
 FEATURE_MANIFEST = ROOT / 'scripts/browser-regression/feature-specialists.json'
+VAD_SPEECH_SHA256 = '89f17d9c94c4b31eb320f424628bcbc920abaddbee6e2760fd868bfb1d9a2e47'
+ALL_CHECKS = [
+    ('scripts', [sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_*.py']),
+    ('unit', ['npm', '--prefix', 'frontend', 'run', 'test', '--', '--run']),
+    ('vad-benchmark', ['node', '--test', 'frontend/benchmark/vad/benchmark.test.mjs']),
+    ('vad-typecheck', ['frontend/node_modules/.bin/tsc', '--noEmit', '-p', 'frontend/benchmark/vad/tsconfig.json']),
+    ('ass-engine', ['npm', '--prefix', 'frontend', 'run', 'test:ass-compatibility']),
+    ('build', ['npm', '--prefix', 'frontend', 'run', 'build']),
+]
 
 
 def worker():
@@ -95,6 +104,7 @@ def main():
     parser.add_argument('--webkit-driver', type=Path, help='Isolated playwright package for frozen macOS WebKit compatibility evaluation only')
     parser.add_argument('--pg-bin', type=Path, required=True)
     parser.add_argument('--nginx', type=Path, help='Explicit Nginx executable for real reverse-proxy tests')
+    parser.add_argument('--vad-human-wav', type=Path, help='Official Silero speech fixture required by the auto-timing specialist')
     args = parser.parse_args()
     if args.entry and args.suite not in {'full', 'targeted', 'features'}:
         parser.error('--entry requires full/targeted/features')
@@ -108,6 +118,16 @@ def main():
         parser.error('--production-app applies only to platform/media')
     if args.webkit_driver and (args.suite != 'platform' or args.browser != 'webkit'):
         parser.error('--webkit-driver applies only to --suite platform --browser webkit')
+    specialists = json.loads(FEATURE_MANIFEST.read_text())
+    selected_specialists = [item for item in specialists
+                            if not args.feature_specialist or item['script'] == args.feature_specialist]
+    needs_speech = (not args.entry and args.suite in {'all', 'features', 'feature-specialists'}
+                    and any(item.get('requiresSpeech') for item in selected_specialists))
+    if needs_speech and (not args.vad_human_wav or not args.vad_human_wav.is_file()):
+        parser.error('auto-timing requires --vad-human-wav /path/to/official/silero/test.wav; see docs/testing.md')
+    speech_sha256 = hashlib.sha256(args.vad_human_wav.read_bytes()).hexdigest() if needs_speech else None
+    if needs_speech and speech_sha256 != VAD_SPEECH_SHA256:
+        parser.error('auto-timing speech fixture SHA-256 mismatch; use the pinned sample in docs/testing.md')
     pg = args.pg_bin.resolve()
     for binary in ['initdb', 'pg_ctl', 'psql']:
         if not (pg / binary).is_file():
@@ -122,6 +142,8 @@ def main():
         env['CUERELAY_FEATURE_SPECIALIST'] = args.feature_specialist
     if args.nginx:
         env['NGINX_BINARY'] = str(args.nginx.resolve())
+    if args.vad_human_wav:
+        env['VAD_HUMAN_WAV'] = str(args.vad_human_wav.resolve())
     if args.specialist:
         env['CUERELAY_SPECIALIST'] = args.specialist
     if args.production_app:
@@ -135,6 +157,8 @@ def main():
     meta = {'suite': args.suite, 'browser': args.browser, 'port': port, 'envFile': False, 'keepdb': False,
             'retries': 0, 'run': str(run), 'entries': args.entry, 'feature_specialist': args.feature_specialist,
             'production_app': args.production_app, 'webkit_driver': str(args.webkit_driver) if args.webkit_driver else None}
+    if needs_speech:
+        meta['speech_sha256'] = speech_sha256
     def snapshot(name):
         paths = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, text=True).splitlines()
         # Only repository source, never ignored private files, logs or .env.
@@ -165,12 +189,7 @@ def main():
     try:
         checks = []
         if args.suite == 'all':
-            for name, command in [
-                ('scripts', [sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_*.py']),
-                ('unit', ['npm', '--prefix', 'frontend', 'run', 'test', '--', '--run']),
-                ('ass-engine', ['npm', '--prefix', 'frontend', 'run', 'test:ass-compatibility']),
-                ('build', ['npm', '--prefix', 'frontend', 'run', 'build']),
-            ]:
+            for name, command in ALL_CHECKS:
                 result = logged(command, name + '.log', timeout=600)
                 checks.append({'check': name, 'exit': result.returncode})
             meta['checks'] = checks

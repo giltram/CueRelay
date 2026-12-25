@@ -32,7 +32,7 @@ export async function checkCommitTiming(browser, url, videoFile) {
     const selected = number => page.getByRole('button', { name: `选择第 ${number} 行`, exact: true }).getAttribute('aria-pressed');
     const commit = async key => { await stage.focus(); await page.keyboard.press(key); };
     const readView = () => page.locator('.audio-timeline').evaluate(el => ({ start: Number(el.dataset.start), end: Number(el.dataset.end) }));
-    const readPixel = (time, hz = 20000) => page.locator('.audio-stage canvas').evaluate((canvas, { time, hz }) => {
+    const readPixel = (time, hz = 20000) => page.locator('.audio-stage canvas:not(.audio-keyframes)').evaluate((canvas, { time, hz }) => {
       const timeline = canvas.closest('.audio-timeline');
       const start = Number(timeline.dataset.start); const end = Number(timeline.dataset.end);
       const top = 22 * canvas.height / canvas.getBoundingClientRect().height;

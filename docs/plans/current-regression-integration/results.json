@@ -1,0 +1,336 @@
+{
+  "base_commit": "d55bf58",
+  "run_directory": "/private/tmp/cuerelay-aux-media-failures-all-chromium-nbpl7mdn",
+  "command": [
+    ".venv/bin/python",
+    "scripts/run_isolated_regression.py",
+    "--suite",
+    "all",
+    "--pg-bin",
+    "/private/tmp/cuerelay-regression-tools/postgres/bin",
+    "--nginx",
+    "/private/tmp/cuerelay-regression-tools/nginx/sbin/nginx",
+    "--vad-human-wav",
+    "/private/tmp/cuerelay-regression-tools/silero-test.wav"
+  ],
+  "exit": 0,
+  "checks": [
+    {
+      "check": "scripts",
+      "exit": 0
+    },
+    {
+      "check": "unit",
+      "exit": 0
+    },
+    {
+      "check": "vad-benchmark",
+      "exit": 0
+    },
+    {
+      "check": "vad-typecheck",
+      "exit": 0
+    },
+    {
+      "check": "ass-engine",
+      "exit": 0
+    },
+    {
+      "check": "build",
+      "exit": 0
+    }
+  ],
+  "frontend_unit": {
+    "files": 88,
+    "passed": 809
+  },
+  "benchmark_unit": {
+    "passed": 14
+  },
+  "scripts": {
+    "passed": 10
+  },
+  "backend": {
+    "passed": 322,
+    "failed": 0,
+    "skipped": 0
+  },
+  "django": {
+    "run": 392,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "unexpected_successes": []
+  },
+  "unified_browser": {
+    "passed": 69
+  },
+  "browser_specialists": [
+    {
+      "script": "ass-compatibility-report",
+      "exit": 0,
+      "seconds": 2.003748792,
+      "error": null
+    },
+    {
+      "script": "audio-audition",
+      "exit": 0,
+      "seconds": 42.75339799999999,
+      "error": null
+    },
+    {
+      "script": "audio-timeline",
+      "exit": 0,
+      "seconds": 16.924937166999996,
+      "error": null
+    },
+    {
+      "script": "auto-timing",
+      "exit": 0,
+      "seconds": 9.693681124999973,
+      "error": null
+    },
+    {
+      "script": "auto-timing-preference",
+      "exit": 0,
+      "seconds": 14.342497208999994,
+      "error": null
+    },
+    {
+      "script": "batch-diagnostics",
+      "exit": 0,
+      "seconds": 4.0472978750000035,
+      "error": null
+    },
+    {
+      "script": "batch-diagnostics-sensitive",
+      "exit": 0,
+      "seconds": 23.645091083999986,
+      "error": null
+    },
+    {
+      "script": "cue-filters",
+      "exit": 0,
+      "seconds": 5.948468625000001,
+      "error": null
+    },
+    {
+      "script": "linked-boundaries",
+      "exit": 0,
+      "seconds": 6.585756625000009,
+      "error": null
+    },
+    {
+      "script": "personal-settings-pending",
+      "exit": 0,
+      "seconds": 0.9482544999999809,
+      "error": null
+    },
+    {
+      "script": "project-settings",
+      "exit": 0,
+      "seconds": 4.2515434160000005,
+      "error": null
+    },
+    {
+      "script": "saved-txt-recovery",
+      "exit": 0,
+      "seconds": 19.667816249999998,
+      "error": null
+    },
+    {
+      "script": "settings-reread-remount",
+      "exit": 0,
+      "seconds": 15.79578020800001,
+      "error": null
+    },
+    {
+      "script": "settings-response-races",
+      "exit": 0,
+      "seconds": 4.11286504200002,
+      "error": null
+    },
+    {
+      "script": "settings-transfer",
+      "exit": 0,
+      "seconds": 6.483941290999999,
+      "error": null
+    },
+    {
+      "script": "txt-filling",
+      "exit": 0,
+      "seconds": 38.789586792,
+      "error": null
+    },
+    {
+      "script": "txt-filling-reference",
+      "exit": 0,
+      "seconds": 2.634018167000002,
+      "error": null
+    },
+    {
+      "script": "txt-speaker-rules",
+      "exit": 0,
+      "seconds": 4.987599540999996,
+      "error": null
+    },
+    {
+      "script": "vad-report",
+      "exit": 0,
+      "seconds": 0.7408232500000158,
+      "error": null
+    },
+    {
+      "script": "vertical-zoom",
+      "exit": 0,
+      "seconds": 9.146494082999999,
+      "error": null
+    },
+    {
+      "script": "video-keyframes",
+      "exit": 0,
+      "seconds": 9.92721104200001,
+      "error": null
+    },
+    {
+      "script": "video-restore",
+      "exit": 0,
+      "seconds": 14.338831459000009,
+      "error": null
+    },
+    {
+      "script": "workbench-resize",
+      "exit": 0,
+      "seconds": 7.772202791999996,
+      "error": null
+    }
+  ],
+  "playwright_total": {
+    "expected": 92,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "retry_attempts": 0
+  },
+  "source_unchanged_during_run": true,
+  "django_phase_seconds": 1224.7348779999884,
+  "speech_sha256": "89f17d9c94c4b31eb320f424628bcbc920abaddbee6e2760fd868bfb1d9a2e47",
+  "full_reload_events": 0,
+  "cache": {
+    "raw_default_cache_unchanged": false,
+    "changes": [
+      "vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json"
+    ],
+    "vite_dependency_cache_unchanged": true
+  },
+  "cleanup": {
+    "stop": 0,
+    "status": 3,
+    "postmaster_pid_exists": false,
+    "databases_after": [
+      "postgres",
+      "template0",
+      "template1"
+    ],
+    "ports_without_listeners": [
+      5199,
+      64209
+    ]
+  },
+  "ci": {
+    "paused": true,
+    "workflow_tracked": false,
+    "workflow_ignored": true
+  },
+  "dependency_check": {
+    "files": 471,
+    "edges": 1326,
+    "acyclic": true,
+    "productionImportsTests": []
+  },
+  "preparatory_runs": [
+    {
+      "directory": "/private/tmp/cuerelay-aux-media-failures-feature-specialists-chromium-ki7oj6l0",
+      "selector": null,
+      "exit": 1,
+      "playwright": {
+        "startTime": "2026-12-25T00:50:55.550Z",
+        "duration": 280798.46900000004,
+        "expected": 21,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "source_unchanged": false,
+      "stop": 0,
+      "status": 3,
+      "postmaster_pid_exists": false
+    },
+    {
+      "directory": "/private/tmp/cuerelay-aux-media-failures-feature-specialists-chromium-e7kvkfqz",
+      "selector": "auto-timing",
+      "exit": 0,
+      "playwright": {
+        "startTime": "2026-12-25T00:56:04.983Z",
+        "duration": 18974.336,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "source_unchanged": true,
+      "stop": 0,
+      "status": 3,
+      "postmaster_pid_exists": false
+    },
+    {
+      "directory": "/private/tmp/cuerelay-aux-media-failures-feature-specialists-chromium-4c7fh8va",
+      "selector": "audio-timeline",
+      "exit": 1,
+      "playwright": {
+        "startTime": "2026-12-25T00:56:35.758Z",
+        "duration": 40817.431,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "source_unchanged": true,
+      "stop": 0,
+      "status": 3,
+      "postmaster_pid_exists": false
+    },
+    {
+      "directory": "/private/tmp/cuerelay-aux-media-failures-feature-specialists-chromium-f9jw0cog",
+      "selector": "audio-timeline",
+      "exit": 0,
+      "playwright": {
+        "startTime": "2026-12-25T00:57:50.167Z",
+        "duration": 25903.945,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "source_unchanged": true,
+      "stop": 0,
+      "status": 3,
+      "postmaster_pid_exists": false
+    }
+  ],
+  "evidence_sha256": {
+    "metadata.json": "6bda1010dc4647314fae7cba97794a7b0eed9360f9202bfe633d31a93b5fd660",
+    "django-results.json": "16c062955d1d82610f43eadf73970c9bfdd790bc3a2246ffa94c6c609497cd14",
+    "scenario-results.jsonl": "03dbb9d1a55ddf3737cb11b868ec5b50c1229eb0588e9545862fcb30eb12f107",
+    "source-before.json": "252adf33c95c66cc53d0aa9eec4e5f1e100b99db0d36b34fc8940400023f1bf1",
+    "source-after.json": "252adf33c95c66cc53d0aa9eec4e5f1e100b99db0d36b34fc8940400023f1bf1",
+    "django.log": "e9f0ae0b080f4cc410da39b9efc25ae063136c926143085c0f91457ccd685367",
+    "scripts.log": "bea16c8ef7fd0f585aafd9549d493f0e23ce80a7f4282441c84e57849866de4c",
+    "unit.log": "139f026e93c5dbfa75ea96ff2b40f8ecd5c47c40d3e11e4fe6a0cf3899709348",
+    "vad-benchmark.log": "14bd0027e469c0421d5ac5064e1b81dfd21e8ec1a6e3345971ae4739d7d462cd",
+    "vad-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ass-engine.log": "d3554434180fe32c2f8b46531cad51d178b03fe9076cde18b969e16ec4134593",
+    "build.log": "6028b9dad8cd9e297337e3d60b916f922c9c2b7460bfacd8be23debd81169640"
+  },
+  "post_run_changes_are_documentation_only": true
+}
