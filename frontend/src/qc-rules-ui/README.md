@@ -13,3 +13,6 @@ QcRulesSettings只依赖contracts、project-data/qc-rules-api、navigation/route
 组织organizer/dev写、项目活动成员写，后端再次验证；独立version CAS，组织规则仅在项目创建时由服务端复制。契约与迁移见docs/plans/qc-rules.md。真实浏览器：regression/qc-rules.spec.mjs，由backend/browser_tests/regression.py显式选择。
 
 设置只保留输入格式与用途等简短提示；Unicode范围、标点例外、长度统计和间隙/重叠/重复正文的判定细节由双语使用手册的`qc-rules`章节拥有。底部文字链接通过navigation/routes生成组织上下文地址，在新标签页打开该章节，不影响当前草稿；页面不依赖手册实现。
+
+
+多余换行（redundant-break）沿用同一共享声明渲染，默认关闭；组织/项目仍显式保存完整规则。旧 PUT 省略该新增开关时在锁内保留目标当前值；旧 v1 设置文件缺失时明确解释为 false，防止隐式继承目标的开启状态。新增迁移只补缺失 false，不重置其他开关、阈值或版本。修复弹窗默认勾选由 subtitle-qc 单独拥有，不写本表单配置。

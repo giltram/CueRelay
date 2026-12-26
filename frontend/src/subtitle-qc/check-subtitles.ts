@@ -46,7 +46,7 @@ function textFindingMessage(type: QcAdvisory, findings: readonly TextFinding[]):
   });
   return describe('qcRules.finding', '规范提示：{{rule}}；原文 {{evidence}}。{{recommendation}}', {
     rule: describe(`qcRules.${type}`, type), evidence: evidence.join('、'),
-    recommendation: findings.flatMap(item => item.recommendation
+    recommendation: findings.flatMap(item => item.ambiguous ? [describe('qcRules.ambiguous', '同一写法有多个推荐译名，请人工核对。')] : item.recommendation
       ? [describe('qcRules.recommendation', '建议使用「{{value}}」。', { value: item.recommendation })] : []),
   });
 }

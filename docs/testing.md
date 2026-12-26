@@ -441,3 +441,6 @@ npm --prefix frontend run test -- --run --exclude 'platform-tests/**'
 ## 旧测试入口修复（2026-12-05）
 
 本轮修复默认Vitest范围、长列表QC夹具、离页保护断言、设置读取夹具和TXT浏览器退出，详见 [修复记录](plans/legacy-test-repairs.md)。修复的独立专项与统一62场景分开计数；本轮未执行真实数据库全量E2E。历史记录中的Vitest误收集与旧专项失败不再描述当前入口状态，原始结果仍保留。
+
+
+QC 显式修复（2026-12-26）：`npm --prefix frontend run test:qc-fixes` 使用隔离 Vite（`QC_FIXES_URL`，默认 http://127.0.0.1:5338），真实 Chromium/纯 ASS/SRT codec/合成媒体/IndexedDB 与受控 HTTP；已接入 feature-specialists 清单，`--feature-specialist qc-fixes` 可单独运行。真实库场景 `test_qc_fixes_workspace` 纳入 features/full，联同 `test_qc_rules` 和 `test_qc_rules_races` 可定向执行。当前实际入口75、专项25，发现数不等于本次全量执行数。命令、证据和边界见 [实施记录](plans/qc-one-click-fix.md)。

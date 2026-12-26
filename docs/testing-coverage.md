@@ -68,6 +68,7 @@
 | 项目本机视频句柄恢复、重新授权、范围隔离与取消 | —；普通 E2E 重新 setInputFiles 不等于句柄恢复 | B/video-restore.mjs：真实 IndexedDB/OPFS 可序列化句柄、完整哈希、刷新/新页/账号项目隔离；系统 picker 与权限决定为 fixture | F/media/file-hash.test.ts；恢复状态与取消主要由浏览器专项验证 | 真实 OS 选片、持久权限、设备移除/站点撤权 UI 需人工；没有完整“真实项目创建→OS 句柄→刷新恢复”真库 E2E |
 | 音频提取/频谱/波形、时间轴缩放/拖动/吸附、独立试听与出点跟随 | R/cue-merge.spec.mjs、subtitle-replace.spec.mjs、time-shift.spec.mjs 等确认真实音频 Worker ready；独立真库 B/main-audio-integration.mjs 验证提交/归档/隐藏门禁 | B/local-audio.mjs、audio-lifecycle.mjs：开发探针；B/audio-timeline.mjs（含 ruler/playhead/commit 检查）与 boundary-snap.mjs：正式本地工作区，部分入口需专用真库登录但音频计算不落库；B/audio-audition.mjs、audio-reuse.mjs：真实媒体/声音处理 + HTTP fixture | F/media/audio/local-audio.test.ts、audio-worker.test.ts、analysis.test.ts、spectrum.test.ts、audition-controller.test.ts、audition-reader.test.ts；F/workspace-ui/audio-timeline/viewport.test.ts、ruler.test.ts、boundary-snap.test.ts、spectrum-pixels.test.ts | 52 场景不验证完整声音输出/所有指针手势；稀疏 5GiB 文件只验证寻址，非真实长片解码；本轮media增加180秒六声道与多窗试听；真实长片、设备输出和听感仍需人工 |
 | ASS 实时预览、字幕开关、编辑复用引擎、样式样本预览 | R/cue-merge.spec.mjs 项目例检查实际 canvas/像素变化与保存；R/time-shift.spec.mjs 等等待真实 JASSUB ready | B/ass-preview.mjs：真实 JASSUB/WASM + 无状态格式 HTTP，项目/身份 fixture；覆盖播放/seek/非帧对齐边界/全屏/失败恢复；B/style-management.mjs 样本像素；B/ass-compatibility.mjs 为无浏览器独立引擎对照 | F/ass-preview/preview-session.test.ts、jassub-renderer.test.ts；F/workspace-ui/preview-document.test.ts | 字体回退、罕见字符、HDR/VSFilter 与外部播放器逐像素一致性不由这些测试保证；最终成片需视觉 QC |
+| QC显式修复：七类、术语、快照与单步历史 | R/qc-fixes.spec.mjs / test_qc_fixes_workspace：真实QC、完整候选格式校验、未保存与保存revision、SRT手动下载、刷新/最终ORM核对 | B/qc-fixes.mjs：155行隐藏/未挂载范围、七类单项、同写法术语/歧义、联动草稿、权限/账号/配置/离开迟到响应、ASS/SRT与英文390px | F/subtitle-qc/plan-fixes.test.ts；D/projects/test_qc_rules.py、application/settings_transfer/tests.py：新开关迁移、旧PUT及v1文件 | 保守跳过格式注入、歧义和重叠；Firefox/WebKit、OS辅助技术及真实长片未在本轮执行 |
 | 字幕 QC、定位、过期报告与导出预检 | R/cue-merge.spec.mjs、time-shift.spec.mjs、subtitle-replace.spec.mjs：真实 inspect 与编辑联动；R/srt.spec.mjs：SRT 损失提示、继续导出、失败导入保留 | B/subtitle-qc.mjs、workspace-review-regressions.mjs：错误阻止/warning 可继续、失败/过期检查、5000 问题、窄栏与定位（真实纯 codec + HTTP fixture） | F/subtitle-qc/check-subtitles.test.ts、F/workspace-ui/cue-cps.test.ts；D/ass_format/test_inspection.py、D/http_api/test_qc.py | 52 场景没有逐条断言所有 QC 阈值/性能边界；保守规则不能代替叠字意图、语言质量或完整人工 QC |
 | 诊断 JSON、账号代次隔离、安全投影、请求关联 | R/auxiliary.spec.mjs：真实密码业务错误→个人设置诊断下载→requestId与隔离后端安全日志对应/同页换号隔离；R/workspace-drafts.spec.mjs继续验证只读时间基准 | B/diagnostics.mjs、diagnostics-errors.mjs：真实下载/IndexedDB、预算/账号隔离/迟到错误，HTTP fixture | F/diagnostics/export.test.ts、recorder.test.ts、errors.test.ts、boundaries.test.ts、http.test.ts、identifier.test.ts；F/workspace-ui/edit-diagnostics.test.ts；D/diagnostics/tests.py | 本轮auxiliary真业务错误/下载/日志关联覆盖已补，结果见文末；未覆盖所有错误来源；脱敏不是任意字幕秘密检测，输出内容仍需人审 |
 | 中英/伪语言、设置交错、宽窄布局、分隔栏、长列表窗口化 | R/workspace.spec.mjs 的英文语言例：真实偏好保存、媒体节点/字幕/原始时间保留；R/srt.spec.mjs、time-shift.spec.mjs、subtitle-replace.spec.mjs 本地例覆盖部分英文窄屏 | B/i18n.mjs、i18n-production.mjs、settings-response-races.mjs、compact-layout.mjs、workbench-resize.mjs、cue-window.mjs：语言矩阵/裁剪与命中/节点保留/阈值锚点；HTTP fixture。B/browser-performance.mjs 为生产测量驱动 | F/i18n/i18n.test.ts；frontend/build/i18n-validation.test.ts；F/workspace-ui/cue-window.test.ts、workbench-sizing.test.ts、cue-column-widths.test.ts；F/request-state/read-order.test.ts | 截图第一次输出不是已批准基线；自动几何检查不等于视觉/读屏验收；限速性能不是低端真机，也不是 INP |
@@ -82,7 +83,7 @@
 
 ## 统一真实回归场景快照
 
-以下是代码入口数量，不是本次运行结果。`backend/browser_tests/regression.py` 当前有 71 个 `test_*` 入口；按对应 Playwright 文件分组如下。它们共享真实后端编排，但本地分支只验证格式 HTTP / 浏览器状态，故不能按“62 个功能都已落库验证”理解。
+以下是代码入口数量，不是本次运行结果。`backend/browser_tests/regression.py` 当前有 75 个 `test_*` 入口；按对应 Playwright 文件分组如下。它们共享真实后端编排，但本地分支只验证格式 HTTP / 浏览器状态，故不能按“62 个功能都已落库验证”理解。
 
 | 场景文件 | 场景数 | 主要范围 |
 | --- | ---: | --- |
@@ -109,7 +110,10 @@
 | [cue-filters.spec.mjs](../frontend/regression/cue-filters.spec.mjs) | 1 | 480行跨窗口筛选、平移/替换、完整保存刷新与ASS下载 |
 | [txt-filling.spec.mjs](../frontend/regression/txt-filling.spec.mjs) | 2 | 真实角色映射、保存/JSONB恢复/撤回/继续，409保留个人来源和远端正文 |
 | [ass-report.spec.mjs](../frontend/regression/ass-report.spec.mjs) | 1 | 创建与本地导入的真实报告、失败保留/修复换文件 |
-| 合计 | **71** | 当前代码入口数量；本轮实际结果见新增功能实施记录 |
+| [smart-split.spec.mjs](../frontend/regression/smart-split.spec.mjs) | 1 | 智能拆分本地历史、显式保存与真库恢复 |
+| [reference-timing.spec.mjs](../frontend/regression/reference-timing.spec.mjs) | 2 | 参考初始化与完整工作区生成的保存/刷新 |
+| [qc-fixes.spec.mjs](../frontend/regression/qc-fixes.spec.mjs) | 1 | QC修复原阶段重查、SRT手动导出、时间草稿/单步历史及手动保存真库核对 |
+| 合计 | **75** | 当前代码入口数量；本轮实际结果见新增功能实施记录 |
 
 核对方法：对照路由/API、模块 README 与测试断言，检查 `route.fulfill` / `route.fetch` / 纯 codec 调用以判别边界，并核对 Django 入口与 Playwright 场景。选择器一一对应的可执行检查为 `scripts/test_regression_selection.py`；此前45个入口/场景一一对应检查、该轮定向10/10及完整冷缓存45/45曾实际执行通过（不作为本轮52场景结果）；耗时、失败修正历史与证据见 testing.md，历史35/35不替代本轮验收。独立专项、真片源、Firefox/WebKit独立实际结果另列；真实Safari、真实 OS 权限/辅助技术和完整网络故障矩阵均不能由统一套件的通过推定已验收。GitHub Actions 仍暂缓。
 

@@ -23,7 +23,7 @@ BACKEND = ['accounts', 'ass_format', 'srt_format', 'http_api', 'organizations', 
 FEATURE_ENTRIES = ['test_transfer_personal', 'test_transfer_organization', 'test_transfer_project',
                    'test_filtered_document_persistence', 'test_txt_mapping_persistence',
                    'test_txt_save_conflict', 'test_ass_source_report',
-                   'test_reference_timing_creation', 'test_reference_timing_workspace']
+                   'test_reference_timing_creation', 'test_reference_timing_workspace', 'test_qc_fixes_workspace']
 FEATURE_MANIFEST = ROOT / 'scripts/browser-regression/feature-specialists.json'
 VAD_SPEECH_SHA256 = '89f17d9c94c4b31eb320f424628bcbc920abaddbee6e2760fd868bfb1d9a2e47'
 ALL_CHECKS = [

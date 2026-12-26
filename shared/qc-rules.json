@@ -17,7 +17,8 @@
     "mixed-punctuation": false,
     "short-gap": false,
     "terminology": false,
-    "leftover": false
+    "leftover": false,
+    "redundant-break": false
   },
   "thresholds": {
     "minimumDurationMs": 500,

@@ -45,6 +45,24 @@ class SettingsTransferTests(TestCase):
         preview = preview_settings(**args)
         return import_settings(**args, sections=keys, token=preview['token'])
 
+    def test_qc_redundant_break_roundtrip_and_legacy_v1_files(self):
+        for scope in ['organization', 'project']:
+            bundle = self.bundle(scope, ['qc'])
+            bundle['sections']['qc']['enabled']['redundant-break'] = True
+            bundle['sections']['qc']['thresholds']['maximumCharacters'] = 29
+            args = {'scope': scope, 'project': self.project.pk if scope == 'project' else None}
+            self.preview_apply(bundle, ['qc'], **args)
+            exported = self.bundle(scope, ['qc'])
+            self.assertEqual(exported['sections']['qc'], bundle['sections']['qc'])
+            # Legacy v1 has a defined false default, rather than inheriting true.
+            del bundle['sections']['qc']['enabled']['redundant-break']
+            self.preview_apply(bundle, ['qc'], **args)
+            exported = self.bundle(scope, ['qc'])
+            self.assertFalse(exported['sections']['qc']['enabled']['redundant-break'])
+            self.assertEqual(exported['sections']['qc']['thresholds']['maximumCharacters'], 29)
+            self.assertFalse(exported['sections']['qc']['enabled']['edge-space'])
+            self.project.refresh_from_db(); self.assertEqual(self.project.revision, 1)
+
     def test_personal_selected_groups_only_and_no_identity_data(self):
         save_settings(self.actor, {'audio_display_mode': 'waveform', 'show_keyframes': False})
         bundle = self.bundle('personal')

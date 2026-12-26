@@ -45,6 +45,25 @@ class QcRulesTests(TestCase):
         return self.client.put(url or self.url, {'version': version, 'rules': rules or self.rules},
                                content_type='application/json', HTTP_X_CSRFTOKEN=self.client.cookies['csrftoken'].value, **headers)
 
+    def test_redundant_break_default_validation_legacy_save_and_independent_snapshot(self):
+        self.assertFalse(default_rules()['enabled']['redundant-break'])
+        rules = deepcopy(self.rules)
+        rules['enabled']['redundant-break'] = True
+        rules['enabled']['edge-space'] = False
+        rules['thresholds']['maximumCharacters'] = 42
+        for url in [self.url, f'/api/organizations/{self.org.pk}/qc-rules']:
+            saved = self.put(rules, url=url).json()['qc_rules']
+            legacy = deepcopy(rules); del legacy['enabled']['redundant-break']
+            self.assertEqual(self.put(legacy, version=2, url=url).json()['qc_rules'], saved)
+            invalid = deepcopy(rules); invalid['enabled']['redundant-break'] = 1
+            self.assertEqual(self.put(invalid, version=2, url=url).status_code, 400)
+            invalid = deepcopy(rules); del invalid['enabled']['tab']
+            self.assertEqual(self.put(invalid, version=2, url=url).status_code, 400)
+        copied = self.create()
+        self.assertEqual(copied.qc_rules, rules)
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.revision, 1)
+
     def test_atomic_creation_snapshot_and_bidirectional_isolation(self):
         self.assertEqual(self.org.qc_rules['thresholds']['maximumCharacters'], 16)
         self.assertEqual(self.project.qc_rules['thresholds']['maximumCharacters'], 16)
@@ -239,6 +258,33 @@ class QcRulesTests(TestCase):
 
 
 class QcRulesTransactionTests(TransactionTestCase):
+    def test_redundant_break_migrations_preserve_switches_thresholds_and_versions(self):
+        actor = User.objects.create_user('old-breaks')
+        org = create_organization('Old breaks', actor.pk)
+        project = create_project(actor, org.pk, name='Old breaks', description='', media=MEDIA, source=None)
+        original_document, original_updated_at = deepcopy(project.document), project.updated_at
+        executor = MigrationExecutor(connection)
+        old = [('organizations', '0007_qc_length_weights'), ('projects', '0009_qc_length_weights')]
+        executor.migrate(old)
+        legacy = default_rules(); del legacy['enabled']['redundant-break']
+        legacy['enabled']['edge-space'] = True
+        legacy['enabled']['text-long'] = False
+        legacy['thresholds']['maximumCharacters'] = 37
+        explicit = deepcopy(legacy); explicit['enabled']['redundant-break'] = True
+        try:
+            apps = executor.loader.project_state(old).apps
+            apps.get_model('organizations', 'Organization').objects.filter(pk=org.pk).update(qc_rules=explicit, qc_rules_version=7)
+            apps.get_model('projects', 'Project').objects.filter(pk=project.pk).update(qc_rules=legacy, qc_rules_version=4)
+        finally:
+            executor = MigrationExecutor(connection); executor.migrate(executor.loader.graph.leaf_nodes())
+        org.refresh_from_db(); project.refresh_from_db()
+        self.assertEqual(org.qc_rules, explicit)
+        expected = deepcopy(legacy); expected['enabled']['redundant-break'] = False
+        self.assertEqual(project.qc_rules, expected)
+        self.assertEqual((org.qc_rules_version, project.qc_rules_version, project.revision), (7, 4, 1))
+        self.assertEqual(project.document, original_document)
+        self.assertEqual(project.updated_at, original_updated_at)
+
     def test_weight_migrations_only_fill_missing_keys_and_preserve_resource_state(self):
         actor = User.objects.create_user('old-length-weights')
         org = create_organization('Old lengths', actor.pk)

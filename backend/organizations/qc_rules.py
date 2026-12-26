@@ -28,7 +28,10 @@ def validate_rules(value):
     if not isinstance(value, dict) or not required <= set(value) or set(value) - required - {'punctuationPairs'}:
         invalid()
     enabled, thresholds, keywords = (value[k] for k in ('enabled', 'thresholds', 'leftoverKeywords'))
-    if not isinstance(enabled, dict) or set(enabled) != set(SCHEMA['enabled']) or any(type(v) is not bool for v in enabled.values()):
+    if (not isinstance(enabled, dict)
+            or not set(SCHEMA['enabled']) - {'redundant-break'} <= set(enabled)
+            or set(enabled) - set(SCHEMA['enabled'])
+            or any(type(v) is not bool for v in enabled.values())):
         invalid()
     if (not isinstance(thresholds, dict)
             or not set(SCHEMA['thresholds']) - LENGTH_WEIGHT_KEYS <= set(thresholds)
@@ -85,6 +88,8 @@ def validate_punctuation_pairs(value):
 
 def retain_optional_fields(rules, current):
     """Old callers omit added fields; preserve each inside the resource lock."""
+    if 'redundant-break' not in rules['enabled']:
+        rules['enabled']['redundant-break'] = current['enabled'].get('redundant-break', False)
     if 'punctuationPairs' not in rules:
         rules['punctuationPairs'] = deepcopy(current['punctuationPairs'])
     for key in LENGTH_WEIGHT_KEYS:
@@ -93,7 +98,7 @@ def retain_optional_fields(rules, current):
 
 
 def rules_data(resource):
-    return {'version': resource.qc_rules_version, 'rules': deepcopy(resource.qc_rules)}
+    return {'version': resource.qc_rules_version, 'rules': {**deepcopy(resource.qc_rules), 'enabled': {'redundant-break': False, **resource.qc_rules['enabled']}}}
 
 
 def check_version(resource, version):

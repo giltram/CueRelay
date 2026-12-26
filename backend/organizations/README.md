@@ -46,3 +46,6 @@ qc_defaults 是模型默认值的叶子，读取 shared/qc-rules.json；qc_rules
 `punctuationPairs` 保存至多32对 Unicode 标点/符号，每对两个码点，不同配对不共用符号，排除ASS花括号/反斜杠和逗号分隔符；允许空列表。0006为旧配置补齐默认值而不改变版本。旧PUT省略此字段时，由公开 `retain_optional_fields` 在资源锁内保留当前值，项目模块复用同一契约。
 
 thresholds 的 `fullWidthCharacterWeight/halfWidthCharacterWeight` 默认1/0.5，正数0.01–100、步长0.01；不参与CPS。0007只补齐旧组织缺失权重，保留现有数值/配置版本。旧PUT可省略任一新权重，`retain_optional_fields` 在锁内分别保留当前值；其余原有阈值仍必填。详见 [长度配置](../../docs/plans/qc-weighted-length.md)。
+
+
+`enabled.redundant-break` 默认 false。0008 只给缺失字段补 false；已有所有开关、阈值、版本不变。旧 PUT 允许仅省略该新增开关，在锁内由 retain_optional_fields 保留当前值；其他开关仍严格必填。rules_data 在读取旧数据时仅补缺失 false，不写数据库。projects 通过公开服务复用，0010拥有项目迁移。

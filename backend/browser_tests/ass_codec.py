@@ -16,6 +16,9 @@ def execute(action, data):
         return {'document': empty_document()}
     if action == 'parse':
         return {'document': parse_ass(data['source'])}
+    if action == 'srt_export':
+        from srt_format import serialize_srt
+        return {'text': serialize_srt(data['document'])}
     if action == 'export':
         return {'text': serialize_ass(data['document'])}
     if action == 'split':

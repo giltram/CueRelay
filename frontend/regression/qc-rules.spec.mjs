@@ -22,6 +22,7 @@ test('qc rules settings isolate organization snapshots and invalidate editing an
   await reload.click();
   await expect(form.getByRole('button', { name: '保存 QC 规则', exact: true })).toBeEnabled();
   await expect(reload).toHaveCount(0);
+  await expect(form.getByLabel('多余换行', { exact: true })).not.toBeChecked();
   const pairs = form.getByLabel('配对符号（逗号分隔）', { exact: true });
   const fullWeight = form.getByLabel('中文 / 全角权重', { exact: true });
   const halfWeight = form.getByLabel('英文 / 半角权重', { exact: true });
@@ -64,12 +65,14 @@ test('qc rules settings isolate organization snapshots and invalidate editing an
   await form.getByLabel('遗留关键词', { exact: true }).check();
   await form.getByLabel('术语非推荐写法', { exact: true }).check();
   await form.getByLabel('首尾空格', { exact: true }).check();
+  await form.getByLabel('多余换行', { exact: true }).check();
   await form.getByLabel('遗留关键词（每行一个）', { exact: true }).fill('TODO\n待确认\nTODO\n');
   await button(form, '保存 QC 规则').click();
   await expect(form.getByRole('status')).toHaveText('QC 规则已保存。');
   await expect(reload).toHaveCount(0);
   const saved = await readProject(page);
   expect(saved.revision).toBe(1);
+  expect(saved.qc_rules.rules.enabled['redundant-break']).toBe(true);
   expect(saved.qc_rules.rules.leftoverKeywords).toEqual(['TODO', '待确认']);
   expect(saved.qc_rules.rules.punctuationPairs).toEqual(['()', '（）', '〈〉', '""']);
   expect(saved.qc_rules.rules.thresholds).toMatchObject({ fullWidthCharacterWeight: 1.25, halfWidthCharacterWeight: .75, maximumCharacters: 3 });
@@ -96,6 +99,7 @@ test('qc rules settings isolate organization snapshots and invalidate editing an
   const organization = await context.newPage();
   await organization.goto(`${organizationPath.slice(4)}/settings/organization`);
   const organizationForm = organization.getByRole('region', { name: 'QC 规则', exact: true });
+  await expect(organizationForm.getByLabel('多余换行', { exact: true })).not.toBeChecked();
   await expect(organizationForm.getByLabel('遗留关键词', { exact: true })).not.toBeChecked();
   await expect(organizationForm.getByLabel('配对符号（逗号分隔）', { exact: true })).toHaveValue('(), [], （）, 【】, 「」, 『』, “”, ""');
   await organizationForm.getByLabel('连续空格', { exact: true }).check();

@@ -374,3 +374,14 @@ TimeAdjustmentDialog 在可访问的项目 reference.cues 非 null 时增加第�
 EditorWorkbench 复用 canAdjustTime、片源/权限/归档/忙碌/TXT 和 unappliedTiming（含联动）保护。允许零正式行但有参考的项目打开时间调整。提交重算候选，exportAss 检查整份格式/大小；form 卸载、换页签/项目/清除参考时 abort，文档/EditState/参考身份及 live 权限在等待后再次核对。替换参考作废当前预览，撤权关窗；无效/零候选无历史。成功只调用一次 edits.edit，保留本机草稿、QC失效及手动保存/CAS原协议；首个按时间排序新增行成为选区，useCueFilters 解除隐藏目标的限制，CueTable reveal、video pause/seek、AudioTimeline selection reveal 与 ReferencePanel locate 沿用现有通道，收起状态不变。
 
 单测：subtitle-model/reference-timing.test.ts；真实创建/保存重载：regression/reference-timing.spec.mjs / Django test_reference_timing_creation、test_reference_timing_workspace；竞态专项：browser-tests/reference-timing.mjs。执行结果见 [实施记录](../../../docs/plans/reference-empty-timing.md)。
+
+
+## QC 显式修复（2026-12-26）
+
+`SubtitleQcPanel → QcFixActions → subtitle-qc/plan-fixes` 只展示有效报告的动作及纯计划。问题正文仍定位字幕；旁边的修复/术语动作独立按钮，不选行或 seek。批量入口只在有可操作清理时出现；对完整报告计算，不受筛选或100项渐进展示限制。弹窗仅列命中类型、处数及预计去重行数，取消无副作用，无改动禁用。术语全部替换严格限定同一可见写法/唯一推荐译名，不进入批量清理；不安全和歧义命中保留人工提示。
+
+`useSubtitleQc` 持有报告 document/rules/术语 stamp/账号项目权限上下文及检查阶段，`isCurrent(report)` 在写入前检查报告身份、完整格式检查、术语成功、无进行中检查及当前资源；文档/规则/术语/上下文变化立即拒绝旧报告及迟到请求。`EditorWorkbench.applyQcFix` 是唯一编辑编排，复用片源/可见性/编辑权限/TXT/忙碌/IME 门禁。候选先经 `exportAss` 权威完整校验，等待后再次检查所有快照和 live 权限。失败不修改历史或草稿。
+
+成功用一次 `edits.edit({...current, document: candidate})`，保留活动行、多选、锚点、原时间输入与联动草稿，不动视频位置。预览、IndexedDB 草稿和离页保护沿用原文档通道，项目仍手动保存，不修改服务器 document/revision。`recheckAfterChange(phase)` 在新文档渲染后自动运行原 editing/export 阶段，面板保持打开并恢复可用的滚动位置与展示上限；不自动导出，原 ASS/SRT 目标保留。只读检查/导出、错误阻断、警告继续及离页备份行为不变。
+
+浏览器专项 `browser-tests/qc-fixes.mjs` 使用隔离 HTTP fixture 与真实 codec/媒体/IndexedDB；fixture 保存只证明显式请求，不是落库证据。`regression/qc-fixes.spec.mjs / test_qc_fixes_workspace` 通过真实 API、手动保存、刷新及最终 ORM 核对字幕持久化；规则迁移/保存/设置文件兼容由后端真库测试拥有。

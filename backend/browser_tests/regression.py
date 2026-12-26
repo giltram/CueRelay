@@ -118,6 +118,17 @@ class WorkspaceRegressionTests(RegressionFixture):
         self.assertEqual(self.project.document, before)
         self.assertEqual(self.project.revision, 1)
 
+    def test_qc_fixes_workspace(self):
+        before = self.project.document
+        self.run_browser('qc explicit text repair keeps draft history and export phase before manual persistence')
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.revision, 3)
+        expected = [{**before['cues'][0], 'text': '{\\i1}你好，世界，再见！\\N甲 乙'}]
+        self.assertEqual(self.project.document['cues'], expected)
+        self.assertEqual(self.project.document['source'], before['source'])
+        self.assertEqual(self.project.document['styles'], before['styles'])
+        self.assertTrue(self.project.qc_rules['enabled']['redundant-break'])
+
     def test_qc_rules(self):
         self.run_browser('qc rules settings isolate organization snapshots and invalidate editing and export reports with complete glossary')
 

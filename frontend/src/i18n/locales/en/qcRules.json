@@ -52,5 +52,21 @@
   "lengthHelp": "Count each line separately, including punctuation and spaces, using the weights above.",
   "detailsHelp": "For detailed rules and exceptions, see",
   "detailsLink": "Handbook: QC rules",
-  "reloadWarning": "Reloading will discard your unsaved rule changes."
+  "reloadWarning": "Reloading will discard your unsaved rule changes.",
+  "redundant-break": "Redundant line breaks",
+  "special-space": "Special spaces (U+3000 / U+00A0)",
+  "ambiguous": "This variant has multiple preferred translations; review it manually.",
+  "fixed": "Lines fixed: {{count}}. Checking again.",
+  "skipped": "Skipped {{count}} unsafe or ambiguous matches. Review them manually.",
+  "replaceHere": "Replace here",
+  "fixHere": "Fix here",
+  "replaceSame": "Replace all same variant ({{count}} matches)",
+  "fullScope": "Applies to the complete document checked by QC, including filtered lines and issues not yet displayed.",
+  "batchFix": "Fix text in bulk ({{count}})",
+  "batchTitle": "Fix QC text in bulk",
+  "occurrences": "Matches: {{count}}",
+  "spacePolicy": "Tab becomes one ordinary space first. Ordinary cleanup preserves special spaces; select special spaces explicitly. \\h is always preserved. These choices do not change project rules.",
+  "previewCount": "Lines to change: {{count}}",
+  "applyFix": "Apply fixes",
+  "cancelFix": "Cancel"
 }

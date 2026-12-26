@@ -76,6 +76,7 @@ import { TimePostProcessingForm } from './TimePostProcessingForm';
 import { batchSamples } from '../subtitle-model/batch-samples';
 import type { PostProcessingPreview } from '../subtitle-model/timeline-post-processing';
 import { shiftCueTimes } from '../subtitle-model/time-shift';
+import type { FixPlan } from '../subtitle-qc/plan-fixes';
 import { replaceCueText, type ReplaceCueRequest, type ReplaceFailure, type ReplaceFeedback } from './cue-replacement';
 
 const timeShiftErrors = {
@@ -268,7 +269,12 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   // Inspection/export operates on the retained document, even after session expiry.
   const qcEnabled = visible && !pendingImport && !stylesOpen && !pasteOver && !timeAdjustmentMode;
   const glossaryEnabled = qcEnabled && !shortcutsPaused && !filling.enabled;
-  const qc = useSubtitleQc(document, project?.media.duration_ms ?? (duration > 0 ? duration : null), qcEnabled, project?.qc_rules?.rules ?? defaultQcRules, mediaOwnerId !== undefined ? styleRequest : undefined, project?.organization_id, project?.id);
+  const qcContext = useMemo(() => ({}), [diagnosticOwner, mediaOwnerId, readOnly, mediaVerified, project?.organization_id, project?.id]);
+  const qc = useSubtitleQc(document, project?.media.duration_ms ?? (duration > 0 ? duration : null), qcEnabled, project?.qc_rules?.rules ?? defaultQcRules, mediaOwnerId !== undefined ? styleRequest : undefined, project?.organization_id, project?.id, qcContext);
+  const qcFixApplying = useRef(false);
+  const qcFixAllowed = canEdit && qcEnabled && !shortcutsPaused && !filling.enabled && !filling.choosing;
+  const qcFixGuard = useRef({ allowed: qcFixAllowed, context: qcContext });
+  qcFixGuard.current = { allowed: qcFixAllowed, context: qcContext };
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const termInsertion = useTermInsertion({ cueId: selectedId, text: selected?.text ?? '', epoch: edits.epoch,
     editor: textEditor, enabled: canEdit && glossaryEnabled && !busy && Boolean(selected), isComposing: () => composing.current,
@@ -501,6 +507,27 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     else edits.edit(next);
     setHasEdits(true);
     return { count: result.count };
+  }
+
+  async function applyQcFix(plan: FixPlan, signal: AbortSignal): Promise<MessageValue | void> {
+    const report = qc.report, context = qcContext;
+    const valid = () => !signal.aborted && report && qc.isCurrent(report)
+      && qcFixGuard.current.allowed && qcFixGuard.current.context === context
+      && edits.current().document === report.document && !composing.current;
+    if (busy || transforming.current || !valid()) return msg('workspaceUi.replacementStale');
+    if (!plan.changes.length) return;
+    transforming.current = true; qcFixApplying.current = true; setBusy(true);
+    try {
+      await exportAss(plan.document, signal);
+      if (!valid()) return msg('workspaceUi.replacementStale');
+      // Read the latest navigation/time drafts. The report owns only applied text.
+      qc.recheckAfterChange(report!.phase);
+      edits.edit({ ...edits.current(), document: plan.document });
+      setHasEdits(true);
+    } catch (error) {
+      return error instanceof MessageError ? msg('workspaceUi.replacementRejected', { reason: error })
+        : msg('workspaceUi.replacementValidationFailed');
+    } finally { transforming.current = false; qcFixApplying.current = false; setBusy(false); }
   }
 
   async function applyReferenceTiming(original: AssDocument, reference: ProjectReference, token: object, signal: AbortSignal): Promise<MessageValue | void> {
@@ -917,6 +944,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
             panel: <SubtitleQcPanel cues={document?.cues ?? []} issues={qc.report?.issues ?? []}
               phase={qc.report?.phase ?? 'editing'} hasResult={Boolean(qc.report)} checking={qc.checking} stale={qc.stale}
               formatError={formatMessage(qc.report?.formatError)} pendingTiming={pendingTiming} disabled={!qcEnabled || busy}
+              fixes={{ document: qc.report?.document, rules: qc.report?.rules, editable: qcFixAllowed && (!busy || qcFixApplying.current), onApply: applyQcFix }}
               exportFormat={exportFormat}
               onRun={() => { void qc.run(); }} onSelect={selectQcCue} onClose={closeQc}
               onExport={() => { if (qc.report && !qc.stale && qc.report.phase === 'export') run(() => downloadDraft(exportFormat)); }} /> }}

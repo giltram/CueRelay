@@ -52,5 +52,21 @@
   "lengthHelp": "每行独立计数，包含标点和空格，按上方权重计算。",
   "detailsHelp": "详细规则与例外情况见",
   "detailsLink": "使用手册：QC 规则",
-  "reloadWarning": "重新加载会丢弃当前未保存的规则修改。"
+  "reloadWarning": "重新加载会丢弃当前未保存的规则修改。",
+  "redundant-break": "多余换行",
+  "special-space": "特殊空格（U+3000 / U+00A0）",
+  "ambiguous": "同一写法有多个推荐译名，请人工核对。",
+  "fixed": "已修复 {{count}} 行，正在重新检查。",
+  "skipped": "{{count}} 处不安全或有歧义的命中已跳过，请人工检查。",
+  "replaceHere": "替换此处",
+  "fixHere": "修复此处",
+  "replaceSame": "全部替换同写法（{{count}} 处）",
+  "fullScope": "作用于本次 QC 的完整字幕文档，包含筛选隐藏行和未展示的问题。",
+  "batchFix": "批量修复文本（{{count}} 处）",
+  "batchTitle": "批量修复 QC 文本",
+  "occurrences": "{{count}} 处",
+  "spacePolicy": "Tab 先转一个普通空格。普通清理保留特殊空格，特殊空格须明确勾选；\\h 始终保留。此处选择不改变项目规则。",
+  "previewCount": "预计修改 {{count}} 行（去重）",
+  "applyFix": "应用修复",
+  "cancelFix": "取消"
 }

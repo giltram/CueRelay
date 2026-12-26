@@ -2,6 +2,9 @@
 
 # CueRelay 架构入口
 
+2026-12-26 QC 显式修复：`workspace-ui/{SubtitleQcPanel,QcFixActions,EditorWorkbench} → subtitle-qc/plan-fixes → {contracts, subtitle-qc/text-rules}` 将有效报告的精确证据转换成纯正文计划，预估与接纳共用；保留所有 ASS 标签和非目标字段。工作台校验完整候选并复查账号项目/权限/规则术语快照，单步本地历史后在原检查阶段重查，不自动导出或保存。共享 redundant-break 默认 false，organizations.0008/projects.0010 只补缺失开关；旧 PUT 保留当前值，旧 v1 设置文件解释为 false。无新运行时依赖或反向边。接口、边界及实际验证见 [QC模块](../frontend/src/subtitle-qc/README.md#显式文本修复2026-12-26)、[工作区](../frontend/src/workspace-ui/README.md#qc-显式修复2026-12-26) 与 [实施记录](plans/qc-one-click-fix.md)。
+
+
 2026-12-25 回归编排扩展：`all`保留69个统一场景，显式专项清单扩至23项，并纳入Benchmark单元/类型检查。清单唯一拥有脚本路径、工作目录与可选共享服务地址；自启动服务专项保持隔离。Vite同时预构建既有ONNX Worker依赖，避免首次检测期间整页重载；官方VAD人声由显式参数传入、缺失或哈希不符即失败，测试层不被产品依赖，无业务API/模型/模块边界变化。CI继续暂停；范围、执行和证据见 [本轮记录](plans/current-regression-integration.md)。
 
 2026-12-19 复审后续 R1–R3：`project-data/ass-api` 接纳覆盖响应前校验实际目标 ID，旧响应明确失败并保留草稿；插入兼容无元数据。App 设置页 PATCH 与已接纳刷新重叠时重新读取权威设置，沿用字段版本及账号隔离。离线工具规则及报告以实际 tuningId 标注选择归属。无新依赖边/持久字段，见 [修复与验证](plans/recheck-followup-fixes.md)。
@@ -38,7 +41,7 @@
 
 2026-12-04 QC配对配置：`shared/qc-rules.json` 增加 `punctuationPairs` 默认八对符号，`qc-rules-ui` 在配对开关下方以逗号分隔单行编辑。`organizations/qc_rules` 拥有校验与旧请求省略字段的保留，projects复用其公开接口；0006/0008分别为已有组织/项目补齐原范围，保留独立配置version及字幕revision。`subtitle-qc/text-rules` 只消费显式配置、保持网址和英寸例外；依赖方向不变。契约与验证见[配对配置](plans/qc-punctuation-pairs.md)。
 
-2026-12-04 QC配置：`shared/qc-rules.json → organizations/qc_defaults` 是兼容默认值；`organizations/qc_rules`拥有校验/组织设置，`projects/qc_rules`拥有创建时独立快照与独立CAS（不改字幕revision）。`{App,project-ui} → qc-rules-ui → {project-data,contracts,i18n}` 仅在组织/项目设置组合。工作区沿用既有项目观察单调接纳配置，`workspace-ui → subtitle-qc → {subtitle-model,contracts}`显式传规则/完整术语快照。glossary拥有non_recommended字面列表和fork复制；projects/glossary_services在组织锁内通过其公开qc_entries读取全量有效快照，`workspace-ui → glossary-data`编排读取、失效与过期请求隔离。新增规范warning默认关闭，格式不变量始终生效，失败不作空表，无个人规则/自动修复/WS。迁移与实际验证见[实施记录](plans/qc-rules.md)。
+2026-12-04 QC配置：`shared/qc-rules.json → organizations/qc_defaults` 是兼容默认值；`organizations/qc_rules`拥有校验/组织设置，`projects/qc_rules`拥有创建时独立快照与独立CAS（不改字幕revision）。`{App,project-ui} → qc-rules-ui → {project-data,contracts,i18n}` 仅在组织/项目设置组合。工作区沿用既有项目观察单调接纳配置，`workspace-ui → subtitle-qc → {subtitle-model,contracts}`显式传规则/完整术语快照。glossary拥有non_recommended字面列表和fork复制；projects/glossary_services在组织锁内通过其公开qc_entries读取全量有效快照，`workspace-ui → glossary-data`编排读取、失效与过期请求隔离。新增规范warning默认关闭，格式不变量始终生效，失败不作空表，无个人规则/后台自动修复/WS。迁移与实际验证见[实施记录](plans/qc-rules.md)。
 
 
 2026-12-04 增量审查 F1 修复：`media/video-keyframes → keyframe-blob-source → mediabunny.Source` 在分配前限制每次读取 1MiB、每任务累计实际读取 64MiB，单段缓存最多 1MiB；不将 metadataOnly 视为零载荷保证。超限沿用 Worker 失败路径，播放/编辑继续。Source 实现方法的上游 internal 兼容约束、真实大簇 WebM 回归及取舍见 [修复记录](plans/keyframe-read-budget-fix.md)。无上层业务依赖变化。

@@ -169,7 +169,22 @@ The workspace requires a verified video and subtitle editing permission. Archive
 
 ## QC rules and check scope {#qc-rules}
 
-QC inspects applied subtitle text and times and reports issues without changing subtitles. New projects copy the organization rules; existing projects maintain an independent configuration in project settings. Save rule edits to apply them. Restoring system defaults also requires saving. Reload QC rules appears only after a load failure or save conflict; reloading discards unsaved rule changes. Format and export safety checks always apply.
+QC inspects applied subtitle text and times and reports issues; explicit repair actions let you choose changes. New projects copy the organization rules; existing projects maintain an independent configuration in project settings. Save rule edits to apply them. Restoring system defaults also requires saving. Reload QC rules appears only after a load failure or save conflict; reloading discards unsaved rule changes. Format and export safety checks always apply.
+
+### Fixing QC matches
+
+Repairable matches show a before/after comparison and **Fix here**. Clicking the issue text still locates its subtitle; fixing does not seek or change your selection. **Fix text in bulk** appears only for actionable cleanup matches. The dialog lists only types hit by enabled rules, with occurrence counts and the number of distinct lines that will change. Cancel has no side effects; an unchanged preview cannot be applied.
+
+The scope is the complete checked document, including filtered lines and issues beyond the first 100 displayed. Ordinary edge spaces, repeated ordinary spaces and Tab are selected by default when present. Special spaces, invisible characters, redundant breaks and mixed punctuation start unchecked. These choices do not change organization/project rules or enable disabled checks.
+
+- Ordinary cleanup handles U+0020 only. Special spaces separate ordinary runs and remain untouched unless explicitly selected. **Special spaces** removes matched edge U+3000/U+00A0 or reduces a matched special/mixed repeated run to one ordinary space. ASS hard spaces `\h` always remain.
+- Tab becomes one ordinary space first, then combines with ordinary edge/repeated cleanup only when selected and enabled. Terms and punctuation are never rematched on the output, preventing cascading replacements.
+- **Redundant line breaks** is a new rule, off by default. Enable and save it in organization/project settings. It checks leading, trailing and extra consecutive explicit `\N`, `\n`, CRLF/CR/LF breaks. Repair preserves normal internal breaks, retaining the first break in a run and the exact formatting tags.
+- Invisible cleanup removes only matched U+200B/U+2060/U+FEFF. Punctuation uses only the QC recommendation for that match; it preserves the existing URL, English and numeric time/ratio exceptions.
+
+Term issues show **variant → preferred translation**, with **Replace here** and **Replace all same variant (count)**. All means only current valid QC matches with the same exact variant and unique preferred translation, excluding other aliases. Terms never enter bulk cleanup. Ambiguous translations, conflicting overlaps and unsafe tag/escape/newline replacements remain for manual review, with skipped matches explained.
+
+Each action is one workspace edit and can be undone/redone in one step. Times, styles, selection, raw/linked time drafts and video position remain. Browser drafts use the existing protection; projects still require manual Save. Success keeps the panel open and checks again in the same phase. Pre-export fixes preserve the ASS/SRT target and require **Continue exporting** before downloading. Repairs are disabled for read-only/unverified projects, TXT filling, busy/incomplete checks or stale results. Changes to text, rules, glossary or permissions require a fresh check. A full-format validation failure keeps the original document and drafts.
 
 ### Spaces, tabs and invisible characters
 

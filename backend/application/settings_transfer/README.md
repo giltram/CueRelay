@@ -72,3 +72,6 @@ on separate PostgreSQL connections. Use disposable PostgreSQL with
 `--settings=application.test_settings`; see [execution record](../../../docs/plans/settings-transfer.md).
 
 v1 personal.display 新增可选 slow_audition_rate；新导出包含它，旧 v1 display 精确三字段文件继续接受，缺省不写入目标倍率。新字段仍经 accounts.validate_settings 校验；指纹继续绑定完整当前分组，未改变 token 或事务边界。新文件无法由尚未升级、仅接受旧精确字段的旧版本导入。
+
+
+QC v1 compatibility: `enabled.redundant-break` is exported explicitly. An older v1 file omitting only this added switch is interpreted as false, while all other switches and complete threshold fields remain required. This portable snapshot does not inherit the destination switch. Legacy HTTP PUT omission instead retains the destination value inside its resource lock. Both paths preserve unrelated rules and subtitle revision.

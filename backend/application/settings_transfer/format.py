@@ -87,6 +87,7 @@ def validate_bundle(bundle, scope):
             complete = default_rules()
             if set(rules) != set(complete) or set(rules['thresholds']) != set(complete['thresholds']):
                 invalid()
+            rules['enabled'].setdefault('redundant-break', False)
             result[key] = rules
         elif key == 'speakers':
             result[key] = validate_speakers(value)

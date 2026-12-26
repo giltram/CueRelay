@@ -27,3 +27,13 @@
 .qc-heading { flex-wrap: wrap; align-items: center; }
 .qc-heading strong { white-space: normal; overflow-wrap: anywhere; }
 .qc-heading button { max-width: 100%; }
+.qc-fix-actions { padding: 0 12px 8px; display: grid; gap: 8px; }
+.qc-fix-action { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.qc-fix-preview { flex-basis: 100%; font-size: 12px; overflow-wrap: anywhere; }
+.qc-fix-action button { min-height: 28px; padding: 2px 8px; }
+.qc-fix-dialog { display: grid; gap: 12px; max-height: 75dvh; overflow: auto; }
+.qc-fix-dialog fieldset { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; }
+.qc-fix-dialog .permission-option { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; }
+.qc-fix-dialog .permission-option input { flex: 0 0 auto; margin-top: 3px; }
+.qc-fix-footer { position: sticky; bottom: 0; display: grid; gap: 8px; background: var(--surface); padding-top: 8px; }
+.qc-fix-footer p { margin: 0; }

@@ -6,7 +6,7 @@
 checkSubtitles(document, { phase: 'editing' | 'export', videoDurationMs, rules, terms, thresholds, formatIssues })
 ```
 
-仅依赖 `contracts` 与 `subtitle-model`，不依赖工作区或媒体。输入为当前已应用的不可变内存文档；输出为 `{id, type, cueIds, severity, message, measurements}` 数组。`message` 为 contracts/messages 的语言无关 descriptor（兼容无 metadata 的旧服务器字符串），包含稳定 key/params；当前语言只由 SubtitleQcPanel 在渲染时解析。问题 ID 由规则类型和字幕 ID 生成，不含易变化的行号或测量值；文档级格式问题允许 cueIds 为空。无内容修改、自动修复、保存或后台计算。
+仅依赖 `contracts` 与 `subtitle-model`，不依赖工作区或媒体。输入为当前已应用的不可变内存文档；输出为 `{id, type, cueIds, severity, message, measurements}` 数组。`message` 为 contracts/messages 的语言无关 descriptor（兼容无 metadata 的旧服务器字符串），包含稳定 key/params；当前语言只由 SubtitleQcPanel 在渲染时解析。问题 ID 由规则类型和字幕 ID 生成，不含易变化的行号或测量值；文档级格式问题允许 cueIds 为空。纯检查无内容修改、保存或后台计算；显式修复另由下述纯规划接口拥有。
 
 ## 规则和默认值
 
@@ -45,9 +45,26 @@ checkSubtitles(document, { phase: 'editing' | 'export', videoDurationMs, rules, 
 - 首尾/连续空格只含 U+0020/U+00A0/U+3000，按可见行检测；Tab U+0009 单独提示；零宽/不可见仅 U+200B/U+2060/U+FEFF。
 - 配对仅在同一 cue 内（含双语换行）按 `rules.punctuationPairs` 使用栈匹配非对称配对，相同开闭符号按偶数；默认 `() [] （） 【】 「」 『』 “” ""`，可在规则右侧用逗号分隔配置，移除后不检查，空列表不检查任何配对。默认不检查单引号/撇号/尖括号，花括号和反斜杠由ASS格式独占。按Unicode码点遍历、证据仍为原文UTF-16位置。正常 `It's Alan’s book`、`「甲\N乙」` 不报；`“你好`、`([)]` 报。混用仅检查紧邻汉字的 `,;:!?`，且同一 cue 已使用对应全角标点；含 http(s):// 或 www. 的 cue 跳过。`你好,世界，再见！` 报，`English, words; 12:30 3.14` 不报，不推断语义。
 - short-gap 沿用时间排序的全局相邻，同样式且双方合法时间，严格 `0 < gap < minimumGapMs`；100ms门槛下10/90ms报，0/100ms或重叠不报。不同样式/多轨交错不跨越比较，优先减少误报，不猜有意叠字。
-- terms 只消费 glossary 拥有的 `{translation, non_recommended}`，仅显式非推荐写法命中才提示推荐译名。不会从原词推断错误译文，也不会自动替换。
+- terms 只消费 glossary 拥有的 `{translation, non_recommended}`，仅显式非推荐写法命中才提示推荐译名。不会从原词推断错误译文；明确且唯一的推荐译名可由用户选择替换。
 - 遗留词按大小写敏感字面匹配；纯 ASCII 字母数字下划线词要求两侧非 ASCII 字母数字下划线，其他词为子串。`TODOish` 不命中 `TODO`；`待确认` 可命中句中。保存时去首尾空白、忽略空行、保序去重，至多100项、每项100码点，不支持正则。
 
 新增契约测试：`text-rules.test.ts`、`check-subtitles.test.ts`。完整迁移、HTTP、UI与验证记录见 [QC实施记录](../../../docs/plans/qc-rules.md)。
 
 标点保守例外：包含 http(s):// 或 www. 的整条 cue 跳过配对和混用检查，避免 URL 路径的合法括号误报；ASCII 裸双引号紧跟数字且当前无开放引号时视为英寸，不开启配对（`6.5" screen`正常，`"2026"`仍正常配对）。
+
+
+## 显式文本修复（2026-12-26）
+
+`plan-fixes.ts` 仅向下依赖 contracts、同模块检查类型及 qcText：
+
+- `qcFixCatalog(document, issues, rules)` 只从本次已启用规则的精确证据生成单处动作，返回可操作动作与不安全/歧义跳过数。
+- `planQcFixes(document, catalog, {ids | kinds}, rules)` 返回不可变完整候选、去重的正文变化行及跳过数。预估和接纳消费同一结果；无变化返回原文档引用。调用方必须先确认报告快照有效，再用权威 ASS 导出器验证完整候选。若候选仍有原 codec 不接受的实际控制换行等内容，整次拒绝而不改编码规则。
+- 七类清理：普通首尾空格、连续普通空格、Tab、特殊空格、指定不可见字符、多余换行、QC 已明确推荐的混用标点。前三项批量默认选中，后四项默认不选；这不是规则开关，不开启任何关闭的检查。术语独立按精确原写法与唯一推荐译名选择全部当前匹配。
+
+按原可见 UTF-16 单元写入，跨标签时保留每个标签原文；正文之外的 cue 字段、source、styles、script 和事件顺序不变。CRLF/CR/LF 和 ASS N/n 投影为显式换行；多余换行删除边缘换行、内部连续只留第一个（保留其原 N/n 形式），规则默认关闭。硬空格 h 不参与任何空格修复。
+
+混合空格中普通清理只删除/压缩各段 U+0020，U+3000/U+00A0 隔断普通连续空格。明确选择特殊空格时，只删除首尾命中的特殊字符，或将命中的特殊/混合连续序列压为一个普通空格。重叠的首尾/连续删除取并集，同一类别同一范围只计一次。Tab 先转普通空格，再组合本批选择且已启用的普通首尾/连续规则；不在输出上重跑术语、标点、不可见字符等匹配。
+
+不可见清理仅删除 U+200B/U+2060/U+FEFF，保护 ZWJ/ZWNJ、组合音标、变体选择符与 emoji。标点沿用 QC 紧邻汉字、同 cue 已有对应全角字符及 URL 例外；不执行一般性标点转换。术语沿用原大小写/字面/ASCII 边界，歧义或包含花括号、反斜杠、控制字符/换行、硬空格的匹配不自动替换。替换类重叠冲突全部跳过；如果删除使原文字拼成新的 ASS 转义/标签，整行保守跳过。两者均返回跳过数，不提交半份候选。
+
+测试：`plan-fixes.test.ts`（七类、混合空格、Unicode/标签、重叠、术语、150行与预估一致）；浏览器 `npm run test:qc-fixes`。工作区权限、历史、格式校验、重查及导出由 workspace-ui 拥有，纯规划不读取 UI 或 HTTP。

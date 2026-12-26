@@ -92,3 +92,6 @@ glossary_services.qc_snapshot 在组织锁内解析当前有效术语表及完�
 ## 参考字幕转空轴初始化
 
 `create_project(..., use_reference_timing=False)` 与 POST 创建 payload 接受可选严格布尔值，旧请求维持默认空行。true 必须有 reference_source 且 source=null，禁止覆盖任何初始字幕；空/全部无效时间返回明确验证错误，事务不创建项目。在 import_templates 后调用纯 srt_format.reference_timing，按时间稳定排序、使用首样式生成空正文/new-UUID，不额外补默认行；最终仍 serialize_ass 校验全格式及预算，5000块限制由原参考解析器保护。参考按原毫秒/文件顺序单独保存，版本仍1，无数据库字段/迁移或后续同步。创建只需 create_project，后续工作区本地生成属于 edit_subtitles，设置参考管理仍 edit_project。共享样例/HTTP/真库测试见 srt_format/test_reference_timing.py、test_reference.py 与 browser_tests 的两个 test_reference_timing_* 入口。
+
+
+QC 多余换行（redundant-break）默认 false，0010 只给旧项目缺失开关补 false，保留其它开关、阈值、配置version和字幕revision。旧 PUT 省略该开关时复用 organizations.retain_optional_fields，在项目锁内保留当前值；组织修改仍不传播到旧项目。纯正文修复在浏览器工作区执行，沿用原手动 save_document，不增加服务器修复接口。

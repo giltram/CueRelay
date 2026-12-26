@@ -1,6 +1,6 @@
 import type { QcAdvisory, QcRules, QcTerm } from '../contracts/qc-rules';
 
-export interface TextFinding { type: QcAdvisory; start: number; end: number; evidence: string; recommendation?: string }
+export interface TextFinding { type: QcAdvisory; start: number; end: number; evidence: string; recommendation?: string; ambiguous?: boolean }
 interface Projection { text: string; offsets: number[]; ends: number[]; hardSpaces: number[] }
 /** Display-only projection with original UTF-16 offsets; never validates ASS syntax. */
 export function qcText(text: string): Projection {
@@ -9,6 +9,10 @@ export function qcText(text: string): Projection {
     if (text[index] === '{') {
       const end = text.indexOf('}', index + 1);
       if (end >= 0) { index = end + 1; continue; }
+    }
+    if (text[index] === '\r') {
+      const end = index + (text[index + 1] === '\n' ? 2 : 1);
+      visible += '\n'; offsets.push(index); ends.push(end); index = end; continue;
     }
     if (text[index] === '\\' && /[Nnh]/.test(text[index + 1] ?? '')) {
       // Explicit hard spaces are protected from accidental-space checks.
@@ -33,7 +37,7 @@ export function literalMatches(text: string, word: string): number[] {
 }
 
 export function checkTextRules(raw: string, rules: QcRules, terms: readonly QcTerm[]): TextFinding[] {
-  const textTypes = ['edge-space', 'repeated-space', 'tab', 'invisible-character', 'unpaired-punctuation', 'mixed-punctuation', 'terminology', 'leftover'] as const;
+  const textTypes = ['edge-space', 'repeated-space', 'tab', 'invisible-character', 'redundant-break', 'unpaired-punctuation', 'mixed-punctuation', 'terminology', 'leftover'] as const;
   if (!textTypes.some(type => rules.enabled[type])) return [];
   const { text, offsets, ends, hardSpaces } = qcText(raw), result: TextFinding[] = [];
   const add = (type: QcAdvisory, start: number, length: number, recommendation?: string) => {
@@ -49,6 +53,7 @@ export function checkTextRules(raw: string, rules: QcRules, terms: readonly QcTe
   scan('repeated-space', /[ \u00a0\u3000]{2,}/gu, spaces);
   scan('tab', /\t/gu);
   scan('invisible-character', /[\u200b\u2060\ufeff]/gu);
+  scan('redundant-break', /^\n+|\n+$|(?<=\n)\n+/gu);
   const hasUrl = /(?:https?:\/\/|www\.)/i.test(text);
   if (rules.enabled['unpaired-punctuation'] && !hasUrl) {
     const pairs = new Map(rules.punctuationPairs.map(pair => [...pair] as [string, string]));
@@ -81,6 +86,16 @@ export function checkTextRules(raw: string, rules: QcRules, terms: readonly QcTe
     }
   }
   if (rules.enabled.leftover) for (const word of rules.leftoverKeywords) for (const at of literalMatches(text, word)) add('leftover', at, word.length);
-  if (rules.enabled.terminology) for (const term of terms) for (const word of term.non_recommended) for (const at of literalMatches(text, word)) add('terminology', at, word.length, term.translation);
+  if (rules.enabled.terminology) {
+    const translations = new Map<string, Set<string>>();
+    for (const term of terms) for (const word of term.non_recommended) {
+      if (!translations.has(word)) translations.set(word, new Set());
+      translations.get(word)!.add(term.translation);
+    }
+    for (const [word, values] of translations) for (const at of literalMatches(text, word)) {
+      add('terminology', at, word.length, values.size === 1 ? [...values][0] : undefined);
+      if (values.size > 1) result[result.length - 1].ambiguous = true;
+    }
+  }
   return result;
 }

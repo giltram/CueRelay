@@ -1,0 +1,38 @@
+import { test, expect, fixtures, button, text, openWorkspace, request, readProject, saveDocument } from './helpers.mjs';
+import { drafts } from './failure-helpers.mjs';
+
+test('qc explicit text repair keeps draft history and export phase before manual persistence', async ({ page, context }) => {
+  await openWorkspace(page);
+  const initial = await readProject(page), rules = structuredClone(initial.qc_rules.rules);
+  for (const type of ['edge-space', 'repeated-space', 'tab', 'invisible-character', 'redundant-break', 'mixed-punctuation']) rules.enabled[type] = true;
+  expect((await request(context, `${fixtures.projectPath}/qc-rules`, 'PUT', { version: initial.qc_rules.version, rules })).status()).toBe(200);
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  const raw = '{\\i1}\\N 你好,世界，再见！\\N\\N甲   乙\u200b\\N';
+  const expected = '{\\i1}你好，世界，再见！\\N甲 乙';
+  await text(page).fill(raw); await saveDocument(page, 1);
+  const start = page.getByRole('textbox', { name: '入点', exact: true });
+  await start.fill('0:');
+  await page.getByRole('combobox', { name: '导出', exact: true }).selectOption('srt');
+  const panel = page.getByRole('complementary', { name: '字幕质量检查', exact: true });
+  await expect(panel.getByText('导出前检查', { exact: true })).toBeVisible();
+  const batch = panel.getByRole('button', { name: /批量修复文本/ }); await expect(batch).toBeEnabled(); await batch.click();
+  const dialog = page.getByRole('dialog', { name: '批量修复 QC 文本', exact: true });
+  for (const checkbox of await dialog.getByRole('checkbox').all()) await checkbox.check();
+  await expect(dialog.getByRole('status')).toHaveText('预计修改 1 行（去重）');
+  let downloads = 0; page.on('download', () => downloads++);
+  await button(dialog, '应用修复').click(); await expect(dialog).toHaveCount(0); await expect(text(page)).toHaveValue(expected);
+  await expect(start).toHaveValue('0:');
+  await expect(panel.getByText('导出前检查', { exact: true })).toBeVisible();
+  await expect(button(panel, '继续导出 SRT')).toBeEnabled();
+  expect(downloads).toBe(0);
+  const server = await readProject(page); expect(server.revision).toBe(2); expect(server.document.cues[0].text).toBe(raw);
+  await expect.poll(() => drafts(page)).toMatchObject([{ baseRevision: 2, document: { cues: [{ text: expected }] }, timing: { startText: '0:' } }]);
+  await page.locator('main.editor-workbench').focus(); await page.keyboard.press('Control+z'); await expect(text(page)).toHaveValue(raw); await expect(start).toHaveValue('0:');
+  await page.keyboard.press('Control+Shift+z'); await expect(text(page)).toHaveValue(expected); await expect(start).toHaveValue('0:');
+  await button(panel, '重新检查').click(); await expect(button(panel, '继续导出 SRT')).toBeEnabled();
+  const downloading = page.waitForEvent('download'); await button(panel, '继续导出 SRT').click(); expect((await downloading).suggestedFilename()).toMatch(/\.srt$/);
+  expect((await readProject(page)).revision).toBe(2);
+  await start.fill('0:00:00.00'); const stored = await saveDocument(page, 2);
+  expect(stored.document).toEqual({ ...initial.document, cues: [{ ...initial.document.cues[0], text: expected }] });
+  await page.reload(); await expect(text(page)).toHaveValue(expected);
+});
