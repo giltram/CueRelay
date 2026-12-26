@@ -1,7 +1,7 @@
 {
   "title": "参考字幕",
   "optional": "参考字幕（可选，SRT）",
-  "help": "只读对照，不导入正式字幕或时间轴。仅 UTF-8 SRT，最多 1MiB、5000 段。",
+  "help": "只读对照。可显式复制时间生成空轴，正文不会导入。仅 UTF-8 SRT，最多 1MiB、5000 段。",
   "choose": "选择参考 SRT",
   "clear": "清除参考字幕",
   "upload": "上传参考字幕",
@@ -14,5 +14,18 @@
   "noMatch": "当前区间无对应参考字幕",
   "fileType": "请选择 .srt 参考字幕文件。",
   "invalidVersion": "参考版本必须为正整数。",
-  "conflict": "参考字幕已变化。请刷新项目版本后重试，当前输入已保留。"
+  "conflict": "参考字幕已变化。请刷新项目版本后重试，当前输入已保留。",
+  "useTiming": "使用参考字幕的时间轴生成空字幕",
+  "useTimingHelp": "仅复制入点和出点，保留参考字幕供翻译时对照。",
+  "initialTimingWins": "已选择初始字幕，将使用初始字幕的时间轴。",
+  "invalidTimingOption": "参考时间轴选项必须为布尔值。",
+  "invalidTimingCombination": "生成空轴需要参考字幕，且不能同时提供初始字幕。",
+  "noCandidates": "没有可生成的有效参考时间区间。",
+  "timingGuide": "可在工作区的「时间调整」中使用参考字幕生成空轴。",
+  "timingTab": "参考字幕转空轴",
+  "timingHelp": "面向整份参考字幕，仅补充未被已有字幕覆盖的区间。已有字幕保持不变；重叠整条跳过，端点紧贴可生成。只复制时间，按 10ms 舍入，使用当前第一个样式，正文为空。生成后可直接翻译或进入 TXT 填轴；需手动保存项目。",
+  "timingCounts": "参考共 {{total}} 段，可生成 {{count}} 条；已有字幕覆盖跳过 {{covered}} 段，无效时间跳过 {{invalid}} 段。",
+  "timingLimit": "生成后将超过 5000 行上限，整批无法应用。",
+  "timingStale": "文档、参考字幕或编辑权限已变化。请重新打开时间调整。",
+  "generateTiming": "生成空轴"
 }

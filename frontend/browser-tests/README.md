@@ -200,3 +200,5 @@ G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩�
 ## 智能拆分与统一手动保存
 
 `npm run test:editing-operations`（EDITING_URL，默认 http://127.0.0.1:5189/workspace/local）组合 `smart-split-checks.mjs` 和 `project-split-checks.mjs`，使用配套 Chromium、合成 MP4 和真实 Python codec。覆盖双向定位顺序、跨焦点/红线拖动、连续拆分、实时视频与单次/循环试听（含循环重启）、空轴、换行、Unicode、IME/229/长按/原生输入、时间草稿、防重入、失败恢复和撤权后迟到结果。所有项目写入均只在显式保存，fixture 不构成数据库落库证据。真实落库/草稿恢复/冲突由统一 `test_smart_split_manual_save` 验证，见 [编辑操作](../../docs/editing-operations.md)。
+
+参考转空轴专项：`npm run test:reference-timing`（TXT_FILLING_URL 指向隔离Vite），已加入 feature-specialists 清单，可用 `--feature-specialist reference-timing` 独立运行。真实 App/codec/媒体/IndexedDB 配合可控 HTTP 验证候选等待期间参考替换/清除/撤权/取消、完整格式拒绝、空项目、TXT 门禁及本地/无参考页签。真实创建、隐藏行及未保存正文保护、单步历史、选行定位和手动保存重载见 Django test_reference_timing_creation/workspace，非 fixture 落库推断。

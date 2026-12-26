@@ -1,7 +1,7 @@
 {
   "title": "Reference subtitles",
   "optional": "Reference subtitles (optional, SRT)",
-  "help": "Read-only reference; never imports into your subtitles or timeline. UTF-8 SRT only, up to 1MiB and 5000 segments.",
+  "help": "Read-only comparison. Explicitly copy timing to empty subtitles without importing text. UTF-8 SRT only, up to 1MiB and 5000 segments.",
   "choose": "Choose reference SRT",
   "clear": "Clear reference subtitles",
   "upload": "Upload reference subtitles",
@@ -14,5 +14,18 @@
   "noMatch": "No reference matches the current interval",
   "fileType": "Choose an .srt reference subtitle file.",
   "invalidVersion": "Reference version must be a positive integer.",
-  "conflict": "Reference subtitles changed. Refresh the project version and retry; your inputs are retained."
+  "conflict": "Reference subtitles changed. Refresh the project version and retry; your inputs are retained.",
+  "useTiming": "Use reference timing to create empty subtitles",
+  "useTimingHelp": "Copy only start and end times; keep the reference for translation comparison.",
+  "initialTimingWins": "Initial subtitles selected; their timeline will be used.",
+  "invalidTimingOption": "The reference timing option must be a boolean.",
+  "invalidTimingCombination": "Reference timing requires reference subtitles and cannot be combined with initial subtitles.",
+  "noCandidates": "No valid reference intervals can be generated.",
+  "timingGuide": "Use Time adjustment in the workspace to generate empty subtitles from the reference.",
+  "timingTab": "Reference to empty subtitles",
+  "timingHelp": "Uses the entire reference and adds only intervals not covered by existing subtitles. Existing subtitles stay unchanged; overlapping intervals are skipped, touching endpoints are allowed. Copies timing only, rounded to 10ms, with the first current style and empty text. Translate or enter TXT filling afterward; save the project manually.",
+  "timingCounts": "Reference segments: {{total}}; available: {{count}}. Skipped: {{covered}} covered by existing subtitles, {{invalid}} with invalid timing.",
+  "timingLimit": "The result would exceed 5000 subtitle rows; the entire batch is blocked.",
+  "timingStale": "The document, reference or editing permission changed. Reopen Time adjustment.",
+  "generateTiming": "Generate empty subtitles"
 }

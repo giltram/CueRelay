@@ -366,3 +366,11 @@ smart 请求必须含 split_at，正文非空还需 raw ASS UTF-16 position（�
 ## 临时慢速试听
 
 slow-selection 默认 Shift+S，复用 playTiming 的有效草稿、时长裁剪和 controlsEnabled 门禁，传入受控 slowAuditionRate（默认0.75）进行一次试听。再触发从选区起点替换；普通 S/Space、Q/W/E/D、Shift+Space 循环及 TXT 自有分派保持原速度，video 倍速独立。共享键位新默认让位于旧显式绑定；个人覆盖、输入/IME/重复/弹窗保护共用原分派。不新增工作区操作入口，临时文字由 AudioTimeline 按 AuditionState.rate 显示。细节与实际验证见 docs/plans/slow-audition.md。
+
+## 参考字幕转空轴
+
+TimeAdjustmentDialog 在可访问的项目 reference.cues 非 null 时增加第三页签（包括空参考数组），本地/无参考不显示，不依赖 VAD 开关。ReferenceTimingForm 冻结文档、完整 EditState token 与参考对象，仅展示 subtitle-model/reference-timing 纯预览及取消/生成；无策略、样式选择或二次确认。完整文档是覆盖基准，不使用选区/过滤结果；无法可靠辨认的旧初始行一律保留。
+
+EditorWorkbench 复用 canAdjustTime、片源/权限/归档/忙碌/TXT 和 unappliedTiming（含联动）保护。允许零正式行但有参考的项目打开时间调整。提交重算候选，exportAss 检查整份格式/大小；form 卸载、换页签/项目/清除参考时 abort，文档/EditState/参考身份及 live 权限在等待后再次核对。替换参考作废当前预览，撤权关窗；无效/零候选无历史。成功只调用一次 edits.edit，保留本机草稿、QC失效及手动保存/CAS原协议；首个按时间排序新增行成为选区，useCueFilters 解除隐藏目标的限制，CueTable reveal、video pause/seek、AudioTimeline selection reveal 与 ReferencePanel locate 沿用现有通道，收起状态不变。
+
+单测：subtitle-model/reference-timing.test.ts；真实创建/保存重载：regression/reference-timing.spec.mjs / Django test_reference_timing_creation、test_reference_timing_workspace；竞态专项：browser-tests/reference-timing.mjs。执行结果见 [实施记录](../../../docs/plans/reference-empty-timing.md)。

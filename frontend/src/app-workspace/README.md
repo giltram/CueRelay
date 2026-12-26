@@ -57,3 +57,5 @@ statusIssue 以 contracts/messages.MessageValue 保留当前项目检查错误�
 项目 detail 的 speaker_rules 使用既有路由/focus/visibility/30秒观察通道，按独立 version 单调接纳；相同版本保留对象引用。显式 reload 也合入已接纳的最新规则，拒绝旧响应降低版本。配置更新不替换字幕、revision、媒体或 EditState；正在 ASS 校验的填入检测规则对象变化后拒绝迟到接纳。
 
 QC 规则与 speaker_rules 共用 detail 的既有路由/focus/visibility/30秒观察，`contracts/qc-rules.newestQcRules` 仅接纳更高独立版本，相同版本保留引用；显式reload合并已接纳的最新配置。所有路径只更新配置，不接纳远端字幕正文/revision。QC 用规则对象身份作失效依据。
+
+参考转空轴创建仍走 adoptCreated：服务端初始化生成行按时间排序，原 initialSelectedCueId=document.cues[0].id 直接选中最早行；不增加恢复/保存通道或工作区状态字段。已有项目生成仅改 EditorWorkbench 本地历史，saveProjectDocument 仍唯一拥有手动保存及冲突保护，独立参考观察不接纳远端正文。

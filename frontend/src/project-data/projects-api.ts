@@ -14,7 +14,7 @@ export function projectApi(request: JsonRequest, organizationId: number) {
   return {
     list: (status: 'active' | 'archived', search: string, page: number) => request<ProjectPage>(`${base}?${new URLSearchParams({ status, search, page: String(page) })}`),
     get: async (id: number) => checkedProject((await request<{ project: ProjectDetail }>(`${base}/${id}`)).project),
-    create: async (data: { name: string; description: string; media: MediaManifest; source: string | null; style_imports?: ImportStyle[]; script?: ScriptSettings; reference_source?: string | null }) =>
+    create: async (data: { name: string; description: string; media: MediaManifest; source: string | null; style_imports?: ImportStyle[]; script?: ScriptSettings; reference_source?: string | null; use_reference_timing?: boolean }) =>
       checkedProject((await request<{ project: ProjectDetail }>(base, 'POST', data)).project),
     replaceReference: async (id: number, version: number, source: string | null) =>
       (await request<{ reference: ProjectReference }>(`${base}/${id}/reference`, 'PUT', { version, source })).reference,

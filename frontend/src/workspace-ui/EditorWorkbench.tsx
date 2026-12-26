@@ -9,7 +9,7 @@ import { diagnosticId } from '../diagnostics/identifier';
 import { captureDiagnosticOrigin, reportFailure } from '../diagnostics/errors';
 import { diagnostics, noteIgnored, provideWorkspaceStatus, safeError } from '../diagnostics';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useImperativeHandle, type Ref, type ReactNode } from 'react';
-import type { ProjectDetail, ProjectSaveRequest, ProjectSaveResult } from '../contracts/projects';
+import type { ProjectReference, ProjectDetail, ProjectSaveRequest, ProjectSaveResult } from '../contracts/projects';
 import type { AssDocument, Cue, SplitResult, StyleResult } from '../contracts/subtitles';
 import type { StyleOperation } from '../contracts/styles';
 import type { JsonRequest } from '../contracts/http';
@@ -70,6 +70,8 @@ import { useWorkspaceDraft, type SavedTxtRecovery } from './use-workspace-draft'
 import { unappliedTiming, workspaceChanges } from './workspace-changes';
 import { sameSnapshotValue } from '../subtitle-model/snapshot-equality';
 import { TimeAdjustmentDialog, type TimeAdjustmentMode } from './TimeAdjustmentDialog';
+import { ReferenceTimingForm } from './ReferenceTimingForm';
+import { appendReferenceTiming, previewReferenceTiming } from '../subtitle-model/reference-timing';
 import { TimePostProcessingForm } from './TimePostProcessingForm';
 import { batchSamples } from '../subtitle-model/batch-samples';
 import type { PostProcessingPreview } from '../subtitle-model/timeline-post-processing';
@@ -247,7 +249,11 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     } catch { setError(msg('workspaceUi.vadLimit')); }
   }
 
-  const canAdjustTime = !filling.enabled && controlsAvailable && canEdit && Boolean(document?.cues.length);
+  const canAdjustTime = !filling.enabled && controlsAvailable && canEdit && Boolean(document && (document.cues.length || referenceCues));
+  // Async format validation must recheck the live permission/reference context.
+  const referenceApplication = useRef({ canAdjustTime, reference: project?.reference });
+  referenceApplication.current = { canAdjustTime, reference: mediaOwnerId !== undefined ? project?.reference : undefined };
+  useEffect(() => { if (!referenceCues && timeAdjustmentMode === 'reference') setTimeAdjustmentMode('shift'); }, [referenceCues, timeAdjustmentMode]);
   const cueSplit = useCueSplit({ state: edits.state, epoch: edits.epoch, current: edits.current, editor: textEditor,
     pending: transforming, composing, active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeAdjustmentMode && !filling.enabled,
     editable: canEdit, video, duration, getAuditionPosition: audioAudition.getPosition, stopAudition: cancelAudition,
@@ -495,6 +501,32 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     else edits.edit(next);
     setHasEdits(true);
     return { count: result.count };
+  }
+
+  async function applyReferenceTiming(original: AssDocument, reference: ProjectReference, token: object, signal: AbortSignal): Promise<MessageValue | void> {
+    const valid = () => !signal.aborted && referenceApplication.current.canAdjustTime
+      && referenceApplication.current.reference === reference && edits.current() === token
+      && edits.current().document === original;
+    if (timeAdjustmentMode !== 'reference' || transforming.current || !valid() || !reference.cues) return msg('reference.timingStale');
+    const state = edits.current();
+    if (unappliedTiming(state, original.cues.find(cue => cue.id === state.selectedId))) return msg('workspaceUi.applyOrRestoreTimeDraft');
+    const preview = previewReferenceTiming(original, reference.cues);
+    if (preview.exceedsLimit) return msg('reference.timingLimit');
+    if (!preview.ranges.length) return msg('reference.noCandidates');
+    const candidate = appendReferenceTiming(original, preview, () => `new-${crypto.randomUUID()}`);
+    transforming.current = true;
+    try {
+      await exportAss(candidate, signal);
+      if (!valid()) return msg('reference.timingStale');
+      const first = candidate.cues[original.cues.length];
+      edits.edit(withSelection({ ...state, document: candidate }, first));
+      setHasEdits(true); cancelAudition();
+      setRevealRequest({ id: first.id }); setReferenceLocateRequest(value => value + 1);
+      setTimeAdjustmentMode(null);
+      // A valid reference can extend past the video. Keep the generated times
+      // and report the ordinary seek error without misreporting the edit as failed.
+      if (video && duration) run(() => { video.pause(); seekVideo(video, first.start_ms); setCurrentTime(video.currentTime * 1000); });
+    } finally { transforming.current = false; }
   }
 
   function applyPostProcessing(preview: PostProcessingPreview, original: AssDocument, ids: string[], snapshotToken: object) {
@@ -973,10 +1005,12 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       </>} />
 
       {pasteOver && <PasteOverDialog busy={busy} error={error} onClose={() => lineCommands.close()} onApply={fields => run(() => lineCommands.applyOver(fields))} />}
-      {timeAdjustmentMode && canAdjustTime && document && <TimeAdjustmentDialog mode={timeAdjustmentMode}
+      {timeAdjustmentMode && canAdjustTime && document && <TimeAdjustmentDialog mode={timeAdjustmentMode} hasReference={Boolean(referenceCues)}
         onModeChange={setTimeAdjustmentMode} onClose={() => setTimeAdjustmentMode(null)}>
         {timeShiftOpen ? <TimeShiftForm selectedCount={selectedIds.length} totalCount={document.cues.length}
           pendingTiming={pendingTiming} onClose={() => setTimeAdjustmentMode(null)} onApply={applyTimeShift} />
+          : timeAdjustmentMode === 'reference' && project?.reference ? <ReferenceTimingForm document={document} reference={project.reference}
+            snapshotToken={edits.state} pendingTiming={pendingTiming} onClose={() => setTimeAdjustmentMode(null)} onApply={applyReferenceTiming} />
           : <TimePostProcessingForm document={document} snapshotToken={edits.state} selectedIds={selectedIds}
             pendingTiming={pendingTiming} context={{ minimumDurationMs: (project?.qc_rules?.rules ?? defaultQcRules).thresholds.minimumDurationMs,
               durationMs: project?.media.duration_ms ?? (duration > 0 ? duration : null), keyframes }}

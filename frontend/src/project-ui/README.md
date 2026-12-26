@@ -73,3 +73,7 @@ ProjectForm 可选 reference_source/null 与项目同请求创建，严格UTF-8�
 项目设置组合独立 speaker-rules-ui/SpeakerRulesSettings；所有活动成员可修改本项目别名→样式名称映射，归档只读。保存独立规则版本，不读写字幕文档/工作区草稿或元数据 revision。创建项目由服务器复制当前组织规则，ProjectForm 不提交或重复维护规则副本。
 
 项目设置组合独立 qc-rules-ui/QcRulesSettings。活动成员可写、归档只读；只读写独立配置版本，保存不读取字幕或提交其他工作区草稿。创建表单不发送QC配置，服务器原子复制当前组织默认；项目修改与组织/其他项目隔离。
+
+## 参考时间初始化
+
+ProjectForm 仅在有参考且无初始字幕时显示默认关闭的 use_reference_timing 复选框；选初始文件或移除参考清除勾选，提交再次按组合门禁。服务端生成失败保留全部表单。设置页只提供工作区时间调整的指引，不发生成命令、不修改正文。创建生成后的文档按时间排序，因此 app-workspace 原创建选行协议直接选中最早生成行。合同/验证见 [实施记录](../../../docs/plans/reference-empty-timing.md)。

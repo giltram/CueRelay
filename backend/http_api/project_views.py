@@ -55,7 +55,7 @@ def project_data(project, detail=False):
 def project_list(request, organization_id):
     org, _ = services.organization_for(request.user, organization_id, permission='create_project' if request.method == 'POST' else None)
     if request.method == 'POST':
-        data = payload(request, ['name', 'description', 'media', 'source', 'style_imports', 'script', 'reference_source'], partial=True)
+        data = payload(request, ['name', 'description', 'media', 'source', 'style_imports', 'script', 'reference_source', 'use_reference_timing'], partial=True)
         if not {'name', 'description', 'media', 'source'} <= set(data):
             raise ValidationError(localized('server.creatingAProjectRequiresNameDescriptionMediaAndSource', '创建项目需要 name、description、media、source。', {}))
         project = services.create_project(request.user, org.pk, **data)

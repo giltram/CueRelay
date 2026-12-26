@@ -124,6 +124,38 @@ class WorkspaceRegressionTests(RegressionFixture):
     def test_qc_rules_races(self):
         self.run_browser('qc late inspection and glossary reads cannot override newer rules or revoked project access')
 
+    def test_reference_timing_creation(self):
+        self.run_browser('reference timing creation validates checkbox lifecycle and initializes only blank reference intervals')
+        created = Project.objects.get(name='参考空轴创建')
+        self.assertEqual(created.revision, 1)
+        self.assertEqual([(c['start_ms'], c['end_ms'], c['text']) for c in created.document['cues']],
+                         [(1230, 2240, ''), (3240, 4230, '')])
+        self.assertEqual(len(created.reference_cues), 3)
+        self.assertEqual(Project.objects.count(), 2)
+
+    def test_reference_timing_workspace(self):
+        from projects.reference_services import replace_reference
+        self.seed_feature_document([
+            'Dialogue: 0,0:00:00.00,0:00:02.00,Default,,0000,0000,0000,,甲乙',
+            'Dialogue: 2,0:00:05.00,0:00:06.00,Emphasis,actor,0010,0020,0030,,',
+            'Dialogue: 1,0:00:06.00,0:00:07.00,Emphasis,,0000,0000,0000,,已有译文',
+        ])
+        source = ('1\n00:00:07,000 --> 00:00:07,500\nlate\n\n'
+                  '2\n00:00:02,000 --> 00:00:04,000\n\n'
+                  '3\n00:00:03,000 --> 00:00:04,500\noverlap reference\n\n'
+                  '4\n00:00:01,000 --> 00:00:02,500\ncovered\n\n'
+                  '5\n00:00:05,500 --> 00:00:06,500\ncovered hidden\n\n'
+                  '6\n00:00:04,001 --> 00:00:04,004\ncollapsed\n\n'
+                  '7\n00:00:05,100 --> 00:00:05,100\nzero')
+        replace_reference(self.organizer, self.project.organization_id, self.project.pk, version=1, source=source)
+        before = self.project.document
+        self.run_browser('reference timing uses complete unsaved document and one history step before manual project persistence')
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.revision, 2)
+        self.assertEqual(len(self.project.document['cues']), 6)
+        self.assertEqual(self.project.document['cues'][:3], [{**before['cues'][0], 'text': '未保存的译文'}, *before['cues'][1:]])
+        self.assertEqual(self.project.reference_version, 2)
+
     def test_reference_settings(self):
         self.run_browser('project reference settings refresh preserves subtitle draft media selection history and follows real playback clocks')
 

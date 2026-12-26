@@ -155,7 +155,17 @@ Only UTF-8 SRT (with or without BOM) is accepted, up to 1MiB, 5000 segments and 
 
 A collapsible read-only area appears above the subtitle input when a reference exists. While paused, it shows every reference overlapping the selected subtitle’s applied interval, with one neighboring segment on each side in muted text. Unapplied time inputs do not change that interval. It follows video time during playback and the real audio clock during independent audition, then returns to the selected interval when stopped. Without a selected subtitle, it uses the video position. “No reference matches the current interval” means nearby text is context, not an exact match. Empty text is marked “(Empty segment)”. Segments are sorted by time, with source order breaking identical-time ties.
 
-Long text scrolls inside the panel and can be selected and copied normally. References never fill translations, apply timing, or enter ASS / SRT exports, QC, undo history or subtitle saves. No reference means no empty panel. After project settings save, open workspaces update on return, focus or their next status check (about 30 seconds), preserving subtitle drafts, video and history. Local workspaces do not have this feature.
+Long text scrolls inside the panel and can be selected and copied normally. The reference panel never edits formal subtitles; reference text does not enter ASS / SRT exports, QC, undo history or subtitle saves. No reference means no empty panel. After project settings save, open workspaces update on return, focus or their next status check (about 30 seconds), preserving subtitle drafts, video and history. Local workspaces do not have this feature.
+
+### Generate empty subtitles from reference timing
+
+When creating a project with a reference SRT and no initial ASS / SRT, optionally check “Use reference timing to create empty subtitles” (off by default). Only start/end times are copied, with the first style after template imports and empty text. The reference stays available for comparison. No extra default 0–2 second row is added. Initial subtitles take precedence; no valid intervals means an error with the form retained.
+
+For existing projects, open “Time adjustment → Reference to empty subtitles”. Review total, available, covered and invalid counts, then choose “Generate empty subtitles”. The entire reference is considered regardless of selection or filters. Every existing applied row stays unchanged, including unsaved edits, hidden rows, empty rows and other styles. Any positive overlap with an existing row skips the entire reference interval; touching endpoints are allowed. Overlapping references in the same batch keep their independent segments. Running again adds no duplicates. Existing default rows are also preserved.
+
+Both entries round endpoints to the nearest 10ms, with 5ms ties upward. Original or rounded zero-duration intervals are skipped; empty reference text is valid. More than 5000 resulting rows blocks the entire batch. Original reference milliseconds, order, text and version remain unchanged. Generated subtitles and references remain independent afterward.
+
+The workspace requires a verified video and subtitle editing permission. Archived/read-only projects, busy operations and TXT filling block generation. Apply or restore time drafts, including linked boundaries, first. Reopen the dialog after document, reference or permission changes. Generation selects the earliest new row, clears filters if needed, pauses/seeks video and reveals its audio interval. Translate immediately or enter TXT filling. The batch is one undo/redo step and stays local until “Save project”. Uploading, replacing or clearing references in project settings never edits formal subtitles. Reference management and subtitle editing use separate permissions.
 
 ## QC rules and check scope {#qc-rules}
 
@@ -229,7 +239,7 @@ Contact the developer with questions or suggestions.
 
 ### Timing post-processing
 
-Open **Time adjustment** in the subtitle header and select **Apply timing rules**. The two tabs apply independently. Switching tabs leaves subtitles unchanged and resets the form you leave. The default scope is selected subtitles; an empty selection never falls back to the whole document. Choose all explicitly to include filtered-out lines. Apply or restore pending time drafts, including linked boundaries, first. This tool is unavailable during TXT filling.
+Open **Time adjustment** in the subtitle header and select **Apply timing rules**. Each tab applies independently. Switching tabs leaves subtitles unchanged and resets the form you leave. The default scope is selected subtitles; an empty selection never falls back to the whole document. Choose all explicitly to include filtered-out lines. Apply or restore pending time drafts, including linked boundaries, first. This tool is unavailable during TXT filling.
 
 Rules run in this fixed order, independently enabled. Each opening enables only Close short gaps:
 

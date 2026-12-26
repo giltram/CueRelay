@@ -1,16 +1,18 @@
 # 已实现功能测试覆盖矩阵
 
-入口快照：2026-12-26，统一入口现有 **72 场景 + 23 个独立浏览器专项**（此前62 + 设置导入导出3 + 表头筛选1 + TXT持久化/冲突2 + ASS源报告1 + 时间轴后处理2）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
+入口快照：2026-12-26，统一入口现有 **74 场景 + 24 个独立浏览器专项**（此前62 + 设置导入导出3 + 表头筛选1 + TXT持久化/冲突2 + ASS源报告1 + 时间轴后处理2 + 智能拆分1 + 参考转空轴2）。功能矩阵的原始核对及52场景运行记录为2026-11-22，后续专项按各自实施记录列出。本页通过产品入口、公开契约和测试断言建立索引；实际运行及证据由 [testing.md](testing.md) 和 [本轮计划](plans/e2e-aux-media-failures-2026-11-22.md) 维护。其余独立专项/下层测试的存在不等于本轮执行，不计算覆盖百分比。
 
 范围以 [架构入口的当前实现](architecture.md#当前可运行入口)、模块 README、`frontend/src/navigation/routes.ts` 和 `backend/application/urls.py` 为准。当前是手动保存的整文档 revision、内存撤销历史及本机恢复副本；实时协作、审核、租约、事件重放和服务端修改历史尚未实现，不列为功能缺口。
 
 2026-12-25：`all`已纳入近期新增/修复的11项专项及Benchmark单元/类型检查；运行结果与历史失败独立记录于 [本轮记录](plans/current-regression-integration.md)。69个统一场景保持不变，23项浏览器脚本不折算为数据库E2E，CI继续暂停。
 
-当前完整验收已实际通过：69/69统一场景、23/23专项、322/322后端（Nginx已执行，无skip）、809/809前端单元、14/14 Benchmark及10/10脚本检查；类型、构建、ASS引擎和系统/迁移检查通过。Django392/392、Playwright92/92，无失败/错误/skip/flaky/retry。源码在整轮中不变；执行、缓存说明和清理证据见 [最终结果](plans/current-regression-integration.md#最终完整结果2026-12-25)。下表仍按实际边界区分fixture/本地媒体与项目落库。
+历史2026-12-25完整验收已实际通过：69/69统一场景、23/23专项、322/322后端（Nginx已执行，无skip）、809/809前端单元、14/14 Benchmark及10/10脚本检查；类型、构建、ASS引擎和系统/迁移检查通过。Django392/392、Playwright92/92，无失败/错误/skip/flaky/retry。源码在整轮中不变；执行、缓存说明和清理证据见 [最终结果](plans/current-regression-integration.md#最终完整结果2026-12-25)。下表仍按实际边界区分fixture/本地媒体与项目落库。
 
 2026-12-25 后续时间轴后处理新增2个隔离统一入口，现71个；本轮局部验证与前述完整验收分开记录，见[实施记录](plans/timeline-post-processing.md)。
 
 2026-12-26 智能拆分新增1个隔离统一入口：`test_smart_split_manual_save → R/smart-split.spec.mjs`，覆盖多选仅活动行、连续拆分前数据库/revision 不变、一步历史与固定 ID、本机草稿恢复、一次手动保存、样式/隐藏元数据往返及冲突保稿。`B/editing-operations.mjs` 组合 smart-split-checks 与 project-split-checks 验证真实焦点、视频/试听时钟、循环重启、红线、IME 和迟到响应。旧文本/空轴拆分不再即时保存；原丢响应场景改为无状态转换失败与手动保存未知结果双重覆盖。局部结果与旧完整验收分开，见[实施记录](plans/smart-subtitle-split.md)。
+
+2026-12-26 参考转空轴新增2个统一入口（test_reference_timing_creation/workspace，R/reference-timing.spec.mjs）及 B/reference-timing.mjs 专项：真实创建无多余占位、隐藏/未保存行保护、重复生成、单步历史/稳定ID、定位与手动保存重载；专项覆盖异步候选期间参考替换/清除/撤权/取消/项目切换、空项目、TXT、联动草稿、超片长、行数/格式门禁及双语短窗口。F/subtitle-model/reference-timing.test.ts 与 D/srt_format/test_reference_timing.py 共用样例，D/projects/test_reference.py 验证 HTTP/事务/模板/旧请求/5000边界。本次局部浏览器及全量单元/后端结果独立于旧 all 验收，见 [实施记录](plans/reference-empty-timing.md)。
 
 ## 如何阅读与维护
 

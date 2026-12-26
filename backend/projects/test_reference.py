@@ -61,6 +61,60 @@ class ReferenceTests(TestCase):
         self.assertEqual(response.status_code, 422)
         self.assertEqual(Project.objects.count(), before)
 
+    def test_create_empty_reference_timing_is_atomic_optional_and_preserves_reference(self):
+        from ass_format import empty_document, serialize_ass
+        from organizations.style_templates import create_template
+        base = empty_document()
+        template = create_template(self.actor, self.org.pk, name='Imported', fields=base['styles'][0]['fields'],
+                                   reference=base['script'], source_label='test')
+        source = ('1\n00:00:03,235 --> 00:00:04,234\nlate\n\n'
+                  '2\n00:00:01,231 --> 00:00:02,235\n\n'
+                  '3\n00:00:01,235 --> 00:00:01,235\nzero\n\n'
+                  '4\n00:00:01,231 --> 00:00:01,234\ncollapsed')
+        data = dict(name='Empty timing', description='', media=MEDIA, source=None, reference_source=source,
+                    use_reference_timing=True, style_imports=[dict(type='import', template_id=template['id'], revision=1, name='Imported', mode='copy')])
+        response = self.send(self.list_url, data, 'post')
+        self.assertEqual(response.status_code, 200, response.content)
+        project = response.json()['project']
+        doc = project['document']
+        self.assertEqual(len(doc['styles']), 2)
+        self.assertEqual([(c['start_ms'], c['end_ms'], c['text'], c['style_id']) for c in doc['cues']],
+                         [(1230, 2240, '', doc['styles'][0]['id']), (3240, 4230, '', doc['styles'][0]['id'])])
+        self.assertEqual(len({c['id'] for c in doc['cues']}), 2)
+        self.assertEqual(project['reference']['cues'][0], dict(start_ms=3235, end_ms=4234, text='late'))
+        self.assertEqual(self.client.get(self.list_url + f'/{project["id"]}').json()['project'], project)
+        serialize_ass(doc)
+        for option in [False, None]:
+            legacy = {**data}
+            if option is None:
+                del legacy['use_reference_timing']
+            else:
+                legacy['use_reference_timing'] = option
+            created = self.send(self.list_url, legacy, 'post').json()['project']
+            self.assertEqual([(c['start_ms'], c['end_ms']) for c in created['document']['cues']], [(0, 2000)])
+        before = Project.objects.count()
+        for change in [dict(use_reference_timing='true'), dict(use_reference_timing=1), dict(use_reference_timing=None),
+                       dict(reference_source=None), dict(source=serialize_ass(base)), dict(reference_source=''),
+                       dict(reference_source='1\n00:00:01,231 --> 00:00:01,234\nx')]:
+            with self.subTest(change=change):
+                invalid = self.send(self.list_url, {**data, **change}, 'post')
+                self.assertEqual(invalid.status_code, 400, invalid.content)
+                self.assertEqual(Project.objects.count(), before)
+        # Reference generation requires creation capability, not later subtitle/reference management.
+        self.grant(create_project=True, edit_project=False, edit_subtitles=False)
+        self.client.force_login(self.member)
+        self.assertEqual(self.send(self.list_url, data, 'post').status_code, 200)
+
+    def test_create_reference_timing_keeps_all_5000_overlapping_segments_and_rejects_5001(self):
+        source = '\n\n'.join(f'{i}\n00:00:01,005 --> 00:00:02,005\n' for i in range(5000))
+        created = self.create(reference_source=source, use_reference_timing=True)
+        self.assertEqual(len(created.document['cues']), 5000)
+        self.assertEqual(len({cue['id'] for cue in created.document['cues']}), 5000)
+        before = Project.objects.count()
+        with self.assertRaises(SrtError):
+            self.create(reference_source=source + '\n\n5001\n00:00:03,000 --> 00:00:04,000\n', use_reference_timing=True)
+        self.assertEqual(Project.objects.count(), before)
+
     def test_add_replace_clear_noop_and_document_save_do_not_interfere(self):
         before = self.client.get(self.url).json()['project']
         self.assertEqual(self.write().status_code, 200)

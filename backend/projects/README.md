@@ -21,7 +21,7 @@ Project 保存组织、名称/说明、active/archived、固定 media JSON、doc
 
 - organizer/dev 固定拥有业务能力；dev 无需成员关系。member 业务能力按本组织配置，默认可保存字幕、不能管理元数据或归档/恢复。
 - 新建在最终确认时原子保存媒体和已预检的 ASS；没有半成品/草稿项目记录。
-- 未提供初始字幕（source=null）时，创建服务在样式导入完成后补一条 0–2000ms 的空字幕，使用第一项样式和独立 new-UUID，与 revision=1 一起持久化。显式导入的 ASS/SRT 保留原有行（包括零行）；格式层 empty_document 仍返回零行，不回填已有项目或删空的文档。
+- 未提供初始字幕（source=null）且未启用参考时间初始化时，创建服务在样式导入完成后补一条 0–2000ms 的空字幕，使用第一项样式和独立 new-UUID，与 revision=1 一起持久化。显式导入的 ASS/SRT 保留原有行（包括零行）；格式层 empty_document 仍返回零行，不回填已有项目或删空的文档。
 - 写入先锁操作者 User，再锁 Organization、重新检查活动身份和组织关系，最后锁 Project；与成员撤权串行。不会在组织锁之后反向获取 User 行锁；操作者锁也覆盖创建/更新/归档外键检查。
 - 修改、保存、归档和恢复都要求当前 revision，变化后加一；无变化不改 revision/时间。旧版本返回 409，不能覆盖新状态。归档拒绝名称/字幕修改，恢复后才可写。
 - 组织、媒体基准、ASS 原始模板不可替换；样式/脚本只通过 style_services.change_styles 的具名操作更新，普通 save_document 拒绝偷改定义/来源。无项目删除入口，Admin 未注册写入口。维护脚本必须使用公开 services。
@@ -88,3 +88,7 @@ qc_rules.replace_rules 复用 organizations/qc_rules 公开校验，所有活动
 长度权重 `fullWidthCharacterWeight/halfWidthCharacterWeight` 同样属于独立QC快照。0009只补缺失权重，不改其他阈值、配置version、字幕revision/document或更新时间；旧PUT省略任一权重时调用organizations的公开 `retain_optional_fields` 在项目锁内保留当前值。系统默认长度上限16，已有组织/项目快照保持原值，CPS独立；契约和验证见 [长度配置](../../docs/plans/qc-weighted-length.md)。
 
 glossary_services.qc_snapshot 在组织锁内解析当前有效术语表及完整词条，调用 glossary公开qc_entries，返回association_version/table_id/entries（id/revision/translation/non_recommended）。所有组织/项目词条写入和fork共享组织锁，所以无分页窗口或跨版本拼接；不改变字幕状态，归档可读，撤权拒绝。GET /api/organizations/{org}/projects/{project}/glossary/qc-snapshot。测试：test_qc_rules.py（配置/权限/CAS/并发/迁移/快照完整性）。
+
+## 参考字幕转空轴初始化
+
+`create_project(..., use_reference_timing=False)` 与 POST 创建 payload 接受可选严格布尔值，旧请求维持默认空行。true 必须有 reference_source 且 source=null，禁止覆盖任何初始字幕；空/全部无效时间返回明确验证错误，事务不创建项目。在 import_templates 后调用纯 srt_format.reference_timing，按时间稳定排序、使用首样式生成空正文/new-UUID，不额外补默认行；最终仍 serialize_ass 校验全格式及预算，5000块限制由原参考解析器保护。参考按原毫秒/文件顺序单独保存，版本仍1，无数据库字段/迁移或后续同步。创建只需 create_project，后续工作区本地生成属于 edit_subtitles，设置参考管理仍 edit_project。共享样例/HTTP/真库测试见 srt_format/test_reference_timing.py、test_reference.py 与 browser_tests 的两个 test_reference_timing_* 入口。

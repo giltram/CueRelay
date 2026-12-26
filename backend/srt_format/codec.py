@@ -5,6 +5,7 @@ from ass_format import MAX_TIME, empty_document, parse_ass, serialize_ass
 from .blocks import check_size, read_blocks
 from .errors import SrtError
 from .text import from_ass, to_ass
+from .timing import quantize_time
 
 
 def parse_srt(source):
@@ -17,7 +18,7 @@ def parse_srt(source):
     document = empty_document()
     style_id = document['styles'][0]['id']
     for block in blocks:
-        start, end = [(time + 5) // 10 * 10 for time in (block.start_ms, block.end_ms)]
+        start, end = [quantize_time(time) for time in (block.start_ms, block.end_ms)]
         if end > MAX_TIME:
             raise SrtError('srt.invalidInterval', '入点不能晚于出点，边界须为 0–35999990ms；不自动裁剪。',
                            line=block.line + 1, block=block.number)

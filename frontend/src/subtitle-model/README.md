@@ -29,3 +29,5 @@ G 安全覆盖：`txtTargetDecision` 是 UI 与命令共用的 fill/replace/bloc
 `timeline-post-processing.ts` 的 `postProcessTimes(document, targets, options, context)` 是无媒体/UI依赖的已应用快照转换。按完整时间列表稳定排序再按 style_id 分组，不改变 ASS 事件顺序；未选中行和零时长行是固定边界，复杂重叠连通分量冻结。固定顺序为轻微交错重叠修正→按请求比例分配有限间隙的延伸→只延长前句出点的严格短间隙消除→四方向关键帧吸附。共享边界由前句出点拥有，取两端方向范围交集并原子移动。上下界、最短时长、完整同样式扫描共同保护候选。关键帧由调用方传入排序的本地毫秒索引，二分最近帧、等距较早、10ms量化后再次检查范围；不依赖视口。
 
 返回同一文档或不可变候选、去重修改行、完整时间列表原行号/前后值/规则原因与每规则影响行/间隙或共同边界/端点/安全跳过计数。跳过按范围内受保护行和涉及范围的受阻调整尝试统计，并非去重行数；相邻对两行均不在范围时不计数（空选区为0，20行短间隙只选首行计1项边界阻断）。仅启用规则的参数参与数值校验；非法输入/整体非法结果抛错，不返回可应用候选。O(n log n + n log k)，不做逐对重叠扫描。测试见 `timeline-post-processing.test.ts`。
+
+`reference-timing.ts` 的 previewReferenceTiming(document, references) / appendReferenceTiming(document, preview, createId) 是纯快照转换，仅依赖 contracts 与 timing。预览以完整已应用文档为固定基准，合并原行区间后按时间扫描候选，O(n log n + r log r)，正时长重叠整条跳过；候选不互相遮挡，端点紧贴允许。保留有效空正文参考，10ms最近舍入、5ms向上，原始与量化后零时长计无效。返回总数/覆盖/无效/区间/5000行限额；追加保留原对象、ASS元数据和事件相对顺序，使用首样式、空正文和注入的独立ID。零候选返回原对象，超限抛错；调用方仍须完整格式/大小验证且重新核对快照后接纳。测试与后端共用 backend/srt_format/fixtures/reference-timing.json。不复用 VAD 的同批去重规则，不反向依赖 workspace-ui/参考面板。

@@ -76,3 +76,7 @@ Session/CSRF、账号变更头、no-store、错误格式复用既有 HTTP 边界
 创建表单可选上传本地UTF-8 SRT，旧项目可在项目设置补传、更换、清除。创建需create_project，后续管理需可配置edit_project；读取跟随项目访问权，归档只读。文件无链接获取能力。输入限1MiB/5000块/每段16384字，复用SRT严格规则，原始毫秒与安全纯文本独立于ASS文档。空文件为已上传零段，未上传/清除为null。
 
 迁移projects.0005_project_reference增加reference_cues及reference_version（旧项目null/1）。部署前照常备份，在应用启动新版本前运行 `python backend/manage.py migrate`；不需要转换既有字幕。PUT /reference采用独立CAS，只更新参考两列；不推进正文revision，不让维护操作覆盖编辑器未保存稿。工作区进入/返回/聚焦/可见或30秒状态观察时更新参考，无实时广播，显式重载不是刷新参考的必要步骤。详细接口/边界/验证见 [实施记录](plans/project-reference-subtitles.md)。
+
+## 显式使用参考时间（2026-12-26）
+
+创建 POST 可传 `use_reference_timing: true`，仅在 source=null 且提供 reference_source 时有效；缺省/false 保持原初始化规则。按导入后首样式生成空正文正式行，参考仍原样保存；无有效区间原子失败。工作区「时间调整 → 参考字幕转空轴」只追加未覆盖区间，保护所有原行（含默认空行），不受选区/筛选影响。生成是一次本地历史，直到手动保存才落库；设置上传/更换/清除不修改正式字幕。转换、权限、量化/预算及验收见 [实施记录](plans/reference-empty-timing.md)。

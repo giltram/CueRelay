@@ -73,6 +73,7 @@
     "test:i18n-production": "node browser-tests/i18n-production.mjs",
     "test:video-keyframes": "node browser-tests/video-keyframes.mjs",
     "test:ass-report": "node browser-tests/ass-compatibility-report.mjs",
+    "test:reference-timing": "node browser-tests/reference-timing.mjs",
     "test:auto-timing": "node browser-tests/auto-timing.mjs"
   },
   "dependencies": {

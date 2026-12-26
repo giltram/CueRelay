@@ -21,5 +21,6 @@
   {"script": "auto-timing", "path": "browser-tests/auto-timing.mjs", "cwd": "frontend", "variable": "VAD_URL", "urlPath": "/", "requiresSpeech": true},
   {"script": "settings-reread-remount", "path": "browser-tests/settings-reread-remount.mjs", "cwd": "frontend"},
   {"script": "auto-timing-preference", "path": "frontend/browser-tests/auto-timing-preference.mjs", "cwd": "."},
-  {"script": "vad-report", "path": "benchmark/vad/report-browser.mjs", "cwd": "frontend"}
+  {"script": "vad-report", "path": "benchmark/vad/report-browser.mjs", "cwd": "frontend"},
+  {"script": "reference-timing", "path": "browser-tests/reference-timing.mjs", "cwd": "frontend", "variable": "TXT_FILLING_URL"}
 ]

@@ -35,6 +35,7 @@ export function ProjectReferenceSettings({ api, projectId, reference, enabled, e
   return <section className="account-form" aria-label={t('reference.title')}>
     <h2>{t('reference.title')}</h2>
     <p className="hint">{t('reference.help')}</p>
+    <p className="hint">{t('reference.timingGuide')}</p>
     <p>{saved?.cues === null || !saved ? t('reference.none') : t('reference.count', { count: saved.cues.length })}</p>
     {editable && <div className="controls">
       <ReferenceFileField disabled={!enabled || busy} onFile={file => {

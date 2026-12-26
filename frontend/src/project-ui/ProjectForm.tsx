@@ -38,6 +38,7 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
   const [subtitleError, setSubtitleError] = useMessageState('');
   const [compatibilityReport, setCompatibilityReport] = useState<CompatibilityReport | null>(null);
   const [progress, setProgress] = useState(0);
+  const [useReferenceTiming, setUseReferenceTiming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useMessageState('');
   const [scriptOverride, setScriptOverride] = useState<ScriptSettings | null>(null);
@@ -79,6 +80,7 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
     setSubtitleError('');
     setCompatibilityReport(null);
     setScriptOverride(null);
+    setUseReferenceTiming(false);
     setSubtitle({ name: file.name, document: null });
     try {
       const document = await importSubtitleFile(file);
@@ -100,7 +102,7 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
       setError('');
       if (!media) { setError(msg("projectUi.finishVideoVerification")); return; }
       setBusy(true);
-      void api.create({ name, description, media, source: subtitle?.document?.source ?? null, reference_source: reference?.source ?? null, style_imports: styleImports, ...(scriptOverride ? { script: scriptOverride } : {}) })
+      void api.create({ name, description, media, source: subtitle?.document?.source ?? null, reference_source: reference?.source ?? null, use_reference_timing: Boolean(reference && !subtitle && useReferenceTiming), style_imports: styleImports, ...(scriptOverride ? { script: scriptOverride } : {}) })
         .then(value => onSaved(value, selectedFile.current)).catch(reason => { reportFailure('project-ui', 'handled_error', reason, origin); setError(reason); }).finally(() => setBusy(false));
     }}>
       <p>{t("projectUi.organizationLabel", { name: organization.name })}</p>
@@ -151,8 +153,14 @@ export function ProjectForm({ organization, api, request, onClose, onSaved }: {
             void readSrtFile(file).then(source => setReference({ name: file.name, source }))
               .catch(setReferenceError).finally(() => setBusy(false));
           }} />
-          {reference && <><span>{reference.name}</span><button type="button" disabled={busy} onClick={() => { setReference(null); setReferenceError(''); }}>{t('reference.clear')}</button></>}
+          {reference && <><span>{reference.name}</span><button type="button" disabled={busy} onClick={() => { setReference(null); setReferenceError(''); setUseReferenceTiming(false); }}>{t('reference.clear')}</button></>}
         </div>
+        {reference && !subtitle && <>
+          <label className="personal-checkbox"><input type="checkbox" disabled={busy} checked={useReferenceTiming}
+            onChange={event => setUseReferenceTiming(event.target.checked)} /> {t('reference.useTiming')}</label>
+          <p className="hint">{t('reference.useTimingHelp')}</p>
+        </>}
+        {reference && subtitle && <p className="hint">{t('reference.initialTimingWins')}</p>}
         {referenceError && <p role="alert" className="error">{referenceError}</p>}
       </div>
       <fieldset disabled={busy}>

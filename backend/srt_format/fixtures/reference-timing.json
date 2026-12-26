@@ -1,0 +1,22 @@
+{
+  "references": [
+    {"start_ms": 3235, "end_ms": 4234, "text": "late"},
+    {"start_ms": 1231, "end_ms": 2235, "text": ""},
+    {"start_ms": 2000, "end_ms": 3000, "text": "overlaps previous"},
+    {"start_ms": 3000, "end_ms": 3235, "text": "touches"},
+    {"start_ms": 1231, "end_ms": 1234, "text": "collapses"},
+    {"start_ms": 1235, "end_ms": 1235, "text": "zero"},
+    {"start_ms": 3235, "end_ms": 4234, "text": "independent duplicate"},
+    {"start_ms": 35999985, "end_ms": 35999990, "text": "collapses at max"},
+    {"start_ms": 35999984, "end_ms": 35999990, "text": "max"}
+  ],
+  "ranges": [
+    {"start_ms": 1230, "end_ms": 2240},
+    {"start_ms": 2000, "end_ms": 3000},
+    {"start_ms": 3000, "end_ms": 3240},
+    {"start_ms": 3240, "end_ms": 4230},
+    {"start_ms": 3240, "end_ms": 4230},
+    {"start_ms": 35999980, "end_ms": 35999990}
+  ],
+  "invalid": 3
+}

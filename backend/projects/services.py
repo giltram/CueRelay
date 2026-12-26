@@ -15,7 +15,7 @@ from accounts.models import User
 from organizations.models import Organization
 from organizations.services import require_access, require_permission
 from .models import Project
-from srt_format import parse_reference_srt
+from srt_format import parse_reference_srt, reference_timing
 from .document_styles import import_templates
 from ass_format import validate_script
 
@@ -89,7 +89,11 @@ def read_project(actor, organization_id, project_id):
 
 
 @transaction.atomic
-def create_project(actor, organization_id, *, name, description, media, source, style_imports=None, script=None, reference_source=None):
+def create_project(actor, organization_id, *, name, description, media, source, style_imports=None, script=None, reference_source=None, use_reference_timing=False):
+    if type(use_reference_timing) is not bool:
+        raise ValidationError(localized('reference.invalidTimingOption', '参考时间轴选项必须为布尔值。', {}))
+    if use_reference_timing and (source is not None or reference_source is None):
+        raise ValidationError(localized('reference.invalidTimingCombination', '生成空轴需要参考字幕，且不能同时提供初始字幕。', {}))
     # Validate the bounded format input before taking the short database lock.
     reference_cues = None if reference_source is None else parse_reference_srt(reference_source)
     name = text(name, 100, True)
@@ -102,7 +106,13 @@ def create_project(actor, organization_id, *, name, description, media, source, 
             validate_script(script)
         document['script'] = script
     document = import_templates(actor, org.pk, document, [] if style_imports is None else style_imports)
-    if source is None:
+    if use_reference_timing:
+        ranges = reference_timing(reference_cues)
+        if not ranges:
+            raise ValidationError(localized('reference.noCandidates', '没有可生成的有效参考时间区间。', {}))
+        document['cues'] = [{**interval, 'id': f'new-{uuid4()}', 'text': '',
+                             'style_id': document['styles'][0]['id']} for interval in ranges]
+    elif source is None:
         document['cues'] = [{'id': f'new-{uuid4()}', 'start_ms': 0, 'end_ms': 2000,
                              'text': '', 'style_id': document['styles'][0]['id']}]
     serialize_ass(document)

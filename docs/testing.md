@@ -1,12 +1,14 @@
 # 自动化回归测试
 
+2026-12-26 参考转空轴新增2个真实服务端场景与1个独立专项，当前清单为74个统一场景、24个专项，默认 features 也包含本次两个场景。定向运行：`--suite features --entry test_reference_timing_creation --entry test_reference_timing_workspace`；专项：`--suite feature-specialists --feature-specialist reference-timing`，均配合 `--pg-bin`。以下既有全量数字是历史实测，不能视为本次全量结果；本次命令、结果和限制见 [实施记录](plans/reference-empty-timing.md)。
+
 从仓库根目录运行本页命令。测试不需要 `.env`、生产密钥、开发账号或开发数据库。环境要求同根目录 README：Python 3.11、Node 26、npm、FFmpeg；数据库可用 Docker Compose 启动专用 PostgreSQL 16。真实代理回归另需 Nginx。
 
-按已实现功能区分真库 E2E、浏览器 fixture、单元/集成与人工边界的索引见 [测试覆盖矩阵](testing-coverage.md)。统一回归当前有 **69 个场景**；这是代码入口数量，实际执行结果按各轮记录分别列出。旧测试入口修复见 [2026-12-05记录](plans/legacy-test-repairs.md)，历史 33/35/52 等场景的执行与失败记录保留，不代表当前全量通过。
+按已实现功能区分真库 E2E、浏览器 fixture、单元/集成与人工边界的索引见 [测试覆盖矩阵](testing-coverage.md)。统一回归当前有 **74 个场景**；这是代码入口数量，实际执行结果按各轮记录分别列出。旧测试入口修复见 [2026-12-05记录](plans/legacy-test-repairs.md)，历史 33/35/52 等场景的执行与失败记录保留，不代表当前全量通过。
 
-当前入口已扩展为69个统一场景、23个独立浏览器专项，以及前端/Benchmark/后端检查。2026-12-25接入范围、实际执行及失败记录见 [本轮记录](plans/current-regression-integration.md)；CI继续暂停。
+当前入口有74个统一场景、24个独立浏览器专项，以及前端/Benchmark/后端检查。历史2026-12-25接入范围、实际执行及失败记录见 [本轮记录](plans/current-regression-integration.md)；CI继续暂停。
 
-2026-12-25当前完整`all`实际通过：69/69统一场景、23/23专项、322/322后端（含真实Nginx，0 skip）、809/809前端单元、14/14 Benchmark、10/10脚本检查；类型/i18n/构建/ASS引擎及系统/迁移检查通过。Django总计392/392，Playwright总计92/92，无失败/错误/skip/flaky/retry。运行期间源码哈希不变，测试库/服务已清理；仅Vitest结果缓存更新，Vite依赖缓存未变。证据及保留边界见 [最终完整结果](plans/current-regression-integration.md#最终完整结果2026-12-25)。
+历史2026-12-25完整`all`实际通过：69/69统一场景、23/23专项、322/322后端（含真实Nginx，0 skip）、809/809前端单元、14/14 Benchmark、10/10脚本检查；类型/i18n/构建/ASS引擎及系统/迁移检查通过。Django总计392/392，Playwright总计92/92，无失败/错误/skip/flaky/retry。运行期间源码哈希不变，测试库/服务已清理；仅Vitest结果缓存更新，Vite依赖缓存未变。证据及保留边界见 [最终完整结果](plans/current-regression-integration.md#最终完整结果2026-12-25)。
 
 历史2026-12-05最终完整入口实际结果：统一浏览器69/69、新功能专项12/12、前端单元773/773、scripts8/8均通过；后端316通过、1项Nginx环境skip，系统/迁移/类型/构建/ASS引擎检查通过。源码在运行期间不变，测试服务已清理。统计层级、失败修正与证据见 [最终验收](plans/new-feature-regression.md#最终完整验收)；不能把该skip算成通过或推定已完成所有平台/人工验收。
 

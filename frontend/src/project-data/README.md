@@ -21,3 +21,5 @@ ASS import 422 responses with `report_truncated` become `AssImportError`, retain
 剪贴板覆盖响应的运行时契约：pasteAssLines 校验 overwritten_ids 为非空、唯一且存在于输入和结果文档的 ID 数组，包含等值覆盖。缺失/非法即抛结构化错误，不向工作区发布结果；普通插入兼容旧响应，目标归一为空。传输回归见 ass-api.test.ts。
 
 所有工作区拆分通过 ass-api.splitAss 的无状态 `/api/ass/split`；smart 显式携带 split_at 及 raw ASS UTF-16 光标。projectApi 不再暴露 split 写入，拆分不影响保存基准/revision。旧后端项目 /split 仅为旧客户端保留，当前前端无调用链。
+
+创建请求可选严格布尔 `use_reference_timing`（缺省 false）；true 仅允许 source=null 且 reference_source 非 null，由服务端在创建事务中初始化空轴。已有项目不增生成 API：工作台只用原无状态 exportAss 验证完整候选，再进入普通手动保存/CAS。

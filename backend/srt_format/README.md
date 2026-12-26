@@ -50,3 +50,7 @@ SRT 没有统一严格标准，下列是 CueRelay 的明确产品边界，不是
 公开 `parse_reference_srt(source) -> [{start_ms, end_ms, text}]`，供 projects 创建/独立参考服务消费。复用 read_blocks 的全部 framing/UTF-8/1MiB/5000块/时间边界规则与 text 的同一个标签/实体扫描器；b/i/u/s 正确验证后只保留可见文字，实体只解码一次，不解析或执行 DOM。未知/坏标签整份拒绝，正文最多16384字符。参考 DTO 使用原始毫秒，不经过 ASS 或10ms量化；保留乱序/重叠/零时长/空正文及文件顺序。纯文本不受 ASS 的字面花括号/反斜线表达限制，原样安全显示。空文件得到 []，是否无文件（null）归项目管理接口。
 
 `text._convert` 私有扫描器由 to_ass/to_plain 显式选择输出；格式转换仍走原 ASS 规则与完整验证，无第二套 parser。`test_reference.py` 覆盖原始毫秒、纯文本、边界和拒绝；原 tests.py 继续保护正式 SRT 导入/导出。
+
+## 参考时间初始化
+
+公开 `reference_timing(cues)` 仅接受 parse_reference_srt 已验证的原始参考，返回按入点/出点/源顺序排序的正时长区间，不拷贝正文、不修改输入；原始/量化后零时长跳过。`timing.quantize_time` 是正式 SRT 与此转换共用的最近10ms、5ms向上规则。projects 负责首样式/ID/事务/完整ASS预算。浏览器在 subtitle-model/reference-timing 额外检查完整已应用文档覆盖与整批5000行，前后端用 fixtures/reference-timing.json 同一例验证一致性（test_reference_timing.py 与前端同名单测）。
