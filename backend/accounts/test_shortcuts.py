@@ -76,3 +76,14 @@ class SmartSplitShortcutTests(SimpleTestCase):
         self.assertEqual(validate_overrides({'smart-split': ['Alt+KeyJ']}), {'smart-split': ['Alt+KeyJ']})
         with self.assertRaises(ValidationError):
             validate_overrides({**legacy, 'smart-split': ['Ctrl+Enter']})
+
+
+class SlowAuditionShortcutsTests(SimpleTestCase):
+    def test_old_explicit_binding_wins(self):
+        self.assertEqual(DEFAULTS['slow-selection']['bindings'], ['Shift+KeyS'])
+        legacy = {'split-text': ['Shift+KeyS']}
+        self.assertEqual(effective_bindings('slow-selection', legacy), [])
+        self.assertEqual(validate_overrides(legacy), legacy)
+        with self.assertRaises(ValidationError):
+            validate_overrides({**legacy, 'slow-selection': ['Shift+KeyS']})
+        self.assertEqual(validate_overrides({'slow-selection': []}), {'slow-selection': []})

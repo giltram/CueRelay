@@ -13,7 +13,7 @@ from ass_format import validate_name, validate_fields, validate_script
 MAX_FILE_BYTES = 2 * 1024 * 1024
 PERSONAL_FIELDS = {
     'language': {'language_preference'},
-    'display': {'audio_display_mode', 'show_keyframes', 'show_video_keyframes'},
+    'display': {'slow_audition_rate', 'audio_display_mode', 'show_keyframes', 'show_video_keyframes'},
     'shortcuts': {'shortcut_overrides', 'mouse_sets_cue_boundary'},
 }
 SCOPE_SECTIONS = {
@@ -74,7 +74,11 @@ def validate_bundle(bundle, scope):
     result = {}
     for key, value in values.items():
         if key in PERSONAL_FIELDS:
-            exact_keys(value, PERSONAL_FIELDS[key])
+            # v1 display files predating slow audition retain the destination rate.
+            fields = PERSONAL_FIELDS[key]
+            if key == 'display' and isinstance(value, dict) and 'slow_audition_rate' not in value:
+                fields = fields - {'slow_audition_rate'}
+            exact_keys(value, fields)
             result[key] = validate_settings(value)
         elif key == 'qc':
             rules = validate_qc(value)

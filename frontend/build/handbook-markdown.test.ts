@@ -30,7 +30,7 @@ describe('build-time handbook Markdown', () => {
     expect(tables).toHaveLength(1);
     const table = tables[0];
     expect(table.header.map(cell => cell.text)).toEqual(['功能', '默认键位']);
-    expect(table.rows).toHaveLength(46);
+    expect(table.rows).toHaveLength(47);
     for (const { label, bindings } of Object.values(defaults)) {
       const displays = bindings.map(binding => binding.replace(/Meta/g, 'Cmd').replace(/Key([A-Z])/g, '$1')
         .replace(/Digit(\d)/g, '$1').replace(/NumpadEnter/g, '小键盘 Enter').replace(/Space/g, '空格'));
@@ -45,7 +45,7 @@ describe('build-time handbook Markdown', () => {
     }
     const html = compileHandbook(section).chapters[0].html;
     expect(html.match(/<table>/g)).toHaveLength(1);
-    expect(html.match(/<tr>/g)).toHaveLength(47);
+    expect(html.match(/<tr>/g)).toHaveLength(48);
     expect(section).not.toContain('<!-- timing-shortcuts -->');
   });
 
@@ -80,7 +80,7 @@ it('keeps every language handbook on the same stable chapters and physical short
     expect(compiled.chapters.map(chapter => chapter.id)).toEqual(base.chapters.map(chapter => chapter.id));
     const shortcutChapter = source.split('{#shortcuts}')[1].split('\n## ')[0];
     const table = new Marked({ gfm: true }).lexer(shortcutChapter).find((token): token is Tokens.Table => token.type === 'table')!;
-    expect(table.rows).toHaveLength(46);
+    expect(table.rows).toHaveLength(47);
     for (const [action, config] of Object.entries(defaults)) {
       const label = action;
       const displays = config.bindings.map(binding => binding.replace(/Meta/g, 'Cmd').replace(/Key([A-Z])/g, '$1')

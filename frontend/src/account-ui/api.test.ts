@@ -223,3 +223,9 @@ it('hides experimental auto timing in account defaults and resets', () => {
   const enabled = createDefaultSettings(); enabled.show_auto_timing = true;
   expect(createDefaultSettings().show_auto_timing).toBe(false);
 });
+
+
+it('resets slow audition preferences to the account default', () => {
+  const custom = createDefaultSettings(); custom.slow_audition_rate = .5;
+  expect(createDefaultSettings().slow_audition_rate).toBe(.75);
+});

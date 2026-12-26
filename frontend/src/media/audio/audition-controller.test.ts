@@ -288,3 +288,84 @@ describe('independent audition session', () => {
     expect(controller.state.phase).toBe('error'); expect(legacyMessage(controller.state.message)).toContain('预取'); controller.dispose();
   });
 });
+
+describe('one-shot slow audition clock', () => {
+  it('maps elapsed output time to source time, rescales deadlines and releases on completion', async () => {
+    const { context, gain } = audioClock(); const source = reader();
+    const controller = new AudioAuditionController(() => source, vi.fn(), () => context);
+    await controller.start({ start: 10000, end: 13000 }, true, { rate: .75 });
+    expect(source.open).toHaveBeenCalledWith({ rate: .75, start: 10 });
+    expect(gain.setValueAtTime).toHaveBeenLastCalledWith(0, 14.05);
+    expect(controller.state.rate).toBeUndefined();
+    Object.assign(context, { currentTime: 12.05 }); vi.advanceTimersByTime(25); await flush();
+    expect(controller.getPosition()).toBeCloseTo(11500);
+    expect(controller.state.rate).toBe(.75);
+    controller.updateEnd(12000);
+    expect(gain.setValueAtTime.mock.lastCall![1]).toBeCloseTo(10.05 + 2 / .75);
+    controller.updateEnd(14000); await flush();
+    expect(gain.setValueAtTime.mock.lastCall![1]).toBeCloseTo(10.05 + 4 / .75);
+    Object.assign(context, { currentTime: 13 }); vi.advanceTimersByTime(25); await flush();
+    Object.assign(context, { currentTime: 15.4 }); vi.advanceTimersByTime(25); await flush();
+    expect(controller.state).toMatchObject({ phase: 'finished', position: 14000 });
+    expect(controller.state.rate).toBeUndefined(); expect(source.dispose).toHaveBeenCalledOnce();
+    controller.dispose();
+  });
+  it('restarts from in, replaces slow/normal/loop without retaining speed or a second clock', async () => {
+    const { context, nodes } = audioClock(); const sources: AuditionReader[] = [];
+    const controller = new AudioAuditionController(() => { const s = reader(); sources.push(s); return s; }, vi.fn(), () => context);
+    for (const options of [{ rate: .5 }, { rate: .75 }, {}, { loop: true }, { rate: .9 }]) {
+      const old = nodes.slice();
+      await controller.start({ start: 1000, end: 3000 }, true, options);
+      expect(controller.getPosition()).toBe(1000);
+      for (const node of old) expect(node.buffer).toBeNull();
+    }
+    expect(context.resume).toHaveBeenCalledTimes(5);
+    expect(sources.slice(0, -1).every(s => vi.mocked(s.dispose).mock.calls.length === 1)).toBe(true);
+    controller.stop(); expect(controller.state.rate).toBeUndefined();
+    controller.dispose();
+  });
+  it('clears slow state on errors, rejects unsupported rates and slow loops explicitly', async () => {
+    const { context } = audioClock(); const source = reader();
+    const controller = new AudioAuditionController(() => source, vi.fn(), () => context);
+    await controller.start({ start: 0, end: 2000 }, true, { rate: .75 });
+    Object.assign(context, { currentTime: 10.1 }); vi.advanceTimersByTime(25);
+    expect(controller.state.rate).toBe(.75);
+    Object.assign(context, { state: 'suspended' }); vi.advanceTimersByTime(25);
+    expect(controller.state.phase).toBe('error'); expect(controller.state.rate).toBeUndefined();
+    for (const options of [{ rate: .4 }, { rate: NaN }, { rate: .75, loop: true }]) {
+      await controller.start({ start: 0, end: 2000 }, true, options);
+      expect(controller.state.phase).toBe('error'); expect(controller.state.rate).toBeUndefined();
+    }
+    controller.dispose();
+  });
+});
+
+it('keeps slow output and context allocations bounded, and explicitly rejects oversized formats', async () => {
+  for (const sampleRate of [48000, 96000, 192000]) for (const channels of [1, 2, 8, 32]) {
+    const span = auditionWindowSeconds({ ...metadata, sampleRate, channels }, .5);
+    if (span <= 0) continue;
+    expect(Math.ceil(span / .5 * sampleRate) * channels * 4).toBeLessThanOrEqual(AUDITION_WINDOW_BYTES / 2);
+    expect(Math.ceil((span + .16) * sampleRate) * channels * 4).toBeLessThanOrEqual(AUDITION_WINDOW_BYTES);
+  }
+  const { context } = audioClock(); const source = reader();
+  vi.mocked(source.open).mockResolvedValue({ ...metadata, sampleRate: 192000, channels: 32 });
+  const controller = new AudioAuditionController(() => source, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 2000 }, true, { rate: .5 });
+  expect(controller.state.phase).toBe('error');
+  expect(legacyMessage(controller.state.message)).toContain('无法保调试听');
+  expect(source.read).not.toHaveBeenCalled(); expect(source.dispose).toHaveBeenCalledOnce();
+  controller.dispose();
+});
+
+it('lets the final render quantum drain after its precise gain deadline before disconnecting', async () => {
+  const { context, nodes, gain } = audioClock(); Object.assign(context, { sampleRate: 48000 });
+  const controller = new AudioAuditionController(reader, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 500 });
+  expect(gain.setValueAtTime).toHaveBeenLastCalledWith(0, 10.55);
+  Object.assign(context, { currentTime: 10.551 }); vi.advanceTimersByTime(25);
+  expect(controller.getPosition()).toBe(500);
+  expect(controller.state.phase).toBe('playing'); expect(nodes[0].disconnect).not.toHaveBeenCalled();
+  Object.assign(context, { currentTime: 10.56 }); vi.advanceTimersByTime(25);
+  expect(controller.state.phase).toBe('finished'); expect(nodes[0].disconnect).toHaveBeenCalledOnce();
+  controller.dispose();
+});

@@ -29,6 +29,8 @@ describe('default timing shortcuts', () => {
           expect(timingShortcut({ ...base, code, [property]: true }, false)).toBe('split-frame-before');
         } else if (code === 'Enter' && ['ctrlKey', 'metaKey'].includes(property)) {
           expect(timingShortcut({ ...base, code, [property]: true }, false)).toBe('smart-split');
+        } else if (code === 'KeyS' && property === 'shiftKey') {
+          expect(timingShortcut({ ...base, code, shiftKey: true }, false)).toBe('slow-selection');
         } else if (code === 'Space' && property === 'shiftKey') {
           expect(timingShortcut({ ...base, code, shiftKey: true }, false)).toBe('loop-selection');
         } else expect(timingShortcut({ ...base, code, [property]: true }, false)).toBeUndefined();
@@ -239,4 +241,27 @@ it('scopes smart split to the subtitle textarea and preserves legacy explicit bi
   expect(validateOverrides(legacy)).toBeUndefined();
   expect(validateOverrides({ ...legacy, 'smart-split': ['Ctrl+Enter'] })).toBeDefined();
   expect(timingShortcut(event, false, { 'smart-split': [] }, input)).toBeUndefined();
+});
+
+
+describe('slow audition shortcut', () => {
+  const event = { ...base, code: 'KeyS', shiftKey: true };
+  it('respects old explicit bindings and explicit conflicts on both new and old commands', () => {
+    const legacy = { 'split-text': ['Shift+KeyS'] };
+    expect(validateOverrides(legacy)).toBeUndefined();
+    expect(effectiveBindings('slow-selection', legacy)).toEqual([]);
+    expect(timingShortcut(event, false, legacy)).toBe('split-text');
+    expect(validateOverrides({ ...legacy, 'slow-selection': ['Shift+KeyS'] })).toBeDefined();
+    expect(timingShortcut(event, false, { 'slow-selection': [] })).toBeUndefined();
+    expect(timingShortcut({ ...base, code: 'KeyR' }, false, { 'slow-selection': ['KeyR'] })).toBe('slow-selection');
+  });
+  it('preserves focus, IME, repeat and exact-modifier protections', () => {
+    expect(timingShortcut(event, false)).toBe('slow-selection');
+    for (const property of ['ctrlKey', 'altKey', 'metaKey', 'repeat', 'isComposing', 'defaultPrevented']) {
+      expect(timingShortcut({ ...event, [property]: true }, false)).toBeUndefined();
+    }
+    expect(timingShortcut(event, true)).toBeUndefined();
+    expect(timingShortcut({ ...event, keyCode: 229 }, false)).toBeUndefined();
+    expect(timingShortcut({ ...event, target: { closest: () => ({}) } as unknown as EventTarget }, false)).toBeUndefined();
+  });
 });

@@ -48,3 +48,5 @@
 @media (max-width: 900px) { .audio-panel.audio-timeline { height: 180px; } }
 .audio-boundary.end .boundary-label { left: auto; right: 8px; white-space: nowrap; }
 .audio-stage canvas.audio-keyframes { top: 22px; height: calc(100% - 22px); pointer-events: none; color: #9bbce0; opacity: .7; }
+
+.audio-audition-rate { position: absolute; top: 28px; right: 8px; pointer-events: none; user-select: none; font-size: 12px; line-height: 16px; color: #9bbce0; background: #08080c; padding: 0 3px; }

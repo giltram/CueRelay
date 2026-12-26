@@ -31,3 +31,5 @@ PersonalSettings.language_preference 由迁移 0007 添加，默认 system；语
 视频进度条独立偏好（2026-12-04）：0009 新增 show_video_keyframes=true，原 show_keyframes 仅拥有音频显示与吸附。迁移不复制原开关：已有音频关闭的账号仍默认开启视频标记，并保留音频值、updated_at 与其他偏好。两字段都接受严格 bool 的独立部分 PATCH，任一非法值阻止整份更新；无行 GET 仍不创建记录。验证见 VideoKeyframeDisplayMigrationTests 和 HTTP video_keyframe_preference 测试。
 
 自动打空轴实验入口（2026-12-19）：0010 新增 PersonalSettings.show_auto_timing=false，已有设置行默认关闭，保留其它字段和 updated_at；无设置行时只读返回 false。本人 GET/PATCH 沿用身份、CSRF、账号一致性和严格布尔/部分更新边界。它不进入 settings_transfer 的 v1 分组，不能由导入显示配置意外启用。回归：AutoTimingOptInMigrationTests、HTTP auto_timing_opt_in_is_strict_partial_and_personal。
+
+slow_audition_rate 为账号级 FloatField，默认 0.75；shared/audio-audition-rates.json 声明六个允许值，服务层拒绝布尔/字符串/其他数值，数据库检查约束兜底。0011 给旧账号补默认且保留 updated_at/键位；无记录读取不隐式创建。HTTP 字段白名单同步，PATCH 只更新提交字段。新 slow-selection 默认 Shift+KeyS 沿用「旧显式绑定优先」规则，前后端一致。test_slow_audition.py 覆盖设置/HTTP/隔离/迁移；文件往返归 application/settings_transfer/tests.py 集成验证，生产依赖方向不变。

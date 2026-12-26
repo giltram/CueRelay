@@ -73,5 +73,7 @@
   "thisVideoHasNoReadableVideoTrack": "This video has no readable video track",
   "noReadableVideoFrameAtThisPosition": "No readable video frame at this position",
   "theCurrentFrameIsShorterThan10msA": "The current frame is shorter than 10ms. A valid frame interval cannot be read.",
-  "verificationProgress": "Verifying {{percent}}%"
+  "verificationProgress": "Verifying {{percent}}%",
+  "invalidSlowAuditionRate": "Invalid slow audition speed",
+  "slowAuditionFormatUnsupported": "This audio format exceeds the slow audition memory budget. Pitch-preserving audition is unavailable."
 }

@@ -21,7 +21,7 @@ export function bindingFor(event: Pick<ShortcutEvent, 'code' | 'shiftKey' | 'ctr
 /** Existing explicit bindings win over newly introduced command defaults. */
 export function effectiveBindings(action: TimingShortcut, overrides: ShortcutOverrides): string[] {
   const bindings = overrides[action] ?? defaults[action].bindings;
-  if ((action === 'smart-split' || action === 'loop-selection' || action === 'undo' || action === 'redo' || isLineAction(action)) && overrides[action] === undefined) {
+  if ((action === 'smart-split' || action === 'slow-selection' || action === 'loop-selection' || action === 'undo' || action === 'redo' || isLineAction(action)) && overrides[action] === undefined) {
     const explicit = Object.values(overrides).flat();
     return bindings.filter(binding => !explicit.includes(binding));
   }

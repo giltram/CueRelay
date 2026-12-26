@@ -362,3 +362,7 @@ EditorWorkbench 显式传入项目 qc_rules.rules（本地使用系统默认）�
 smart 请求必须含 split_at，正文非空还需 raw ASS UTF-16 position（空字符串为 null）。支持普通文本和显式换行，两边有非空白正文；去掉一个相邻分隔换行，拒绝字素内部和其他 ASS 语法。播放头在任何异步操作和 stop 之前读取：独立试听 getter 为毫秒，视频 currentTime 为秒。随后暂停并定位至 10ms 切点；AudioTimeline 的 preserveSelectionView 仅抑制智能拆分自动选第二条时的区间重定位。普通选行和历史仍沿用原行为。
 
 请求期间 transforming 同步防重入；快照对象、可见性、权限及 AbortSignal 共同拒绝迟到响应。失败恢复原折叠/选区位置、原时间输入，不写历史；成功使用同一 edits.edit，撤销/重做恢复文档、选择、草稿及固定 ID。当前前端无 onSplit/projectApi.split 持久链，旧后端项目接口只供旧客户端兼容。完整交互、兼容边界和验证见 [编辑操作](../../../docs/editing-operations.md)、[实施记录](../../../docs/plans/smart-subtitle-split.md)。
+
+## 临时慢速试听
+
+slow-selection 默认 Shift+S，复用 playTiming 的有效草稿、时长裁剪和 controlsEnabled 门禁，传入受控 slowAuditionRate（默认0.75）进行一次试听。再触发从选区起点替换；普通 S/Space、Q/W/E/D、Shift+Space 循环及 TXT 自有分派保持原速度，video 倍速独立。共享键位新默认让位于旧显式绑定；个人覆盖、输入/IME/重复/弹窗保护共用原分派。不新增工作区操作入口，临时文字由 AudioTimeline 按 AuditionState.rate 显示。细节与实际验证见 docs/plans/slow-audition.md。

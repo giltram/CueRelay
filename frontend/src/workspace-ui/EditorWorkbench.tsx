@@ -110,6 +110,7 @@ interface Props {
   shortcutsPaused?: boolean;
   shortcutOverrides?: ShortcutOverrides;
   audioMode?: AudioDisplayMode;
+  slowAuditionRate?: number;
   mouseSetsCueBoundary?: boolean;
   showKeyframes?: boolean;
   showVideoKeyframes?: boolean;
@@ -130,7 +131,7 @@ interface Props {
   onLeaveStateChange?: (state: WorkbenchLeaveState | null) => void;
 }
 
-export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', showKeyframes = true, showVideoKeyframes = true, showAutoTiming = false, mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
+export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', slowAuditionRate = 0.75, showKeyframes = true, showVideoKeyframes = true, showAutoTiming = false, mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
   useLocale();
   const positionKey = project && mediaOwnerId !== undefined
     ? projectPositionKey(mediaOwnerId, project.organization_id, project.id, project.media) : undefined;
@@ -597,10 +598,10 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     });
   }
 
-  async function playTiming(mode: AuditionMode, loop = false) {
+  async function playTiming(mode: AuditionMode, loop = false, rate = 1) {
     if (!video || !duration) throw new MessageError(describe("workspaceUi.loadAPlayableVideoFirst", "请先加载可播放的视频"));
     const range = auditionRange(mode, parseTime(startText), parseTime(endText), duration);
-    await audioAudition.start(range, mode === 'selection', { loop });
+    await audioAudition.start(range, mode === 'selection', { loop, rate });
   }
 
   useEffect(() => {
@@ -645,6 +646,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           case 'split-playhead': return cueSplit.split('playhead');
           case 'split-text': return cueSplit.split('text');
           case 'smart-split': return cueSplit.split('smart');
+          case 'slow-selection': return playTiming('selection', false, slowAuditionRate);
           case 'loop-selection':
             if (audioAudition.isLooping()) { cancelAudition(); return; }
             return playTiming('selection', true);

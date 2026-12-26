@@ -54,9 +54,25 @@ class SettingsTransferTests(TestCase):
             self.assertNotIn(excluded, serialized)
         preview = preview_settings(self.member, 'personal', bundle)
         result = import_settings(self.member, 'personal', bundle, ['display'], preview['token'])
-        self.assertEqual(set(result['personal']), {'audio_display_mode', 'show_keyframes', 'show_video_keyframes'})
+        self.assertEqual(set(result['personal']), {'slow_audition_rate', 'audio_display_mode', 'show_keyframes', 'show_video_keyframes'})
         self.assertEqual(settings_for(self.member)['audio_display_mode'], 'waveform')
         self.assertEqual(settings_for(self.member)['shortcut_overrides'], {})
+
+    def test_slow_audition_roundtrip_and_old_v1_display_preserve_missing_rate(self):
+        save_settings(self.actor, {'slow_audition_rate': .6, 'audio_display_mode': 'waveform'})
+        bundle = export_settings(self.actor, 'personal')
+        self.assertEqual(bundle['sections']['display']['slow_audition_rate'], .6)
+        preview = preview_settings(self.member, 'personal', bundle)
+        imported = import_settings(self.member, 'personal', bundle, ['display'], preview['token'])
+        self.assertEqual(imported['personal']['slow_audition_rate'], .6)
+        self.assertEqual(settings_for(self.member)['slow_audition_rate'], .6)
+        legacy = deepcopy(bundle)
+        del legacy['sections']['display']['slow_audition_rate']
+        save_settings(self.member, {'slow_audition_rate': .9})
+        preview = preview_settings(self.member, 'personal', legacy)
+        result = import_settings(self.member, 'personal', legacy, ['display'], preview['token'])
+        self.assertNotIn('slow_audition_rate', result['personal'])
+        self.assertEqual(settings_for(self.member)['slow_audition_rate'], .9)
 
     def test_org_qc_speakers_and_permissions_are_independent_of_project(self):
         bundle = self.bundle('organization', ['qc', 'speakers', 'permissions'])

@@ -426,7 +426,7 @@ export default function App() {
         readOnly={Boolean(workspace.project && (workspace.project.status === 'archived' || workspace.project.effective_permissions?.edit_subtitles === false || !user || workspaceState.accessDenied))}
         onSave={workspace.project ? workspaceState.save : undefined} onLeaveStateChange={setWorkbenchLeaveState}
         styleRequest={user ? api : undefined} styleOrganizationId={organization?.id} canCreateTemplate={Boolean(user && !busy && !transition) && permits(organization, 'create_style_template')} glossaryEditable={Boolean(user && !workspaceState.accessDenied && workspace.project?.status !== 'archived')}
-        showAutoTiming={settings.show_auto_timing} showKeyframes={settings.show_keyframes} showVideoKeyframes={settings.show_video_keyframes} mouseSetsCueBoundary={settings.mouse_sets_cue_boundary} audioMode={settings.audio_display_mode} shortcutOverrides={settings.shortcut_overrides} shortcutsPaused={Boolean(!visible || panel || transition || handbookPromptOpen || !user)} /></div>}
+        showAutoTiming={settings.show_auto_timing} showKeyframes={settings.show_keyframes} showVideoKeyframes={settings.show_video_keyframes} mouseSetsCueBoundary={settings.mouse_sets_cue_boundary} slowAuditionRate={settings.slow_audition_rate} audioMode={settings.audio_display_mode} shortcutOverrides={settings.shortcut_overrides} shortcutsPaused={Boolean(!visible || panel || transition || handbookPromptOpen || !user)} /></div>}
     </> : <PageLayout className="login-shell" title={<HomeLink navigate={navigate} />}>
       {feedback}<div className="login-page"><p>{t("app.internalAccountsAreCreatedByTheSiteAdministrator")}</p>
         <LoginForm api={accountApi} onLogin={onLogin} feedbackInHeader /></div>

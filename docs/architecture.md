@@ -487,3 +487,5 @@ EditorWorkbench/媒体层通过显式事件和只读状态 getter 接入；编�
 2026-12-25 时间操作统一入口：`CueTable → EditorWorkbench → TimeAdjustmentDialog → page-ui/Modal` 统一弹窗与焦点边界，`TimeShiftForm` / `TimePostProcessingForm` 是互斥表单。工作台单一可空mode控制开启及快捷键保护；只在规则页签按需加载关键帧索引，两项纯转换、历史与保存协议保持独立。Modal 可选 initialFocusSelector 明确首次焦点，未传入的调用者行为不变。
 
 2026-12-25 工作区审查 01–05：`EditorWorkbench` 复用现有编辑历史、时间草稿与 QC 门禁，向 `CueTable → useCueWindow` 发出单次定位请求。表头操作独立于列滚动，菜单和样式共用选区，TXT 入口提示由 `useTxtFilling` 管理。无新增模块依赖或持久化协议。见[工作区编辑反馈](../frontend/src/workspace-ui/README.md#工作区编辑反馈)与[验证记录](plans/workspace-ui-review-1-5.md)。
+
+2026-12-26 临时慢速试听：共享 slow-selection（默认 Shift+S，旧显式键位优先）由 EditorWorkbench 复用有效草稿/门禁，向独立 AudioAuditionController 传入一次性 rate。`audition.worker → tempo-stretcher → local-audio`（PCM类型）提供有界、多声道同步 WSOLA，不改节点 playbackRate、视频/字幕/保存状态。控制器唯一拥有输出到原片时间映射、出点及取消；AudioTimeline 只临时显示倍率。账号 slow_audition_rate 经0011/服务/HTTP/现有版本化刷新传入；v1 display 导入兼容缺失字段。无新运行时依赖/循环边，无常驻入口。算法预算/限制见 [音频契约](../frontend/src/media/audio/README.md#一次性慢速试听)，执行与测量见 [实施记录](plans/slow-audition.md)。

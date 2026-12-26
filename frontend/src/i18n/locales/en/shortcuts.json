@@ -25,5 +25,6 @@
   "copy-lines": "Copy Lines",
   "paste-lines": "Paste Lines",
   "paste-lines-over": "Paste Lines Over",
-  "smart-split": "Smart split subtitle"
+  "smart-split": "Smart split subtitle",
+  "slow-selection": "Audition once at slow speed"
 }

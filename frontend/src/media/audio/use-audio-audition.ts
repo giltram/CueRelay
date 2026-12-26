@@ -22,7 +22,7 @@ export function useAudioAudition(file: File | null, video: HTMLVideoElement | nu
     let displayed = idle;
     const changed = (next: AuditionState) => {
       // Frame-by-frame position is read directly by the timeline; do not rerender the subtitle table.
-      if (displayed.phase === next.phase && displayed.message === next.message &&
+      if (displayed.phase === next.phase && displayed.message === next.message && displayed.rate === next.rate &&
           (next.phase === 'playing' || displayed.position === next.position)) return;
       if (displayed.phase !== next.phase || displayed.message !== next.message) diagnostics.record('audio-audition', 'phase', next.phase === 'error' ? 'error' : next.phase === 'idle' ? 'cancelled' : 'success', { reason: next.phase, ...(next.phase === 'error' ? { error: safeError(new Error()) } : {}) }, scope, context);
       displayed = next; setState(next);
@@ -51,6 +51,8 @@ export function useAudioAudition(file: File | null, video: HTMLVideoElement | nu
       if (controller.current) return;
       instance = create(); controller.current = instance;
     };
+    const visibility = () => { if (document.hidden) stop(); };
+    document.addEventListener('visibilitychange', visibility);
     window.addEventListener('pagehide', pagehide);
     window.addEventListener('pageshow', pageshow);
     return () => {
@@ -60,6 +62,7 @@ export function useAudioAudition(file: File | null, video: HTMLVideoElement | nu
       video.removeEventListener('seeked', seeked);
       video.removeEventListener('emptied', stop);
       video.removeEventListener('error', stop);
+      document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('pagehide', pagehide);
       window.removeEventListener('pageshow', pageshow);
     };
@@ -68,7 +71,7 @@ export function useAudioAudition(file: File | null, video: HTMLVideoElement | nu
   const getPosition = useCallback(() => controller.current?.getPosition() ?? null, []);
   const isLooping = useCallback(() => controller.current?.isLooping ?? false, []);
   const updateEnd = useCallback((end: number) => controller.current?.updateEnd(end) ?? false, []);
-  const start = useCallback(async (range: PlaybackRange | null, followEnd = false, options: { loop?: boolean } = {}) => {
+  const start = useCallback(async (range: PlaybackRange | null, followEnd = false, options: { loop?: boolean; rate?: number } = {}) => {
     if (!video || !controller.current) throw new MessageError(describe("media.loadAPlayableLocalVideoFirst", "请先加载可播放的本地视频"));
     pendingSeek.current = video.seeking ? video.currentTime : null;
     video.pause();

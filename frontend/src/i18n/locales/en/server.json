@@ -192,5 +192,6 @@
   "autoTimingSettingMustBeBoolean": "The automatic empty timing display setting must be a boolean.",
   "smartSplitPlainTextOnly": "Smart split supports plain text and explicit line breaks only, without ASS override blocks or other escapes.",
   "smartSplitInsideLineBreak": "Cannot split inside an ASS line break escape.",
-  "smartSplitEmptyCursor": "Smart splitting an empty line does not accept a text cursor."
+  "smartSplitEmptyCursor": "Smart splitting an empty line does not accept a text cursor.",
+  "invalidSlowAuditionRate": "Invalid slow audition speed."
 }

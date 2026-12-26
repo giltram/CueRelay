@@ -11,6 +11,8 @@ import json
 from pathlib import Path
 LANGUAGES = json.loads((Path(__file__).resolve().parents[2] / 'shared/languages.json').read_text())
 
+SLOW_AUDITION_RATES = json.loads((Path(__file__).resolve().parents[2] / 'shared/audio-audition-rates.json').read_text())
+
 from .shortcuts import DEFAULTS, validate_overrides
 
 
@@ -23,6 +25,7 @@ def settings_for(user):
     return {'language_preference': row.language_preference if row else 'system',
             'handbook_seen': user.handbook_seen,
             'shortcut_overrides': row.shortcut_overrides if row else {},
+            'slow_audition_rate': row.slow_audition_rate if row else 0.75,
             'audio_display_mode': row.audio_display_mode if row else AudioDisplayMode.SPECTRUM,
             'mouse_sets_cue_boundary': row.mouse_sets_cue_boundary if row else True,
             'show_keyframes': row.show_keyframes if row else True,
@@ -37,7 +40,7 @@ def acknowledge_handbook(user):
 
 
 def validate_settings(changes):
-    if not isinstance(changes, dict) or not changes or set(changes) - {'shortcut_overrides', 'audio_display_mode', 'mouse_sets_cue_boundary', 'language_preference', 'show_keyframes', 'show_video_keyframes', 'show_auto_timing'}:
+    if not isinstance(changes, dict) or not changes or set(changes) - {'shortcut_overrides', 'slow_audition_rate', 'audio_display_mode', 'mouse_sets_cue_boundary', 'language_preference', 'show_keyframes', 'show_video_keyframes', 'show_auto_timing'}:
         raise ValidationError(localized('server.onlyShortcutAudioDisplayMouseBoundaryAndLanguageSettings', '仅接受快捷键、音频显示或鼠标边界设置。', {}))
     updates = {}
     if 'language_preference' in changes:
@@ -47,6 +50,11 @@ def validate_settings(changes):
         updates['language_preference'] = preference
     if 'shortcut_overrides' in changes:
         updates['shortcut_overrides'] = validate_overrides(changes['shortcut_overrides'])
+    if 'slow_audition_rate' in changes:
+        rate = changes['slow_audition_rate']
+        if type(rate) not in (int, float) or rate not in SLOW_AUDITION_RATES:
+            raise ValidationError(localized('server.invalidSlowAuditionRate', '慢速试听速度无效。'))
+        updates['slow_audition_rate'] = rate
     if 'audio_display_mode' in changes:
         mode = changes['audio_display_mode']
         if not isinstance(mode, str) or mode not in AudioDisplayMode.values:

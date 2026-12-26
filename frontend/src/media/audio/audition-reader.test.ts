@@ -43,3 +43,14 @@ it('reports worker message failures and explicit decode errors', async () => {
   const opening = next.open(); worker.onmessage({ data: { type: 'error', message: '没有音轨' } });
   await expect(opening).rejects.toThrow('没有音轨'); next.dispose();
 });
+
+it('passes per-session tempo and the latest source boundary to its private worker', async () => {
+  const reader = new WorkerAuditionReader({} as File);
+  const opening = reader.open({ rate: .75, start: 10 });
+  expect(worker.postMessage).toHaveBeenCalledWith({ type: 'open', file: {}, tempo: { rate: .75, start: 10 } });
+  worker.onmessage({ data: { type: 'ready', metadata: { sampleRate: 48000, channels: 2 } } });
+  await opening;
+  const reading = reader.read(10, 12, 13);
+  expect(worker.postMessage).toHaveBeenLastCalledWith({ type: 'read', start: 10, end: 12, limit: 13 });
+  worker.onmessage({ data: { type: 'pcm', chunks: [] } }); await reading; reader.dispose();
+});

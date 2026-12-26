@@ -73,5 +73,7 @@
   "thisVideoHasNoReadableVideoTrack": "视频中没有可读取的画面轨道",
   "noReadableVideoFrameAtThisPosition": "当前位置没有可读取的视频帧",
   "theCurrentFrameIsShorterThan10msA": "当前视频帧不足 10ms，无法读取有效帧区间",
-  "verificationProgress": "校验 {{percent}}%"
+  "verificationProgress": "校验 {{percent}}%",
+  "invalidSlowAuditionRate": "慢速试听速度无效",
+  "slowAuditionFormatUnsupported": "该音轨采样格式超过慢速试听内存预算，无法保调试听"
 }

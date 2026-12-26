@@ -25,5 +25,6 @@
   "copy-lines": "复制字幕行",
   "paste-lines": "粘贴字幕行",
   "paste-lines-over": "选择字段粘贴覆盖字幕行",
-  "smart-split": "智能拆分字幕"
+  "smart-split": "智能拆分字幕",
+  "slow-selection": "慢速试听一次"
 }

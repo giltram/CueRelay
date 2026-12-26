@@ -91,5 +91,6 @@
   "displaySettings": "Display settings",
   "showVideoKeyframes": "Show keyframes on the video progress bar",
   "showAutoTiming": "Show automatic empty timing button (experimental, results may be unreliable; use with caution)",
-  "autoTimingExperimentHelp": "Generates rough speech intervals. Segmentation may be inaccurate and needs manual adjustment."
+  "autoTimingExperimentHelp": "Generates rough speech intervals. Segmentation may be inaccurate and needs manual adjustment.",
+  "slowAuditionRate": "Slow audition speed"
 }

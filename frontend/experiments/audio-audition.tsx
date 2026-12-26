@@ -18,6 +18,10 @@ function Probe() {
     <video ref={setVideo} />
     <button id="start" onClick={() => void audio.start({ start: 1230, end: 1870 })}>short</button>
     <button id="long" onClick={() => void audio.start({ start: 0, end: 15000 })}>long</button>
+    <button id="slow" onClick={() => void audio.start({ start: 1000, end: 4000 }, true, { rate: .75 })}>slow</button>
+    <button id="slow-long" onClick={() => void audio.start({ start: 1000, end: 7000 }, true, { rate: .75 })}>slow long</button>
+    <button id="extend" onClick={() => audio.updateEnd(8000)}>extend</button>
+    <button id="shorten" onClick={() => audio.updateEnd(2500)}>shorten</button>
     <button id="stop" onClick={audio.stop}>stop</button>
     <button id="hide" onClick={() => setVisible(value => !value)}>visibility</button>
     <output id="position" ref={position} />

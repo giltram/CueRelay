@@ -73,3 +73,17 @@ AudioExtractionError 兼容 Error 并保留 descriptor；控制器状态和 Work
 `media/vad/vad.worker.ts` 用独立 LocalAudioSource 分段读取同一 File 主音轨，不占用分析或试听 Worker、不共享缓存。VAD 在独立 Worker 下混与重采样；本模块的原声道/PTS契约不变。见 [VAD契约](../vad/README.md)。
 
 循环轮次交界：updateEnd 在旧渲染截止已过而 tick 尚未运行时，先记录新出点，再按新范围启动下一轮；新范围为空则结束。单次试听仍按旧截止结束，不被迟到延长恢复。确定性假时钟回归见 audition-controller.test.ts。
+
+## 一次性慢速试听
+
+`start(range, true, {rate})` 在同一控制器/AudioContext 内替换上一轮；仅支持 shared/audio-audition-rates.json 的六档速度，不能与 loop 同时启用。`rate` 缺省 1，因此普通选区、固定边界片段、TXT 和循环仍走原 PCM 路径。
+
+依赖方向增加 `audition.worker → tempo-stretcher → local-audio`（仅 PCM 类型）。TempoStretcher 是无浏览器/账号/字幕依赖的纯流式 WSOLA：20ms 合成 hop，40ms 粒度，±10ms 归一化相关搜索；全部声道共享匹配偏移，不做下混或重采样。Worker 在当前选区内多读前后最多 80ms 上下文，填充真实 PTS 间隙，跨 read 保留一 hop 尾部及不足一 hop 的待输出采样。末 hop 对齐真实源出点，保留片尾短音；后续出点延长从真实端点续接，保留绝对输出帧计数。上下文按请求时间补足真实静音间隙，不用较早的声音填掉音轨静音尾。极短选区仅复用其内部采样，不读取相邻语音。无新增第三方依赖或媒体上传。
+
+慢速窗口按声道/采样率/倍率缩短，输出至多 2MiB，解码和上下文至多 2MiB；两个排程窗、一次在途处理、平面工作区、尾部及 AudioBuffer 复制仍有界于逻辑 16MiB PCM 预算。采样格式大到仅上下文就超过工作预算时明确报无法保调，不降调或整片解码。原生解码器、索引、GC 和每源 8MiB 文件缓存的既有预算口径不变。
+
+AuditionChunk 在协议中明确区分于 LocalAudioSource.PcmChunk：拉伸后 PCM 保留原片起点时间戳，但 sample count 是输出时长。排程裁剪、start/stop、GainNode 出点和预取截止统一除以 rate；`getPosition` 则用经过时间乘 rate，所有播放头/参考字幕/拆分消费者仍读原片毫秒。live updateEnd 复用同一时钟及串行保调器。自然结束/已播窗口等最后两个渲染块排空后才断连，避免 currentTime 领先渲染块导致提前缺尾；精确 GainNode 截止不推迟。主动取消保持同步停止。
+
+AuditionState.rate 只在开始实际慢放后提供；hook 仅为倍率/阶段变化重绘。结束、普通试听替换、错误、视频操作、换片、隐藏页面/工作区和卸载均清理。时间轴只显示非交互临时文字；设置不归 media 持有。
+
+单元：tempo-stretcher.test.ts、audition-controller.test.ts。真实浏览器：audio-audition.mjs 用 OfflineAudioContext 和生产 Worker/AudioWorklet 捕获已知频率的 PCM，检查六档保调、时长、立体声、窗口衔接、出点更新、键位/IME、倍率显隐、视频倍速及设置刷新；详细测量见 docs/plans/slow-audition.md。

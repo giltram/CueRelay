@@ -70,3 +70,5 @@ identity preservation, no-op behavior, authority changes, archive/CSRF/account
 checks, preview binding/expiry, rollback, glossary copying and competing imports
 on separate PostgreSQL connections. Use disposable PostgreSQL with
 `--settings=application.test_settings`; see [execution record](../../../docs/plans/settings-transfer.md).
+
+v1 personal.display 新增可选 slow_audition_rate；新导出包含它，旧 v1 display 精确三字段文件继续接受，缺省不写入目标倍率。新字段仍经 accounts.validate_settings 校验；指纹继续绑定完整当前分组，未改变 token 或事务边界。新文件无法由尚未升级、仅接受旧精确字段的旧版本导入。

@@ -1,0 +1,140 @@
+{
+  "browser": "151.0.7922.34",
+  "verification": {
+    "frontendTests": 857,
+    "frontendFiles": 91,
+    "backendTests": 333,
+    "backendSkipped": 0,
+    "scriptTests": 10,
+    "typecheck": true,
+    "i18n": true,
+    "productionBuild": true,
+    "djangoCheck": true,
+    "migrationCheck": true,
+    "dependencyCycleCheck": true
+  },
+  "offlinePcm": [
+    {
+      "rate": 0.5,
+      "sourceSeconds": 7.123000000000001,
+      "outputSeconds": 14.246000000000002,
+      "frequency": 439.98056050542687,
+      "discontinuity": 0.014396926388144493,
+      "outside": 0,
+      "stereoError": 0
+    },
+    {
+      "rate": 0.6,
+      "sourceSeconds": 7.123000000000001,
+      "outputSeconds": 11.87166666666667,
+      "frequency": 440.046799264583,
+      "discontinuity": 0.014402361586689949,
+      "outside": 0,
+      "stereoError": 0
+    },
+    {
+      "rate": 0.7,
+      "sourceSeconds": 7.123000000000001,
+      "outputSeconds": 10.175714285714289,
+      "frequency": 440.08317515620513,
+      "discontinuity": 0.014402288943529129,
+      "outside": 0,
+      "stereoError": 0
+    },
+    {
+      "rate": 0.75,
+      "sourceSeconds": 7.123000000000001,
+      "outputSeconds": 9.497333333333335,
+      "frequency": 440.02281502281505,
+      "discontinuity": 0.014396926388144493,
+      "outside": 0,
+      "stereoError": 0
+    },
+    {
+      "rate": 0.8,
+      "sourceSeconds": 7.123000000000001,
+      "outputSeconds": 8.90375,
+      "frequency": 439.9085011258883,
+      "discontinuity": 0.014402154833078384,
+      "outside": 0,
+      "stereoError": 0
+    },
+    {
+      "rate": 0.9,
+      "sourceSeconds": 7.123000000000001,
+      "outputSeconds": 7.914444444444445,
+      "frequency": 439.9413910278393,
+      "discontinuity": 0.01440227311104536,
+      "outside": 0,
+      "stereoError": 0
+    }
+  ],
+  "workerPcm": [
+    {
+      "edit": "none",
+      "latencyMs": 109.00499999523163,
+      "duration": 4,
+      "audibleSeconds": 3.9999583333333333,
+      "frequency": 440.002412293927,
+      "positionAtTwoSeconds": 11502.5,
+      "adjacentToneRatio": 0.0004652670998236175,
+      "afterOut": 0,
+      "discontinuity": 0.007212023716419935,
+      "phase": "finished",
+      "finalPosition": 13000
+    },
+    {
+      "edit": "shorten",
+      "latencyMs": 115.85000002384186,
+      "duration": 2,
+      "audibleSeconds": 1.9999791666666666,
+      "frequency": 440.55555555555554,
+      "positionAtTwoSeconds": 11500,
+      "adjacentToneRatio": 0.0009483308258780278,
+      "afterOut": 0,
+      "discontinuity": 0.007212023716419935,
+      "phase": "finished",
+      "finalPosition": 11500
+    },
+    {
+      "edit": "extend",
+      "latencyMs": 106.81000000238419,
+      "duration": 5.333333333333333,
+      "audibleSeconds": 5.3333125,
+      "frequency": 439.8719150645904,
+      "positionAtTwoSeconds": 11502.5,
+      "adjacentToneRatio": 6.122721633767113e-06,
+      "afterOut": 0,
+      "discontinuity": 0.007232002739328891,
+      "phase": "finished",
+      "finalPosition": 14000,
+      "antiphaseResidual": 0
+    }
+  ],
+  "tailPcm": [
+    {
+      "duration": 3,
+      "lastSample": 0.125,
+      "outside": 0
+    },
+    {
+      "duration": 3.003,
+      "lastSample": 0.125,
+      "outside": 0
+    }
+  ],
+  "lifecycle": true,
+  "loopSelection": true,
+  "liveBoundaryEdits": true,
+  "workbench": true,
+  "shortcutFocus": {
+    "mouseButtons": true,
+    "rightClickFromInput": true,
+    "sliderEnterAndSpace": true,
+    "nativeTabActivation": true,
+    "typingAndComposition": true,
+    "timeButtonsRemoved": true,
+    "errors": []
+  },
+  "settings": true
+}

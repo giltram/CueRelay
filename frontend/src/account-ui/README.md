@@ -75,3 +75,5 @@ toggle-text-focus 使用同一 shortcut_overrides，默认 Tab，只能在「字
 权威重读期间的重挂载保存：App 在每次重读开始冻结本次 PATCH 字段的内存版本；等待期间同字段被新的成功保存推进时丢弃旧快照并重读，无关快捷键/鼠标字段保存不会触发重读。接纳前仍检查账号 epoch 及已接纳刷新次数。PersonalPanel 可卸载，但旧异步响应不得发布比新保存更旧的字段。回归：`browser-tests/settings-reread-remount.mjs`（含第三次 PATCH 内容）。
 
 2026-12-20 迟到 PATCH：App 在发出设置 PATCH 前冻结字段版本；等待期间若同字段已被另一表单成功保存，也进入现有权威 GET 循环。GET 等待期间继续检查字段版本和已接纳读取，账号代次变化仍拒绝旧请求；无关字段保存不触发重读。不能根据请求顺序推断服务端提交顺序。`settings-reread-remount` 在任何主动刷新前捕获并扣住自动 GET，验证重挂载及第三次仅改实验开关的请求体，另覆盖重读失败和 PATCH/GET 两种跨字段、账号对照。
+
+临时慢速试听：PersonalPreferences.slow_audition_rate 默认 0.75，候选值由 shared/audio-audition-rates.json 声明。「显示设置」内的音频选项沿用一个保存按钮；未编辑的倍率实时跟随已接纳设置，显式草稿则跨刷新保留，只在编辑该字段时 PATCH/回传它。成功/导入清除草稿；失败保留。App 原有账号代次、PATCH/GET 字段版本与 focus/visibility/30 秒刷新直接覆盖此字段，不增加 Storage 或广播。工作区显式接收 slowAuditionRate；不会改变正在播放的会话。

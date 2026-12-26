@@ -1,11 +1,11 @@
 import { describe, MessageError } from "../../contracts/messages";
 import { diagnostics, safeError } from '../../diagnostics';
-import type { AudioMetadata, PcmChunk } from './local-audio';
-import type { AuditionRequest, AuditionResponse } from './audition-protocol';
+import type { AudioMetadata } from './local-audio';
+import type { AuditionChunk, AuditionRequest, AuditionResponse } from './audition-protocol';
 
 export interface AuditionReader {
-  open(): Promise<AudioMetadata>;
-  read(start: number, end: number): Promise<PcmChunk[]>;
+  open(tempo?: { rate: number; start: number }): Promise<AudioMetadata>;
+  read(start: number, end: number, limit?: number): Promise<AuditionChunk[]>;
   dispose(): void;
 }
 
@@ -40,13 +40,13 @@ export class WorkerAuditionReader implements AuditionReader {
       this.worker.postMessage(message);
     });
   }
-  async open() {
-    const response = await this.request({ type: 'open', file: this.file });
+  async open(tempo?: { rate: number; start: number }) {
+    const response = await this.request({ type: 'open', file: this.file, ...(tempo ? { tempo } : {}) });
     if (response.type !== 'ready') throw new MessageError(describe("media.couldNotInitializeThePlaybackAudioTrack", "试听音轨初始化失败"));
     return response.metadata;
   }
-  async read(start: number, end: number) {
-    const response = await this.request({ type: 'read', start, end });
+  async read(start: number, end: number, limit?: number) {
+    const response = await this.request({ type: 'read', start, end, ...(limit === undefined ? {} : { limit }) });
     if (response.type !== 'pcm') throw new MessageError(describe("media.couldNotReadPlaybackAudio", "试听音频读取失败"));
     return response.chunks;
   }

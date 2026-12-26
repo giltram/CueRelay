@@ -250,6 +250,7 @@ export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, fil
         event.preventDefault();
       }}>
       <canvas ref={canvas} aria-label={mode === 'waveform' ? t("workspaceUi.audioWaveform") : t("workspaceUi.audioSpectrumFrequencyOnTheVerticalAxisBrighter")} />
+      {visible && audition?.phase === 'playing' && audition.rate !== undefined && <span className="audio-audition-rate">{audition.rate}×</span>}
       <AudioCueIntervals cues={cues} selectedId={selectionId} view={view} />
       {selection && <>
         <AudioBoundary point="start" value={selection.start} duration={duration} view={view} pointerTime={pointerBoundaryTime} onChange={onBoundaryChange} onGesture={onBoundaryGesture} historyEpoch={historyEpoch} />

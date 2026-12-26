@@ -47,7 +47,7 @@ def validate_overrides(value):
 def effective_bindings(action, overrides, explicit=None):
     """Old explicit bindings take precedence over new command defaults."""
     bindings = overrides.get(action, DEFAULTS[action]['bindings'])
-    if action in {'smart-split', 'loop-selection', 'undo', 'redo'} | LINE_ACTIONS and action not in overrides:
+    if action in {'smart-split', 'slow-selection', 'loop-selection', 'undo', 'redo'} | LINE_ACTIONS and action not in overrides:
         explicit = explicit if explicit is not None else {binding for values in overrides.values() for binding in values}
         return [binding for binding in bindings if binding not in explicit]
     return bindings

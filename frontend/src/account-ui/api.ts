@@ -8,7 +8,7 @@ export interface Organization { effective_permissions?: import('../contracts/per
 export interface Member { id: number; user_id: number; username: string; role: 'organizer' | 'member'; is_active: boolean }
 export type Overrides = Partial<Record<import('../workspace-ui/timing-shortcuts').TimingShortcut, string[]>>;
 export interface Settings extends PersonalPreferences { handbook_seen: boolean }
-export const createDefaultSettings = (): Settings => ({ language_preference: 'system', handbook_seen: true, show_keyframes: true, show_video_keyframes: true, show_auto_timing: false, shortcut_overrides: {}, audio_display_mode: 'spectrum', mouse_sets_cue_boundary: true });
+export const createDefaultSettings = (): Settings => ({ language_preference: 'system', handbook_seen: true, show_keyframes: true, show_video_keyframes: true, show_auto_timing: false, shortcut_overrides: {}, audio_display_mode: 'spectrum', slow_audition_rate: 0.75, mouse_sets_cue_boundary: true });
 export class ApiError extends MessageError {
   constructor(public code: string, message: MessageValue, public requestId?: string) { super(message); }
 }

@@ -1,3 +1,4 @@
+import slowRates from '../../../shared/audio-audition-rates.json';
 import { shortcutName } from '../i18n/shortcuts';
 import { useMessageState, useLocale } from '../i18n/react';
 import { describe, MessageError } from "../contracts/messages";
@@ -35,6 +36,8 @@ export function PersonalPanel({ request: api, settings, onSettings, imported, on
   // Undefined follows accepted settings; an explicit boolean is a local unsaved edit.
   const [autoTimingDraft, setAutoTimingDraft] = useState<boolean>();
   const showAutoTiming = autoTimingDraft ?? settings.show_auto_timing ?? false;
+  const [slowRateDraft, setSlowRateDraft] = useState<number>();
+  const slowRate = slowRateDraft ?? settings.slow_audition_rate ?? 0.75;
   const [audioMode, setAudioMode] = useState(settings.audio_display_mode);
   const [mouseBoundary, setMouseBoundary] = useState(settings.mouse_sets_cue_boundary);
   const [recording, setRecording] = useState<TimingShortcut | null>(null);
@@ -45,6 +48,7 @@ export function PersonalPanel({ request: api, settings, onSettings, imported, on
     if (!imported) return;
     if (imported.shortcut_overrides !== undefined) { setShortcutDrafts(formatShortcutDrafts(imported.shortcut_overrides)); setRecording(null); }
     if (imported.mouse_sets_cue_boundary !== undefined) setMouseBoundary(imported.mouse_sets_cue_boundary);
+    if (imported.slow_audition_rate !== undefined) setSlowRateDraft(undefined);
     if (imported.audio_display_mode !== undefined) setAudioMode(imported.audio_display_mode);
     if (imported.show_keyframes !== undefined) setShowKeyframes(imported.show_keyframes);
     if (imported.show_video_keyframes !== undefined) setShowVideoKeyframes(imported.show_video_keyframes);
@@ -69,15 +73,19 @@ export function PersonalPanel({ request: api, settings, onSettings, imported, on
       <button disabled={busy}>{t("accountUi.changePassword")}</button>
     </form>
     <form className="account-form" onSubmit={event => { event.preventDefault(); void run(async () => {
+      const slowRateChange = slowRateDraft === undefined ? {} : { slow_audition_rate: slowRateDraft };
       const experimental = autoTimingDraft === undefined ? {} : { show_auto_timing: autoTimingDraft };
-      const result = await api<Settings>('/me/settings', 'PATCH', { audio_display_mode: audioMode, show_keyframes: showKeyframes, show_video_keyframes: showVideoKeyframes, ...experimental });
-      setAudioMode(result.audio_display_mode); setShowKeyframes(result.show_keyframes); setShowVideoKeyframes(result.show_video_keyframes); setAutoTimingDraft(undefined);
-      onSettings({ audio_display_mode: result.audio_display_mode, show_keyframes: result.show_keyframes, show_video_keyframes: result.show_video_keyframes,
+      const result = await api<Settings>('/me/settings', 'PATCH', { audio_display_mode: audioMode, show_keyframes: showKeyframes, show_video_keyframes: showVideoKeyframes, ...experimental, ...slowRateChange });
+      setAudioMode(result.audio_display_mode); setShowKeyframes(result.show_keyframes); setShowVideoKeyframes(result.show_video_keyframes); setAutoTimingDraft(undefined); setSlowRateDraft(undefined);
+      onSettings({ ...(slowRateDraft === undefined ? {} : { slow_audition_rate: result.slow_audition_rate }), audio_display_mode: result.audio_display_mode, show_keyframes: result.show_keyframes, show_video_keyframes: result.show_video_keyframes,
         ...(autoTimingDraft === undefined ? {} : { show_auto_timing: result.show_auto_timing ?? false }) });
     }); }}>
       <h2>{t("accountUi.displaySettings")}</h2>
       <label>{t("accountUi.audioDisplayMode")}<select aria-label={t("accountUi.audioDisplayMode")} value={audioMode} disabled={busy} onChange={event => setAudioMode(event.target.value as Settings['audio_display_mode'])}>
         <option value="spectrum">{t("accountUi.spectrum")}</option><option value="waveform">{t("accountUi.waveform")}</option>
+      </select></label>
+      <label>{t("accountUi.slowAuditionRate")}<select aria-label={t("accountUi.slowAuditionRate")} value={slowRate} disabled={busy} onChange={event => setSlowRateDraft(Number(event.target.value))}>
+        {slowRates.map(rate => <option key={rate} value={rate}>{rate}×</option>)}
       </select></label>
       <label className="personal-checkbox"><input type="checkbox" checked={showKeyframes} disabled={busy} onChange={event => setShowKeyframes(event.target.checked)} />{t("accountUi.showKeyframes")}</label>
       <label className="personal-checkbox"><input type="checkbox" checked={showVideoKeyframes} disabled={busy} onChange={event => setShowVideoKeyframes(event.target.checked)} />{t("accountUi.showVideoKeyframes")}</label>

@@ -20,7 +20,7 @@ Mouse timing and boundary dragging snap to another subtitle boundary, the opposi
 
 **Adjust the audio view:** Scroll to pan, or Shift+scroll to zoom around the pointer. You can also drag the canvas or the horizontal scrollbar. The vertical slider adjusts spectrum intensity or waveform amplitude; double-click it to reset.
 
-**Audio playback and video playback:** `S` / `Space` plays selection audio. `Shift + Space` starts looping the selection; press it again to stop. `Q` / `W` checks just outside the boundaries; `E` / `D` checks the beginning or end of the selection. Video and subtitle preview stay still during audio playback. Use the video play button to review the picture. In fullscreen, Space plays or pauses the video.
+**Audio playback and video playback:** `S` / `Space` plays selection audio. `Shift + Space` starts looping the selection; press it again to stop. `Shift+S` auditions once from the current draft in point to its out point at slow speed; press it again to restart. Pitch is preserved. The default is 0.75×; personal settings offers 0.5×, 0.6×, 0.7×, 0.75×, 0.8× and 0.9×. The rate appears briefly at the top right of the audio timeline during slow output. `S` / `Space` still uses normal speed; video speed is independent. `Q` / `W` checks just outside the boundaries; `E` / `D` checks the beginning or end of the selection. Video and subtitle preview stay still during audio playback. Use the video play button to review the picture. In fullscreen, Space plays or pauses the video.
 
 **While entering text:** Letters and `Enter` enter text instead of running ordinary timing shortcuts. A line break is stored as ASS `\N`. `Tab` toggles timing and text input focus; the alternate Ctrl+Space binding is available in personal settings. Shift+Tab keeps the normal tab order.
 
@@ -48,6 +48,7 @@ The table lists default bindings. `Ctrl` is for Windows/Linux, `Cmd` for macOS; 
 | --- | --- |
 | Commit and move to next line <!-- shortcut:commit --> | `G` / `Enter` / `Numpad Enter` |
 | Play audio selection <!-- shortcut:selection --> | `S` / `Space` |
+| Audition once at slow speed <!-- shortcut:slow-selection --> | `Shift+S` |
 | Start / stop looping audio selection <!-- shortcut:loop-selection --> | `Shift+Space` |
 | Play 500 ms before selection <!-- shortcut:before-start --> | `Q` |
 | Play 500 ms after selection <!-- shortcut:after-end --> | `W` |

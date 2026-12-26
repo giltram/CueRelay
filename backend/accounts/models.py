@@ -19,6 +19,7 @@ class PersonalSettings(models.Model):
     user = models.OneToOneField(User, primary_key=True, on_delete=models.PROTECT)
     shortcut_overrides = models.JSONField(default=dict)
     audio_display_mode = models.CharField(max_length=8, choices=AudioDisplayMode, default=AudioDisplayMode.SPECTRUM)
+    slow_audition_rate = models.FloatField(default=0.75)
     language_preference = models.CharField(max_length=16, default='system')
     mouse_sets_cue_boundary = models.BooleanField(default=True)
     show_keyframes = models.BooleanField(default=True)
@@ -27,7 +28,8 @@ class PersonalSettings(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        constraints = [models.CheckConstraint(condition=models.Q(audio_display_mode__in=AudioDisplayMode.values), name='accounts_valid_audio_display_mode')]
+        constraints = [models.CheckConstraint(condition=models.Q(audio_display_mode__in=AudioDisplayMode.values), name='accounts_valid_audio_display_mode'),
+                       models.CheckConstraint(condition=models.Q(slow_audition_rate__in=[0.5, 0.6, 0.7, 0.75, 0.8, 0.9]), name='accounts_valid_slow_audition_rate')]
 
 
 class LoginAttempt(models.Model):
