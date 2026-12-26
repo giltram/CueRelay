@@ -1,0 +1,38 @@
+{
+  "suite": "backend",
+  "browser": "chromium",
+  "port": 64116,
+  "envFile": false,
+  "keepdb": false,
+  "retries": 0,
+  "run": "/private/tmp/cuerelay-aux-media-failures-backend-chromium-f7nkqslq",
+  "entries": null,
+  "feature_specialist": null,
+  "production_app": false,
+  "webkit_driver": null,
+  "default_cache_before": {},
+  "exit": 1,
+  "seconds": 1069.889219500008,
+  "stop": 0,
+  "status": 3,
+  "postmaster_pid_exists": false,
+  "source_unchanged": true,
+  "default_cache_after": {},
+  "default_cache_unchanged": true,
+  "django": {
+    "run": 417,
+    "failures": [],
+    "errors": [
+      "test_workspace_draft_leave (browser_tests.regression.WorkspaceRegressionTests.test_workspace_draft_leave)",
+      "test_workspace_merge_project (browser_tests.regression.WorkspaceRegressionTests.test_workspace_merge_project)",
+      "test_workspace_post_processing_project (browser_tests.regression.WorkspaceRegressionTests.test_workspace_post_processing_project)",
+      "test_workspace_protects_deleted_history_styles (browser_tests.regression.WorkspaceRegressionTests.test_workspace_protects_deleted_history_styles)",
+      "test_workspace_saves_after_style_changes (browser_tests.regression.WorkspaceRegressionTests.test_workspace_saves_after_style_changes)",
+      "test_workspace_time_shift_project (browser_tests.regression.WorkspaceRegressionTests.test_workspace_time_shift_project)",
+      "test_media (browser_tests.platforms.PlatformRegressionTests.test_media)",
+      "test_specialists (browser_tests.platforms.PlatformRegressionTests.test_specialists)"
+    ],
+    "skipped": [],
+    "unexpected_successes": []
+  }
+}

@@ -35,16 +35,21 @@ export function qcFixCatalog(document: AssDocument, issues: readonly QcIssue[], 
   const seen = new Set<string>();
   let skipped = 0;
   const rows = new Map(document.cues.map(cue => [cue.id, cue]));
-  const projections = new Map<string, ReturnType<typeof qcText>>();
+  const projections = new Map<string, { projection: ReturnType<typeof qcText>; starts: Map<number, number>; ends: Map<number, number> }>();
   for (const issue of issues) {
     if (!rules.enabled[issue.type as keyof QcRules['enabled']] || issue.cueIds.length !== 1) continue;
     const cueId = issue.cueIds[0], cue = rows.get(cueId);
     if (!cue) continue;
-    const projection = projections.get(cueId) ?? qcText(cue.text);
-    projections.set(cueId, projection);
-    const { text, offsets, ends, hardSpaces } = projection;
+    let indexed = projections.get(cueId);
+    if (!indexed) {
+      const projection = qcText(cue.text);
+      indexed = { projection, starts: new Map(projection.offsets.map((offset, i) => [offset, i])), ends: new Map(projection.ends.map((offset, i) => [offset, i])) };
+      projections.set(cueId, indexed);
+    }
+    const { projection, starts, ends } = indexed;
+    const { text, hardSpaces } = projection;
     for (const [index, finding] of (issue.evidence ?? []).entries()) {
-      const start = offsets.indexOf(finding.start), last = ends.indexOf(finding.end), end = last + 1;
+      const start = starts.get(finding.start) ?? -1, last = ends.get(finding.end) ?? -1, end = last + 1;
       if (start < 0 || last < start || cue.text.slice(finding.start, finding.end) !== finding.evidence) { skipped++; continue; }
       const before = text.slice(start, end);
       const add = (kind: FixKind, edits: Edit[]) => {
@@ -53,8 +58,13 @@ export function qcFixCatalog(document: AssDocument, issues: readonly QcIssue[], 
         if (!edits.length || seen.has(key)) return;
         seen.add(key);
         const after = applyVisible(before, edits.map(edit => ({ ...edit, start: edit.start - start, end: edit.end - start })));
-        const expected = applyVisible(text, edits);
-        if (qcText(applySource(cue.text, projection, edits)).text !== expected) { skipped++; return; }
+        // Edits cannot insert braces/backslashes. Only their boundary neighbours can
+        // form new ASS escapes; include preserved blocks between visible units too.
+        // Avoid rebuilding/reprojecting the whole row for every individual hit.
+        const left = Math.max(0, edits[0].start - 1), right = Math.min(text.length, edits.at(-1)!.end + 1);
+        const rawStart = projection.offsets[left], rawEnd = projection.ends[right - 1];
+        const expected = applyVisible(text.slice(left, right), edits.map(edit => ({ ...edit, start: edit.start - left, end: edit.end - left })));
+        if (qcText(applySource(cue.text, projection, edits, rawStart, rawEnd)).text !== expected) { skipped++; return; }
         fixes.push({ id: `${issue.id}:${index}:${kind}`, cueId, issueId: issue.id, kind, start, end, before, after, edits });
       };
       const remove = (from: number, to: number): Edit[] => Array.from({ length: to - from }, (_, i) => ({ start: from + i, end: from + i + 1, value: '' }));
@@ -94,8 +104,8 @@ function applyVisible(text: string, edits: readonly Edit[]) {
   return parts.join('') + text.slice(end);
 }
 
-function applySource(source: string, { offsets, ends }: ReturnType<typeof qcText>, edits: readonly Edit[]) {
-  let rawEnd = 0; const parts: string[] = [];
+function applySource(source: string, { offsets, ends }: ReturnType<typeof qcText>, edits: readonly Edit[], rawStart = 0, rawLimit = source.length) {
+  let rawEnd = rawStart; const parts: string[] = [];
   for (const edit of edits) {
     parts.push(source.slice(rawEnd, offsets[edit.start]), edit.value);
     // Remove visible units separately, preserving ASS blocks between them.
@@ -104,7 +114,7 @@ function applySource(source: string, { offsets, ends }: ReturnType<typeof qcText
       parts.push(source.slice(rawEnd, offsets[at])); rawEnd = ends[at];
     }
   }
-  return parts.join('') + source.slice(rawEnd);
+  return parts.join('') + source.slice(rawEnd, rawLimit);
 }
 
 /** Preview and application use this same immutable result; no rematching of output. */

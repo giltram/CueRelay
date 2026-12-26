@@ -1,0 +1,820 @@
+{
+  "baseline": "73d13fbc6939bf788d02bc475b2b5ac579bb73a3",
+  "isolationRoot": "/private/tmp/cuerelay-review-fixes-aacrj5fp",
+  "unit": {
+    "files": 93,
+    "tests": 895,
+    "exit": 0,
+    "log": "unit-complete.log"
+  },
+  "build": {
+    "exit": 0,
+    "command": "npm run build",
+    "includes": [
+      "i18n:check",
+      "tsc --noEmit",
+      "vite build"
+    ],
+    "log": "build-complete.log"
+  },
+  "browser": {
+    "qc": {
+      "checks": [
+        "155 full-document rows, hidden/unmounted scope, defaults, cancel, preview, one-step history, draft/selection/video and manual save",
+        "linked timing drafts survive text repair and its undo",
+        "stale document and late inspection withhold repair actions",
+        "single edge-space / 首尾空格",
+        "single repeated-space / 连续空格",
+        "single tab / 字幕含 Tab",
+        "single edge-space / 特殊空格",
+        "single invisible-character / 零宽及不可见字符",
+        "single redundant-break / 多余换行",
+        "single mixed-punctuation / 中英文标点混用",
+        "term exact-variant full scope, cross-tag replacement, case/boundary protection and ambiguous translations",
+        "QC credential label replacement: real text, filtered multi-selection, apply/undo/redo diagnostic export and IndexedDB",
+        "unavailable glossary blocks fixes, retry restores actions, recheck and undo use actual report state",
+        "ASS repair keeps export phase and format, requires manual continue",
+        "SRT repair keeps export phase and format, requires manual continue",
+        "late validation rejects permission",
+        "late validation rejects rules",
+        "late validation rejects terms",
+        "late validation rejects navigate",
+        "late validation rejects reenter",
+        "late validation rejects account",
+        "format rejection preserves document and draft, no history edit",
+        "unverified write gate",
+        "readonly write gate",
+        "TXT filling write gate",
+        "disabled write gate",
+        "English 390px dialog and keyboard cancellation"
+      ]
+    },
+    "filters": {
+      "artifacts": "/private/tmp/cuerelay-review-fixes-aacrj5fp/tmp/cuerelay-cue-filters-ICRcaO",
+      "checks": [
+        "style OR/column AND, zero selection, option search isolation, active accessibility and no seek",
+        "selects 240 virtual results; bulk time shift and save preserve all 480 events and source order",
+        "hidden selection pruned, visible Shift range, editing row retained with focus/draft until leaving",
+        "scoped find/replace excludes hidden rows and freezes targets; full 480-row save and downloaded ASS",
+        "keyboard/Escape/light dismiss/IME and independent pointer column resizing",
+        "G advances through full document, reveals hidden target by clearing filters, undo restores timing/selection",
+        "visible-tag/escape emptiness AND contains, clear preserves draft, hidden QC/undo targets revealed, bulk style/clipboard/delete/insert remain scoped, TXT full target list",
+        "QC/glossary coexist, new instance reset, English narrow viewport and reachable horizontally scrolling actions"
+      ]
+    },
+    "audio": {
+      "browser": "151.0.7922.34",
+      "artifacts": "/private/tmp/cuerelay-review-fixes-aacrj5fp/tmp/cuerelay-audition-KA01Vf",
+      "offline": [
+        {
+          "start": 0.01,
+          "end": 0.011,
+          "outside": 0,
+          "error": 0
+        },
+        {
+          "start": 1.99,
+          "end": 2.03,
+          "outside": 0,
+          "error": 0
+        },
+        {
+          "start": 0.123,
+          "end": 15.123,
+          "outside": 0,
+          "error": 0
+        }
+      ],
+      "slowOffline": [
+        {
+          "rate": 0.5,
+          "sourceSeconds": 7.123000000000001,
+          "outputSeconds": 14.246000000000002,
+          "frequency": 439.98056050542687,
+          "discontinuity": 0.014396926388144493,
+          "outside": 0,
+          "stereoError": 0
+        },
+        {
+          "rate": 0.6,
+          "sourceSeconds": 7.123000000000001,
+          "outputSeconds": 11.87166666666667,
+          "frequency": 440.046799264583,
+          "discontinuity": 0.014402361586689949,
+          "outside": 0,
+          "stereoError": 0
+        },
+        {
+          "rate": 0.7,
+          "sourceSeconds": 7.123000000000001,
+          "outputSeconds": 10.175714285714289,
+          "frequency": 440.08317515620513,
+          "discontinuity": 0.014402288943529129,
+          "outside": 0,
+          "stereoError": 0
+        },
+        {
+          "rate": 0.75,
+          "sourceSeconds": 7.123000000000001,
+          "outputSeconds": 9.497333333333335,
+          "frequency": 440.02281502281505,
+          "discontinuity": 0.014396926388144493,
+          "outside": 0,
+          "stereoError": 0
+        },
+        {
+          "rate": 0.8,
+          "sourceSeconds": 7.123000000000001,
+          "outputSeconds": 8.90375,
+          "frequency": 439.9085011258883,
+          "discontinuity": 0.014402154833078384,
+          "outside": 0,
+          "stereoError": 0
+        },
+        {
+          "rate": 0.9,
+          "sourceSeconds": 7.123000000000001,
+          "outputSeconds": 7.914444444444445,
+          "frequency": 439.9413910278393,
+          "discontinuity": 0.01440227311104536,
+          "outside": 0,
+          "stereoError": 0
+        }
+      ],
+      "slowTail": [
+        {
+          "duration": 3,
+          "lastSample": 0.125,
+          "outside": 0
+        },
+        {
+          "duration": 3.003,
+          "lastSample": 0.125,
+          "outside": 0
+        }
+      ],
+      "stall": {
+        "before": 0.22933333333333333,
+        "after": 0.30933333333333335,
+        "out": 0.25,
+        "peak": 0.125,
+        "afterOutPeak": 0,
+        "blocks": 172,
+        "phase": "finished"
+      },
+      "liveEnd": [
+        {
+          "originalEnd": 1200,
+          "finalEnd": 650,
+          "insideError": 0,
+          "insideFrames": 31104,
+          "firstMismatch": null,
+          "afterOutPeak": 0,
+          "phase": "finished"
+        },
+        {
+          "originalEnd": 800,
+          "finalEnd": 1200,
+          "insideError": 0,
+          "insideFrames": 57503,
+          "firstMismatch": null,
+          "afterOutPeak": 0,
+          "phase": "finished"
+        }
+      ],
+      "slowWorker": [
+        {
+          "edit": "none",
+          "latencyMs": 126.23500001430511,
+          "duration": 4,
+          "audibleSeconds": 3.9999583333333333,
+          "frequency": 440.002412293927,
+          "positionAtTwoSeconds": 11502.5,
+          "adjacentToneRatio": 0.00046546715809232353,
+          "afterOut": 0,
+          "stereoError": 0.12523804605007172,
+          "discontinuity": 0.007212023716419935,
+          "phase": "finished",
+          "finalPosition": 13000
+        },
+        {
+          "edit": "shorten",
+          "latencyMs": 136.24500000476837,
+          "duration": 2,
+          "audibleSeconds": 1.9999791666666669,
+          "frequency": 440.5606546372064,
+          "positionAtTwoSeconds": 11500,
+          "adjacentToneRatio": 0.0011621238743531094,
+          "afterOut": 0,
+          "stereoError": 0.12523804605007172,
+          "discontinuity": 0.007223853632240207,
+          "phase": "finished",
+          "finalPosition": 11500
+        },
+        {
+          "edit": "extend",
+          "latencyMs": 116.76999998092651,
+          "duration": 5.333333333333333,
+          "audibleSeconds": 5.333312500000001,
+          "frequency": 439.8719150645904,
+          "positionAtTwoSeconds": 11502.5,
+          "adjacentToneRatio": 6.144962855246563e-06,
+          "afterOut": 0,
+          "stereoError": 0,
+          "discontinuity": 0.007232002739328891,
+          "phase": "finished",
+          "finalPosition": 14000
+        }
+      ],
+      "lifecycle": true,
+      "loopSelection": true,
+      "liveBoundaryEdits": true,
+      "workbench": true,
+      "shortcutFocus": {
+        "mouseButtons": true,
+        "rightClickFromInput": true,
+        "sliderEnterAndSpace": true,
+        "nativeTabActivation": true,
+        "typingAndComposition": true,
+        "timeButtonsRemoved": true,
+        "errors": []
+      },
+      "slowSettings": true,
+      "dynamicEnd": [
+        {
+          "rate": 1,
+          "mode": "direct",
+          "sameClock": true,
+          "deadline": 50400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 1,
+          "mode": "shrink",
+          "sameClock": true,
+          "deadline": 50400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 1,
+          "mode": "extend",
+          "sameClock": true,
+          "deadline": 74400,
+          "first": 50401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 1,
+          "mode": "live-shrink",
+          "sameClock": true,
+          "deadline": 50400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 1,
+          "mode": "live-extend",
+          "sameClock": true,
+          "deadline": 74400,
+          "first": 50401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.5,
+          "mode": "direct",
+          "sameClock": true,
+          "deadline": 98400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.5,
+          "mode": "shrink",
+          "sameClock": true,
+          "deadline": 98400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.5,
+          "mode": "extend",
+          "sameClock": true,
+          "deadline": 146400,
+          "first": 98401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.5,
+          "mode": "live-shrink",
+          "sameClock": true,
+          "deadline": 98400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.5,
+          "mode": "live-extend",
+          "sameClock": true,
+          "deadline": 146400,
+          "first": 98401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.6,
+          "mode": "direct",
+          "sameClock": true,
+          "deadline": 82400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.6,
+          "mode": "shrink",
+          "sameClock": true,
+          "deadline": 82400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.6,
+          "mode": "extend",
+          "sameClock": true,
+          "deadline": 122400,
+          "first": 82401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.6,
+          "mode": "live-shrink",
+          "sameClock": true,
+          "deadline": 82400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.6,
+          "mode": "live-extend",
+          "sameClock": true,
+          "deadline": 122400,
+          "first": 82401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.7,
+          "mode": "direct",
+          "sameClock": true,
+          "deadline": 70971,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.7,
+          "mode": "shrink",
+          "sameClock": true,
+          "deadline": 70971,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.7,
+          "mode": "extend",
+          "sameClock": true,
+          "deadline": 105257,
+          "first": 70972,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.7,
+          "mode": "live-shrink",
+          "sameClock": true,
+          "deadline": 70971,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.7,
+          "mode": "live-extend",
+          "sameClock": true,
+          "deadline": 105257,
+          "first": 70972,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.75,
+          "mode": "direct",
+          "sameClock": true,
+          "deadline": 66400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.75,
+          "mode": "shrink",
+          "sameClock": true,
+          "deadline": 66400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.75,
+          "mode": "extend",
+          "sameClock": true,
+          "deadline": 98400,
+          "first": 66401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.75,
+          "mode": "live-shrink",
+          "sameClock": true,
+          "deadline": 66400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.75,
+          "mode": "live-extend",
+          "sameClock": true,
+          "deadline": 98400,
+          "first": 66401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.8,
+          "mode": "direct",
+          "sameClock": true,
+          "deadline": 62400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.8,
+          "mode": "shrink",
+          "sameClock": true,
+          "deadline": 62400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.8,
+          "mode": "extend",
+          "sameClock": true,
+          "deadline": 92400,
+          "first": 62401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.8,
+          "mode": "live-shrink",
+          "sameClock": true,
+          "deadline": 62400,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.8,
+          "mode": "live-extend",
+          "sameClock": true,
+          "deadline": 92400,
+          "first": 62401,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.9,
+          "mode": "direct",
+          "sameClock": true,
+          "deadline": 55733,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.9,
+          "mode": "shrink",
+          "sameClock": true,
+          "deadline": 55733,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.9,
+          "mode": "extend",
+          "sameClock": true,
+          "deadline": 82400,
+          "first": 55734,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        },
+        {
+          "rate": 0.9,
+          "mode": "live-shrink",
+          "sameClock": true,
+          "deadline": 55733,
+          "first": -1,
+          "before": 0,
+          "after": 0,
+          "extended": 0
+        },
+        {
+          "rate": 0.9,
+          "mode": "live-extend",
+          "sameClock": true,
+          "deadline": 82400,
+          "first": 55734,
+          "before": 0.5,
+          "after": 0,
+          "extended": 0.5
+        }
+      ]
+    },
+    "allExit": 0
+  },
+  "realBackend": {
+    "run": "/private/tmp/cuerelay-aux-media-failures-full-chromium-3zi7jikx",
+    "entries": [
+      "test_qc_fixes_workspace",
+      "test_qc_rules",
+      "test_qc_rules_races",
+      "test_filtered_document_persistence"
+    ],
+    "exit": 0,
+    "seconds": 62.38247420906555,
+    "source_unchanged": true,
+    "default_cache_unchanged": true,
+    "django": {
+      "run": 4,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "unexpected_successes": []
+    }
+  },
+  "scenarios": [
+    {
+      "entry": "test_qc_fixes_workspace",
+      "scenario": "qc explicit text repair keeps draft history and export phase before manual persistence",
+      "exit": 0,
+      "seconds": 14.494238166953437
+    },
+    {
+      "entry": "test_qc_rules",
+      "scenario": "qc rules settings isolate organization snapshots and invalidate editing and export reports with complete glossary",
+      "exit": 0,
+      "seconds": 17.15686799993273
+    },
+    {
+      "entry": "test_qc_rules_races",
+      "scenario": "qc late inspection and glossary reads cannot override newer rules or revoked project access",
+      "exit": 0,
+      "seconds": 13.723588332999498
+    },
+    {
+      "entry": "test_filtered_document_persistence",
+      "scenario": "filtered project edits persist full document and export hidden events unchanged",
+      "exit": 0,
+      "seconds": 14.704284792067483
+    }
+  ],
+  "performance": [
+    {
+      "hits": 1024,
+      "before": [
+        30.442707999999996,
+        28.343707999999992,
+        29.16662500000001
+      ],
+      "after": [
+        3.0702920000000233,
+        1.7733750000000157,
+        1.3632499999999936
+      ],
+      "beforeMedian": 29.16662500000001,
+      "afterMedian": 1.7733750000000157
+    },
+    {
+      "hits": 2048,
+      "before": [
+        104.94587499999997,
+        100.80599999999998,
+        101.200084
+      ],
+      "after": [
+        2.2727910000000406,
+        3.084959000000026,
+        2.127040999999963
+      ],
+      "beforeMedian": 101.200084,
+      "afterMedian": 2.2727910000000406
+    },
+    {
+      "hits": 4096,
+      "before": [
+        398.6536249999999,
+        425.24012500000003,
+        399.74137500000006
+      ],
+      "after": [
+        5.602917000000048,
+        5.173499999999876,
+        4.726999999999862
+      ],
+      "beforeMedian": 399.74137500000006,
+      "afterMedian": 5.173499999999876
+    },
+    {
+      "hits": 8192,
+      "before": [
+        1731.461416,
+        1682.6081249999997,
+        1680.2891249999993
+      ],
+      "after": [
+        10.356041999999889,
+        9.083666000000449,
+        10.596792000000278
+      ],
+      "beforeMedian": 1682.6081249999997,
+      "afterMedian": 10.356041999999889
+    }
+  ],
+  "dependencies": {
+    "before": {
+      "files": 342,
+      "edges": 1195,
+      "sorted": 342,
+      "reverse": [],
+      "unresolved": []
+    },
+    "after": {
+      "files": 342,
+      "edges": 1195,
+      "sorted": 342,
+      "reverse": [],
+      "unresolved": []
+    },
+    "added": [],
+    "removed": []
+  },
+  "originalReviewUnchanged": true,
+  "originalReviewHashes": {
+    "docs/reviews/code-review-incremental-d821afa-73d13fb.md": "4920f95eb96f2aae68c22ae1c2b8076523cd76f2ed8829600aab79ac6378be93",
+    "docs/reviews/code-review-incremental-d821afa-73d13fb/scope.json": "0c0c08a51985f14591dd26b40d41e4ba9290958e158e37b3752461499f5cab78",
+    "docs/reviews/code-review-incremental-d821afa-73d13fb/results.json": "9db1463dd39928aa1dd964c706dd08b608cd9b903a329d4b1ae4812c8ae0529b",
+    "docs/reviews/code-review-incremental-d821afa-73d13fb/probes.md": "b68f44c45e1171f02a84069daef5285e954e57fd59508130902eb1b45b5f0b36"
+  },
+  "testedSourceHashes": {
+    "docs/architecture.md": "ef44987af4238ef6ae540bc9e502a4f6fe3a859d10c33483f0e578079ac852f5",
+    "frontend/browser-tests/audio-audition.mjs": "44cbd3382a2617feddde3b355990fac34aaf840dbc68eb04f0888dd26a429693",
+    "frontend/browser-tests/qc-fixes.mjs": "fb7aca819400903b69de8d98cdeee5e3eaf591141b7c9cbdc42488295b26db9c",
+    "frontend/src/contracts/batch-edit.ts": "5cbe0042a507327d78921258cd561ae7d00ca6357d8fa894456dca37b7ece553",
+    "frontend/src/diagnostics/README.md": "ecbad87a9070265822bf74c5b20b483f6f1067cc0b41f63b45f9454a93928b52",
+    "frontend/src/diagnostics/export.ts": "542b8979750a1e31705785bf77f74220732cea5e7191c8fb961ab2ab447b06e4",
+    "frontend/src/diagnostics/safety.ts": "84cc33338da63d34c3ed231e393f3a74515a58ee05b22dff53d412aef9d46974",
+    "frontend/src/handbook-ui/handbook.en.md": "33fd4d2a97ffa84fc5d949a5aef936c52a02cd24e8a666e1d085869336ff26cc",
+    "frontend/src/handbook-ui/handbook.md": "8d7445f07170400217c33d0774f59fc9aab7ee4fe4e4e6ac7a7e62ccfe07e854",
+    "frontend/src/media/audio/README.md": "34fec570497807e440d1b2cd1bc73be71bba7943e435fdbcd9bb1511bc563a65",
+    "frontend/src/media/audio/audition-controller.test.ts": "32500dbe480ce3a08351f91b9cb161175da31ea8d338a5308e594f2d7d131072",
+    "frontend/src/media/audio/audition-controller.ts": "98208fcafc5b10d7f2f229d2ec68a5e56594c526f422baab692a15b39375ca6b",
+    "frontend/src/subtitle-qc/README.md": "e4b4df10da4646ee97e3f60a3e743f29f47c6880f42650385da1655d896f6d0e",
+    "frontend/src/subtitle-qc/check-subtitles.ts": "fbb0771ca5dd7caafbea12830984252359a08db0ef13763c9dff1e3e52173912",
+    "frontend/src/subtitle-qc/plan-fixes.test.ts": "cdb55b402ffdde23034c55f2070acabee67b9d551393925285b4317197c3f9d6",
+    "frontend/src/subtitle-qc/plan-fixes.ts": "652888e1bf302d55eafb5616fe674f6573c55cf133b5203e490d8c22c18ed654",
+    "frontend/src/workspace-ui/EditorWorkbench.tsx": "de524e483ba46828b8ece18df6193adbd83759248b7fc003c0fa8d8beac56112",
+    "frontend/src/workspace-ui/QcFixActions.tsx": "755aa5285ce07c1f1e7d06b8da2110040e9d9da9a2b2882802f37f274ca93a68",
+    "frontend/src/workspace-ui/README.md": "f37d0912af3dddee4ba9fe77f1aaac00254d27953f8f14299c80fb4be775fd49",
+    "frontend/src/workspace-ui/SubtitleQcPanel.tsx": "ca6dd0ee71aed6c48a0025264107b64eb64ed7c00f120678f70bf8d3f33cae2c",
+    "frontend/src/workspace-ui/batch-diagnostics.test.ts": "91b406b6cd746eaf339e0b3d7374ba447dbf333cf8d13bf5ac37a104ee8a5d9d",
+    "frontend/src/workspace-ui/use-subtitle-qc.ts": "420322f5e09bb3af97b7906ad3e5527419cf93deaf71e92fa831dae02aac8feb",
+    "frontend/browser-tests/audio-audition-end-checks.mjs": "890d4c249e24deb6bd856dd2b168352e08e98afea67327ef233c734a5d22ceaf"
+  },
+  "cleanup": {
+    "matchingProcesses": [],
+    "testPortFree": true,
+    "clusters": [
+      {
+        "run": "/private/tmp/cuerelay-aux-media-failures-full-chromium-47inzhzo",
+        "exit": 1,
+        "stop": 0,
+        "status": 3,
+        "postmaster_pid_exists": false,
+        "source_unchanged": true,
+        "default_cache_unchanged": true,
+        "django": {
+          "run": 4,
+          "failures": [],
+          "errors": [
+            "test_qc_fixes_workspace (browser_tests.regression.WorkspaceRegressionTests.test_qc_fixes_workspace)",
+            "test_qc_rules (browser_tests.regression.WorkspaceRegressionTests.test_qc_rules)",
+            "test_qc_rules_races (browser_tests.regression.WorkspaceRegressionTests.test_qc_rules_races)",
+            "test_filtered_document_persistence (browser_tests.regression.WorkspaceRegressionTests.test_filtered_document_persistence)"
+          ],
+          "skipped": [],
+          "unexpected_successes": []
+        },
+        "databasesAfter": [
+          "postgres",
+          "template0",
+          "template1"
+        ]
+      },
+      {
+        "run": "/private/tmp/cuerelay-aux-media-failures-full-chromium-3zi7jikx",
+        "exit": 0,
+        "stop": 0,
+        "status": 3,
+        "postmaster_pid_exists": false,
+        "source_unchanged": true,
+        "default_cache_unchanged": true,
+        "django": {
+          "run": 4,
+          "failures": [],
+          "errors": [],
+          "skipped": [],
+          "unexpected_successes": []
+        },
+        "databasesAfter": [
+          "postgres",
+          "template0",
+          "template1"
+        ]
+      }
+    ]
+  },
+  "notCovered": [
+    "完整75场景/25专项与全部后端340项未重跑",
+    "Firefox/WebKit、真实长片主观听感、线上并发/部署混用",
+    "依赖扫描不分析计算导入、第三方内部或隐式运行时关系"
+  ],
+  "notes": [
+    "首轮浏览器缺少隔离HOME的Chromium路径，已引用已安装浏览器并清理失败轮集群。",
+    "新增测试的Promise.withResolvers不符合当前TS库目标，已改普通Promise。",
+    "慢放尾段在安全上下文内10ms交叉淡化；普通速度维持原直连路径。采集夹具只拦截最终destination以保留内部增益链。",
+    "较早失败日志保留；最终串行专项保留原全部音频断言并通过，无测试重试配置。"
+  ]
+}

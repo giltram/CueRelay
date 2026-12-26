@@ -8,12 +8,13 @@ import type { AudioMetadata, PcmChunk } from './local-audio';
 const metadata: AudioMetadata = { sampleRate: 48000, channels: 2, codec: 'mp4a.40.2', firstTimestamp: 0, endTimestamp: 36000 };
 function audioClock() {
   const nodes: any[] = [];
-  const gain = { cancelScheduledValues: vi.fn(), setValueAtTime: vi.fn() };
+  const gain = { cancelScheduledValues: vi.fn(), setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn() };
+  let outputs = 0;
   const output = { gain, connect: vi.fn(), disconnect: vi.fn() };
   const context = {
     currentTime: 10, state: 'running', destination: {},
     resume: vi.fn().mockResolvedValue(undefined), close: vi.fn().mockResolvedValue(undefined),
-    createGain: () => output,
+    createGain: () => outputs++ === 0 ? output : { gain: { cancelScheduledValues: vi.fn(), setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn() }, connect: vi.fn(), disconnect: vi.fn() },
     createBuffer: vi.fn((channels: number, length: number, sampleRate: number) => {
       const data = Array.from({ length: channels }, () => new Float32Array(length));
       return { getChannelData: (i: number) => data[i], length, sampleRate, data };
@@ -291,10 +292,10 @@ describe('independent audition session', () => {
 
 describe('one-shot slow audition clock', () => {
   it('maps elapsed output time to source time, rescales deadlines and releases on completion', async () => {
-    const { context, gain } = audioClock(); const source = reader();
-    const controller = new AudioAuditionController(() => source, vi.fn(), () => context);
+    const { context, gain } = audioClock(); const sources: AuditionReader[] = [];
+    const controller = new AudioAuditionController(() => { const source = reader(); sources.push(source); return source; }, vi.fn(), () => context);
     await controller.start({ start: 10000, end: 13000 }, true, { rate: .75 });
-    expect(source.open).toHaveBeenCalledWith({ rate: .75, start: 10 });
+    expect(sources[0].open).toHaveBeenCalledWith({ rate: .75, start: 10 });
     expect(gain.setValueAtTime).toHaveBeenLastCalledWith(0, 14.05);
     expect(controller.state.rate).toBeUndefined();
     Object.assign(context, { currentTime: 12.05 }); vi.advanceTimersByTime(25); await flush();
@@ -307,7 +308,7 @@ describe('one-shot slow audition clock', () => {
     Object.assign(context, { currentTime: 13 }); vi.advanceTimersByTime(25); await flush();
     Object.assign(context, { currentTime: 15.4 }); vi.advanceTimersByTime(25); await flush();
     expect(controller.state).toMatchObject({ phase: 'finished', position: 14000 });
-    expect(controller.state.rate).toBeUndefined(); expect(source.dispose).toHaveBeenCalledOnce();
+    expect(controller.state.rate).toBeUndefined(); expect(sources.every(source => vi.mocked(source.dispose).mock.calls.length === 1)).toBe(true);
     controller.dispose();
   });
   it('restarts from in, replaces slow/normal/loop without retaining speed or a second clock', async () => {
@@ -367,5 +368,195 @@ it('lets the final render quantum drain after its precise gain deadline before d
   expect(controller.state.phase).toBe('playing'); expect(nodes[0].disconnect).not.toHaveBeenCalled();
   Object.assign(context, { currentTime: 10.56 }); vi.advanceTimersByTime(25);
   expect(controller.state.phase).toBe('finished'); expect(nodes[0].disconnect).toHaveBeenCalledOnce();
+  controller.dispose();
+});
+
+it('replaces the unheard slow tail and rejects an old in-flight prefetch without moving the clock', async () => {
+  const { context, nodes, gain } = audioClock(); const sources: AuditionReader[] = [];
+  const controller = new AudioAuditionController(() => { const source = reader(); sources.push(source); return source; }, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 10000 }, true, { rate: .5 });
+  let complete!: (chunks: PcmChunk[]) => void;
+  vi.mocked(sources[0].read).mockImplementationOnce(() => new Promise(resolve => { complete = resolve; }));
+  Object.assign(context, { currentTime: 14.1 }); vi.advanceTimersByTime(25); await flush();
+  const position = controller.getPosition();
+  controller.updateEnd(3000); await flush();
+  expect(controller.getPosition()).toBe(position);
+  expect(sources[0].dispose).toHaveBeenCalledOnce();
+  expect(sources[1].open).toHaveBeenCalledWith({ rate: .5, start: 2.84 });
+  expect(sources[1].read).toHaveBeenCalledWith(2.84, 3, 3);
+  const accepted = nodes.length;
+  complete([{ timestamp: 4, sampleRate: 48000, channels: [Float32Array.of(99)] }]); await flush();
+  expect(nodes).toHaveLength(accepted); expect(controller.state.phase).toBe('playing');
+  controller.updateEnd(4000); await flush();
+  expect(controller.getPosition()).toBe(position);
+  expect(sources).toHaveLength(2); // Extending keeps already-safe PCM and its reader.
+  expect(gain.setValueAtTime.mock.lastCall![1]).toBeCloseTo(18.05);
+  controller.dispose(); expect(sources.every(source => vi.mocked(source.dispose).mock.calls.length === 1)).toBe(true);
+});
+
+it('drops stale slow tail openings on rapid updates and cancellation', async () => {
+  const { context, nodes } = audioClock(); const sources: AuditionReader[] = [];
+  let opened!: (metadata: AudioMetadata) => void;
+  const controller = new AudioAuditionController(() => {
+    const source = reader(); if (sources.length === 1) vi.mocked(source.open).mockImplementation(() => new Promise(resolve => { opened = resolve; }));
+    sources.push(source); return source;
+  }, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 2000 }, true, { rate: .6 });
+  controller.updateEnd(1500); controller.updateEnd(1000); await flush();
+  const accepted = nodes.length;
+  opened(metadata); await flush(); expect(sources[1].read).not.toHaveBeenCalled(); expect(nodes).toHaveLength(accepted);
+  controller.stop(); await flush(); expect(nodes.every(node => node.buffer === null)).toBe(true);
+  expect(controller.state.phase).toBe('idle'); controller.dispose();
+});
+
+it.each(['read', 'resume'])('rebuilds slow preparation after an end edit during pending %s', async pending => {
+  const { context, nodes } = audioClock(); const sources: AuditionReader[] = [];
+  let resolve!: (value: PcmChunk[] | undefined) => void;
+  const gate = { promise: new Promise<any>(done => { resolve = done; }), resolve: (value: PcmChunk[] | undefined) => resolve(value) };
+  if (pending === 'resume') vi.mocked(context.resume).mockReturnValue(gate.promise);
+  const controller = new AudioAuditionController(() => {
+    const source = reader(); if (!sources.length && pending === 'read') vi.mocked(source.read).mockReturnValueOnce(gate.promise);
+    sources.push(source); return source;
+  }, vi.fn(), () => context);
+  const preparing = controller.start({ start: 0, end: 2000 }, true, { rate: .5 }); await flush();
+  controller.updateEnd(1000); gate.resolve(pending === 'read' ? [{ timestamp: 0, sampleRate: 48000, channels: [Float32Array.of(99)] }] : undefined);
+  await preparing;
+  expect(controller.state.phase).toBe('playing');
+  expect(sources).toHaveLength(2); expect(sources[0].dispose).toHaveBeenCalledOnce();
+  expect(sources[1].read).toHaveBeenCalledWith(0, 1, 1);
+  expect(nodes.every(node => !node.buffer.data.some((data: Float32Array) => data.includes(99)))).toBe(true);
+  controller.dispose();
+});
+
+it('moves a slow tail seam forward on the same clock while still before the new boundary context', async () => {
+  const { context } = audioClock(); const sources: AuditionReader[] = [];
+  const controller = new AudioAuditionController(() => { const source = reader(); sources.push(source); return source; }, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 2000 }, true, { rate: .5 });
+  Object.assign(context, { currentTime: 11.8 });
+  const position = controller.getPosition(); controller.updateEnd(1000); await flush();
+  expect(controller.getPosition()).toBe(position); expect(controller.state.phase).toBe('playing');
+  expect(vi.mocked(sources[1].open).mock.calls[0][0]!.start).toBeCloseTo(.9);
+  controller.dispose();
+});
+
+it('keeps slow windows whose source context precedes a shortened end', async () => {
+  const { context, nodes } = audioClock(); const source = reader();
+  const controller = new AudioAuditionController(() => source, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 10000 }, true, { rate: .5 });
+  const original = [...nodes]; controller.updateEnd(8000); await flush();
+  expect(source.open).toHaveBeenCalledOnce(); expect(source.dispose).not.toHaveBeenCalled();
+  expect(nodes).toEqual(original); expect(controller.getPosition()).toBe(0); controller.dispose();
+});
+
+it('bounds retained slow nodes across repeated pre-render end edits', async () => {
+  const { context, nodes } = audioClock(); const sources: AuditionReader[] = [];
+  const controller = new AudioAuditionController(() => { const source = reader(); sources.push(source); return source; }, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 2000 }, true, { rate: .5 });
+  for (let i = 0; i < 30; i++) {
+    controller.updateEnd(1900 - i * 10); await flush();
+    expect(nodes.filter(node => node.buffer !== null).length).toBeLessThanOrEqual(2);
+    expect(controller.getPosition()).toBe(0); expect(controller.state.phase).toBe('playing');
+  }
+  controller.dispose();
+  expect(nodes.every(node => node.buffer === null)).toBe(true);
+  expect(sources.every(source => vi.mocked(source.dispose).mock.calls.length === 1)).toBe(true);
+});
+
+function deferred<T>() {
+  let resolve!: (value: T) => void, reject!: (error: Error) => void;
+  const promise = new Promise<T>((done, fail) => { resolve = done; reject = fail; });
+  return { promise, resolve, reject };
+}
+
+it.each(['open', 'read'] as const)('keeps the original seam when a second edit overtakes pending %s', async pending => {
+  const { context, nodes } = audioClock(); Object.assign(context, { sampleRate: 48000 });
+  const sources: AuditionReader[] = [], gate = deferred<any>();
+  const controller = new AudioAuditionController(() => {
+    const source = reader();
+    // Real slow readers return output-duration PCM, not source-duration PCM.
+    vi.mocked(source.read).mockImplementation(async (start, end) => [{ timestamp: start, sampleRate: 48000,
+      channels: [new Float32Array(Math.round((end - start) / .5 * 48000)).fill(.5)] }]);
+    if (sources.length === 1) vi.mocked(source[pending]).mockReturnValueOnce(gate.promise);
+    sources.push(source); return source;
+  }, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 2000 }, true, { rate: .5 });
+  Object.assign(context, { currentTime: 11.72 }); controller.updateEnd(1000); await flush();
+  const firstSeam = vi.mocked(sources[1].open).mock.calls[0][0]!.start;
+  Object.assign(context, { currentTime: 11.744 }); const position = controller.getPosition();
+  controller.updateEnd(990); await flush();
+  expect(vi.mocked(sources[2].open).mock.calls[0][0]!.start).toBe(firstSeam);
+  expect(controller.state.phase).toBe('playing'); expect(controller.getPosition()).toBe(position);
+  const accepted = nodes.length; gate.reject(new Error('discarded reader')); await flush();
+  expect(controller.state.phase).toBe('playing'); expect(nodes).toHaveLength(accepted);
+  expect(nodes.filter(node => node.buffer).length).toBeLessThanOrEqual(3);
+  controller.dispose(); expect(nodes.every(node => node.buffer === null)).toBe(true);
+  expect(sources.every(source => vi.mocked(source.dispose).mock.calls.length === 1)).toBe(true);
+});
+
+it.each(['open', 'read'] as const)('fails explicitly when a replacement %s misses the original seam', async pending => {
+  const { context, nodes } = audioClock(); const gate = deferred<any>(); let created = 0;
+  const controller = new AudioAuditionController(() => {
+    const source = reader(); if (created++ === 1) vi.mocked(source[pending]).mockReturnValueOnce(gate.promise);
+    return source;
+  }, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 2000 }, true, { rate: .5 });
+  Object.assign(context, { currentTime: 11.72 }); controller.updateEnd(1000); await flush();
+  Object.assign(context, { currentTime: 11.80 }); vi.advanceTimersByTime(25);
+  expect(controller.state.phase).toBe('error');
+  expect(legacyMessage(controller.state.message)).toContain('预取未及时完成');
+  gate.resolve(pending === 'open' ? metadata : []); await flush();
+  expect(controller.state.phase).toBe('error'); expect(nodes.every(node => node.buffer === null)).toBe(true);
+  controller.dispose();
+});
+
+it.each(['open', 'read'] as const)('isolates stale preparation %s success and rejection while preserving current errors', async pending => {
+  for (const outcome of ['success', 'rejection', 'current-error', 'cancel'] as const) {
+    const { context, nodes } = audioClock(), gate = deferred<any>(); const sources: AuditionReader[] = [];
+    const controller = new AudioAuditionController(() => {
+      const source = reader();
+      if (!sources.length) vi.mocked(source[pending]).mockReturnValueOnce(gate.promise);
+      else if (outcome === 'current-error') vi.mocked(source.read).mockRejectedValueOnce(new Error('current decode failed'));
+      sources.push(source); return source;
+    }, vi.fn(), () => context);
+    const ready = controller.start({ start: 0, end: 2000 }, true, { rate: .5 }); await flush();
+    controller.updateEnd(1000);
+    if (outcome === 'cancel') controller.stop();
+    if (outcome === 'success') gate.resolve(pending === 'open' ? metadata : []);
+    else gate.reject(new Error('discarded suffix failed'));
+    await ready;
+    expect(controller.state.phase).toBe(outcome === 'cancel' ? 'idle' : outcome === 'current-error' ? 'error' : 'playing');
+    if (outcome === 'current-error') expect(legacyMessage(controller.state.message)).toContain('current decode failed');
+    if (outcome !== 'cancel') expect(sources[1].read).toHaveBeenCalledWith(0, 1, 1);
+    controller.dispose(); expect(nodes.every(node => node.buffer === null)).toBe(true);
+    expect(sources.every(source => vi.mocked(source.dispose).mock.calls.length === 1)).toBe(true);
+  }
+});
+
+it('does not discard a real resume rejection together with stale preparation', async () => {
+  const { context } = audioClock(), reading = deferred<PcmChunk[]>(), resumed = deferred<void>(); let created = 0;
+  vi.mocked(context.resume).mockReturnValue(resumed.promise);
+  const controller = new AudioAuditionController(() => {
+    const source = reader(); if (!created++) vi.mocked(source.read).mockReturnValueOnce(reading.promise);
+    return source;
+  }, vi.fn(), () => context);
+  const ready = controller.start({ start: 0, end: 2000 }, true, { rate: .5 }); await flush();
+  controller.updateEnd(1000); reading.reject(new Error('stale decode')); resumed.reject(new Error('real context failure'));
+  await ready;
+  expect(controller.state.phase).toBe('error'); expect(legacyMessage(controller.state.message)).toContain('real context failure');
+  controller.dispose();
+});
+
+it.each([10, 20, 80])('rebuilds a %ims end during start lead time but still enforces the original origin', async end => {
+  const { context, gain, nodes } = audioClock(); const sources: AuditionReader[] = [], gate = deferred<PcmChunk[]>();
+  const controller = new AudioAuditionController(() => {
+    const source = reader(); if (sources.length === 1) vi.mocked(source.read).mockReturnValueOnce(gate.promise);
+    sources.push(source); return source;
+  }, vi.fn(), () => context);
+  await controller.start({ start: 0, end: 2000 }, true, { rate: .5 });
+  Object.assign(context, { currentTime: 10.0026666667 }); controller.updateEnd(end); await flush();
+  expect(controller.state.phase).toBe('playing'); expect(sources[1].open).toHaveBeenCalledWith({ rate: .5, start: 0 });
+  expect(gain.setValueAtTime.mock.lastCall![1]).toBeCloseTo(10.05 + end / 500);
+  Object.assign(context, { currentTime: 10.051 }); gate.resolve([]); await flush();
+  expect(controller.state.phase).toBe('error'); expect(nodes.every(node => node.buffer === null)).toBe(true);
   controller.dispose();
 });

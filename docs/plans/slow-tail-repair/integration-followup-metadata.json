@@ -1,0 +1,29 @@
+{
+  "suite": "backend",
+  "browser": "chromium",
+  "port": 57453,
+  "envFile": false,
+  "keepdb": false,
+  "retries": 0,
+  "run": "/private/tmp/cuerelay-aux-media-failures-backend-chromium-k2dv9m3f",
+  "entries": null,
+  "feature_specialist": null,
+  "production_app": false,
+  "webkit_driver": null,
+  "default_cache_before": {},
+  "exit": 0,
+  "seconds": 265.64489533298183,
+  "stop": 0,
+  "status": 3,
+  "postmaster_pid_exists": false,
+  "source_unchanged": true,
+  "default_cache_after": {},
+  "default_cache_unchanged": true,
+  "django": {
+    "run": 8,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "unexpected_successes": []
+  }
+}

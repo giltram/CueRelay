@@ -2,6 +2,11 @@
 
 # CueRelay 架构入口
 
+2026-12-26 慢放连续出点补修：`media/audio/audition-controller`继续独占原origin、已接纳连续前缀与reader代次；未播放接缝原位替换，已开始包络与后继接缝不重叠，窗的实际渲染终点约束双方淡化。准备期过期成功/拒绝一并丢弃，AudioContext失败保持会话级。无公共接口、依赖边、QC或持久契约变化；非静音离线及真实Worker回归见[独立修复记录](plans/slow-tail-repair.md)。
+
+2026-12-26 增量审查五项补修：QC 修复沿既有 `contracts/batch-edit → diagnostics` 安全描述使用无正文 `qc_fix`，实际历史步骤复用执行/撤销/重做投影。`subtitle-qc` 按行索引命中偏移并局部验证单项、最终整行验证组合，报告完整性由纯 `qcReportComplete` 供面板和提交共用。修复反馈随报告失效清除，重查状态归实际 checking。慢放出点改变由原控制器保留 origin、裁掉旧PCM尾段并以新reader重算，revision拒绝旧结果；无新依赖边、公共HTTP或字幕持久契约。筛选选择保护不变，手册明确隐藏非活动行的例外。见 [修复验证](plans/incremental-review-five-fixes.md)。
+
+
 2026-12-26 QC 显式修复：`workspace-ui/{SubtitleQcPanel,QcFixActions,EditorWorkbench} → subtitle-qc/plan-fixes → {contracts, subtitle-qc/text-rules}` 将有效报告的精确证据转换成纯正文计划，预估与接纳共用；保留所有 ASS 标签和非目标字段。工作台校验完整候选并复查账号项目/权限/规则术语快照，单步本地历史后在原检查阶段重查，不自动导出或保存。共享 redundant-break 默认 false，organizations.0008/projects.0010 只补缺失开关；旧 PUT 保留当前值，旧 v1 设置文件解释为 false。无新运行时依赖或反向边。接口、边界及实际验证见 [QC模块](../frontend/src/subtitle-qc/README.md#显式文本修复2026-12-26)、[工作区](../frontend/src/workspace-ui/README.md#qc-显式修复2026-12-26) 与 [实施记录](plans/qc-one-click-fix.md)。
 
 

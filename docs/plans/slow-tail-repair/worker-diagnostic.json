@@ -1,0 +1,1634 @@
+[
+  {
+    "rate": 1,
+    "mode": "direct",
+    "origin": 0.20466666666666666,
+    "first": 0.9066666666666666,
+    "second": 0.9333333333333333,
+    "before": 702,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 128,
+    "gapAt": 34976,
+    "gapBlocks": [
+      {
+        "frame": 44672,
+        "channels": 2,
+        "peak": 0.12347497791051865
+      },
+      {
+        "frame": 44672,
+        "channels": 2,
+        "peak": 0.1255314201116562
+      },
+      {
+        "frame": 44928,
+        "channels": 2,
+        "peak": 0.12633755803108215
+      },
+      {
+        "frame": 45056,
+        "channels": 2,
+        "peak": 0.12608689069747925
+      }
+    ],
+    "schedule": [
+      {
+        "at": 0.15466666666666667,
+        "start": 0.20466666666666666
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.226
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.24733333333333332
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.26866666666666666
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.29
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.31133333333333335
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.33266666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.354
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.3753333333333333
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.39666666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.41800000000000004
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.43933333333333335
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.46066666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.482
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.5033333333333334
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.5246666666666666
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.546
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.5673333333333334
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.5886666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.61
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.6313333333333333
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.6526666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.6739999999999999
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.6953333333333334
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.7166666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.738
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.7593333333333333
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.7806666666666666
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.802
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.8233333333333334
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.8446666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.866
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.8873333333333333
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.9086666666666666
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.93
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.9513333333333334
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.9726666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 0.994
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.0153333333333334
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.0366666666666666
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.058
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.0793333333333335
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.1006666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.1219999999999999
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.1433333333333333
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.1646666666666667
+      },
+      {
+        "at": 0.15466666666666667,
+        "start": 1.186
+      }
+    ],
+    "jump": 0.1338709220290184,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      15,
+      13,
+      0
+    ],
+    "bytes": [
+      118016,
+      101632,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 1,
+    "mode": "pending-open",
+    "origin": 0.066,
+    "first": 0.768,
+    "second": 0.7946666666666666,
+    "before": 702,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 0,
+    "gapAt": -1,
+    "gapBlocks": [],
+    "schedule": [
+      {
+        "at": 0.016,
+        "start": 0.066
+      },
+      {
+        "at": 0.016,
+        "start": 0.08733333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.10866666666666666
+      },
+      {
+        "at": 0.016,
+        "start": 0.13
+      },
+      {
+        "at": 0.016,
+        "start": 0.15133333333333332
+      },
+      {
+        "at": 0.016,
+        "start": 0.1726666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 0.194
+      },
+      {
+        "at": 0.016,
+        "start": 0.21533333333333335
+      },
+      {
+        "at": 0.016,
+        "start": 0.23666666666666666
+      },
+      {
+        "at": 0.016,
+        "start": 0.258
+      },
+      {
+        "at": 0.016,
+        "start": 0.2793333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.30066666666666664
+      },
+      {
+        "at": 0.016,
+        "start": 0.322
+      },
+      {
+        "at": 0.016,
+        "start": 0.3433333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.3646666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 0.386
+      },
+      {
+        "at": 0.016,
+        "start": 0.4073333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.4286666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 0.45
+      },
+      {
+        "at": 0.016,
+        "start": 0.4713333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.4926666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 0.514
+      },
+      {
+        "at": 0.016,
+        "start": 0.5353333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.5566666666666666
+      },
+      {
+        "at": 0.016,
+        "start": 0.5780000000000001
+      },
+      {
+        "at": 0.016,
+        "start": 0.5993333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.6206666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 0.6419999999999999
+      },
+      {
+        "at": 0.016,
+        "start": 0.6633333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.6846666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 0.706
+      },
+      {
+        "at": 0.016,
+        "start": 0.7273333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 0.7486666666666666
+      },
+      {
+        "at": 0.016,
+        "start": 0.77
+      },
+      {
+        "at": 0.016,
+        "start": 0.7913333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 0.8126666666666666
+      },
+      {
+        "at": 0.016,
+        "start": 0.8340000000000001
+      },
+      {
+        "at": 0.016,
+        "start": 0.8553333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.8766666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 0.8979999999999999
+      },
+      {
+        "at": 0.016,
+        "start": 0.9193333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 0.9406666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 0.962
+      },
+      {
+        "at": 0.016,
+        "start": 0.9833333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 1.0046666666666666
+      },
+      {
+        "at": 0.016,
+        "start": 1.026
+      },
+      {
+        "at": 0.016,
+        "start": 1.0473333333333332
+      },
+      {
+        "at": 0.016,
+        "start": 1.0686666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 1.09
+      },
+      {
+        "at": 0.016,
+        "start": 1.1113333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 1.1326666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 1.1540000000000001
+      },
+      {
+        "at": 0.016,
+        "start": 1.1753333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 1.1966666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 1.218
+      },
+      {
+        "at": 0.016,
+        "start": 1.2393333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 1.2606666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 1.282
+      },
+      {
+        "at": 0.016,
+        "start": 1.3033333333333335
+      },
+      {
+        "at": 0.016,
+        "start": 1.3246666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 1.346
+      },
+      {
+        "at": 0.016,
+        "start": 1.3673333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 1.3886666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 1.4100000000000001
+      },
+      {
+        "at": 0.016,
+        "start": 1.4313333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 1.4526666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 1.474
+      },
+      {
+        "at": 0.016,
+        "start": 1.4953333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 1.5166666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 1.538
+      },
+      {
+        "at": 0.016,
+        "start": 1.5593333333333335
+      },
+      {
+        "at": 0.016,
+        "start": 1.5806666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 1.602
+      },
+      {
+        "at": 0.016,
+        "start": 1.6233333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 1.6446666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 1.6660000000000001
+      },
+      {
+        "at": 0.016,
+        "start": 1.6873333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 1.7086666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 1.73
+      },
+      {
+        "at": 0.016,
+        "start": 1.7513333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 1.7726666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 1.794
+      },
+      {
+        "at": 0.016,
+        "start": 1.8153333333333335
+      },
+      {
+        "at": 0.016,
+        "start": 1.8366666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 1.858
+      },
+      {
+        "at": 0.016,
+        "start": 1.8793333333333333
+      },
+      {
+        "at": 0.016,
+        "start": 1.9006666666666667
+      },
+      {
+        "at": 0.016,
+        "start": 1.9220000000000002
+      },
+      {
+        "at": 0.016,
+        "start": 1.9433333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 1.9646666666666668
+      },
+      {
+        "at": 0.016,
+        "start": 1.986
+      },
+      {
+        "at": 0.016,
+        "start": 2.0073333333333334
+      },
+      {
+        "at": 0.016,
+        "start": 2.0286666666666666
+      },
+      {
+        "at": 0.016,
+        "start": 2.05
+      }
+    ],
+    "jump": 0.007433999562636018,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      62,
+      60,
+      0
+    ],
+    "bytes": [
+      505856,
+      489472,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 0.7,
+    "mode": "direct",
+    "origin": 0.082,
+    "first": 1.0826666666666667,
+    "second": 1.1093333333333333,
+    "before": 700.4666666666666,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 0,
+    "gapAt": -1,
+    "gapBlocks": [],
+    "schedule": [
+      {
+        "at": 0.032,
+        "start": 0.082
+      }
+    ],
+    "jump": 0.007433999562636018,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      1,
+      1,
+      0
+    ],
+    "bytes": [
+      543088,
+      543088,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 0.7,
+    "mode": "pending-open",
+    "origin": 0.13533333333333333,
+    "first": 1.136,
+    "second": 1.1626666666666667,
+    "before": 700.4666666666666,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 128,
+    "gapAt": 58144,
+    "gapBlocks": [
+      {
+        "frame": 64512,
+        "channels": 2,
+        "peak": 0.11843803524971008
+      },
+      {
+        "frame": 64512,
+        "channels": 2,
+        "peak": 0.1254197210073471
+      },
+      {
+        "frame": 64768,
+        "channels": 2,
+        "peak": 0.12528732419013977
+      },
+      {
+        "frame": 64896,
+        "channels": 2,
+        "peak": 0.12456699460744858
+      }
+    ],
+    "schedule": [
+      {
+        "at": 0.08533333333333333,
+        "start": 0.13533333333333333
+      },
+      {
+        "at": 1.216,
+        "start": 1.3353333333333333
+      }
+    ],
+    "jump": 0.1254197210073471,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      1,
+      1,
+      0
+    ],
+    "bytes": [
+      1097144,
+      1097144,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 0.7,
+    "mode": "direct",
+    "origin": 0.07666666666666666,
+    "first": 1.0773333333333333,
+    "second": 1.104,
+    "before": 700.4666666666666,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 0,
+    "gapAt": -1,
+    "gapBlocks": [],
+    "schedule": [
+      {
+        "at": 0.02666666666666667,
+        "start": 0.07666666666666666
+      }
+    ],
+    "jump": 0.007433999562636018,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      1,
+      1,
+      0
+    ],
+    "bytes": [
+      543088,
+      543088,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 0.7,
+    "mode": "pending-open",
+    "origin": 0.11933333333333333,
+    "first": 1.12,
+    "second": 1.1466666666666667,
+    "before": 700.4666666666668,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 128,
+    "gapAt": 58144,
+    "gapBlocks": [
+      {
+        "frame": 63744,
+        "channels": 2,
+        "peak": 0.11843803524971008
+      },
+      {
+        "frame": 63744,
+        "channels": 2,
+        "peak": 0.1254197210073471
+      },
+      {
+        "frame": 64000,
+        "channels": 2,
+        "peak": 0.12528732419013977
+      },
+      {
+        "frame": 64128,
+        "channels": 2,
+        "peak": 0.12456699460744858
+      }
+    ],
+    "schedule": [
+      {
+        "at": 0.06933333333333333,
+        "start": 0.11933333333333333
+      },
+      {
+        "at": 1.2053333333333334,
+        "start": 1.3193333333333332
+      }
+    ],
+    "jump": 0.1254197210073471,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      1,
+      1,
+      0
+    ],
+    "bytes": [
+      1097144,
+      1097144,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 0.7,
+    "mode": "direct",
+    "origin": 0.098,
+    "first": 1.0986666666666667,
+    "second": 1.1253333333333333,
+    "before": 700.4666666666666,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 0,
+    "gapAt": -1,
+    "gapBlocks": [],
+    "schedule": [
+      {
+        "at": 0.048,
+        "start": 0.098
+      }
+    ],
+    "jump": 0.007433999562636018,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      1,
+      1,
+      0
+    ],
+    "bytes": [
+      543088,
+      543088,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 0.7,
+    "mode": "pending-open",
+    "origin": 0.11933333333333333,
+    "first": 1.12,
+    "second": 1.1466666666666667,
+    "before": 700.4666666666668,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 128,
+    "gapAt": 58144,
+    "gapBlocks": [
+      {
+        "frame": 63744,
+        "channels": 2,
+        "peak": 0.11843803524971008
+      },
+      {
+        "frame": 63744,
+        "channels": 2,
+        "peak": 0.1254197210073471
+      },
+      {
+        "frame": 64000,
+        "channels": 2,
+        "peak": 0.12528732419013977
+      },
+      {
+        "frame": 64128,
+        "channels": 2,
+        "peak": 0.12456699460744858
+      }
+    ],
+    "schedule": [
+      {
+        "at": 0.06933333333333333,
+        "start": 0.11933333333333333
+      },
+      {
+        "at": 1.2106666666666666,
+        "start": 1.3193333333333332
+      }
+    ],
+    "jump": 0.1254197210073471,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      1,
+      1,
+      0
+    ],
+    "bytes": [
+      1097144,
+      1097144,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 0.7,
+    "mode": "direct",
+    "origin": 0.10333333333333333,
+    "first": 1.104,
+    "second": 1.1306666666666667,
+    "before": 700.4666666666668,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 0,
+    "gapAt": -1,
+    "gapBlocks": [],
+    "schedule": [
+      {
+        "at": 0.05333333333333334,
+        "start": 0.10333333333333333
+      }
+    ],
+    "jump": 0.007433999562636018,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      1,
+      1,
+      0
+    ],
+    "bytes": [
+      543088,
+      543088,
+      0
+    ],
+    "released": true
+  },
+  {
+    "rate": 0.7,
+    "mode": "pending-open",
+    "origin": 0.11933333333333333,
+    "first": 1.12,
+    "second": 1.1466666666666667,
+    "before": 700.4666666666668,
+    "sameClock": true,
+    "clockError": 0,
+    "phases": [
+      "idle",
+      "preparing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "playing",
+      "finished"
+    ],
+    "phase": "finished",
+    "finalPosition": 990,
+    "gap": 0,
+    "gapAt": -1,
+    "gapBlocks": [],
+    "schedule": [
+      {
+        "at": 0.06933333333333333,
+        "start": 0.11933333333333333
+      },
+      {
+        "at": 1.2,
+        "start": 1.3193333333333332
+      }
+    ],
+    "jump": 0.007433999562636018,
+    "peak": 0.1291247010231018,
+    "stereo": 0.00005352497100830078,
+    "after": 0,
+    "live": [
+      1,
+      1,
+      0
+    ],
+    "bytes": [
+      1097144,
+      1097144,
+      0
+    ],
+    "released": true
+  }
+]

@@ -173,7 +173,7 @@ QC inspects applied subtitle text and times and reports issues; explicit repair 
 
 ### Fixing QC matches
 
-Repairable matches show a before/after comparison and **Fix here**. Clicking the issue text still locates its subtitle; fixing does not seek or change your selection. **Fix text in bulk** appears only for actionable cleanup matches. The dialog lists only types hit by enabled rules, with occurrence counts and the number of distinct lines that will change. Cancel has no side effects; an unchanged preview cannot be applied.
+Repairable matches show a before/after comparison and **Fix here**. Clicking the issue text still locates its subtitle; fixing does not seek or explicitly select rows. **Fix text in bulk** appears only for actionable cleanup matches. The dialog lists only types hit by enabled rules, with occurrence counts and the number of distinct lines that will change. Cancel has no side effects; an unchanged preview cannot be applied.
 
 The scope is the complete checked document, including filtered lines and issues beyond the first 100 displayed. Ordinary edge spaces, repeated ordinary spaces and Tab are selected by default when present. Special spaces, invisible characters, redundant breaks and mixed punctuation start unchecked. These choices do not change organization/project rules or enable disabled checks.
 
@@ -184,7 +184,7 @@ The scope is the complete checked document, including filtered lines and issues 
 
 Term issues show **variant → preferred translation**, with **Replace here** and **Replace all same variant (count)**. All means only current valid QC matches with the same exact variant and unique preferred translation, excluding other aliases. Terms never enter bulk cleanup. Ambiguous translations, conflicting overlaps and unsafe tag/escape/newline replacements remain for manual review, with skipped matches explained.
 
-Each action is one workspace edit and can be undone/redone in one step. Times, styles, selection, raw/linked time drafts and video position remain. Browser drafts use the existing protection; projects still require manual Save. Success keeps the panel open and checks again in the same phase. Pre-export fixes preserve the ASS/SRT target and require **Continue exporting** before downloading. Repairs are disabled for read-only/unverified projects, TXT filling, busy/incomplete checks or stale results. Changes to text, rules, glossary or permissions require a fresh check. A full-format validation failure keeps the original document and drafts.
+Each action is one workspace edit and can be undone/redone in one step. Times, styles, raw/linked time drafts and video position remain. Selection follows the current filter: matching rows stay selected; non-active rows that stop matching leave the selection, while the active row remains temporarily visible. This prevents later bulk actions from including hidden targets. Browser drafts use the existing protection; projects still require manual Save. Success keeps the panel open and checks again in the same phase. Pre-export fixes preserve the ASS/SRT target and require **Continue exporting** before downloading. Repairs are disabled for read-only/unverified projects, TXT filling, busy/incomplete checks or stale results. Changes to text, rules, glossary or permissions require a fresh check. A full-format validation failure keeps the original document and drafts.
 
 ### Spaces, tabs and invisible characters
 

@@ -385,3 +385,7 @@ EditorWorkbench 复用 canAdjustTime、片源/权限/归档/忙碌/TXT 和 unapp
 成功用一次 `edits.edit({...current, document: candidate})`，保留活动行、多选、锚点、原时间输入与联动草稿，不动视频位置。预览、IndexedDB 草稿和离页保护沿用原文档通道，项目仍手动保存，不修改服务器 document/revision。`recheckAfterChange(phase)` 在新文档渲染后自动运行原 editing/export 阶段，面板保持打开并恢复可用的滚动位置与展示上限；不自动导出，原 ASS/SRT 目标保留。只读检查/导出、错误阻断、警告继续及离页备份行为不变。
 
 浏览器专项 `browser-tests/qc-fixes.mjs` 使用隔离 HTTP fixture 与真实 codec/媒体/IndexedDB；fixture 保存只证明显式请求，不是落库证据。`regression/qc-fixes.spec.mjs / test_qc_fixes_workspace` 通过真实 API、手动保存、刷新及最终 ORM 核对字幕持久化；规则迁移/保存/设置文件兼容由后端真库测试拥有。
+
+QC 审查补修：所有显式 QC 修复通过 `edits.batch` 将 `qc_fix` 的实际修改行数和空样本附在同一历史步骤。诊断执行/撤销/重做不记录正文或替换参数，避免术语改掉凭证标签后丢失识别上下文；真实字幕/草稿不脱敏。面板和 `qc.isCurrent` 共用 subtitle-qc 的 `qcReportComplete`，缺失术语快照时不提供修复，重新读取成功后恢复。重查提示仅由实际 `checking` 状态拥有；上次校验错误随文档、报告、规则、有效性或权限变化清除，不保留跨报告的成功提示。
+
+多选浏览器断言使用 `tr[aria-selected=true]`（`.row-number[aria-pressed=true]` 只表示活动行）。修复后仍匹配筛选的行保留选中；不再匹配的非活动行按既有筛选契约移出选区，活动行暂留，禁止隐式隐藏批量目标的门禁不变。撤销/重做分别验证实际行集。详见 [本轮修复](../../../docs/plans/incremental-review-five-fixes.md)。

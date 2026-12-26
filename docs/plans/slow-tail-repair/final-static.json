@@ -1,0 +1,32 @@
+[
+  {
+    "file": "frontend/browser-tests/audio-audition.mjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "frontend/browser-tests/audio-audition-end-checks.mjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "frontend/browser-tests/audio-audition-continuity-checks.mjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "frontend/browser-tests/audio-audition-worker-continuity.mjs",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "frontend/experiments/audition-continuity-capture.worklet.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "check": "git diff --check",
+    "exit": 0,
+    "output": ""
+  }
+]

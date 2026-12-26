@@ -522,7 +522,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
       if (!valid()) return msg('workspaceUi.replacementStale');
       // Read the latest navigation/time drafts. The report owns only applied text.
       qc.recheckAfterChange(report!.phase);
-      edits.edit({ ...edits.current(), document: plan.document });
+      edits.batch({ ...edits.current(), document: plan.document }, { kind: 'qc_fix', affectedCueCount: plan.changes.length, samples: [] });
       setHasEdits(true);
     } catch (error) {
       return error instanceof MessageError ? msg('workspaceUi.replacementRejected', { reason: error })

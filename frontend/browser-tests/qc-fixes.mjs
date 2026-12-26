@@ -14,6 +14,7 @@ const batch = scope => scope.getByRole('button', { name: /批量修复文本/ })
 const dialog = page => page.getByRole('dialog', { name: '批量修复 QC 文本', exact: true });
 const text = page => page.getByLabel('字幕中文文本', { exact: true });
 const checks = [];
+const chosen = page => page.locator('tr[aria-selected="true"]').evaluateAll(rows => rows.map(row => row.dataset.cueId));
 async function fixture(texts = [' 甲  乙\t '], enabled = allKinds, terms = []) {
   const f = await h.fixture();
   const template = f.document.cues[0];
@@ -66,7 +67,8 @@ try {
     await page.locator('.cue-filter-panel:popover-open').getByLabel('包含文字', { exact: true }).fill('甲');
     await page.keyboard.press('Escape');
     await page.locator('video').evaluate(v => { v.currentTime = 1.25; v.pause(); });
-    const selected = await page.locator('.row-number[aria-pressed="true"]').allTextContents();
+    const selected = await chosen(page);
+    assert.deepEqual(selected, ['new-qc-0', 'new-qc-2']);
     await inspect(page); await expect(panel(page).locator('.qc-issue-row')).toHaveCount(100);
     const conversionsBeforeCancel = f.conversions.length;
     await batch(panel(page)).click();
@@ -87,12 +89,14 @@ try {
     for (let i = 0; i < raw.length; i++) assert.deepEqual({ ...result.cues[i], text: raw[i] }, f.document.cues[i]);
     assert.equal(f.saves.length, 0);
     await expect(start).toHaveValue('0:');
-    assert.deepEqual(await page.locator('.row-number[aria-pressed="true"]').allTextContents(), selected);
+    assert.deepEqual(await chosen(page), selected);
     assert(Math.abs(await page.locator('video').evaluate(v => v.currentTime) - 1.25) < .01);
     await expect(panel(page).locator('[data-qc-type="terminology"]')).toHaveCount(1);
     await expect.poll(async () => (await h.readDrafts(page)).some(draft => draft.document?.cues?.[154]?.text === '行149')).toBe(true);
     await h.history(page); await expect(text(page)).toHaveValue(raw[2]); await expect(start).toHaveValue('0:');
+    assert.deepEqual(await chosen(page), selected);
     await h.history(page, true); await expect(text(page)).toHaveValue('甲'); await expect(start).toHaveValue('0:');
+    assert.deepEqual(await chosen(page), selected);
     // Explicit save after restoring the unchanged time field; QC itself never saves.
     await start.fill('0:00:01.04'); await h.button(page, '保存项目').click();
     await expect.poll(() => f.saves.length).toBe(1); assert.deepEqual(f.saves[0], result);
@@ -162,6 +166,76 @@ try {
     await expect(panel(page).locator('.qc-fix-action').filter({ hasText: '"埃伦" → "艾伦"' })).toHaveCount(1);
     await finish(f, 'term exact-variant full scope, cross-tag replacement, case/boundary protection and ambiguous translations');
   }
+  {
+    const f = await fixture(['token=QC_SYNTHETIC_MARKER', 'token=EXAMPLE'], ['terminology'], [{ translation: '令牌', non_recommended: ['token'] }]), { page } = f;
+    await load(f); await h.rowButton(page, 'new-qc-1').click({ modifiers: [h.modifier] });
+    await page.locator('.cue-text-heading .cue-filter-trigger').click();
+    await page.locator('.cue-filter-panel:popover-open').getByLabel('包含文字', { exact: true }).fill('token');
+    await page.keyboard.press('Escape');
+    assert.deepEqual(await chosen(page), ['new-qc-0', 'new-qc-1']);
+    await h.button(page, '字幕质量检查').click();
+    await panel(page).getByRole('button', { name: '全部替换同写法（2 处）', exact: true }).first().click();
+    await expect(text(page)).toHaveValue('令牌=EXAMPLE');
+    await expect(panel(page).locator('.qc-status')).not.toContainText('正在检查');
+    await expect(panel(page)).not.toContainText('正在重新检查');
+    assert.deepEqual(await chosen(page), ['new-qc-1']); // Hidden non-active targets leave selection.
+    assert(f.conversions.some(doc => doc.cues[0].text === '令牌=QC_SYNTHETIC_MARKER'));
+    const verifyDiagnostics = async directions => {
+      const result = await page.evaluate(async () => {
+        const report = await (await import('/src/diagnostics/export.ts')).diagnosticReport();
+        const stored = await new Promise((resolve, reject) => {
+          const open = indexedDB.open('cuerelay-diagnostics-v1'); open.onerror = () => reject(open.error);
+          open.onsuccess = () => { const db = open.result, get = db.transaction('events').objectStore('events').getAll();
+            get.onsuccess = () => { resolve(get.result); db.close(); }; get.onerror = () => { reject(get.error); db.close(); }; };
+        });
+        return { report, stored };
+      });
+      assert.equal(result.report.metadata.coverage.accountIsolated, true);
+      assert(!JSON.stringify(result).includes('QC_SYNTHETIC_MARKER'));
+      const events = result.report.events.filter(event => event.data.batch?.kind === 'qc_fix');
+      assert.deepEqual(events.map(event => event.data.batch.direction), directions);
+      const persisted = result.stored.map(row => row.event).filter(event => event.data.batch?.kind === 'qc_fix').sort((a, b) => a.sequence - b.sequence);
+      assert.deepEqual(persisted.map(event => event.data.batch.direction), directions);
+      assert.equal(new Set(events.map(event => event.data.operationId)).size, 1);
+      for (const event of events) assert.deepEqual(event.data.batch, { kind: 'qc_fix', affectedCueCount: 2, samples: [], direction: event.data.batch.direction, sampledCueCount: 0, omittedCueCount: 2 });
+    };
+    await verifyDiagnostics(['apply']);
+    await h.history(page); await expect(text(page)).toHaveValue('token=EXAMPLE');
+    await expect(panel(page).locator('.qc-status')).toContainText('待重新检查');
+    await expect(panel(page)).not.toContainText('正在重新检查');
+    assert.deepEqual(await chosen(page), ['new-qc-0', 'new-qc-1']); await verifyDiagnostics(['apply', 'undo']);
+    await h.history(page, true); await expect(text(page)).toHaveValue('令牌=EXAMPLE');
+    assert.deepEqual(await chosen(page), ['new-qc-1']); await verifyDiagnostics(['apply', 'undo', 'redo']);
+    const downloading = page.waitForEvent('download');
+    await page.evaluate(async () => (await import('/src/diagnostics/export.ts')).downloadDiagnostics());
+    assert(!readFileSync(await (await downloading).path(), 'utf8').includes('QC_SYNTHETIC_MARKER'));
+    assert.equal(f.saves.length, 0);
+    await finish(f, 'QC credential label replacement: real text, filtered multi-selection, apply/undo/redo diagnostic export and IndexedDB');
+  }
+  {
+    const f = await fixture([' 甲'], ['edge-space', 'terminology']), { page, context } = f;
+    await context.route('**/glossary/qc-snapshot', route => route.fulfill({ status: 503, json: { error: { code: 'unavailable', message: 'synthetic' } } }));
+    await load(f); await h.button(page, '字幕质量检查').click();
+    await expect(panel(page)).toContainText('术语表读取未完成');
+    await expect(panel(page).getByRole('button', { name: '修复此处', exact: true })).toHaveCount(0);
+    await expect(batch(panel(page))).toHaveCount(0); await expect(text(page)).toHaveValue(' 甲');
+    await context.route('**/glossary/qc-snapshot', route => route.fulfill({ json: f.terms }));
+    await h.button(panel(page), '重新检查').click(); await expect(batch(panel(page))).toBeEnabled();
+    const gate = Promise.withResolvers(); let release;
+    await context.route('**/api/ass/inspect', route => {
+      const result = codec('inspect', route.request().postDataJSON());
+      release = () => route.fulfill({ json: result.body }); gate.resolve();
+    });
+    await panel(page).getByRole('button', { name: '修复此处', exact: true }).click(); await gate.promise;
+    await expect(text(page)).toHaveValue('甲');
+    await expect(panel(page).locator('.qc-status')).toContainText('正在检查');
+    await release(); await expect(panel(page).locator('.qc-status')).not.toContainText('正在检查');
+    await expect(panel(page)).toContainText('未发现当前规则可识别的问题');
+    await expect(panel(page)).not.toContainText('正在重新检查');
+    await h.history(page); await expect(panel(page).locator('.qc-status')).toContainText('待重新检查');
+    await expect(panel(page)).not.toContainText('正在重新检查');
+    await finish(f, 'unavailable glossary blocks fixes, retry restores actions, recheck and undo use actual report state');
+  }
   for (const format of ['ass', 'srt']) {
     const f = await fixture(['\\NHi\\N\\NThere\\N'], ['redundant-break']), { page } = f;
     await load(f); let downloads = 0; page.on('download', () => downloads++);
@@ -220,6 +294,11 @@ try {
     await batch(panel(page)).click(); await h.button(dialog(page), '应用修复').click();
     await expect(dialog(page).getByRole('alert')).toContainText('候选文档超过大小限制');
     await expect(text(page)).toHaveValue(' 甲 '); await h.button(dialog(page), '取消').click();
+    await text(page).fill(' 新稿 ');
+    await expect(panel(page).locator('.qc-status')).toContainText('待重新检查');
+    await expect(panel(page)).not.toContainText('候选文档超过大小限制');
+    await h.button(panel(page), '重新检查').click(); await expect(batch(panel(page))).toBeEnabled();
+    await expect(panel(page)).not.toContainText('候选文档超过大小限制');
     assert.equal(f.saves.length, 0);
     await finish(f, 'format rejection preserves document and draft, no history edit');
   }

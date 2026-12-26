@@ -40,7 +40,7 @@ export function useQcFixActions({ document, rules = defaultQcRules, issues, acti
   }, [catalog]);
   useEffect(() => {
     request.current?.abort(); request.current = null; setPending(false);
-    setOpened(false);
+    setOpened(false); setFeedback('');
     return () => { request.current?.abort(); };
   }, [document, issues, rules, active, editable]);
   async function apply(plan: FixPlan) {
@@ -51,7 +51,7 @@ export function useQcFixActions({ document, rules = defaultQcRules, issues, acti
       const error = await onApply!(plan, controller.signal);
       if (controller.signal.aborted) return;
       if (error) setFeedback(error);
-      else { setOpened(false); setFeedback(msg('qcRules.fixed', { count: plan.changes.length })); }
+      else setOpened(false); // The panel's actual checking state owns recheck feedback.
     } catch { if (!controller.signal.aborted) setFeedback(msg('workspaceUi.replacementValidationFailed')); }
     finally { if (request.current === controller) { request.current = null; setPending(false); } }
   }

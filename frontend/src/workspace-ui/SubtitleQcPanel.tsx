@@ -2,7 +2,7 @@ import { formatMessage, t } from '../i18n';
 import { useLocale } from "../i18n/react";
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Cue } from '../contracts/subtitles';
-import type { QcIssue, QcPhase } from '../subtitle-qc/check-subtitles';
+import { qcReportComplete, type QcIssue, type QcPhase } from '../subtitle-qc/check-subtitles';
 import { orderCues } from '../subtitle-model/cue-order';
 import { formatTime } from '../media/playback';
 import { useQcFixActions, type QcFixActionsProps } from './QcFixActions';
@@ -38,7 +38,7 @@ export function SubtitleQcPanel(props: Props) {
   const sortedIssues = useMemo(() => [...issues].sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity]), [issues]);
   const [limit, setLimit] = useState(100);
   const scroller = useRef<HTMLDivElement>(null), scrollPosition = useRef(0);
-  const fixActions = useQcFixActions({ ...props.fixes, issues, editable: Boolean(props.fixes?.editable), active: !checking && !stale && hasResult && !props.formatError });
+  const fixActions = useQcFixActions({ ...props.fixes, issues, editable: Boolean(props.fixes?.editable), active: !checking && !stale && hasResult && qcReportComplete(props) });
   useLayoutEffect(() => { if (!checking && !stale && scroller.current) scroller.current.scrollTop = scrollPosition.current; }, [issues, checking, stale]);
   const currentIssues = stale ? [] : sortedIssues.slice(0, limit);
   return <aside className="subtitle-qc-panel" aria-label={t("workspaceUi.subtitleQualityCheck")} data-cue-qc

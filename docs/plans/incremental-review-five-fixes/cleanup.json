@@ -1,0 +1,53 @@
+{
+  "matchingProcesses": [],
+  "testPortFree": true,
+  "clusters": [
+    {
+      "run": "/private/tmp/cuerelay-aux-media-failures-full-chromium-47inzhzo",
+      "exit": 1,
+      "stop": 0,
+      "status": 3,
+      "postmaster_pid_exists": false,
+      "source_unchanged": true,
+      "default_cache_unchanged": true,
+      "django": {
+        "run": 4,
+        "failures": [],
+        "errors": [
+          "test_qc_fixes_workspace (browser_tests.regression.WorkspaceRegressionTests.test_qc_fixes_workspace)",
+          "test_qc_rules (browser_tests.regression.WorkspaceRegressionTests.test_qc_rules)",
+          "test_qc_rules_races (browser_tests.regression.WorkspaceRegressionTests.test_qc_rules_races)",
+          "test_filtered_document_persistence (browser_tests.regression.WorkspaceRegressionTests.test_filtered_document_persistence)"
+        ],
+        "skipped": [],
+        "unexpected_successes": []
+      },
+      "databasesAfter": [
+        "postgres",
+        "template0",
+        "template1"
+      ]
+    },
+    {
+      "run": "/private/tmp/cuerelay-aux-media-failures-full-chromium-3zi7jikx",
+      "exit": 0,
+      "stop": 0,
+      "status": 3,
+      "postmaster_pid_exists": false,
+      "source_unchanged": true,
+      "default_cache_unchanged": true,
+      "django": {
+        "run": 4,
+        "failures": [],
+        "errors": [],
+        "skipped": [],
+        "unexpected_successes": []
+      },
+      "databasesAfter": [
+        "postgres",
+        "template0",
+        "template1"
+      ]
+    }
+  ]
+}

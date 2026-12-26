@@ -1,0 +1,22 @@
+[
+  {
+    "check": "unit",
+    "exit": 0,
+    "seconds": 16.31276733300183
+  },
+  {
+    "check": "i18n",
+    "exit": 0,
+    "seconds": 0.14733395795337856
+  },
+  {
+    "check": "typecheck",
+    "exit": 0,
+    "seconds": 1.0288129169493914
+  },
+  {
+    "check": "build",
+    "exit": 0,
+    "seconds": 10.698038250091486
+  }
+]

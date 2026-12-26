@@ -1,0 +1,18 @@
+[
+  {
+    "script": "local-audio",
+    "exit": 1,
+    "error": "TimeoutError: locator.setInputFiles: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#file')\u001b[22m\n",
+    "seconds": 62.79204416699999
+  },
+  {
+    "script": "audio-lifecycle",
+    "exit": 0,
+    "seconds": 2.709601624999996
+  },
+  {
+    "script": "audio-reuse",
+    "exit": 0,
+    "seconds": 6.820020499999999
+  }
+]

@@ -125,3 +125,8 @@ export function checkSubtitles(document: AssDocument, options: QcOptions = {}): 
   }
   return issues;
 }
+
+/** An incomplete report may be displayed and retried, but never authorizes a fix. */
+export function qcReportComplete(report: { formatError: unknown; issues: readonly QcIssue[] }): boolean {
+  return !report.formatError && !report.issues.some(issue => issue.type === 'qc-input-unavailable');
+}

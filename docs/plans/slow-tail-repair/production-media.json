@@ -1,0 +1,67 @@
+{
+  "browser": "151.0.7922.34",
+  "measured": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 6,
+        "channel_layout": "5.1"
+      }
+    ],
+    "format": {
+      "duration": "180.000000",
+      "size": "8739168"
+    }
+  },
+  "specification": {
+    "seconds": 180,
+    "channels": 6,
+    "sampleRate": 48000,
+    "video": "H264 320x180 10fps",
+    "audio": "AAC 384kbps 5.1",
+    "fileBudgetBytes": 16777216,
+    "analysisBudgetBytes": 33554432,
+    "auditionMessageBudgetBytes": 4194304
+  },
+  "audition": {
+    "workers": 6,
+    "terminated": 4,
+    "contexts": 1,
+    "closed": 0,
+    "urls": 1,
+    "revoked": 0,
+    "pcmMessages": 3,
+    "maxPcmBytes": 2304000,
+    "channels": [
+      6,
+      6
+    ],
+    "scheduled": 236
+  },
+  "released": {
+    "workers": 6,
+    "terminated": 6,
+    "contexts": 1,
+    "closed": 1,
+    "urls": 1,
+    "revoked": 1,
+    "pcmMessages": 3,
+    "maxPcmBytes": 2304000,
+    "channels": [
+      6,
+      6
+    ],
+    "scheduled": 236
+  },
+  "limitation": "Synthetic media and cleanup calls do not prove audible output or native memory release"
+}

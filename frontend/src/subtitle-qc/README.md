@@ -68,3 +68,7 @@ checkSubtitles(document, { phase: 'editing' | 'export', videoDurationMs, rules, 
 不可见清理仅删除 U+200B/U+2060/U+FEFF，保护 ZWJ/ZWNJ、组合音标、变体选择符与 emoji。标点沿用 QC 紧邻汉字、同 cue 已有对应全角字符及 URL 例外；不执行一般性标点转换。术语沿用原大小写/字面/ASCII 边界，歧义或包含花括号、反斜杠、控制字符/换行、硬空格的匹配不自动替换。替换类重叠冲突全部跳过；如果删除使原文字拼成新的 ASS 转义/标签，整行保守跳过。两者均返回跳过数，不提交半份候选。
 
 测试：`plan-fixes.test.ts`（七类、混合空格、Unicode/标签、重叠、术语、150行与预估一致）；浏览器 `npm run test:qc-fixes`。工作区权限、历史、格式校验、重查及导出由 workspace-ui 拥有，纯规划不读取 UI 或 HTTP。
+
+修复目录按需为每行建立原文 start/end → 可见 UTF-16 位置索引，单项检查只投影改动及相邻可见单元（包含中间原始标签）。允许的编辑不会插入花括号或反斜杠；局部检查阻止边界拼成 ASS 转义。最终组合计划仍比较整行投影，阻止多个独立删除共同拼成语法。密集命中规模回归覆盖1024/2048/4096/8192处及同一候选的 ids/kinds 预估一致性。
+
+`qcReportComplete({formatError, issues})` 是报告完整性判断，格式读取错误或 `qc-input-unavailable` 均不授权修复。工作区展示与提交门禁共用它；读取失败的报告仍可展示和重新检查。

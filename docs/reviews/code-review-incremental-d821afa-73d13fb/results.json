@@ -1,0 +1,211 @@
+{
+  "backend": {
+    "suite": "backend",
+    "browser": "chromium",
+    "port": 53284,
+    "envFile": false,
+    "keepdb": false,
+    "retries": 0,
+    "run": "/private/tmp/cuerelay-aux-media-failures-backend-chromium-q83_7142",
+    "entries": null,
+    "feature_specialist": null,
+    "production_app": false,
+    "webkit_driver": null,
+    "exit": 0,
+    "seconds": 31.72021833306644,
+    "stop": 0,
+    "status": 3,
+    "postmaster_pid_exists": false,
+    "source_unchanged": true,
+    "default_cache_unchanged": true,
+    "django": {
+      "run": 340,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "unexpected_successes": []
+    },
+    "databasesAfter": [
+      "postgres",
+      "template0",
+      "template1"
+    ],
+    "sourceDelta": {
+      "added": [],
+      "deleted": [],
+      "modified": []
+    }
+  },
+  "full": {
+    "suite": "full",
+    "browser": "chromium",
+    "port": 53645,
+    "envFile": false,
+    "keepdb": false,
+    "retries": 0,
+    "run": "/private/tmp/cuerelay-aux-media-failures-full-chromium-hstrh2k3",
+    "entries": [
+      "test_qc_fixes_workspace",
+      "test_reference_timing_creation",
+      "test_reference_timing_workspace",
+      "test_smart_split_manual_save",
+      "test_workspace_post_processing_project",
+      "test_workspace_post_processing_local"
+    ],
+    "feature_specialist": null,
+    "production_app": false,
+    "webkit_driver": null,
+    "exit": 0,
+    "seconds": 80.46489137492608,
+    "stop": 0,
+    "status": 3,
+    "postmaster_pid_exists": false,
+    "source_unchanged": false,
+    "default_cache_unchanged": true,
+    "django": {
+      "run": 6,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "unexpected_successes": []
+    },
+    "databasesAfter": [
+      "postgres",
+      "template0",
+      "template1"
+    ],
+    "sourceDelta": {
+      "added": [
+        "frontend/browser-tests/probe.mjs",
+        "frontend/run-probe.mjs"
+      ],
+      "deleted": [],
+      "modified": []
+    },
+    "scenarios": [
+      {
+        "entry": "test_qc_fixes_workspace",
+        "scenario": "qc explicit text repair keeps draft history and export phase before manual persistence",
+        "exit": 0,
+        "seconds": 13.867923500016332
+      },
+      {
+        "entry": "test_reference_timing_creation",
+        "scenario": "reference timing creation validates checkbox lifecycle and initializes only blank reference intervals",
+        "exit": 0,
+        "seconds": 11.200996625004336
+      },
+      {
+        "entry": "test_reference_timing_workspace",
+        "scenario": "reference timing uses complete unsaved document and one history step before manual project persistence",
+        "exit": 0,
+        "seconds": 12.567936667008325
+      },
+      {
+        "entry": "test_smart_split_manual_save",
+        "scenario": "smart split stays local until one manual save and conflicts retain the complete draft",
+        "exit": 0,
+        "seconds": 15.37618849996943
+      },
+      {
+        "entry": "test_workspace_post_processing_project",
+        "scenario": "workspace post processing project",
+        "exit": 0,
+        "seconds": 12.157023084000684
+      },
+      {
+        "entry": "test_workspace_post_processing_local",
+        "scenario": "workspace post processing local",
+        "exit": 0,
+        "seconds": 12.695556708960794
+      }
+    ]
+  },
+  "frontend": {
+    "vitest": "> cuerelay-workbench@0.1.0 pretest\n> npm run i18n:check\n\n\n> cuerelay-workbench@0.1.0 i18n:check\n> node scripts/check-i18n.mjs\n\nValidated zh-CN, en: 1262 resource entries; semantic keys, placeholders, plural categories, backend reasons and generated key types.\n\n> cuerelay-workbench@0.1.0 test\n> vitest run --cache=false\n\n\n RUN  v5.0.5 /private/tmp/cuerelay-review.Mwj7Bs2w/repo/frontend\n\n\n Test Files  93 passed (93)\n      Tests  881 passed (881)\n   Start at  10:53:20\n   Duration  6.64s (tests 63%, transform 26%, import 9%, worker 2%)",
+    "build": [
+      "Validated zh-CN, en: 1262 resource entries; semantic keys, placeholders, plural categories, backend reasons and generated key types.",
+      "✓ 397 modules transformed.",
+      "✓ built in 9.67s"
+    ],
+    "buildExit": 0,
+    "nodeCheck": [
+      "frontend/browser-tests/audio-audition.mjs",
+      "frontend/browser-tests/audio-timeline.mjs",
+      "frontend/browser-tests/batch-diagnostics-performance.mjs",
+      "frontend/browser-tests/batch-diagnostics-probe.mjs",
+      "frontend/browser-tests/batch-diagnostics.mjs",
+      "frontend/browser-tests/commit-timing-checks.mjs",
+      "frontend/browser-tests/compact-layout.mjs",
+      "frontend/browser-tests/cue-filters.mjs",
+      "frontend/browser-tests/cue-table.mjs",
+      "frontend/browser-tests/cue-window.mjs",
+      "frontend/browser-tests/editing-operations.mjs",
+      "frontend/browser-tests/linked-boundaries.mjs",
+      "frontend/browser-tests/main-audio-integration.mjs",
+      "frontend/browser-tests/navigation.mjs",
+      "frontend/browser-tests/personal-settings-pending.mjs",
+      "frontend/browser-tests/project-settings.mjs",
+      "frontend/browser-tests/project-split-checks.mjs",
+      "frontend/browser-tests/projects.mjs",
+      "frontend/browser-tests/qc-fixes.mjs",
+      "frontend/browser-tests/reference-timing.mjs",
+      "frontend/browser-tests/resource-response-races.mjs",
+      "frontend/browser-tests/ruler-checks.mjs",
+      "frontend/browser-tests/smart-split-checks.mjs",
+      "frontend/browser-tests/subtitle-focus.mjs",
+      "frontend/browser-tests/subtitle-line-menu.mjs",
+      "frontend/browser-tests/subtitle-qc.mjs",
+      "frontend/browser-tests/txt-filling.mjs",
+      "frontend/browser-tests/vertical-zoom.mjs",
+      "frontend/browser-tests/workspace-history-projects.mjs",
+      "frontend/browser-tests/workspace-navigation.mjs",
+      "frontend/platform-tests/features.spec.mjs",
+      "frontend/regression/cue-filters.spec.mjs",
+      "frontend/regression/data-protection.spec.mjs",
+      "frontend/regression/editing-persistence.spec.mjs",
+      "frontend/regression/qc-fixes.spec.mjs",
+      "frontend/regression/qc-rules.spec.mjs",
+      "frontend/regression/reference-timing.spec.mjs",
+      "frontend/regression/smart-split.spec.mjs",
+      "frontend/regression/time-post-processing.spec.mjs",
+      "frontend/regression/time-shift.spec.mjs",
+      "frontend/regression/unknown-writes.spec.mjs",
+      "frontend/regression/workspace.spec.mjs"
+    ]
+  },
+  "checks": {
+    "test_regression_selection_and_test_feature_regression": 4,
+    "benchmarkTests": 14,
+    "benchmarkTypeExit": 0,
+    "gitDiffCheck": 0,
+    "archiveMatchesExcludingEnvExample": 1298
+  },
+  "dependencyScan": [
+    "unresolved 2 ['frontend/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs', 'frontend/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm']",
+    "base ts 325 1118 sorted 325",
+    "unresolved 0 []",
+    "repo ts 342 1195 sorted 342",
+    "added edges 84 removed 7 cross [('frontend/src/project-data', 'frontend/src/contracts'), ('frontend/src/subtitle-model', 'frontend/src/contracts'), ('frontend/src/subtitle-qc', 'frontend/src/contracts'), ('frontend/src/workspace-ui', 'frontend/src/contracts'), ('frontend/src/workspace-ui', 'frontend/src/i18n'), ('frontend/src/workspace-ui', 'frontend/src/media'), ('frontend/src/workspace-ui', 'frontend/src/page-ui'), ('frontend/src/workspace-ui', 'frontend/src/project-data'), ('frontend/src/workspace-ui', 'frontend/src/subtitle-model'), ('frontend/src/workspace-ui', 'frontend/src/subtitle-qc')]",
+    "reverse to benchmark []",
+    "base py 162 444 sorted 162",
+    "repo py 169 454 sorted 169",
+    "added edges 10 removed 0 cross [('backend/browser_tests', 'backend/projects'), ('backend/browser_tests', 'backend/srt_format'), ('backend/http_api', 'backend/ass_format'), ('backend/projects', 'backend/ass_format'), ('backend/projects', 'backend/organizations')]",
+    "reverse to benchmark []"
+  ],
+  "qcBrowser": "multi before filter [ '1', '2' ]\nbefore [ '1', '2' ] { isolated: true, storedMarker: false, events: [] }\nafter [ '2' ] {\n  isolated: true,\n  storedMarker: true,\n  events: [\n    [ 'edit', 'token=[redacted]', '令牌=REVIEW_MARKER' ],\n    [ 'edit', 'token=[redacted]', '令牌=EXAMPLE' ]\n  ]\n} [ '已修复 2 行，正在重新检查。', '未发现当前规则可识别的问题。' ]\nundo [ '1', '2' ] {\n  isolated: true,\n  storedMarker: true,\n  events: [\n    [ 'edit', 'token=[redacted]', '令牌=REVIEW_MARKER' ],\n    [ 'edit', 'token=[redacted]', '令牌=EXAMPLE' ],\n    [ 'undo', '令牌=REVIEW_MARKER', 'token=[redacted]' ],\n    [ 'undo', '令牌=EXAMPLE', 'token=[redacted]' ]\n  ]\n} [ '已修复 2 行，正在重新检查。' ]\nredo [ '2' ] {\n  isolated: true,\n  storedMarker: true,\n  events: [\n    [ 'edit', 'token=[redacted]', '令牌=REVIEW_MARKER' ],\n    [ 'edit', 'token=[redacted]', '令牌=EXAMPLE' ],\n    [ 'undo', '令牌=REVIEW_MARKER', 'token=[redacted]' ],\n    [ 'undo', '令牌=EXAMPLE', 'token=[redacted]' ],\n    [ 'redo', 'token=[redacted]', '令牌=REVIEW_MARKER' ],\n    [ 'redo', 'token=[redacted]', '令牌=EXAMPLE' ]\n  ]\n}\nPASS term observations\nincomplete 字幕检查\n重新检查\n批量修复文本（1 处）\n错误 1 · 警告 1 · 提示 0\n错误文档\n术语表读取未完成，请重查后导出。\n警告第 1 行 · 0:00:01.00\n规范提示：首尾空格；原文 \" \" (U+0020)。\n首尾空格: \" \" → \"\"\n修复此处 true true\nclicked 字幕检查\n重新检查\n批量修复文本（1 处）\n错误 1 · 警告 1 · 提示 0\n\n字幕已变化，请重新查找后再试。\n\n错误文档\n术语表读取未完成，请重查后导出。\n警告第 1 行 · 0:00:01.00\n规范提示：首尾空格；原文 \" \" (U+0020)。\n首尾空格: \" \" → \"\"\n修复此处  甲\nPASS unavailable glossary",
+  "audioBrowser": "[\n  {\n    rate: 1,\n    shrink: false,\n    deadline: 50400,\n    first: -1,\n    before: 0,\n    after: 0\n  },\n  {\n    rate: 1,\n    shrink: true,\n    deadline: 50400,\n    first: -1,\n    before: 0,\n    after: 0\n  },\n  {\n    rate: 0.5,\n    shrink: false,\n    deadline: 98400,\n    first: -1,\n    before: 0,\n    after: 0\n  },\n  {\n    rate: 0.5,\n    shrink: true,\n    deadline: 98400,\n    first: 97921,\n    before: 0.5,\n    after: 0\n  },\n  {\n    rate: 0.6,\n    shrink: false,\n    deadline: 82400,\n    first: -1,\n    before: 0,\n    after: 0\n  },\n  {\n    rate: 0.6,\n    shrink: true,\n    deadline: 82400,\n    first: 81985,\n    before: 0.5,\n    after: 0\n  },\n  {\n    rate: 0.75,\n    shrink: false,\n    deadline: 66400,\n    first: -1,\n    before: 0,\n    after: 0\n  },\n  {\n    rate: 0.75,\n    shrink: true,\n    deadline: 66400,\n    first: -1,\n    before: 0,\n    after: 0\n  }\n]",
+  "pureMeasurements": [
+    "catalog 512 issues 3 fixes 512 check / catalog / plan ms 3.0224580000000003 9.467624999999998 0.7017919999999975 1",
+    "catalog 1024 issues 3 fixes 1024 check / catalog / plan ms 1.2340829999999983 28.472334000000004 0.6732499999999959 1",
+    "catalog 2048 issues 3 fixes 2048 check / catalog / plan ms 2.0132910000000095 104.558792 1.1999999999999886 1",
+    "catalog 4096 issues 3 fixes 4096 check / catalog / plan ms 3.1884159999999895 402.13787499999995 2.060709000000088 1",
+    "catalog 8192 issues 3 fixes 8192 check / catalog / plan ms 6.393040999999926 1691.3554169999998 5.144375000000309 1",
+    "shrink 0.5 out-of-range frames 480 peak 0.5",
+    "shrink 0.6 out-of-range frames 416 peak 0.5",
+    "shrink 0.7 out-of-range frames 0 peak 0",
+    "shrink 0.75 out-of-range frames 0 peak 0",
+    "shrink 0.8 out-of-range frames 0 peak 0",
+    "shrink 0.9 out-of-range frames 0 peak 0"
+  ]
+}

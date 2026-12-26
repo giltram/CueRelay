@@ -1,0 +1,15 @@
+{
+  "processesRemaining": [],
+  "ports": {
+    "5199": "available",
+    "55738": "available",
+    "55739": "available",
+    "55740": "available",
+    "55741": "available",
+    "55742": "available",
+    "55743": "available",
+    "64116": "available",
+    "57453": "available"
+  },
+  "clustersStopped": true
+}

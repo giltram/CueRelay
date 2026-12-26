@@ -64,7 +64,7 @@ export function safeData(input: EventData): EventData {
 
 /** Project once before JSON encoding; raw long strings never reach the byte counter. */
 export function safeBatch(input: BatchEvent): BatchEvent | undefined {
-  if (!['time_shift', 'timing_post_processing', 'replace_all'].includes(input.kind)
+  if (!['time_shift', 'timing_post_processing', 'replace_all', 'qc_fix'].includes(input.kind)
     || !['apply', 'undo', 'redo'].includes(input.direction)
     || !Number.isSafeInteger(input.affectedCueCount) || input.affectedCueCount < 1) return;
   let changed = false;
@@ -73,7 +73,10 @@ export function safeBatch(input: BatchEvent): BatchEvent | undefined {
   };
   const samples = input.samples.slice(0, Math.min(8, input.affectedCueCount));
   let result: BatchChange;
-  if (input.kind === 'time_shift' || input.kind === 'timing_post_processing') {
+  if (input.kind === 'qc_fix') {
+    // QC can rename credential labels; never retain any before/after text or parameters.
+    result = { kind: 'qc_fix', affectedCueCount: input.affectedCueCount, samples: [] };
+  } else if (input.kind === 'time_shift' || input.kind === 'timing_post_processing') {
     if (input.kind === 'time_shift' && (!['all', 'selection'].includes(input.scope) || !Number.isSafeInteger(input.offsetMs))) return;
     const timing = (value: TimingSample['before']) => ({ start_ms: value.start_ms, end_ms: value.end_ms });
     result = { ...(input.kind === 'time_shift' ? { kind: input.kind, scope: input.scope, offsetMs: input.offsetMs } : { kind: input.kind }), affectedCueCount: input.affectedCueCount,
@@ -85,7 +88,7 @@ export function safeBatch(input: BatchEvent): BatchEvent | undefined {
       samples: (samples as TextSample[]).map(sample => ({ cueId: text(sample.cueId, 100),
         beforeText: text(sample.beforeText, BATCH_SAMPLE_TEXT_LIMIT), afterText: text(sample.afterText, BATCH_SAMPLE_TEXT_LIMIT) })) };
   }
-  return { ...result, direction: input.direction, sampledCueCount: samples.length, omittedCueCount: input.affectedCueCount - samples.length,
+  return { ...result, direction: input.direction, sampledCueCount: result.samples.length, omittedCueCount: input.affectedCueCount - result.samples.length,
     ...(input.sampleBudgetReduced ? { sampleBudgetReduced: true } : {}),
     ...(changed || input.safetyTruncated ? { safetyTruncated: true } : {}) };
 }

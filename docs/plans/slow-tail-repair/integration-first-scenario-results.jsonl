@@ -1,0 +1,75 @@
+{"entry": "test_account_cooldown", "scenario": "account cooldown displays real retry contract and preserves credentials", "exit": 0, "seconds": 11.109711083001457}
+{"entry": "test_account_lifecycle", "scenario": "account login password session and logout lifecycle", "exit": 0, "seconds": 13.987748375046067}
+{"entry": "test_account_preferences", "scenario": "account preferences persist restore and stay isolated after failed saves", "exit": 0, "seconds": 13.718385042040609}
+{"entry": "test_ass_source_report", "scenario": "ass rejected source report uses real HTTP and protects local draft and project creation", "exit": 0, "seconds": 11.97621633298695}
+{"entry": "test_ass_static_local", "scenario": "ass static local import replacement merge and draft recovery", "exit": 0, "seconds": 13.448907666024752}
+{"entry": "test_ass_static_project", "scenario": "ass static project preview save reload and format exports", "exit": 0, "seconds": 14.04838433302939}
+{"entry": "test_auxiliary_diagnostics", "scenario": "auxiliary business error diagnostic download correlates safe backend log and account", "exit": 0, "seconds": 12.229316290933639}
+{"entry": "test_auxiliary_handbook", "scenario": "auxiliary first handbook acknowledgement persists per real account", "exit": 0, "seconds": 13.535958458087407}
+{"entry": "test_conflict_preserves_local_edits", "scenario": "conflict preserves local edits", "exit": 0, "seconds": 14.228217166964896}
+{"entry": "test_editing_clipboard_persistence", "scenario": "editing clipboard cut paste and field overwrite explicitly save and reload", "exit": 0, "seconds": 14.443851749994792}
+{"entry": "test_editing_structure_persistence", "scenario": "editing playhead split trim insert delete and multi styles persist", "exit": 0, "seconds": 14.911697125062346}
+{"entry": "test_english_language_preserves_editor_state", "scenario": "english language preserves editor state", "exit": 0, "seconds": 13.802789750043303}
+{"entry": "test_filtered_document_persistence", "scenario": "filtered project edits persist full document and export hidden events unchanged", "exit": 0, "seconds": 14.660668917000294}
+{"entry": "test_lost_save_response_preserves_draft", "scenario": "workspace lost save response preserves draft and recovers explicitly", "exit": 0, "seconds": 15.993575084023178}
+{"entry": "test_member_permission_business_controls", "scenario": "member project settings and style templates honor independent business capabilities", "exit": 0, "seconds": 13.673485541017726}
+{"entry": "test_member_permission_settings", "scenario": "member permissions settings CAS and independent grants retain identity boundaries in both languages", "exit": 0, "seconds": 14.236065292032436}
+{"entry": "test_member_permission_workspace", "scenario": "member subtitle revocation and ordered recovery preserve draft media selection and history with independent glossary writes", "exit": 0, "seconds": 13.812537916004658}
+{"entry": "test_network_revocation_recovery", "scenario": "network revoked project access recovers after real membership restoration", "exit": 0, "seconds": 13.556548458058387}
+{"entry": "test_network_session", "scenario": "network real session expiration preserves editor and same account resumes save", "exit": 0, "seconds": 13.627615250064991}
+{"entry": "test_network_transport", "scenario": "network offline timeout and unavailable writes retain drafts until explicit save", "exit": 0, "seconds": 13.52161195804365}
+{"entry": "test_organization_glossary_fork_stays_isolated", "scenario": "organization glossary fork stays isolated", "exit": 0, "seconds": 14.501877665985376}
+{"entry": "test_organization_refresh_ignores_old_permissions", "scenario": "organization refresh ignores a late list from before revocation", "exit": 0, "seconds": 11.713691040989943}
+{"entry": "test_organizations_load_when_preferences_fail", "scenario": "project list loads when personal settings fail", "exit": 0, "seconds": 14.748167917015962}
+{"entry": "test_project_create_ass", "scenario": "project creates from ASS with original metadata and refreshes snapshot", "exit": 0, "seconds": 12.237158166011795}
+{"entry": "test_project_create_empty", "scenario": "project creates without subtitles after validation failure retains inputs", "exit": 0, "seconds": 12.315668207942508}
+{"entry": "test_project_lifecycle", "scenario": "project metadata archive restore permissions and video gate persist", "exit": 0, "seconds": 17.17282179207541}
+{"entry": "test_project_list_filters", "scenario": "project list combines organization status search and pagination", "exit": 0, "seconds": 13.542352291988209}
+{"entry": "test_project_styles_refresh_and_retry", "scenario": "project styles refresh and retry", "exit": 0, "seconds": 14.85709504201077}
+{"entry": "test_qc_fixes_workspace", "scenario": "qc explicit text repair keeps draft history and export phase before manual persistence", "exit": 0, "seconds": 14.46496000001207}
+{"entry": "test_qc_rules", "scenario": "qc rules settings isolate organization snapshots and invalidate editing and export reports with complete glossary", "exit": 0, "seconds": 18.288276875042357}
+{"entry": "test_qc_rules_races", "scenario": "qc late inspection and glossary reads cannot override newer rules or revoked project access", "exit": 0, "seconds": 13.66338716703467}
+{"entry": "test_reference_creation", "scenario": "project reference optional creation validates atomically and English short layout has a read only reference", "exit": 0, "seconds": 12.301075499970466}
+{"entry": "test_reference_isolation", "scenario": "project reference stale reads cannot override revocation and local navigation hides project reference", "exit": 0, "seconds": 13.972804666031152}
+{"entry": "test_reference_settings", "scenario": "project reference settings refresh preserves subtitle draft media selection history and follows real playback clocks", "exit": 0, "seconds": 16.449472249951214}
+{"entry": "test_reference_timing_creation", "scenario": "reference timing creation validates checkbox lifecycle and initializes only blank reference intervals", "exit": 0, "seconds": 12.248711167019792}
+{"entry": "test_reference_timing_workspace", "scenario": "reference timing uses complete unsaved document and one history step before manual project persistence", "exit": 0, "seconds": 13.623567915987223}
+{"entry": "test_revocation_preserves_local_edits", "scenario": "workspace revocation preserves local edits and backup", "exit": 0, "seconds": 13.587169584003277}
+{"entry": "test_save_refresh_history", "scenario": "save refresh and history", "exit": 0, "seconds": 14.505094000021927}
+{"entry": "test_smart_split_manual_save", "scenario": "smart split stays local until one manual save and conflicts retain the complete draft", "exit": 0, "seconds": 16.591134416987188}
+{"entry": "test_srt_english_narrow", "scenario": "srt english narrow", "exit": 0, "seconds": 11.705717041972093}
+{"entry": "test_srt_local", "scenario": "srt local import failure", "exit": 0, "seconds": 13.417239833972417}
+{"entry": "test_srt_project", "scenario": "srt project creation", "exit": 0, "seconds": 15.046633083024062}
+{"entry": "test_style_template_persistence", "scenario": "styles template CRUD member imports batch copy and references persist", "exit": 0, "seconds": 16.619223040994257}
+{"entry": "test_subtitle_replace_local", "scenario": "subtitle replace local", "exit": 0, "seconds": 12.216693833004683}
+{"entry": "test_subtitle_replace_project", "scenario": "subtitle replace project", "exit": 0, "seconds": 14.792327375034802}
+{"entry": "test_transfer_organization", "scenario": "settings transfer organization file keeps permissions opt in and rejects atomic stale groups", "exit": 0, "seconds": 12.183937666006386}
+{"entry": "test_transfer_personal", "scenario": "settings transfer personal file selective import survives refresh and rejects stale preview", "exit": 0, "seconds": 12.123721749987453}
+{"entry": "test_transfer_project", "scenario": "settings transfer project file merges styles and forks glossary without changing subtitle identity", "exit": 0, "seconds": 12.004702499951236}
+{"entry": "test_txt_mapping_persistence", "scenario": "txt mapped fill saves to real project and resumes personal source after JSONB reload", "exit": 0, "seconds": 15.279124915949069}
+{"entry": "test_txt_save_conflict", "scenario": "txt real save conflict preserves source progress and remote subtitle snapshot", "exit": 0, "seconds": 13.443006708985195}
+{"entry": "test_unknown_split", "scenario": "split committed response loss retains local baseline and explicitly reloads", "exit": 0, "seconds": 14.004522291012108}
+{"entry": "test_unknown_styles", "scenario": "styles committed response loss preserves form and independent workspace draft", "exit": 0, "seconds": 14.246812000055797}
+{"entry": "test_workspace_draft_accounts", "scenario": "workspace draft account isolation", "exit": 0, "seconds": 15.317936916952021}
+{"entry": "test_workspace_draft_concurrent_exports", "scenario": "workspace draft concurrent exports keep both offers", "exit": 0, "seconds": 14.602543083019555}
+{"entry": "test_workspace_draft_dev_leave", "scenario": "workspace draft dev can manage after leaving", "exit": 0, "seconds": 11.693558624945581}
+{"entry": "test_workspace_draft_empty_timing", "scenario": "workspace draft keeps the timing baseline", "exit": 0, "seconds": 19.37834395794198}
+{"entry": "test_workspace_draft_leave", "scenario": "saved workspace leaves the organization without losing the project on failure", "exit": 1, "seconds": 12.969996041036211}
+{"entry": "test_workspace_draft_leave_delete_failure", "scenario": "workspace discard reaches home and reports local deletion failure", "exit": 0, "seconds": 13.244216624996625}
+{"entry": "test_workspace_draft_local", "scenario": "workspace draft local import, export, reload and discard", "exit": 0, "seconds": 13.155302790924907}
+{"entry": "test_workspace_draft_local_timing_diagnostics", "scenario": "workspace draft local timing diagnostics clear at baseline", "exit": 0, "seconds": 12.568435041001067}
+{"entry": "test_workspace_draft_project", "scenario": "workspace draft project", "exit": 0, "seconds": 14.837490709032863}
+{"entry": "test_workspace_draft_stale_offers", "scenario": "workspace draft removes stale offers", "exit": 0, "seconds": 15.175688415998593}
+{"entry": "test_workspace_draft_storage_failure", "scenario": "workspace draft IndexedDB write failure", "exit": 0, "seconds": 12.535122042056173}
+{"entry": "test_workspace_draft_tabs", "scenario": "workspace draft duplicate tabs", "exit": 0, "seconds": 16.81481641693972}
+{"entry": "test_workspace_draft_unselected_timing", "scenario": "workspace draft keeps unselected project timing", "exit": 0, "seconds": 13.15227879199665}
+{"entry": "test_workspace_leave_retries_organizations", "scenario": "workspace leave retries organization refresh from the unscoped list", "exit": 0, "seconds": 10.800733917043544}
+{"entry": "test_workspace_leave_uses_refreshed_organizations", "scenario": "workspace leave uses the refreshed organization list", "exit": 0, "seconds": 10.681005666963756}
+{"entry": "test_workspace_merge_local", "scenario": "workspace merge local", "exit": 0, "seconds": 11.122121833031997}
+{"entry": "test_workspace_merge_project", "scenario": "workspace merge project", "exit": 1, "seconds": 15.194316582987085}
+{"entry": "test_workspace_post_processing_local", "scenario": "workspace post processing local", "exit": 0, "seconds": 11.614764790982008}
+{"entry": "test_workspace_post_processing_project", "scenario": "workspace post processing project", "exit": 1, "seconds": 7.157983500044793}
+{"entry": "test_workspace_protects_deleted_history_styles", "scenario": "workspace protects history styles deleted remotely", "exit": 1, "seconds": 8.31897637504153}
+{"entry": "test_workspace_saves_after_style_changes", "scenario": "workspace saves after style changes", "exit": 1, "seconds": 8.923058958956972}
+{"entry": "test_workspace_time_shift_local", "scenario": "workspace time shift local", "exit": 0, "seconds": 11.706472582998686}
+{"entry": "test_workspace_time_shift_project", "scenario": "workspace time shift project", "exit": 1, "seconds": 8.62319670803845}

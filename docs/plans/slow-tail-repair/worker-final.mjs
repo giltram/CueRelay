@@ -1,0 +1,6 @@
+import {createServer} from './final/frontend/node_modules/vite/dist/node/index.js';
+import {chromium} from './final/frontend/node_modules/playwright/index.mjs';
+import {measureWorkerAuditionContinuity,assertWorkerAuditionContinuity} from './final/frontend/browser-tests/audio-audition-worker-continuity.mjs';
+import {writeFileSync} from 'node:fs';
+const r=import.meta.dirname,s=await createServer({envFile:false,cacheDir:r+'/cache/worker-final',server:{host:'127.0.0.1',port:55743,strictPort:true,proxy:{'/api':'http://127.0.0.1:1'}}});
+let b;try{await s.listen();b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const p=await b.newPage();await p.goto('http://127.0.0.1:55743/experiments/audio-audition.html');await p.locator('#file').setInputFiles(r+'/synthetic-tone.mp4');await p.evaluate(()=>window.__pureToneFile=document.querySelector('#file').files[0]);const rows=await measureWorkerAuditionContinuity(p);writeFileSync(r+'/final-worker.json',JSON.stringify(rows,null,2));assertWorkerAuditionContinuity(rows);console.log('passed',rows.length, 'cases;',rows.filter(x=>x.phase==='finished').length,'finished,',rows.filter(x=>x.phase==='error').length,'explicit deadline stops')}finally{await b?.close();await s.close()}

@@ -1,0 +1,16 @@
+{
+  "run": 417,
+  "failures": [],
+  "errors": [
+    "test_workspace_draft_leave (browser_tests.regression.WorkspaceRegressionTests.test_workspace_draft_leave)",
+    "test_workspace_merge_project (browser_tests.regression.WorkspaceRegressionTests.test_workspace_merge_project)",
+    "test_workspace_post_processing_project (browser_tests.regression.WorkspaceRegressionTests.test_workspace_post_processing_project)",
+    "test_workspace_protects_deleted_history_styles (browser_tests.regression.WorkspaceRegressionTests.test_workspace_protects_deleted_history_styles)",
+    "test_workspace_saves_after_style_changes (browser_tests.regression.WorkspaceRegressionTests.test_workspace_saves_after_style_changes)",
+    "test_workspace_time_shift_project (browser_tests.regression.WorkspaceRegressionTests.test_workspace_time_shift_project)",
+    "test_media (browser_tests.platforms.PlatformRegressionTests.test_media)",
+    "test_specialists (browser_tests.platforms.PlatformRegressionTests.test_specialists)"
+  ],
+  "skipped": [],
+  "unexpected_successes": []
+}

@@ -80,10 +80,14 @@ AudioExtractionError 兼容 Error 并保留 descriptor；控制器状态和 Work
 
 依赖方向增加 `audition.worker → tempo-stretcher → local-audio`（仅 PCM 类型）。TempoStretcher 是无浏览器/账号/字幕依赖的纯流式 WSOLA：20ms 合成 hop，40ms 粒度，±10ms 归一化相关搜索；全部声道共享匹配偏移，不做下混或重采样。Worker 在当前选区内多读前后最多 80ms 上下文，填充真实 PTS 间隙，跨 read 保留一 hop 尾部及不足一 hop 的待输出采样。末 hop 对齐真实源出点，保留片尾短音；后续出点延长从真实端点续接，保留绝对输出帧计数。上下文按请求时间补足真实静音间隙，不用较早的声音填掉音轨静音尾。极短选区仅复用其内部采样，不读取相邻语音。无新增第三方依赖或媒体上传。
 
-慢速窗口按声道/采样率/倍率缩短，输出至多 2MiB，解码和上下文至多 2MiB；两个排程窗、一次在途处理、平面工作区、尾部及 AudioBuffer 复制仍有界于逻辑 16MiB PCM 预算。采样格式大到仅上下文就超过工作预算时明确报无法保调，不降调或整片解码。原生解码器、索引、GC 和每源 8MiB 文件缓存的既有预算口径不变。
+慢速窗口按声道/采样率/倍率缩短，输出至多 2MiB，解码和上下文至多 2MiB；常规两个排程窗；出点重建时至多额外保留一个已裁到接缝的旧前缀窗。三个至多2MiB的排程窗、一次在途输出及 AudioBuffer 复制、解码/平面工作区和尾部仍有界于逻辑16MiB PCM预算。采样格式大到仅上下文就超过工作预算时明确报无法保调，不降调或整片解码。原生解码器、索引、GC 和每源 8MiB 文件缓存的既有预算口径不变。
 
-AuditionChunk 在协议中明确区分于 LocalAudioSource.PcmChunk：拉伸后 PCM 保留原片起点时间戳，但 sample count 是输出时长。排程裁剪、start/stop、GainNode 出点和预取截止统一除以 rate；`getPosition` 则用经过时间乘 rate，所有播放头/参考字幕/拆分消费者仍读原片毫秒。live updateEnd 复用同一时钟及串行保调器。自然结束/已播窗口等最后两个渲染块排空后才断连，避免 currentTime 领先渲染块导致提前缺尾；精确 GainNode 截止不推迟。主动取消保持同步停止。
+AuditionChunk 在协议中明确区分于 LocalAudioSource.PcmChunk：拉伸后 PCM 保留原片起点时间戳，但 sample count 是输出时长。排程裁剪、start/stop、GainNode 出点和预取截止统一除以 rate；`getPosition` 则用经过时间乘 rate，所有播放头/参考字幕/拆分消费者仍读原片毫秒。live updateEnd 保留 session.origin。普通速度保留已解码 PCM；慢放的 WSOLA 选样/末粒依赖源出点，因此缩短出点时不能只更新增益。控制器在两个80ms源上下文之前截住受影响旧节点，销毁旧reader/Worker及在途结果，从接缝创建独立保调器并重排尾段；在安全源上下文内用10ms交叉淡化衔接独立保调器的波形相位。只有已排程或在途读取的上下文受新出点影响时才重建；必要时从 next 前最多80ms重算以保留淡化重叠。连续更新复用仍在未来且安全的原接缝，不叠加新的50ms余量；`next`只表示已接纳的连续前缀，在新尾段真正排好后才前进。未播放的替换尾段原位丢弃，已经开始的淡化须结束后才建立后继接缝，不能把多条旧窗同时恢复满增益。每窗记录实际渲染终点（含buffer耗尽），双方用同一实际重叠终点淡化；慢放源节点和包络共用输出帧取整，新窗连接前将初始增益设为零，避免首帧泄漏。revision同时阻止旧读取/打开的成功和拒绝覆盖当前结果。准备期（包括等待resume）缩短出点则丢弃全部旧准备结果重算，AudioContext的真实失败属于整个会话，不随reader代次作废。50ms起播余量内的缩短可从原起点重算，保留原origin并以它检验实际截止。接缝已播放时，仅可在新出点前的安全上下文之前前移；新尾段赶不上原时钟时，沿用预取失败路径停止，不能倒退、延迟播放时钟或继续输出可能越界的旧PCM。延长时保留原出点内已安全的PCM及reader，并立即预取后续，不能复活已结束的一轮。自然结束/已播窗口等最后两个渲染块排空后才断连，避免 currentTime 领先渲染块导致提前缺尾；精确 GainNode 截止不推迟。主动取消保持同步停止。
 
 AuditionState.rate 只在开始实际慢放后提供；hook 仅为倍率/阶段变化重绘。结束、普通试听替换、错误、视频操作、换片、隐藏页面/工作区和卸载均清理。时间轴只显示非交互临时文字；设置不归 media 持有。
 
 单元：tempo-stretcher.test.ts、audition-controller.test.ts。真实浏览器：audio-audition.mjs 用 OfflineAudioContext 和生产 Worker/AudioWorklet 捕获已知频率的 PCM，检查六档保调、时长、立体声、窗口衔接、出点更新、键位/IME、倍率显隐、视频倍速及设置刷新；详细测量见 docs/plans/slow-audition.md。
+
+截止前回归由 `browser-tests/audio-audition-end-checks.mjs` 纳入既有试听专项：内存48kHz PCM在1秒前静音、之后为1kHz测试音。七档速度 × 直接1秒/预排缩短/再延长/播放中缩短/播放中再延长共35组，在真实 OfflineAudioContext 同时检查截止前后波形及原时钟。控制器单元另覆盖旧在途读取、迟到open、连续更新、取消及准备期更新。
+
+非静音连续性回归：`browser-tests/audio-audition-continuity-checks.mjs`纳入完整试听专项，推进Chromium离线时钟并覆盖受控open/read延迟、8/16ms连续更新、已开始淡化、44.1/48/96kHz窗口边界与0.8×首帧、起播前10/20/80ms及真实超时；断言完整成功区间的幅度、零帧、原时钟、出点及最多三个排程源和释放。`audio-audition-worker-continuity.mjs`用合成MP4/生产Worker/真实增益链/AudioWorklet核对七档速度；严格实时截止允许明确预取错误，成功完成不得吞音。准备期的成功/拒绝、当前错误、resume失败和取消由控制器单测覆盖。本轮复现、验证及限制见[修复记录](../../../../docs/plans/slow-tail-repair.md)。

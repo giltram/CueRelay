@@ -391,3 +391,22 @@ it.each([false, true])('protects bare copies outside the edited text through his
     expect(JSON.stringify(event)).not.toMatch(/review[_\\{]/i);
   }
 });
+
+it('keeps QC fixes count-only across apply, undo and redo without changing subtitle text', async () => {
+  const log = recorder(); await log.identify(1);
+  const observer = new EditDiagnostics((action, outcome, data) => log.record('editor', action, outcome, data));
+  const before = state(2, 'token=QC_SYNTHETIC_MARKER');
+  const after = { ...before, document: { ...before.document!, cues: before.document!.cues.map(cue => ({ ...cue, text: '令牌=QC_SYNTHETIC_MARKER' })) } };
+  const batch = prepareBatchOperation({ kind: 'qc_fix', affectedCueCount: 2, samples: [] })!;
+  let history = record(createHistory(before), after, null, batch);
+  observer.observe(before, history.present, null, 'edit', batch);
+  history = undo(history); observer.observe(after, history.present, null, 'undo', history.future.at(-1)!.batch);
+  history = redo(history); observer.observe(before, history.present, null, 'redo', history.past.at(-1)!.batch);
+  expect(history.present.document!.cues.map(cue => cue.text)).toEqual(['令牌=QC_SYNTHETIC_MARKER', '令牌=QC_SYNTHETIC_MARKER']);
+  const report = await log.collect();
+  expect(JSON.stringify(report.events)).not.toContain('QC_SYNTHETIC_MARKER');
+  expect(report.events.map(event => event.data.batch?.direction)).toEqual(['apply', 'undo', 'redo']);
+  for (const event of report.events) expect(event.data).toEqual({ operationId: batch.operationId, batch: {
+    kind: 'qc_fix', affectedCueCount: 2, samples: [], direction: event.data.batch!.direction, sampledCueCount: 0, omittedCueCount: 2,
+  } });
+});

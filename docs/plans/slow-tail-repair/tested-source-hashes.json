@@ -1,0 +1,11 @@
+{
+  "frontend/src/media/audio/audition-controller.ts": "06f452c91a4a5bd4ab11d611b46db956b73b6984b31234453414c8685f1f7e72",
+  "frontend/src/media/audio/audition-controller.test.ts": "4c3225e5359b443a03aeec68933917121e5488e79654c9fb2da295f9d736b2c5",
+  "frontend/browser-tests/audio-audition.mjs": "50cf8c1c2b5f5b14f236c8fa1d48e1eb06e9cddde57b9417ce1da94d5aa0e8bc",
+  "frontend/browser-tests/audio-audition-end-checks.mjs": "890d4c249e24deb6bd856dd2b168352e08e98afea67327ef233c734a5d22ceaf",
+  "frontend/browser-tests/audio-audition-continuity-checks.mjs": "512d8e89ab509055887933ac19a3640a4a9324e85c26463cab51037a20086a11",
+  "frontend/browser-tests/audio-audition-worker-continuity.mjs": "bbf77fb62c67373e40a44213ed9dadfaba9bf29551d0c22684f190b7712cba84",
+  "frontend/experiments/audition-continuity-capture.worklet.js": "287799a6bb28ae1e4dd13b0ca6c95e52eaa9cad80a9cb7fcdc1fe90b21d58670",
+  "frontend/src/media/audio/README.md": "afd71a2a38f82ce11b25563929a6ebad9b474eb4292fdbd832333308c7d60e1f",
+  "docs/architecture.md": "668a7d4e11fd26fd74c532026cc8b88cea1ee8598c86803f49b801f8917914ba"
+}

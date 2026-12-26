@@ -27,7 +27,7 @@ export async function diagnosticReport() {
       recentBatchChanges: events.filter(event => event.data.batch).slice(-10).map(event => {
         const batch = event.data.batch!;
         const direction = batch.direction === 'undo' ? '撤销' : batch.direction === 'redo' ? '重做' : '执行';
-        return `${direction}${batch.kind === 'time_shift' ? '时间平移' : batch.kind === 'timing_post_processing' ? '时间轴后处理' : '全部替换'}：实际修改 ${batch.affectedCueCount} 行，保留 ${batch.sampledCueCount} 行样本，${batch.omittedCueCount} 行未采集（操作 ${event.data.operationId}）。`;
+        return `${direction}${batch.kind === 'qc_fix' ? 'QC 文本修复' : batch.kind === 'time_shift' ? '时间平移' : batch.kind === 'timing_post_processing' ? '时间轴后处理' : '全部替换'}：实际修改 ${batch.affectedCueCount} 行，保留 ${batch.sampledCueCount} 行样本，${batch.omittedCueCount} 行未采集（操作 ${event.data.operationId}）。`;
       }),
       unsaved: workspace?.unsaved === true ? '存在未保存修改或未提交时间输入。' : workspace?.unsaved === false ? '当前未观察到未保存修改。' : '未保存状态未知。',
       missingInformation: missing, conclusion: '摘要仅列出观测结果；证据不足以自动判定根因。网络请求未收到响应时，服务端是否已提交未知。' },

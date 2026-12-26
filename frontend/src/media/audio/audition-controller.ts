@@ -1,7 +1,7 @@
 import { type MessageValue, describe, MessageError } from '../../contracts/messages';
 import type { PlaybackRange } from '../playback';
 import rates from '../../../../shared/audio-audition-rates.json';
-import { auditionWindowSeconds, type AuditionChunk } from './audition-protocol';
+import { TEMPO_CONTEXT_SECONDS, auditionWindowSeconds, type AuditionChunk } from './audition-protocol';
 import type { AuditionReader } from './audition-reader';
 
 export interface AuditionState {
@@ -12,7 +12,15 @@ export interface AuditionState {
   /** Present only during actual slow output. */
   rate?: number;
 }
-interface ScheduledWindow { end: number; nodes: Set<AudioBufferSourceNode> }
+interface ScheduledWindow {
+  start: number; end: number; nodes: Set<AudioBufferSourceNode>; output?: GainNode;
+  /** Actual render endpoint, including buffer exhaustion and any earlier tail cut. */
+  until: number;
+}
+const TAIL_CROSSFADE_SECONDS = .01;
+function renderFrameTime(context: BaseAudioContext, time: number) {
+  return context.sampleRate ? Math.round(time * context.sampleRate) / context.sampleRate : time;
+}
 interface Session {
   reader: AuditionReader;
   range: PlaybackRange;
@@ -21,6 +29,8 @@ interface Session {
   span: number;
   windows: ScheduledWindow[];
   loading: boolean;
+  revision: number;
+  tail?: { start: number; until: number };
   followEnd: boolean;
   loop: boolean;
   output: GainNode;
@@ -35,6 +45,7 @@ export function scheduleAuditionChunks(
   rate = 1,
 ) {
   const start = range.start / 1000, end = range.end / 1000;
+  let until = -Infinity;
   for (const chunk of chunks) {
     const first = Math.max(0, Math.ceil((start - chunk.timestamp) / rate * chunk.sampleRate - 1e-6));
     const last = Math.min(chunk.channels[0].length, Math.ceil((end - chunk.timestamp) / rate * chunk.sampleRate - 1e-6));
@@ -47,17 +58,22 @@ export function scheduleAuditionChunks(
     nodes.add(node);
     node.onended = () => { node.disconnect(); node.buffer = null; nodes.delete(node); };
     const timestamp = chunk.timestamp + first / chunk.sampleRate * rate;
-    node.start(origin + (timestamp - start) / rate);
+    const at = origin + (timestamp - start) / rate;
+    const scheduledAt = rate === 1 ? at : renderFrameTime(context, at);
+    node.start(scheduledAt);
     // The rendering clock enforces the boundary even if JS cannot run at the out point.
-    node.stop(origin + (Math.min(end, chunk.timestamp + last / chunk.sampleRate * rate) - start) / rate);
+    const stop = origin + (Math.min(end, chunk.timestamp + last / chunk.sampleRate * rate) - start) / rate;
+    node.stop(stop);
+    until = Math.max(until, Math.min(stop, scheduledAt + (last - first) / chunk.sampleRate));
   }
+  return until;
 }
 
 function releaseWindow(window: ScheduledWindow) {
   for (const node of window.nodes) {
     node.onended = null; node.stop(); node.disconnect(); node.buffer = null;
   }
-  window.nodes.clear();
+  window.nodes.clear(); window.output?.disconnect();
 }
 
 /** Sole authority for audition position, preparation, scheduling and cancellation. No video writes. */
@@ -121,30 +137,44 @@ export class AudioAuditionController {
       const output = context.createGain();
       output.connect(context.destination);
       session = { reader: this.createReader(), range: { ...range }, origin: 0, next: range.start / 1000,
-        span: 0, windows: [], loading: false, followEnd, loop: options.loop ?? false, output, rate };
+        span: 0, windows: [], loading: false, revision: 0, followEnd, loop: options.loop ?? false, output, rate };
       this.session = session;
       this.publish({ phase: 'preparing', position: range.start, message: describe("media.preparingAudioPlayback", "正在准备音频试听…") });
-      const metadata = await session.reader.open(rate === 1 ? undefined : { rate, start: range.start / 1000 });
-      if (this.session !== session) return;
-      session.span = auditionWindowSeconds(metadata, rate);
-      if (!Number.isFinite(session.span) || session.span <= 0) {
-        throw new MessageError(rate === 1 ? describe("media.invalidAudioSampleFormat", "音轨采样格式无效")
-          : describe("media.slowAuditionFormatUnsupported", "该音轨采样格式超过慢速试听内存预算，无法保调试听"));
-      }
-      const prepared: { end: number; chunks: AuditionChunk[] }[] = [];
-      // Short ranges are fully prepared; long ranges start with two bounded windows.
-      while (prepared.length < 2 && session.next < session.range.end / 1000) {
-        const end = Math.min(session.range.end / 1000, session.next + session.span);
-        const chunks = await this.read(session, session.next, end);
+      let prepared: { start: number; end: number; chunks: AuditionChunk[] }[];
+      for (;;) {
+        const revision = session.revision;
+        prepared = []; session.next = range.start / 1000;
+        try {
+          const metadata = await session.reader.open(rate === 1 ? undefined : { rate, start: range.start / 1000 });
+          if (this.session !== session) return;
+          session.span = auditionWindowSeconds(metadata, rate);
+          if (!Number.isFinite(session.span) || session.span <= 0) {
+            throw new MessageError(rate === 1 ? describe("media.invalidAudioSampleFormat", "音轨采样格式无效")
+              : describe("media.slowAuditionFormatUnsupported", "该音轨采样格式超过慢速试听内存预算，无法保调试听"));
+          }
+          // Short ranges are fully prepared; long ranges start with two bounded windows.
+          while (revision === session.revision && prepared.length < 2 && session.next < session.range.end / 1000) {
+            const start = session.next, end = Math.min(session.range.end / 1000, start + session.span);
+            const chunks = await this.read(session, start, end);
+            if (this.session !== session) return;
+            if (revision !== session.revision) break;
+            prepared.push({ start, end, chunks }); session.next = end;
+          }
+        } catch (error) {
+          if (this.session !== session) return;
+          if (revision === session.revision) throw error;
+        }
+        // Context failure belongs to the session, never to a discarded reader generation.
+        await resumed;
         if (this.session !== session) return;
-        prepared.push({ end, chunks }); session.next = end;
+        if (revision === session.revision) break;
+        // Also covers end edits while resume() was pending: nothing has sounded yet.
+        session.reader.dispose(); session.reader = this.createReader();
       }
-      await resumed;
-      if (this.session !== session) return;
       if (context.state !== 'running') throw new MessageError(describe("media.theBrowserHasNotAllowedAudioOutputStart", "浏览器尚未允许音频输出，请再次触发试听"));
       session.origin = context.currentTime + 0.05;
       this.scheduleEnd(session);
-      for (const window of prepared) this.schedule(session, window.end, window.chunks);
+      for (const window of prepared) this.schedule(session, window.start, window.end, window.chunks);
       if (context.currentTime >= session.origin) throw new MessageError(describe("media.audioSchedulingDidNotFinishInTimeTry", "音频排程未及时完成，请重新试听"));
       this.publish({ phase: 'playing', position: range.start, message: '' });
       this.timer = setInterval(() => this.tick(session!), 25);
@@ -154,13 +184,23 @@ export class AudioAuditionController {
   private read(session: Session, start: number, end: number) {
     return session.rate === 1 ? session.reader.read(start, end) : session.reader.read(start, end, session.range.end / 1000);
   }
-  private schedule(session: Session, end: number, chunks: AuditionChunk[]) {
-    const window = { end, nodes: new Set<AudioBufferSourceNode>() };
+  private schedule(session: Session, start: number, end: number, chunks: AuditionChunk[], fadeUntil?: number) {
+    const context = this.context!;
+    const output = session.rate !== 1 ? context.createGain() : undefined;
+    if (fadeUntil !== undefined) {
+      const at = renderFrameTime(context, session.origin + (start - session.range.start / 1000) / session.rate);
+      // AudioBufferSource start and AudioParam automation must use the same render frame.
+      // Default gain=1 before a fractional start can otherwise leak one full-gain sample.
+      output!.gain.setValueAtTime(0, 0);
+      output!.gain.setValueAtTime(0, at);
+      output!.gain.linearRampToValueAtTime(1, fadeUntil);
+    }
+    output?.connect(session.output);
+    const window: ScheduledWindow = { start, end, nodes: new Set<AudioBufferSourceNode>(), output, until: -Infinity };
     session.windows.push(window);
-    // Keep already decoded samples available if an out point is shortened and then extended.
-    // The session output enforces the current out point on the rendering clock.
-    scheduleAuditionChunks(this.context!, chunks, { start: session.range.start, end: end * 1000 },
-      session.origin, window.nodes, session.output, session.rate);
+    // Normal PCM can be retained across end edits; slow PCM must be rebuilt below.
+    window.until = scheduleAuditionChunks(context, chunks, { start: session.range.start, end: end * 1000 },
+      session.origin, window.nodes, window.output ?? session.output, session.rate);
   }
   private scheduleEnd(session: Session) {
     const gain = session.output.gain;
@@ -175,15 +215,94 @@ export class AudioAuditionController {
     // The current pass stays finished; a loop restarts with the latest range.
     const expired = this.state.phase === 'playing' && this.getPosition()! >= session.range.end;
     if (expired && !session.loop) { this.finish(session); return true; }
+    const previousEnd = session.range.end;
     session.range.end = Math.max(session.range.start, end);
     if (expired) { this.finish(session); return true; }
     if (session.range.end <= this.getPosition()!) { this.finish(session); return true; }
+    if (this.state.phase === 'preparing' && session.rate !== 1 && session.range.end < previousEnd) session.revision++;
     if (this.state.phase === 'playing') {
       this.scheduleEnd(session);
+      if (session.rate !== 1 && session.range.end < previousEnd
+          && session.range.end / 1000 < session.next + (session.loading ? session.span : 0) + TEMPO_CONTEXT_SECONDS) {
+        // WSOLA uses source lookahead and a final grain anchored at the out point.
+        // Cutting gain alone cannot remove out-of-range samples mixed before it.
+        const context = this.context!, begin = session.range.start / 1000;
+        const tail = Math.max(begin, session.range.end / 1000 - TEMPO_CONTEXT_SECONDS * 2);
+        const safe = Math.max(begin, session.range.end / 1000 - TEMPO_CONTEXT_SECONDS);
+        const pending = session.tail && context.currentTime < renderFrameTime(context,
+          session.origin + (session.tail.start - begin) / session.rate);
+        const desired = pending ? Math.min(safe, session.tail!.start)
+          : Math.min(tail, Math.max(begin, session.next - TEMPO_CONTEXT_SECONDS));
+        // If the preferred seam has sounded, move it forward only while the old
+        // WSOLA context is still guaranteed to precede the new source boundary.
+        // Before origin nothing has sounded. An unheard seam already has its own
+        // deadline: a second edit must not add another 50ms and skip uncovered PCM.
+        const earliest = context.currentTime < session.origin || pending ? begin
+          : begin + (Math.max(context.currentTime + .05, session.tail?.until ?? 0) - session.origin) * session.rate;
+        const start = Math.max(desired, earliest);
+        if (start > desired && start > safe) {
+          this.fail(session, new MessageError(describe("media.audioPrefetchDidNotFinishInTimeTry", "音频预取未及时完成，请重新试听")));
+          return true;
+        }
+        void this.rebuildTail(session, start);
+      } else if (session.rate !== 1 && session.range.end > previousEnd && !session.loading && session.next < session.range.end / 1000 && session.windows.length < 3) {
+        // PCM bounded by the old end is safe to keep. Prepare the continuation
+        // immediately, including extensions after a tail rebuild retained a prefix.
+        void this.prefetch(session);
+      }
       this.tick(session);
     }
     return true;
   }
+  /** Replace only unheard tail PCM; preserve the original output-to-media clock. */
+  private async rebuildTail(session: Session, start: number) {
+    const revision = ++session.revision;
+    const context = this.context!;
+    const at = renderFrameTime(context, session.origin + (start - session.range.start / 1000) / session.rate);
+    if (this.context!.currentTime >= at) {
+      this.fail(session, new MessageError(describe("media.audioPrefetchDidNotFinishInTimeTry", "音频预取未及时完成，请重新试听")));
+      return;
+    }
+    // Only one window may cross this seam. A previously started transition must
+    // finish before the next seam; an unheard transition is replaced in place.
+    const crossing = session.windows.filter(window => window.start < start && window.end > start);
+    if (crossing.length > 1) {
+      // A new boundary pulled the pending seam back into an already sounding fade.
+      // There is no safe seam after that fade: do not reset both envelopes to 1.
+      this.fail(session, new MessageError(describe("media.audioPrefetchDidNotFinishInTimeTry", "音频预取未及时完成，请重新试听")));
+      return;
+    }
+    const until = renderFrameTime(context, Math.max(at, Math.min(at + TAIL_CROSSFADE_SECONDS, crossing[0]?.until ?? at)));
+    session.tail = { start, until };
+    const retained: ScheduledWindow[] = [];
+    for (const window of session.windows) {
+      if (window.start >= start) releaseWindow(window);
+      else {
+        if (window.end > start) {
+          // The replacement processor can have a different waveform phase. Blend
+          // inside the safe source context instead of introducing a hard splice.
+          window.output!.gain.cancelScheduledValues(at);
+          window.output!.gain.setValueAtTime(1, at);
+          window.output!.gain.linearRampToValueAtTime(0, until);
+          for (const node of window.nodes) node.stop(until);
+          window.until = until;
+          window.end = session.range.start / 1000 + (until - session.origin) * session.rate;
+        }
+        retained.push(window);
+      }
+    }
+    session.windows = retained;
+    session.reader.dispose();
+    const reader = this.createReader(); session.reader = reader;
+    // next is the accepted continuous prefix, never a future requested seam.
+    session.next = Math.min(session.next, start); session.loading = true;
+    try {
+      await reader.open({ rate: session.rate, start });
+      if (this.session !== session || revision !== session.revision) return;
+      await this.prefetch(session, start, until > at ? until : undefined);
+    } catch (error) { if (revision === session.revision) this.fail(session, error); }
+  }
+
   private finish(session: Session) {
     if (session.loop && session.range.end > session.range.start) {
       // Each pass keeps the same bounded preparation and cancellation contract.
@@ -225,19 +344,20 @@ export class AudioAuditionController {
       void this.prefetch(session);
     }
   }
-  private async prefetch(session: Session) {
+  private async prefetch(session: Session, start = session.next, fadeUntil?: number) {
     session.loading = true;
-    const start = session.next;
+    const revision = session.revision;
     const end = Math.min(session.range.end / 1000, start + session.span);
     try {
       const chunks = await this.read(session, start, end);
-      if (this.session !== session) return;
+      if (this.session !== session || revision !== session.revision) return;
       // Never start late buffers at 'now', skip speech, or change the PTS mapping on underrun.
-      if (this.context!.currentTime >= session.origin + (start - session.range.start / 1000) / session.rate) {
+      const deadline = session.origin + (start - session.range.start / 1000) / session.rate;
+      if (this.context!.currentTime >= (session.rate === 1 ? deadline : renderFrameTime(this.context!, deadline))) {
         throw new MessageError(describe("media.audioPrefetchDidNotFinishInTimeTry", "音频预取未及时完成，请重新试听"));
       }
-      this.schedule(session, end, chunks); session.next = end;
-    } catch (error) { this.fail(session, error); }
-    finally { session.loading = false; }
+      this.schedule(session, start, end, chunks, fadeUntil); session.next = end;
+    } catch (error) { if (revision === session.revision) this.fail(session, error); }
+    finally { if (revision === session.revision) session.loading = false; }
   }
 }

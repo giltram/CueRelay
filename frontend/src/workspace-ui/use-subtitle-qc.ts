@@ -5,7 +5,7 @@ import { defaultQcRules, type QcRules } from '../contracts/qc-rules';
 import { useQcGlossary } from '../glossary-data/use-qc-glossary';
 import type { AssDocument } from '../contracts/subtitles';
 import { inspectAss } from '../project-data/ass-api';
-import { checkSubtitles, type QcIssue, type QcPhase } from '../subtitle-qc/check-subtitles';
+import { qcReportComplete, checkSubtitles, type QcIssue, type QcPhase } from '../subtitle-qc/check-subtitles';
 
 export interface QcReport {
   context: object;
@@ -50,8 +50,7 @@ export function useSubtitleQc(document: AssDocument | null, videoDurationMs: num
 
   function isCurrent(value: QcReport): boolean {
     const live = current.current;
-    return !request.current && reportRef.current === value && !value.formatError && live.enabled
-      && !value.issues.some(issue => issue.type === 'qc-input-unavailable')
+    return !request.current && reportRef.current === value && qcReportComplete(value) && live.enabled
       && live.session === value.session && live.context === value.context && live.refresh === value.glossaryResource
       && live.document === value.document && live.rules === value.rules && live.videoDurationMs === value.videoDurationMs
       && (!live.needsGlossary || live.getStamp() === value.glossaryStamp);

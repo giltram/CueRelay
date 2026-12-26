@@ -100,3 +100,36 @@ it('plans all 150 hidden/unmounted rows once and returns the original for zero c
   expect(value.plan([]).document).toBe(source);
   expect(prepare(preview.document).plan().document).toBe(preview.document);
 });
+
+it.each(['\\\u200bN', '\\\u2060h', '\\N\\\u200bn', '\\\ufeff{\\i1}N'])('keeps individual ASS syntax-join protection for %s', raw => {
+  const value = prepare(doc(raw));
+  for (const fix of value.catalog.fixes.filter(fix => fix.kind === 'invisible-character')) {
+    const plan = value.one(fix.id);
+    expect(qcText(plan.document.cues[0].text).text).toBe(qcText(raw).text.replace(/[\u200b\u2060\ufeff]/gu, ''));
+  }
+  if (raw === '\\\u200bN') expect(value.catalog.fixes).toHaveLength(0);
+});
+
+it('indexes dense hits without quadratic whole-row projections; bulk preview stays exact', () => {
+  const value = rules(), measurements: { hits: number; catalogMs: number }[] = [];
+  // Warm code paths before comparing supported row sizes (16384 UTF-16 units).
+  prepare(doc('甲\u200b'.repeat(64)), value);
+  for (const hits of [1024, 2048, 4096, 8192]) {
+    const source = doc('甲\u200b'.repeat(hits)), issues = checkSubtitles(source, { rules: value });
+    const started = performance.now(), catalog = qcFixCatalog(source, issues, value);
+    measurements.push({ hits, catalogMs: performance.now() - started });
+    expect(catalog.fixes).toHaveLength(hits);
+    const preview = planQcFixes(source, catalog, { kinds: ['invisible-character'] }, value);
+    expect(preview.document.cues[0].text).toBe('甲'.repeat(hits));
+    expect(planQcFixes(source, catalog, { ids: catalog.fixes.map(fix => fix.id) }, value)).toEqual(preview);
+  }
+  console.log('dense QC catalog', JSON.stringify(measurements));
+  expect(measurements[3].catalogMs).toBeLessThan(Math.max(250, measurements[0].catalogMs * 16));
+});
+
+it('rejects combined ASS syntax joins even when each individual deletion is safe', () => {
+  const source = doc('\\\u200b\u2060N'), value = prepare(source);
+  expect(value.catalog.fixes.filter(fix => fix.kind === 'invisible-character')).toHaveLength(2);
+  const plan = value.plan(['invisible-character']);
+  expect(plan.document).toBe(source); expect(plan.skipped).toBe(2);
+});

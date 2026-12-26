@@ -1,0 +1,8 @@
+{"entry": "test_workspace_draft_leave", "scenario": "saved workspace leaves the organization without losing the project on failure", "exit": 0, "seconds": 13.11521424993407}
+{"entry": "test_workspace_merge_project", "scenario": "workspace merge project", "exit": 0, "seconds": 15.398269874975085}
+{"entry": "test_workspace_post_processing_project", "scenario": "workspace post processing project", "exit": 0, "seconds": 12.141559584066272}
+{"entry": "test_workspace_protects_deleted_history_styles", "scenario": "workspace protects history styles deleted remotely", "exit": 0, "seconds": 13.400027374969795}
+{"entry": "test_workspace_saves_after_style_changes", "scenario": "workspace saves after style changes", "exit": 0, "seconds": 14.251280999975279}
+{"entry": "test_workspace_time_shift_project", "scenario": "workspace time shift project", "exit": 0, "seconds": 13.651525124907494}
+{"entry": "test_media", "scenario": "media bounded 180 second six channel seek preview audition and cleanup", "exit": 0, "seconds": 11.774564874940552}
+{"entry": "test_specialists", "scenario": "media existing file handle timeline and rendered PCM specialists", "exit": 0, "seconds": 164.73027920897584}

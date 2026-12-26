@@ -1,3 +1,6 @@
+import { checkDynamicAuditionEnd } from './audio-audition-end-checks.mjs';
+import { checkAuditionContinuity } from './audio-audition-continuity-checks.mjs';
+import { checkWorkerAuditionContinuity } from './audio-audition-worker-continuity.mjs';
 import { sameTab } from './link-navigation.mjs';
 // Actual Web Audio render-thread PCM, MP4/WebCodecs and workbench lifecycle checks.
 import assert from 'node:assert/strict';
@@ -204,6 +207,7 @@ try {
   assert(report.stall.before < report.stall.out && report.stall.after > report.stall.out, JSON.stringify(report.stall));
   assert(report.stall.blocks > 20); assert.equal(report.stall.peak, .125); assert.equal(report.stall.afterOutPeak, 0); assert.equal(report.stall.phase, 'finished');
 
+  // Route only the final output through capture; retain internal window gains.
   // Capture actual rendered audio: shortened deadlines remain sample-bounded, and extending
   // beyond the originally decoded end fetches a continuous continuation on the same clock.
   report.liveEnd = await page.evaluate(async () => {
@@ -218,7 +222,7 @@ try {
       const createGain = ctx.createGain.bind(ctx);
       ctx.createGain = () => {
         const output = createGain();
-        output.connect = () => AudioNode.prototype.connect.call(output, capture);
+        output.connect = destination => AudioNode.prototype.connect.call(output, destination === ctx.destination ? capture : destination);
         return output;
       };
       const source = { open: async () => ({ sampleRate: 48000, channels: 2 }), dispose() {},
@@ -267,7 +271,7 @@ try {
       const capture = new AudioWorkletNode(ctx, 'audition-capture', { outputChannelCount: [2] }); capture.connect(ctx.destination);
       const blocks = []; capture.port.onmessage = event => blocks.push(event.data);
       const createGain = ctx.createGain.bind(ctx);
-      ctx.createGain = () => { const gain = createGain(); gain.connect = () => AudioNode.prototype.connect.call(gain, capture); return gain; };
+      ctx.createGain = () => { const gain = createGain(); gain.connect = destination => AudioNode.prototype.connect.call(gain, destination === ctx.destination ? capture : destination); return gain; };
       const controller = new AudioAuditionController(() => new WorkerAuditionReader(edit === 'extend' ? window.__pureToneFile : boundedFile), () => {}, () => ctx);
       const before = performance.now();
       await controller.start({ start: 10000, end: edit === 'extend' ? 11200 : 13000 }, true, { rate: .75 });
@@ -521,6 +525,15 @@ try {
   actor = 2; await settingsPage.reload(); await rateChoice.waitFor();
   assert.equal(await rateChoice.inputValue(), '0.75');
   actor = 1; await settingsPage.close(); report.slowSettings = true;
+  report.dynamicEnd = await checkDynamicAuditionEnd(page);
+  report.continuity = await checkAuditionContinuity(page);
+  const continuityPage = await context.newPage();
+  try {
+    await continuityPage.goto(`${base}/experiments/audio-audition.html`);
+    await continuityPage.locator('#file').setInputFiles(file);
+    await continuityPage.evaluate(() => { window.__pureToneFile = document.querySelector('#file').files[0]; });
+    report.workerContinuity = await checkWorkerAuditionContinuity(continuityPage);
+  } finally { await continuityPage.close(); }
   assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
   writeFileSync(join(artifacts, 'result.json'), JSON.stringify(report, null, 2));
   console.log('PASS', JSON.stringify(report, null, 2));

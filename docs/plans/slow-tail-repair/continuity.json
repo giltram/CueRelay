@@ -1,0 +1,3813 @@
+[
+  {
+    "mode": "single",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.86
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      817920
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-open",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.744,
+        "before": 847,
+        "after": 847,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.86,
+      0.86
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      768000,
+      817920
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-read",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.744,
+        "before": 847,
+        "after": 847,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.86,
+      0.86
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      768000,
+      817920
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "resolved",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.744,
+        "before": 847,
+        "after": 847,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.86,
+      0.86
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      821760,
+      817920
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "rapid",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.728,
+        "before": 839,
+        "after": 839,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.86,
+      0.86
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      821760,
+      817920
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "single",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.44,
+        "before": 834,
+        "after": 834,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      680320
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-open",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.44,
+        "before": 834,
+        "after": 834,
+        "phase": "playing"
+      },
+      {
+        "at": 1.464,
+        "before": 848.4,
+        "after": 848.4,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      640000,
+      680320
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-read",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.44,
+        "before": 834,
+        "after": 834,
+        "phase": "playing"
+      },
+      {
+        "at": 1.464,
+        "before": 848.4,
+        "after": 848.4,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      640000,
+      680320
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "resolved",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.44,
+        "before": 834,
+        "after": 834,
+        "phase": "playing"
+      },
+      {
+        "at": 1.464,
+        "before": 848.4,
+        "after": 848.4,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      683520,
+      680320
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "rapid",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.44,
+        "before": 834,
+        "after": 834,
+        "phase": "playing"
+      },
+      {
+        "at": 1.448,
+        "before": 838.8,
+        "after": 838.8,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      683520,
+      680320
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "single",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.232,
+        "before": 827.4,
+        "after": 827.4,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8623999999999999
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      583572
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-open",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.232,
+        "before": 827.4,
+        "after": 827.4,
+        "phase": "playing"
+      },
+      {
+        "at": 1.256,
+        "before": 844.1999999999999,
+        "after": 844.1999999999999,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8623999999999999,
+      0.8623999999999999
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      548572,
+      583572
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-read",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.232,
+        "before": 827.4,
+        "after": 827.4,
+        "phase": "playing"
+      },
+      {
+        "at": 1.256,
+        "before": 844.1999999999999,
+        "after": 844.1999999999999,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8623999999999999,
+      0.8623999999999999
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      548572,
+      583572
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "resolved",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.232,
+        "before": 827.4,
+        "after": 827.4,
+        "phase": "playing"
+      },
+      {
+        "at": 1.256,
+        "before": 844.1999999999999,
+        "after": 844.1999999999999,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8623999999999999,
+      0.8623999999999999
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      586312,
+      583572
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "rapid",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.232,
+        "before": 827.4,
+        "after": 827.4,
+        "phase": "playing"
+      },
+      {
+        "at": 1.24,
+        "before": 833,
+        "after": 833,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8623999999999999,
+      0.8623999999999999
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      586312,
+      583572
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "single",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.16,
+        "before": 832.4999999999998,
+        "after": 832.4999999999998,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8699999999999999
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      542720
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-open",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.16,
+        "before": 832.4999999999998,
+        "after": 832.4999999999998,
+        "phase": "playing"
+      },
+      {
+        "at": 1.184,
+        "before": 850.5,
+        "after": 850.5,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8699999999999999,
+      0.8699999999999999
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      512000,
+      542720
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-read",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.16,
+        "before": 832.4999999999998,
+        "after": 832.4999999999998,
+        "phase": "playing"
+      },
+      {
+        "at": 1.184,
+        "before": 850.5,
+        "after": 850.5,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8699999999999999,
+      0.8699999999999999
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      512000,
+      542720
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "resolved",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.16,
+        "before": 832.4999999999998,
+        "after": 832.4999999999998,
+        "phase": "playing"
+      },
+      {
+        "at": 1.184,
+        "before": 850.5,
+        "after": 850.5,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8699999999999999,
+      0.8699999999999999
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      545280,
+      542720
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "rapid",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.16,
+        "before": 832.4999999999998,
+        "after": 832.4999999999998,
+        "phase": "playing"
+      },
+      {
+        "at": 1.168,
+        "before": 838.4999999999998,
+        "after": 838.4999999999998,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8699999999999999,
+      0.8699999999999999
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      545280,
+      542720
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "single",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.08,
+        "before": 824,
+        "after": 824,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8640000000000001
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      510240
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-open",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.08,
+        "before": 824,
+        "after": 824,
+        "phase": "playing"
+      },
+      {
+        "at": 1.104,
+        "before": 843.2,
+        "after": 843.2,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8640000000000001,
+      0.8640000000000001
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      480000,
+      510240
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-read",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.08,
+        "before": 824,
+        "after": 824,
+        "phase": "playing"
+      },
+      {
+        "at": 1.104,
+        "before": 843.2,
+        "after": 843.2,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8640000000000001,
+      0.8640000000000001
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      480000,
+      510240
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "resolved",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.08,
+        "before": 824,
+        "after": 824,
+        "phase": "playing"
+      },
+      {
+        "at": 1.104,
+        "before": 843.2,
+        "after": 843.2,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8640000000000001,
+      0.8640000000000001
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      512640,
+      510240
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "rapid",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.08,
+        "before": 824,
+        "after": 824,
+        "phase": "playing"
+      },
+      {
+        "at": 1.088,
+        "before": 830.4000000000001,
+        "after": 830.4000000000001,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8640000000000001,
+      0.8640000000000001
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      512640,
+      510240
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "single",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.96,
+        "before": 818.9999999999999,
+        "after": 818.9999999999999,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      453548
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-open",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.96,
+        "before": 818.9999999999999,
+        "after": 818.9999999999999,
+        "phase": "playing"
+      },
+      {
+        "at": 0.984,
+        "before": 840.5999999999999,
+        "after": 840.5999999999999,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      426668,
+      453548
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-read",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.96,
+        "before": 818.9999999999999,
+        "after": 818.9999999999999,
+        "phase": "playing"
+      },
+      {
+        "at": 0.984,
+        "before": 840.5999999999999,
+        "after": 840.5999999999999,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      2
+    ],
+    "bytes": [
+      426668,
+      453548
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "resolved",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.96,
+        "before": 818.9999999999999,
+        "after": 818.9999999999999,
+        "phase": "playing"
+      },
+      {
+        "at": 0.984,
+        "before": 840.5999999999999,
+        "after": 840.5999999999999,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      455680,
+      453548
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "rapid",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.96,
+        "before": 818.9999999999999,
+        "after": 818.9999999999999,
+        "phase": "playing"
+      },
+      {
+        "at": 0.968,
+        "before": 826.1999999999999,
+        "after": 826.1999999999999,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.864,
+      0.864
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      2,
+      2
+    ],
+    "bytes": [
+      455680,
+      453548
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "single",
+    "rate": 1,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.88,
+        "before": 830,
+        "after": 830,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0
+    ],
+    "disposals": [
+      0
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      384000
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-open",
+    "rate": 1,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.88,
+        "before": 830,
+        "after": 830,
+        "phase": "playing"
+      },
+      {
+        "at": 0.904,
+        "before": 854,
+        "after": 854,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0
+    ],
+    "disposals": [
+      0
+    ],
+    "live": [
+      1,
+      1
+    ],
+    "bytes": [
+      384000,
+      384000
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "pending-read",
+    "rate": 1,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.88,
+        "before": 830,
+        "after": 830,
+        "phase": "playing"
+      },
+      {
+        "at": 0.904,
+        "before": 854,
+        "after": 854,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0
+    ],
+    "disposals": [
+      0
+    ],
+    "live": [
+      1,
+      1
+    ],
+    "bytes": [
+      384000,
+      384000
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "resolved",
+    "rate": 1,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.88,
+        "before": 830,
+        "after": 830,
+        "phase": "playing"
+      },
+      {
+        "at": 0.904,
+        "before": 854,
+        "after": 854,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0
+    ],
+    "disposals": [
+      0
+    ],
+    "live": [
+      1,
+      1
+    ],
+    "bytes": [
+      384000,
+      384000
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "rapid",
+    "rate": 1,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.88,
+        "before": 830,
+        "after": 830,
+        "phase": "playing"
+      },
+      {
+        "at": 0.888,
+        "before": 838,
+        "after": 838,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0
+    ],
+    "disposals": [
+      0
+    ],
+    "live": [
+      1,
+      1
+    ],
+    "bytes": [
+      384000,
+      384000
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "boundary",
+    "rate": 0.5,
+    "sr": 44100,
+    "times": [
+      {
+        "at": 3.9996371882086166,
+        "before": 1974.8185941043084,
+        "after": 1974.8185941043084,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      1.9998185941043083
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      758584
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "boundary-control",
+    "rate": 0.5,
+    "sr": 44100,
+    "times": [
+      {
+        "at": 3.9996371882086166,
+        "before": 1974.8185941043084,
+        "after": 1974.8185941043084,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      2.02
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      3
+    ],
+    "bytes": [
+      1467648
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "fractional-frame",
+    "rate": 0.8,
+    "sr": 44100,
+    "times": [
+      {
+        "at": 1.0826303854875283,
+        "before": 826.1043083900227,
+        "after": 826.1043083900227,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8661043083900227
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      468320
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "boundary",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 3.997333333333333,
+        "before": 1973.6666666666667,
+        "after": 1973.6666666666667,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      1.9986666666666668
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      826112
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "boundary-control",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 3.997333333333333,
+        "before": 1973.6666666666667,
+        "after": 1973.6666666666667,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      2.02
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      3
+    ],
+    "bytes": [
+      1597440
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "fractional-frame",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.08,
+        "before": 824,
+        "after": 824,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8640000000000001
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      510240
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "boundary",
+    "rate": 0.5,
+    "sr": 96000,
+    "times": [
+      {
+        "at": 3.997333333333333,
+        "before": 1973.6666666666667,
+        "after": 1973.6666666666667,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      1.9986666666666668
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      1652224
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "boundary-control",
+    "rate": 0.5,
+    "sr": 96000,
+    "times": [
+      {
+        "at": 3.997333333333333,
+        "before": 1973.6666666666667,
+        "after": 1973.6666666666667,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      2.02
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      3
+    ],
+    "bytes": [
+      3194880
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "fractional-frame",
+    "rate": 0.8,
+    "sr": 96000,
+    "times": [
+      {
+        "at": 1.08,
+        "before": 824,
+        "after": 824,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.8640000000000001
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      2
+    ],
+    "bytes": [
+      1020480
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "stack",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.688,
+        "before": 819,
+        "after": 819,
+        "phase": "playing"
+      },
+      {
+        "at": 1.696,
+        "before": 823,
+        "after": 823,
+        "phase": "playing"
+      },
+      {
+        "at": 1.704,
+        "before": 827,
+        "after": 827,
+        "phase": "playing"
+      },
+      {
+        "at": 1.712,
+        "before": 831,
+        "after": 831,
+        "phase": "playing"
+      },
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.728,
+        "before": 839,
+        "after": 839,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.844,
+      0.844,
+      0.844,
+      0.844,
+      0.844,
+      0.844
+    ],
+    "disposals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "live": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "bytes": [
+      827904,
+      824064,
+      820224,
+      816384,
+      812544,
+      808704
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "stack",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.688,
+        "before": 819,
+        "after": 819,
+        "phase": "playing"
+      },
+      {
+        "at": 1.704,
+        "before": 827,
+        "after": 827,
+        "phase": "playing"
+      },
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.736,
+        "before": 843,
+        "after": 843,
+        "phase": "playing"
+      },
+      {
+        "at": 1.752,
+        "before": 851,
+        "after": 851,
+        "phase": "playing"
+      },
+      {
+        "at": 1.768,
+        "before": 859,
+        "after": 859,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.844,
+      0.844,
+      0.844,
+      0.844,
+      0.876,
+      0.87
+    ],
+    "disposals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "live": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "bytes": [
+      827904,
+      824064,
+      820224,
+      816384,
+      80640,
+      79104
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "active-fade",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.776,
+        "before": 863,
+        "after": 863,
+        "phase": "playing"
+      },
+      {
+        "at": 1.784,
+        "before": 867,
+        "after": 867,
+        "phase": "playing"
+      },
+      {
+        "at": 1.792,
+        "before": 871,
+        "after": 871,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0.86,
+      0.888,
+      0.888,
+      0.888
+    ],
+    "disposals": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "live": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "bytes": [
+      821760,
+      860928,
+      89088,
+      85248
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "late-open",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.8,
+        "before": 875,
+        "after": null,
+        "phase": "error"
+      }
+    ],
+    "opens": [
+      0,
+      0.86,
+      0.9
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      0
+    ],
+    "bytes": [
+      768000,
+      0
+    ],
+    "min": 0,
+    "max": 0.5,
+    "jump": 0.0010416805744171143,
+    "gap": 11998,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "late-read",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 1.72,
+        "before": 835,
+        "after": 835,
+        "phase": "playing"
+      },
+      {
+        "at": 1.8,
+        "before": 875,
+        "after": null,
+        "phase": "error"
+      }
+    ],
+    "opens": [
+      0,
+      0.86,
+      0.9
+    ],
+    "disposals": [
+      0,
+      1,
+      2
+    ],
+    "live": [
+      1,
+      0
+    ],
+    "bytes": [
+      768000,
+      0
+    ],
+    "min": 0,
+    "max": 0.5,
+    "jump": 0.0010416805744171143,
+    "gap": 11998,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      3840
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      3840
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      3840
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      7680
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      7680
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      7680
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      30720
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      30720
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.5,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      30720
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      3200
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      3200
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      3200
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      6400
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      6400
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      6400
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      25600
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      25600
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.6,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      25600
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2744
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2744
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2744
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      5484
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      5484
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      5484
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      21944
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      21944
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.7,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      21944
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2560
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2560
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2560
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      5120
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      5120
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      5120
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      20480
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      20480
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.75,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      20480
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2400
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2400
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2400
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      4800
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      4800
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      4800
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      19200
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      19200
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.8,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      19200
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2132
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2132
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      2132
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      4268
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      4268
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      4268
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      17068
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.0026666666666666666,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      17068
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  },
+  {
+    "mode": "before-start",
+    "rate": 0.9,
+    "sr": 48000,
+    "times": [
+      {
+        "at": 0.016,
+        "before": 0,
+        "after": 0,
+        "phase": "playing"
+      }
+    ],
+    "opens": [
+      0,
+      0
+    ],
+    "disposals": [
+      0,
+      1
+    ],
+    "live": [
+      1
+    ],
+    "bytes": [
+      17068
+    ],
+    "min": 0.5,
+    "max": 0.5,
+    "jump": 0,
+    "gap": 0,
+    "after": 0,
+    "released": true
+  }
+]
