@@ -186,23 +186,23 @@ EditorWorkbench 向 ReferencePanel 传完整参考 cues、已应用选中区间�
 
 纯规则回归见 `workspace-changes.test.ts`、`app-workspace/navigation-transition.test.ts`；真实 App/历史/保存/媒体回归见 `npm run test:workspace-navigation`。
 
-工作台通过 contracts/projects.ProjectSaveRequest 显式传递当前 document、已保存 baseDocument/revision 和历史所需样式 ID 给 onSave；app-workspace/project-data 返回实际保存的 document 与摘要。明确 project_conflict 后，只有服务器 cues 与 baseDocument 完全相同、source 不变、本地样式/脚本仍等于基准、当前与全部 past/future 引用的 style_id 仍存在，才把最新定义与本地 cues 组合重试一次。远端字幕编辑（包括仅分配样式）、样式删除影响历史、未知网络结果或第二次竞争保留原文档、草稿、历史和 revision；不自动选择替代样式。拆分接口仍沿用原有冲突保护，不自动重试。
+工作台通过 contracts/projects.ProjectSaveRequest 显式传递当前 document、已保存 baseDocument/revision 和历史所需样式 ID 给 onSave；app-workspace/project-data 返回实际保存的 document 与摘要。明确 project_conflict 后，只有服务器 cues 与 baseDocument 完全相同、source 不变、本地样式/脚本仍等于基准、当前与全部 past/future 引用的 style_id 仍存在，才把最新定义与本地 cues 组合重试一次。远端字幕编辑（包括仅分配样式）、样式删除影响历史、未知网络结果或第二次竞争保留原文档、草稿、历史和 revision；不自动选择替代样式。拆分只调用无状态 ASS 转换，不校验或接纳项目 revision；冲突在手动保存时处理。
 
 只有保存成功后，use-edit-history.adoptStyles 调用 history-styles.adoptHistoryStyles 将权威 source/styles/script 映射到当前及撤销/重做的每个文档。按原文档引用缓存转换，保留共享引用与保存按钮基准，不增加历史步骤、不清空重做分支，不改变 cues、选择或时间字符串。epoch 更新使旧原生输入栈失效；媒体/视窗/实例不重建。historyStyleIds 包括已删除/已撤销的行，防止将来撤销恢复悬空样式引用。本地工作区样式编辑保持原有可撤销语义，不走此流程。
 
-项目拆分成功立即保存完整快照，并独立更新 revision/保存基准；本地一步历史可恢复拆分前完整编辑状态。撤销不发送请求，下一次手动保存才更新服务器；失败不修改内容、草稿或历史。本地拆分无持久化。
+所有拆分（文本/播放头/智能/帧）都只提交一步内存历史，不调用项目写接口、不推进 revision 或修改保存基准。项目点击「保存项目」后才持久化。失败/过期响应不修改内容、草稿或历史。智能拆分契约见文末对应章节。
 
 普通 ASS 导出和离开前的备份导出统一调用 `exportDraft`，文件名由 `export-filename.ts` 生成：`项目名称_YYYY-MM-DD_HH-mm-ss.ass`，使用下载时的浏览器本地时间（精确到秒）。名称替换文件系统非法字符并限制为 80 个字符；本地工作区使用 `cuerelay` 前缀。只导出当前已应用的文档，不提交时间草稿或保存项目。
 
 成功导入建立新基线、清除旧历史；失败保留。实例隐藏/恢复保留历史；显式重载、切项目/组织/账号和销毁由 app-workspace/App 的原有 clear/挂载 generation 生命周期创建新历史。确认恢复本机草稿也建立新历史基线。
 
-`use-workspace-draft` 从当前编辑状态和保存基准投影出最小草稿，调用 [workspace-drafts](../workspace-drafts/README.md)。WorkspaceDraftNotice 展示状态、恢复、放弃及冲突导出入口。恢复时复用 `baseline`，项目检查 revision 与权限后即可恢复，后续编辑仍沿用原片源验证。显式保存和拆分确认后经已有保存基准更新触发清理或重新保存待提交输入。
+`use-workspace-draft` 从当前编辑状态和保存基准投影出最小草稿，调用 [workspace-drafts](../workspace-drafts/README.md)。WorkspaceDraftNotice 展示状态、恢复、放弃及冲突导出入口。恢复时复用 `baseline`，项目检查 revision 与权限后即可恢复，后续编辑仍沿用原片源验证。只有显式保存成功更新保存基准并触发草稿清理；拆分按普通未保存编辑写入本机草稿。
 
 ## 验证入口
 
 `edit-history.test.ts` 验证状态恢复、分组、分支、100 步上限、失败/无变化、提交 UUID、删空和文字/样式交错；`timing-shortcuts.test.ts`、`backend/accounts/test_shortcuts.py` 验证双端默认/兼容/冲突。
 
-`cd frontend && npm run test:workspace-history`：真实 Chrome、FFmpeg、本地 Vite（默认 5189，可用 HISTORY_URL 覆盖），HTTP 使用隔离 fixture，ASS 拆分/样式用真实 Python 纯转换，不写开发数据库。覆盖手势/中途撤销、重复方向键、原生输入事件、CDP IME、提交/删除、样式、导入、保存/拆分 revision 和实例保留/替换。
+`cd frontend && npm run test:workspace-history`：真实 Chrome、FFmpeg、本地 Vite（默认 5189，可用 HISTORY_URL 覆盖），HTTP 使用隔离 fixture，ASS 拆分/样式用真实 Python 纯转换，不写开发数据库。覆盖手势/中途撤销、重复方向键、原生输入事件、CDP IME、提交/删除、样式、导入、拆分不保存、手动保存 revision 和实例保留/替换。
 
 本次实际验证结果及浏览器/旧音频套件限制见 [历史验证记录](../../../docs/experiments/workspace-history.md)。
 
@@ -352,3 +352,13 @@ EditorWorkbench 显式传入项目 qc_rules.rules（本地使用系统默认）�
 - 成功推进和 QC 跳转均向 `CueTable` 发送一次定位请求。表格隐藏时等面板关闭再消费，已消费的请求不会在开关面板时重放。`useCueWindow` 先按高度估算定位，再用挂载行的实际边界校正。
 - 样式显示实际选区数量。菜单目标在选区外时，按命令执行前的单行重选规则显示删除范围。首次打开或新建 TXT 要求空行，进入失败提示随目标或空白状态改变清除，模式内防覆盖逻辑独立。
 - 浏览器验证入口见[审查修复记录](../../../docs/plans/workspace-ui-review-1-5.md)。
+
+## 智能拆分与手动保存（2026-12-26）
+
+`EditorWorkbench → use-cue-split → {cue-splitting, project-data/ass-api}`；`cue-splitting → {linked-boundaries, media/playback, contracts}`。hook 只持有临时折叠光标、恢复焦点和请求生命周期，不拥有可编辑文档或保存基准；纯 prepareCueSplit 冻结当前有效时间及联动草稿。服务端 `ass_format.splitting` 唯一拥有文字、Unicode 字素、格式、时间、5000 行及元数据规则。
+
+共享 smart-split 默认 Ctrl+Enter / Meta+Enter，旧显式绑定优先；只特许本 textarea 的智能/文本命令，保留其他输入、Enter、IME/229/repeat/defaultPrevented 门禁。光标绑定行 ID、正文值和历史 epoch，换行/正文变化/撤销/导入后失效；按键时读取真实 DOM，音频抢焦点时读取同版本记忆。成功智能拆分选择第二条，非空恢复光标至开头，空轴保留音频焦点；旧拆分仍选第一条，帧分割仍选副本。
+
+smart 请求必须含 split_at，正文非空还需 raw ASS UTF-16 position（空字符串为 null）。支持普通文本和显式换行，两边有非空白正文；去掉一个相邻分隔换行，拒绝字素内部和其他 ASS 语法。播放头在任何异步操作和 stop 之前读取：独立试听 getter 为毫秒，视频 currentTime 为秒。随后暂停并定位至 10ms 切点；AudioTimeline 的 preserveSelectionView 仅抑制智能拆分自动选第二条时的区间重定位。普通选行和历史仍沿用原行为。
+
+请求期间 transforming 同步防重入；快照对象、可见性、权限及 AbortSignal 共同拒绝迟到响应。失败恢复原折叠/选区位置、原时间输入，不写历史；成功使用同一 edits.edit，撤销/重做恢复文档、选择、草稿及固定 ID。当前前端无 onSplit/projectApi.split 持久链，旧后端项目接口只供旧客户端兼容。完整交互、兼容边界和验证见 [编辑操作](../../../docs/editing-operations.md)、[实施记录](../../../docs/plans/smart-subtitle-split.md)。

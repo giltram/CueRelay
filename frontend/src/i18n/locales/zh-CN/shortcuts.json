@@ -24,5 +24,6 @@
   "cut-lines": "剪切字幕行",
   "copy-lines": "复制字幕行",
   "paste-lines": "粘贴字幕行",
-  "paste-lines-over": "选择字段粘贴覆盖字幕行"
+  "paste-lines-over": "选择字段粘贴覆盖字幕行",
+  "smart-split": "智能拆分字幕"
 }

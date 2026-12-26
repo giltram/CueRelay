@@ -22,13 +22,20 @@ export interface AssDocument {
   cues: Cue[];
 }
 
-export interface SplitRequest {
+interface SplitTarget {
   document: AssDocument;
   cue_id: string;
+}
+export type SplitRequest = SplitTarget & ({
   mode: 'playhead' | 'text';
   /** 10ms-grid milliseconds for playhead, UTF-16 textarea offset for text. */
   position: number;
-}
+} | {
+  mode: 'smart';
+  /** Raw ASS UTF-16 offset, null only for strictly empty text. */
+  position: number | null;
+  split_at: number;
+});
 export interface SplitResult {
   document: AssDocument;
   first_id: string;

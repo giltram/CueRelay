@@ -32,6 +32,8 @@ interface Props {
   mode: AudioDisplayMode;
   mouseSetsCueBoundary?: boolean;
   selectionId: string | null;
+  /** Smart split keeps the visible cut in context when selecting its second half. */
+  preserveSelectionView?: boolean;
   selectedIds?: readonly string[];
   selection: { start: number; end: number } | null;
   cues: readonly Cue[];
@@ -44,7 +46,7 @@ type TimelineDrag = { pointerId: number; view: AudioViewport } & (
   | { kind: 'seek'; grabOffset: number }
 );
 
-export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, file, video, duration, currentTime, audition, getAuditionPosition, mode, mouseSetsCueBoundary = true, selectionId, selectedIds, selection, cues, onSeek, onBoundaryChange, onBoundaryGesture, historyEpoch }: Props) {
+export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, file, video, duration, currentTime, audition, getAuditionPosition, mode, mouseSetsCueBoundary = true, selectionId, preserveSelectionView = false, selectedIds, selection, cues, onSeek, onBoundaryChange, onBoundaryGesture, historyEpoch }: Props) {
   useLocale();
   const auditionTime = audition?.position ?? null;
   const seconds = duration / 1000;
@@ -96,6 +98,7 @@ export function AudioTimeline({ keyframes = EMPTY_KEYFRAMES, visible = true, fil
   const previousHistoryEpoch = useRef(historyEpoch);
   useEffect(() => {
     if (previousHistoryEpoch.current !== historyEpoch) { previousHistoryEpoch.current = historyEpoch; return; }
+    if (preserveSelectionView) return;
     if (!selectionId || !selection) return;
     setViewport(value => revealInterval(value, selection.start / 1000, selection.end / 1000, seconds));
     follow.current = false;

@@ -3,7 +3,7 @@ import defaults from '../../../shared/timing-shortcuts.json';
 import { isLineAction } from './line-actions';
 import { allowsShortcutFocus, isShortcutSuppressed, type ShortcutEvent } from '../media/playback';
 
-export type EditingShortcut = 'set-start-playhead' | 'set-end-playhead' | 'split-playhead' | 'split-text';
+export type EditingShortcut = 'set-start-playhead' | 'set-end-playhead' | 'split-playhead' | 'split-text' | 'smart-split';
 export type TimingShortcut = keyof typeof defaults;
 type TimingCommand = Exclude<TimingShortcut, 'toggle-text-focus'>;
 export type ShortcutOverrides = Partial<Record<TimingShortcut, string[]>>;
@@ -11,7 +11,7 @@ export const shortcutDefaults = defaults;
 export const timingActions = Object.keys(defaults) as TimingShortcut[];
 
 export function isEditingShortcut(action: TimingShortcut): action is EditingShortcut {
-  return ['set-start-playhead', 'set-end-playhead', 'split-playhead', 'split-text'].includes(action);
+  return ['set-start-playhead', 'set-end-playhead', 'split-playhead', 'split-text', 'smart-split'].includes(action);
 }
 
 export function bindingFor(event: Pick<ShortcutEvent, 'code' | 'shiftKey' | 'ctrlKey' | 'altKey' | 'metaKey'>): string {
@@ -21,7 +21,7 @@ export function bindingFor(event: Pick<ShortcutEvent, 'code' | 'shiftKey' | 'ctr
 /** Existing explicit bindings win over newly introduced command defaults. */
 export function effectiveBindings(action: TimingShortcut, overrides: ShortcutOverrides): string[] {
   const bindings = overrides[action] ?? defaults[action].bindings;
-  if ((action === 'loop-selection' || action === 'undo' || action === 'redo' || isLineAction(action)) && overrides[action] === undefined) {
+  if ((action === 'smart-split' || action === 'loop-selection' || action === 'undo' || action === 'redo' || isLineAction(action)) && overrides[action] === undefined) {
     const explicit = Object.values(overrides).flat();
     return bindings.filter(binding => !explicit.includes(binding));
   }
@@ -57,6 +57,6 @@ export function timingShortcut(event: ShortcutEvent, composing: boolean, overrid
   if (action === 'toggle-text-focus') return;
   // Only this exact subtitle textarea may consume a configured text split key.
   // Other inputs, defaults and native activation retain the existing focus rules.
-  if (action === 'split-text' && textEditor && event.target === textEditor) return action;
+  if ((action === 'split-text' || action === 'smart-split') && textEditor && event.target === textEditor) return action;
   return allowsShortcutFocus(event, composing) ? action : undefined;
 }

@@ -17,16 +17,14 @@ export async function checkHistoryProjects(browser, file, { createHash, readFile
   await context.route('**/api/**', async route => {
     if (await unavailableAssPreview(route)) return;
     const request = route.request(), path = new URL(request.url()).pathname, method = request.method();
-    if (method !== 'GET' && (path.endsWith('/document') || path.endsWith('/split'))) {
+    if (path === '/api/ass/split') {
+      if (failSplit) { failSplit = false; return route.fulfill({ status: 503, json: { issues: [{ message: 'split failure' }] } }); }
+      const result = splitOnBackend(request.postDataJSON()); assert.equal(result.status, 200);
+      return route.fulfill({ json: result.body });
+    }
+    if (method === 'PUT' && path.endsWith('/document')) {
       const data = request.postDataJSON(); writes.push({ path, data });
       if (data.revision !== project.revision) return route.fulfill({ status: 409, json: { error: { code: 'project_conflict', message: 'wrong revision' } } });
-      if (path.endsWith('/split')) {
-        if (failSplit) { failSplit = false; return route.fulfill({ status: 503, json: { error: { code: 'unavailable', message: 'split failure' } } }); }
-        const { revision, ...split } = data;
-        const result = splitOnBackend(split); assert.equal(result.status, 200);
-        project = { ...project, revision: project.revision + 1, document: result.body.document };
-        return route.fulfill({ json: { ...result.body, project } });
-      }
       project = { ...project, revision: project.revision + 1, document: data.document };
       return route.fulfill({ json: { project } });
     }
@@ -62,19 +60,19 @@ export async function checkHistoryProjects(browser, file, { createHash, readFile
     await undo(); assert.equal(await text.inputValue(), ''); assert.equal(writes.length, count); assert.equal(await save.isEnabled(), true);
     await saveNow(); assert.equal(writes.at(-1).data.revision, 2); assert.equal(project.revision, 3); assert.equal(project.document.cues[0].text, '');
     await redo(); assert.equal(await text.inputValue(), 'saved text'); assert.equal(writes.length, count + 1);
-    // Successful split persists once; undo/redo only replace local state.
+    // Split is local. Saving after redo persists once; undo/redo preserve the baseline.
     await text.fill('甲乙'); await text.focus(); await text.evaluate(el => el.setSelectionRange(1, 1)); await text.press('Control+t');
     await page.waitForFunction(() => document.querySelectorAll('.cue-list tbody tr').length === 2);
-    assert.equal(project.revision, 4); const splitIds = project.document.cues.map(cue => cue.id), afterSplitWrites = writes.length;
+    assert.equal(project.revision, 3); const splitIds = await rows.evaluateAll(rows => rows.map(row => row.dataset.cueId)), afterSplitWrites = writes.length;
     await undo(); assert.equal(await rows.count(), 1); assert.equal(await text.inputValue(), '甲乙'); assert.equal(writes.length, afterSplitWrites);
     assert.equal(await save.isEnabled(), true);
-    await saveNow(); assert.equal(writes.at(-1).data.revision, 4); assert.equal(project.revision, 5); assert.equal(project.document.cues.length, 1);
+    await saveNow(); assert.equal(writes.at(-1).data.revision, 3); assert.equal(project.revision, 4); assert.equal(project.document.cues.length, 1);
     await redo(); assert.equal(await rows.count(), 2); assert.equal(writes.length, afterSplitWrites + 1);
-    await saveNow(); assert.equal(writes.at(-1).data.revision, 5); assert.deepEqual(project.document.cues.map(cue => cue.id), splitIds);
+    await saveNow(); assert.equal(writes.at(-1).data.revision, 4); assert.deepEqual(project.document.cues.map(cue => cue.id), splitIds);
     // Failure never advances CAS or consumes history.
     await text.fill('失败测试'); await text.focus(); await text.evaluate(el => el.setSelectionRange(1, 1));
     failSplit = true; await text.press('Control+t'); await page.getByRole('alert').filter({ hasText: 'split failure' }).waitFor();
-    assert.equal(project.revision, 6); assert.equal(await text.inputValue(), '失败测试');
+    assert.equal(project.revision, 5); assert.equal(await text.inputValue(), '失败测试');
     await undo(); assert.equal(await text.inputValue(), '甲'); assert.equal(await rows.count(), 2);
     await redo(); assert.equal(await text.inputValue(), '失败测试');
     // Only a clean instance can hide without a leave dialog. Undo to the saved snapshot.

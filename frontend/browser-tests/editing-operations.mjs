@@ -1,5 +1,6 @@
 import { unavailableAssPreview } from './ass-preview-fixture.mjs';
 import { emptyDocument, splitOnBackend } from './backend-split-fixture.mjs';
+import { checkSmartSplits } from './smart-split-checks.mjs';
 import { checkProjectSplits } from './project-split-checks.mjs';
 // Real browser input, with isolated HTTP fixtures and real local media analysis.
 import assert from 'node:assert/strict';
@@ -12,7 +13,7 @@ const dir = mkdtempSync(join(tmpdir(), 'cuerelay-editing-'));
 const file = join(dir, 'tone.mp4');
 execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=160x90:r=10:d=20',
   '-f', 'lavfi', '-i', 'sine=frequency=1000:sample_rate=48000:duration=20', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', file]);
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 1000 } });
 let settings = { audio_display_mode: 'spectrum', shortcut_overrides: {}, mouse_sets_cue_boundary: true };
 const errors = [], unexpected = [];
@@ -236,6 +237,7 @@ try {
   assert.equal(await page.locator('video').evaluate(video => video.currentTime), 13);
   assert.equal(splitRequests.at(-1).mode, 'playhead');
   await checkProjectSplits(browser, file, emptyDocument, splitOnBackend);
+  await checkSmartSplits(browser, file, emptyDocument, splitOnBackend);
   assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
   console.log(JSON.stringify({ checks: ['default boundary clicks and G', 'preference saves with shortcuts and reloads', 'desktop and mobile checkbox alignment', 'audio save preserves unsaved mouse preference', 'paused and playing seeks', 'ruler seek', 'right click inert', 'boundary drag preserved', 'independent playhead trim', 'illegal ranges rejected', 'IME and textarea protection', 'actual text caret and one command per key', 'Unicode backend rules', 'split error recovery and time limits', 'empty playhead split'], errors, artifacts: dir }, null, 2));
 } catch (error) { console.error('Browser state', await page.locator('body').innerText(), JSON.stringify(splitRequests.map(({ cue_id, mode, position }) => ({ cue_id, mode, position })))); throw error; } finally { await browser.close(); }

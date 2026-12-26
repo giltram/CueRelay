@@ -4,3 +4,4 @@ pysubs2==1.8.1
 asgiref==3.12.1
 sqlparse==0.6.0
 psycopg[binary]==3.3.6
+regex==2025.11.3

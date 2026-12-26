@@ -6,7 +6,7 @@
 
 - 点击任意行单元格选择；Ctrl（macOS 用 Cmd）切换单行，Shift 按可见时间顺序从锚点连选，Ctrl/Cmd+Shift 合并范围。active row 与整组选中 ID、连选锚点一起保存在既有编辑状态；纯选择不增加历史步骤，下一次编辑精确捕获它们。
 - 右键未选行切换为单选；右键已选行保留整组并将该行设为 active。右键不定位视频。活动行有未应用的时间草稿时，打开菜单先保留活动行和原始输入。选择其他行命令时按原规则设定目标；尝试合并时提示先应用时间草稿或恢复原值。鼠标右键打开时聚焦菜单容器，不预先高亮任何操作；Shift+F10 / ContextMenu 打开时聚焦首个可用操作。方向键、Home/End 导航，Esc/Tab 关闭并返回工作区焦点；外部点击、滚动、窗口变化与失焦关闭。隐藏、忙碌或弹窗时不可打开。
-- 所有行操作使用已应用时间，不隐式提交时间草稿。一次插入 / 整批重复、帧分割、合并、删除、剪切或粘贴覆盖为一条撤销步骤，恢复完整文档、选择和原始时间草稿。复制不增加步骤。项目行菜单操作修改当前工作区，仍需手动保存。
+- 行菜单操作使用已应用时间，不隐式提交时间草稿；智能/文本/空轴播放头拆分使用当前有效时间输入（含联动），见[编辑操作](editing-operations.md)。一次插入 / 整批重复、帧分割、合并、删除、剪切或粘贴覆盖为一条撤销步骤，恢复完整文档、选择和原始时间草稿。复制不增加步骤。项目行菜单操作修改当前工作区，仍需手动保存。
 - 插入为空正文、继承 active 样式，默认 3000ms；before 结束于 active 入点，after 开始于 active 出点。扫描全部字幕，收缩到可用的最近出点 / 入点。紧贴边界时仍插入起止相同的零时长行，零点前插入为 0–0；选中新行供后续调整，不自动拉长。视频插入始于当前帧起点，固定 3000ms；前后只决定文档位置。
 - 重复按文档中连续选中块在各块之后插入副本，保留正文、样式与原始 Layer/Name/Margins 锚点。帧前分割在当前帧起点，帧后分割在当前帧终点，保留两份正文并选中副本；当前帧不在原行内时，原行保留，副本仅覆盖本帧。
 - 视频帧由 `media/video-frame.ts` 按操作读取本地文件实际 presentation timestamp / duration，使用已有 Mediabunny metadataOnly packet API，支持可解析的 VFR / B-frame 文件，不依赖平均 FPS、不解码画面，finally 释放 input。不可读取或 10ms 精度不足时明确拒绝，无假定帧率回退。
@@ -60,3 +60,5 @@ Aegisub 规则依据：[插入实现](https://github.com/TypesettingTools/Aegisu
 - `DJANGO_SECRET_KEY=local-test-only .venv/bin/python backend/manage.py test http_api.test_clipboard http_api.tests.ConversionContractTests accounts.test_shortcuts`（仅无数据库测试）。
 - Chrome / FFmpeg / Vite：`cd frontend && npm run test:subtitle-line-menu`，默认 http://127.0.0.1:5201，可设 LINE_MENU_URL。系统剪贴板权限、真实 MP4 / 纯 Python codec、隔离 HTTP fixture，不写开发数据库。
 - 原有查找、撤销与 Modal 调用的浏览器回归见 [执行记录](experiments/subtitle-line-menu.md)。
+
+所有拆分统一为本地编辑：行菜单帧分割保持本节原语义，新增智能拆分只处理活动行并选择第二条，旧文本/空轴播放头仍选第一条。它们都不调用项目写接口，不更新保存基准/revision，复用本机草稿和一步历史，最后显式保存项目。

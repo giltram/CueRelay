@@ -1,5 +1,7 @@
 # 工作区内存历史验证
 
+> 历史记录：下文保存当时的实现与验收。2026-12-26 起所有工作区拆分均改为本地编辑、手动保存，不再采用下文的项目拆分即时保存语义；当前契约见[编辑操作](../editing-operations.md)，本轮证据见[实施记录](../plans/smart-subtitle-split.md)。
+
 日期：2026-10-30。开始时工作树干净；实现计划见 [workspace-history](../plans/workspace-history.md)，公开模块契约见 [workspace-ui](../../frontend/src/workspace-ui/README.md)。
 
 ## 实际执行结果

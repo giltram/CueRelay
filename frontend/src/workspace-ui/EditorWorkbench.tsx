@@ -9,8 +9,8 @@ import { diagnosticId } from '../diagnostics/identifier';
 import { captureDiagnosticOrigin, reportFailure } from '../diagnostics/errors';
 import { diagnostics, noteIgnored, provideWorkspaceStatus, safeError } from '../diagnostics';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useImperativeHandle, type Ref, type ReactNode } from 'react';
-import type { ProjectDetail, ProjectSummary, ProjectSaveRequest, ProjectSaveResult } from '../contracts/projects';
-import type { AssDocument, Cue, SplitRequest, SplitResult, StyleResult } from '../contracts/subtitles';
+import type { ProjectDetail, ProjectSaveRequest, ProjectSaveResult } from '../contracts/projects';
+import type { AssDocument, Cue, SplitResult, StyleResult } from '../contracts/subtitles';
 import type { StyleOperation } from '../contracts/styles';
 import type { JsonRequest } from '../contracts/http';
 import { localStyleOperation } from '../project-data/styles-api';
@@ -20,8 +20,8 @@ import { videoStorageKey, type InitialVideo } from '../media/video-file-access';
 import { EMPTY_KEYFRAMES } from '../media/keyframe-index';
 import { useVideoKeyframes } from '../media/use-video-keyframes';
 import { LocalVideoPlayer } from '../media/LocalVideoPlayer';
-import { auditionRange, formatTime, isFullscreenPlaybackShortcut, parseTime, seekVideo, snapTime, type AuditionMode } from '../media/playback';
-import { AssImportError, downloadFile, exportAss, loadEmptyDocument, splitAss } from '../project-data/ass-api';
+import { auditionRange, formatTime, isFullscreenPlaybackShortcut, parseTime, seekVideo, type AuditionMode } from '../media/playback';
+import { AssImportError, downloadFile, exportAss, loadEmptyDocument } from '../project-data/ass-api';
 import { AssCompatibilityReport } from '../subtitle-import-ui/AssCompatibilityReport';
 import type { AssCompatibilityReport as CompatibilityReport } from '../contracts/ass-compatibility';
 import { exportSrt, importSubtitleFile } from '../project-data/subtitle-api';
@@ -35,7 +35,7 @@ import { useProjectPosition } from './use-project-position';
 import { bindingFor, timingActions, effectiveBindings, isEditingShortcut, timingShortcut, type ShortcutOverrides } from './timing-shortcuts';
 import { handleSubtitleFocusShortcut } from './subtitle-focus';
 import { commitTiming } from './commit-timing';
-import { applyTimingDrafts, changeBoundaryDraft, linkedBoundaryTargets, overwriteTimingDrafts } from './linked-boundaries';
+import { changeBoundaryDraft, linkedBoundaryTargets, overwriteTimingDrafts } from './linked-boundaries';
 import { playheadBoundary } from './playhead-boundary';
 import { deleteLines, type LineEditResult } from './line-edits';
 import { lineSelection, selectedLineIds, type SelectionModifiers } from './line-selection';
@@ -55,6 +55,7 @@ import { useAudioAudition } from '../media/audio/use-audio-audition';
 import { useAssPreview } from '../ass-preview/use-ass-preview';
 import { previewDocument } from './preview-document';
 import { useEditHistory } from './use-edit-history';
+import { useCueSplit } from './use-cue-split';
 import { sameEdit, type EditState } from './edit-history';
 import { orderCues } from '../subtitle-model/cue-order';
 import { subtitleExportFilename } from './export-filename';
@@ -121,7 +122,6 @@ interface Props {
   glossaryEditable?: boolean;
   visible?: boolean;
   onSave?: (input: ProjectSaveRequest) => Promise<ProjectSaveResult>;
-  onSplit?: (request: SplitRequest, revision: number) => Promise<SplitResult & { project: ProjectSummary }>;
   styleRequest?: JsonRequest;
   styleOrganizationId?: number;
   canCreateTemplate?: boolean;
@@ -130,7 +130,7 @@ interface Props {
   onLeaveStateChange?: (state: WorkbenchLeaveState | null) => void;
 }
 
-export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', showKeyframes = true, showVideoKeyframes = true, showAutoTiming = false, mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, onSplit, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
+export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcutsPaused = false, shortcutOverrides = {}, audioMode = 'spectrum', showKeyframes = true, showVideoKeyframes = true, showAutoTiming = false, mouseSetsCueBoundary = true, project, initialSelectedCueId, initialMedia, mediaOwnerId, readOnly = false, glossaryEditable, visible = true, onSave, styleRequest, styleOrganizationId, canCreateTemplate, draftScope, onCheckDraftRevision, onLeaveStateChange }: Props) {
   useLocale();
   const positionKey = project && mediaOwnerId !== undefined
     ? projectPositionKey(mediaOwnerId, project.organization_id, project.id, project.media) : undefined;
@@ -247,14 +247,10 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
   }
 
   const canAdjustTime = !filling.enabled && controlsAvailable && canEdit && Boolean(document?.cues.length);
-  const restoreTextCursor = useRef<number | null>(null);
-  useEffect(() => {
-    if (busy || restoreTextCursor.current === null || !textEditor.current) return;
-    const cursor = Math.min(restoreTextCursor.current, textEditor.current.value.length);
-    restoreTextCursor.current = null;
-    textEditor.current.focus({ preventScroll: true });
-    textEditor.current.setSelectionRange(cursor, cursor);
-  }, [busy, selectedId]);
+  const cueSplit = useCueSplit({ state: edits.state, epoch: edits.epoch, current: edits.current, editor: textEditor,
+    pending: transforming, composing, active: visible && !shortcutsPaused && !pendingImport && !stylesOpen && !pasteOver && !timeAdjustmentMode && !filling.enabled,
+    editable: canEdit, video, duration, getAuditionPosition: audioAudition.getPosition, stopAudition: cancelAudition,
+    onTime: setCurrentTime, onBusy: setBusy, apply: applyCueSplit });
   useEffect(() => { if (!visible) { video?.pause(); cancelAudition(); setStylesOpen(false); lineCommands.close(); } }, [visible, video]);
   useEffect(() => { if (!canAdjustTime) { setTimeAdjustmentMode(null); } }, [canAdjustTime]);
   useEffect(() => {
@@ -560,44 +556,11 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
     cancelAudition(); setHasEdits(true);
   }
 
-  async function splitSelectedCue(mode: 'playhead' | 'text') {
-    if (!canEdit) throw new MessageError(describe("workspaceUi.theProjectIsReadOnlyOrTheLocal", "项目只读或尚未验证本地片源。"));
-    if (!document || !selected) throw new MessageError(describe("workspaceUi.selectASubtitleLineFirst", "请先选择一条字幕行"));
-    if (transforming.current) return;
-    let position: number;
-    if (mode === 'playhead') {
-      if (!video || !duration) throw new MessageError(describe("workspaceUi.loadAPlayableVideoFirst", "请先加载可播放的视频"));
-      position = snapTime(video.currentTime);
-    } else {
-      const editor = textEditor.current;
-      if (!editor || editor !== window.document.activeElement) throw new MessageError(describe("workspaceUi.placeTheCursorInsideTheSubtitleText", "请将光标放在字幕文本内部。"));
-      if (editor.selectionStart !== editor.selectionEnd) throw new MessageError(describe("workspaceUi.placeATextCursorWithoutSelectingTextTo", "请选择一个文本光标位置，不能拆分选中文字。"));
-      position = editor.selectionStart;
-    }
-    // Include the displayed timing draft in the frozen snapshot. Failure leaves
-    // both the draft and current document untouched; success applies them together.
-    const snapshot = applyTimingDrafts(document, [...(edits.current().linkedTiming ?? []),
-      { cueId: selected.id, startMs: parseTime(startText), endMs: parseTime(endText) }]);
-    const request: SplitRequest = { document: snapshot, cue_id: selected.id, mode, position };
-    restoreTextCursor.current = mode === 'text' ? position : null;
-    diagnostics.record('editor', 'split', 'start', { revision: savedRevision, reason: mode });
-    transforming.current = true; setBusy(true);
-    try {
-      let result: SplitResult;
-      if (project) {
-        if (!onSplit) throw new MessageError(describe("workspaceUi.projectSplitAndSaveIsNotReady", "项目拆分保存尚未就绪。"));
-        draft.flush();
-        const persisted = await onSplit(request, savedRevision);
-        result = persisted;
-        setSavedRevision(persisted.project.revision); setSavedDocument(persisted.document);
-        setCheckedRevision(null);
-      } else result = await splitAss(request);
-      const first = result.document.cues.find(cue => cue.id === result.first_id)!;
-      edits.edit(withSelection({ ...edits.current(), document: result.document }, first));
-      setHasEdits(true); cancelAudition();
-      restoreTextCursor.current = mode === 'text' ? first.text.length : null;
-      diagnostics.record('editor', 'split', 'success');
-    } finally { transforming.current = false; setBusy(false); }
+  function applyCueSplit(before: EditState, result: SplitResult, second: boolean) {
+    const selected = result.document.cues.find(cue => cue.id === (second ? result.second_id : result.first_id))!;
+    edits.edit(withSelection({ ...before, document: result.document }, selected));
+    setHasEdits(true);
+    diagnostics.record('editor', 'split', 'success');
   }
 
   function applyLineEdit(before: EditState, result: LineEditResult) {
@@ -679,8 +642,9 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           case 'delete-row': return deleteSelectedCue();
           case 'set-start-playhead': return setPlayheadBoundary('start');
           case 'set-end-playhead': return setPlayheadBoundary('end');
-          case 'split-playhead': return splitSelectedCue('playhead');
-          case 'split-text': return splitSelectedCue('text');
+          case 'split-playhead': return cueSplit.split('playhead');
+          case 'split-text': return cueSplit.split('text');
+          case 'smart-split': return cueSplit.split('smart');
           case 'loop-selection':
             if (audioAudition.isLooping()) { cancelAudition(); return; }
             return playTiming('selection', true);
@@ -948,7 +912,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
           getAuditionPosition={audioAudition.getPosition} visible={visible} locateRequest={referenceLocateRequest} /> : undefined} editor={<>
           {filling.enabled && document && <TxtFillingPanel ref={txtFillingPanel} session={filling} draft={edits.state.txtFilling} document={document} audition={audioAudition.state} disabled={!controlsEnabled || !canEdit} />}
           {!filling.enabled && <AudioTimeline keyframes={showKeyframes ? keyframes : EMPTY_KEYFRAMES} visible={visible} file={mediaFile} video={video} duration={duration} currentTime={currentTime} audition={audioAudition.state} getAuditionPosition={audioAudition.getPosition} mode={audioMode} mouseSetsCueBoundary={mouseSetsCueBoundary}
-            historyEpoch={edits.epoch} selectionId={selectedId} selectedIds={selectedIds} selection={audioSelection} cues={preview.document?.cues || []}
+            historyEpoch={edits.epoch} preserveSelectionView={cueSplit.preserveSelectionView} selectionId={selectedId} selectedIds={selectedIds} selection={audioSelection} cues={preview.document?.cues || []}
             onBoundaryChange={canEdit && controlsEnabled && document ? (point, time) => {
               edits.edit({ ...edits.current(), [point === 'start' ? 'startText' : 'endText']: formatTime(time) });
               changeAudioBoundary(point, time);
@@ -999,7 +963,7 @@ export function EditorWorkbench({ ref, header, title, diagnosticOwner, shortcuts
                 </div>}
                 <label htmlFor={textEditorId}>{t("workspaceUi.subtitleText")}</label>
                 <textarea id={textEditorId} key={`text:${edits.epoch}:${selectedId}`} ref={textEditor} aria-label={t("workspaceUi.subtitleTextInput")} rows={2} disabled={!selected} value={selected?.text || ''}
-                  onSelect={termInsertion.remember} onBlur={termInsertion.remember}
+                  onSelect={() => { termInsertion.remember(); cueSplit.remember(); }} onBlur={() => { termInsertion.remember(); cueSplit.remember(); }}
                   onChange={event => run(() => updateCue({ text: event.target.value.replace(/\r?\n/g, '\\N') }, `text:${selectedId}`, ['historyUndo', 'historyRedo'].includes((event.nativeEvent as InputEvent).inputType)))} />
               </div>
             </fieldset>

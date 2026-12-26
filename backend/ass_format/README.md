@@ -88,7 +88,7 @@ HTTP 导入失败返回 422 与 issues，不返回部分文档；项目初始化
 
 ## 拆分
 
-公开纯函数 `split_document(document, cue_id, mode, position)` 在 `splitting.py`，返回 `{document, first_id, second_id}`，不修改输入。playhead position 为 10ms 网格毫秒，只拆严格空文本；text position 为浏览器 UTF-16 光标偏移，只拆普通文本，按 Unicode 字符比例舍入时间，拒绝端点、空白侧、标签/转义、代理对和常见组合字符内部位置。前后均复用 serialize_ass 验证全部限制。
+公开纯函数 `split_document(document, cue_id, mode, position, split_at=None)` 在 `splitting.py`，返回 `{document, first_id, second_id}`，不修改输入。playhead position 为 10ms 网格毫秒，只拆严格空文本；text position 为浏览器 UTF-16 光标偏移，只拆普通文本，按 Unicode 字符比例舍入时间，拒绝端点、空白侧、标签/转义、代理对和 Unicode 字素内部位置。前后均复用 serialize_ass 验证全部限制。
 
 Cue 可额外包含 source_id：仅 new 行可引用模板内原始 Dialogue 的 ID，复用 Layer/Name/Margins 等未暴露元数据。两条拆分结果用新 UUID，删除旧身份；重复拆分保留同一 source_id。原始模板、Comment 和其他原行保持，拆分结果位于原 cue 的文档位置，导出同样按 cues 顺序输出。拆分保留 style_id，不改变样式定义。
 
@@ -107,3 +107,5 @@ Cue 可额外包含 source_id：仅 new 行可引用模板内原始 Dialogue 的
 纯格式错误继续保留 code/message/line/category，并增量附带稳定 reason/params。message_contracts 仅为标准库叶子，无 Django/React/可变语言状态；同一问题在浏览器当前语言展示，不改变 ASS 文法、字段、阈值或导入导出字节语义。完整维护/语言验收流程见 [国际化文档](../../docs/internationalization.md)。
 
 纯剪贴板粘贴响应补充 `overwritten_ids`：按文档顺序列出实际被字段覆盖的行（即使字段值相同），插入模式返回空列表；原 selected_ids 语义不变。调用者用实际目标同步本地未应用字段，不能以值差异或原选择推断覆盖范围。无数据库/保存/revision 副作用；回归 test_clipboard.py。
+
+smart 模式要求显式 10ms split_at；position 为 raw ASS UTF-16 偏移（严格空字符串为 null）。支持普通文本与 `\N`/`\n`，光标紧邻换行时仅删除一个分隔换行，优先左侧；两侧必须含非空白文字，其他 ASS 格式/转义拒绝。regex 固定版本的 Unicode `\X` 校验完整字素，拒绝代理对、组合字符、ZWJ、旗帜、Hangul、Indic 等内部边界。旧 text 继续拒绝任何标签/转义并按码点数比例计时；playhead 仍只支持空字符串。所有结果经 codec 验证，元数据/事件位置不变，无任何持久副作用。当前前端项目与本地均消费此接口，只有手动保存写项目。

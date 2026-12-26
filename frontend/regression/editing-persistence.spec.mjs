@@ -66,13 +66,14 @@ test('editing playhead split trim insert delete and multi styles persist', async
   await expect(page.getByRole('alert')).toContainText('含有文本的字幕请使用文本光标拆分');
   expect(await readProject(page)).toEqual(initial);
   await text(page).fill(''); await main(page).focus();
-  const splitting = page.waitForResponse(r => r.url().endsWith(`${fixtures.projectPath}/split`) && r.request().method() === 'POST');
+  const splitting = page.waitForResponse(r => new URL(r.url()).pathname === '/api/ass/split' && r.request().method() === 'POST');
   await page.keyboard.press('Control+p');
   const response = await splitting;
   expect(response.status()).toBe(200);
-  expect(response.request().postDataJSON()).toMatchObject({ revision: 1, mode: 'playhead', position: 1000 });
+  expect(response.request().postDataJSON()).toMatchObject({ mode: 'playhead', position: 1000 });
   await expect(rows(page)).toHaveCount(2);
-  const split = await readProject(page);
+  expect(await readProject(page)).toEqual(initial);
+  const split = await saveDocument(page, 1);
   expect(split.revision).toBe(2);
   expect(split.document.cues.map(cue => [cue.start_ms, cue.end_ms, cue.text])).toEqual([[0, 1000, ''], [1000, 2000, '']]);
   await page.reload(); await verifyVideo(page);

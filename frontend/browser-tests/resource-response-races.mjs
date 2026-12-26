@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { expect } from 'playwright/test';
+import { splitOnBackend } from './backend-split-fixture.mjs';
 import { installI18nFixtures } from './i18n-fixtures.mjs';
 
 const origin = process.env.RESOURCE_RACES_URL || 'http://127.0.0.1:5173';
@@ -621,20 +622,27 @@ async function archiveConfirmation() {
       f.control.holdDetails = true;
       await f.observe();
       await expect.poll(() => f.control.details.length).toBe(1);
-      await f.context.route(`**/api/organizations/1/projects/7/${action === 'save' ? 'document' : 'split'}`,
+      await f.context.route('**/api/organizations/1/projects/7/document',
         route => route.fulfill({ status: 409, json: { error: { code: 'project_archived', message: 'confirmed archive' } } }));
-      if (action === 'save') await button(f.page, '保存项目').click();
-      else {
+      let expectedText = '保留的工作区草稿';
+      if (action === 'split') {
+        await f.context.route('**/api/ass/split', route => {
+          const result = splitOnBackend(route.request().postDataJSON());
+          return route.fulfill({ status: result.status, json: result.body });
+        });
         await text.focus();
         await text.evaluate(node => node.setSelectionRange(1, 1));
         await text.press('Control+t');
+        expectedText = '保';
+        await expect(text).toHaveValue(expectedText);
       }
+      await button(f.page, '保存项目').click();
       await expect(text).not.toBeEditable();
       await expect(button(f.page, '保存项目')).toHaveCount(0);
       await f.release(f.control.details[0], { json: { project: f.state.project } });
       await expect(text).not.toBeEditable();
       await expect(button(f.page, '保存项目')).toHaveCount(0);
-      await expect(text).toHaveValue('保留的工作区草稿');
+      await expect(text).toHaveValue(expectedText);
       await f.observe();
       await expect.poll(() => f.control.details.length).toBe(2);
       await f.release(f.control.details[1], { json: { project: f.state.project } });
@@ -643,7 +651,7 @@ async function archiveConfirmation() {
       assert.deepEqual(f.errors, []);
     } finally { await f.context.close(); }
   }
-  console.log('PASS archive: save and split establish read-only ordering barriers, while genuinely newer restoration still works');
+  console.log('PASS archive: manual save (including local split) establishes read-only ordering barriers, while genuinely newer restoration still works');
 }
 
 async function settledPagination() {

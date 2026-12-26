@@ -350,6 +350,18 @@ class WorkspaceRegressionTests(RegressionFixture):
         self.assertEqual([names[cue['style_id']] for cue in self.project.document['cues']],
                          ['Emphasis', 'Default', 'Emphasis'])
 
+    def test_smart_split_manual_save(self):
+        self.seed_feature_document([
+            'Dialogue: 2,0:00:01.00,0:00:07.00,Emphasis,译者,0010,0020,0030,,甲乙丙丁戊己',
+            'Dialogue: 0,0:00:07.00,0:00:08.00,Default,,0000,0000,0000,,末行',
+        ])
+        self.run_browser('smart split stays local until one manual save and conflicts retain the complete draft')
+        self.project.refresh_from_db()
+        self.assertEqual(self.project.revision, 3)
+        self.assertEqual([(c['start_ms'], c['end_ms'], c['text']) for c in self.project.document['cues']],
+                         [(800, 2200, '甲乙'), (2200, 3400, '丙丁'), (3400, 7000, '戊己'), (7000, 8000, '远端正文')])
+        self.assertEqual(len({c['id'] for c in self.project.document['cues']}), 4)
+
     def test_style_template_persistence(self):
         self.run_browser('styles template CRUD member imports batch copy and references persist')
         self.project.refresh_from_db()

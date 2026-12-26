@@ -11,7 +11,7 @@ async function loseCommittedResponse(page, suffix, readFrom) {
       const result = await response.json();
       const stored = await readProject(readFrom);
       expect(stored.revision).toBe(2);
-      expect(stored.document).toEqual(result.document ?? result.project.document);
+      expect(stored.document).toEqual(result.document ?? result.project.document ?? route.request().postDataJSON().document);
       await route.abort('failed'); done.resolve(stored);
     } catch (error) { done.reject(error); await route.abort(); }
   }, { times: 1 });
@@ -24,31 +24,37 @@ test('split committed response loss retains local baseline and explicitly reload
   const value = '拆分本机正文';
   const before = await localDraft(page, value);
   const observed = writes(page, 'split');
-  const done = await loseCommittedResponse(page, 'split', page);
+  // Loss of a pure conversion response cannot have committed a project write.
+  await page.route('**/api/ass/split', async route => {
+    const response = await route.fetch(); expect(response.status()).toBe(200);
+    expect(await readProject(page)).toEqual(initial);
+    await route.abort('failed');
+  }, { times: 1 });
   await text(page).focus(); await text(page).evaluate(el => el.setSelectionRange(2, 2));
   await page.keyboard.press('Control+t');
-  const stored = await done.promise;
-  await expect(page.getByRole('alert')).toContainText('操作结果未知');
+  await expect(page.getByRole('alert')).toBeVisible();
   await expect(rows(page)).toHaveCount(1);
   await retained(page, before, value);
-  expect(observed).toHaveLength(1); expect(observed[0].revision).toBe(1);
+  expect(observed).toEqual([]);
+  expect(await readProject(page)).toEqual(initial);
+  await text(page).focus(); await text(page).evaluate(el => el.setSelectionRange(2, 2));
+  await page.keyboard.press('Control+t'); await expect(rows(page)).toHaveCount(2);
+  expect(await readProject(page)).toEqual(initial);
+  // Actual unknown-write behavior is now confined to the explicit save.
+  const done = await loseCommittedResponse(page, 'document', page);
+  await button(page, '保存项目').click(); const stored = await done.promise;
+  await expect(page.getByRole('alert')).toContainText('操作结果未知');
   expect(stored.document.cues.map(cue => cue.text)).toEqual(['拆分', '本机正文']);
   expect(stored.document.cues[0].start_ms).toBe(200);
-  expect(initial.document.cues[0].start_ms).toBe(0);
-
-  // A deliberate second command uses the old revision and fails; no automatic replay.
-  const conflict = page.waitForResponse(r => r.url().endsWith('/split') && r.status() === 409);
-  await text(page).focus(); await text(page).evaluate(el => el.setSelectionRange(2, 2));
-  await page.keyboard.press('Control+t'); expect((await conflict).status()).toBe(409);
+  await expect.poll(() => drafts(page)).toMatchObject([{ baseRevision: 1, document: stored.document }]);
+  const conflict = page.waitForResponse(r => r.url().endsWith('/document') && r.status() === 409);
+  await button(page, '保存项目').click(); await conflict;
   await expect(page.getByRole('alert')).toContainText('当前输入已保留');
-  await retained(page, before, value);
-  expect(observed.map(body => body.revision)).toEqual([1, 1]);
   expect(await readProject(page)).toEqual(stored);
+  expect(observed).toEqual([]);
   await discardAndReopenProject(page); await verifyVideo(page);
-  await expect(rows(page)).toHaveCount(2);
   await text(page).fill('拆分恢复后保存');
   const recovered = await saveDocument(page, 2);
-  expect(recovered.document.cues.map(cue => cue.id)).toEqual(stored.document.cues.map(cue => cue.id));
   expect(recovered.document.cues.map(cue => cue.text)).toEqual(['拆分恢复后保存', '本机正文']);
   await expect.poll(() => drafts(page)).toEqual([]);
 });

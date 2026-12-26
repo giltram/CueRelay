@@ -19,3 +19,5 @@ ASS import 422 responses with `report_truncated` become `AssImportError`, retain
 `reference-snapshot.newestReference(current, incoming)` 为同一资源/生命周期的独立参考快照提供纯版本接纳：仅更高 version 替换，相同版本保留对象，undefined 不清除，带新 version 的 cues=null 明确清除。由 app-workspace 观察/显式重载与 project-ui 参考设置共用；身份、权限、正文 revision 和请求反馈排序仍归调用方。测试：`reference-snapshot.test.ts`。
 
 剪贴板覆盖响应的运行时契约：pasteAssLines 校验 overwritten_ids 为非空、唯一且存在于输入和结果文档的 ID 数组，包含等值覆盖。缺失/非法即抛结构化错误，不向工作区发布结果；普通插入兼容旧响应，目标归一为空。传输回归见 ass-api.test.ts。
+
+所有工作区拆分通过 ass-api.splitAss 的无状态 `/api/ass/split`；smart 显式携带 split_at 及 raw ASS UTF-16 光标。projectApi 不再暴露 split 写入，拆分不影响保存基准/revision。旧后端项目 /split 仅为旧客户端保留，当前前端无调用链。

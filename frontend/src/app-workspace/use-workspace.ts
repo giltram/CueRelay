@@ -5,7 +5,6 @@ import { diagnostics } from '../diagnostics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { JsonRequest } from '../contracts/http';
 import type { ProjectDetail, ProjectSummary, ProjectSaveRequest } from '../contracts/projects';
-import type { SplitRequest } from '../contracts/subtitles';
 import { projectApi } from '../project-data/projects-api';
 import { saveProjectDocument } from '../project-data/project-document-save';
 import { newestReference } from '../project-data/reference-snapshot';
@@ -145,22 +144,6 @@ export function useWorkspace(route: Route, request: JsonRequest, enabled: boolea
     }
   }, [workspace?.project, request, updateSummary, statusFor, confirmArchived]);
 
-  const split = useCallback(async (splitRequest: SplitRequest, revision: number) => {
-    const project = workspace?.project;
-    if (!project) throw new MessageError(describe("appWorkspace.noProjectIsOpen", "尚未打开项目。"));
-    const context = statusFor(project.organization_id, project.id);
-    try {
-      const result = await projectApi(request, project.organization_id).split({ ...project, revision }, splitRequest);
-      updateSummary(result.project);
-      return result;
-    } catch (reason) {
-      if ((reason as { code?: string }).code === 'project_archived') {
-        confirmArchived(project, context);
-      }
-      throw reason;
-    }
-  }, [workspace?.project, request, updateSummary, statusFor, confirmArchived]);
-
   const checkDraftRevision = useCallback(async () => {
     if (organizationId === undefined || projectId === undefined) return null;
     return (await projectApi(request, organizationId).get(projectId)).revision;
@@ -237,5 +220,5 @@ export function useWorkspace(route: Route, request: JsonRequest, enabled: boolea
     organizationId !== undefined && projectId !== undefined && matches(workspace, organizationId, projectId) && projectLoad?.status === 'ready'));
   return { workspace, visible, projectLoad, accessDenied,
     statusIssue: enabled && statusIssue?.context === statusContext.current ? statusIssue.message : undefined,
-    clear, adoptCreated, updateSummary, save, split, reload, checkDraftRevision, retry: () => setRetry(value => value + 1) };
+    clear, adoptCreated, updateSummary, save, reload, checkDraftRevision, retry: () => setRetry(value => value + 1) };
 }

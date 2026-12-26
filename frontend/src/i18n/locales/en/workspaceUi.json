@@ -33,7 +33,6 @@
   "loadAPlayableVideoFirst": "Load a playable video first",
   "placeTheCursorInsideTheSubtitleText": "Place the cursor inside the subtitle text.",
   "placeATextCursorWithoutSelectingTextTo": "Place a text cursor without selecting text to split the line.",
-  "projectSplitAndSaveIsNotReady": "Project split and save is not ready.",
   "editableImportRejectedCurrentSubtitlesWereKeptValue": "Editable import rejected; current subtitles were kept. {{v0}}",
   "projectSaved": "Project saved.",
   "localStylesCannotBeEditedRightNow": "Local styles cannot be edited right now.",

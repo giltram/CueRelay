@@ -1,42 +1,46 @@
 # 播放头裁剪与字幕拆分
 
-2026-10-24。沿用原 Aegisub 工作区，不新增编辑器、工作区按钮或工具栏。
+2026-12-26：所有拆分统一为工作区本地编辑，项目由「保存项目」手动持久化。
 
 ## 用户操作
 
-个人设置「快捷键」内的「鼠标点击设置字幕边界」默认开启，与既有「保存快捷键」一起保存；「保存显示设置」仅保存音频显示模式，不改动鼠标选项或其未保存输入。关闭后频谱背景左击只 seek 视频，标尺继续 seek；右击背景不改出点。播放/暂停状态、边界拖动、滚轮缩放和平移保留。偏好按账号持久化，通过原 focus/30 秒检查生效，不共享字幕状态。
+个人设置「快捷键」内的「鼠标点击设置字幕边界」默认开启，随「保存快捷键」保存。关闭后频谱背景左击只定位播放头，标尺始终可定位；右击背景不改出点。边界拖动、缩放和平移不变。
 
-四个新动作默认均无键位：设置入点为播放头、设置出点为播放头、在播放头位置拆分字幕、在文本光标位置拆分字幕。原默认 G/Enter、S/Space、Q/W/E/D 和删除绑定不变。新动作额外支持 Ctrl/Meta/Alt/Shift + 字母/数字/Enter/Space；冲突沿用共享表的有效绑定校验。例如想把 Q 改为入点，先移除「播放入点前 500ms」的 Q；想用 Enter 拆分文本，先从「提交并下一条」移除 Enter。
+- **智能拆分字幕**默认 Ctrl+Enter（macOS Cmd+Enter），可改绑或清除。旧用户显式绑定优先于新增默认，不占用旧绑定。普通 Enter 仍换行。
+- 正文严格为空时只需当前行内部的播放头，拆成两条空轴。有正文时必须同时有有效折叠文本光标和当前行内部播放头：按光标分文字、按播放头分时间，任一无效明确提示，绝不按文字比例回退。
+- 可以先定位播放头再放正文光标，也可以先放光标再点标尺、拖红线或试听。只记住同一活动行、同一正文版本和历史代次的折叠光标；换行、改文、选区、导入/恢复、撤销/重做后不使用旧光标。按键时优先读取 textarea 的实时选区。
+- 使用用户看到的播放头：视频播放/暂停取 video.currentTime；独立单次/循环试听取控制器实时位置。同步捕获后才停播，按既有 10ms 网格对齐，必须严格处于当前有效时间输入内部；包含相邻边界联动草稿，非法输入原样保留。
+- 例：10.000–15.000 的 `你知道吗，|我昨天在学校碰到了一个老朋友` 在 11.200 拆为 10.000–11.200 `你知道吗，` 与 11.200–15.000 `我昨天在学校碰到了一个老朋友`。
+- 智能拆分支持普通文本及显式换行（textarea LF 规范化为 ASS `\N`，原文 `\N`/`\n` 均支持）。紧邻光标时只去掉一个承担分隔作用的换行，优先左侧；其余换行、空格、标点和文字保留。两侧必须有非空白正文；拒绝选区、字素内部、ASS 格式块或其他转义。沿用 5000 行/文件大小限制，不产生零时长；短于 QC 阈值允许拆分，由 QC 提醒。
+- 智能拆分后单选第二条；非空正文恢复文本焦点、光标归零，空轴保留音频操作焦点。播放头停在切点，保持音频视野，便于连续拆分。多选时只拆活动行。
 
-- 入出点裁剪读取 video.currentTime，吸附既有 10ms 精度，校验后只更新选中行对应端点及其时间输入。另一端按已应用字幕值保持，不推进字幕或移动视频。非法区间整次拒绝。
-- 播放头拆分只接受 text 严格为空的字幕，拆分时间按 10ms 吸附后必须严格位于入出点之间；含文本提示使用文本光标拆分。
-- 文本拆分要求字幕 textarea 本身聚焦、选区收拢为光标，光标两侧均有非空白文字。按真实 UTF-16 光标换算 Unicode 字符索引，保留两段原文及空格，不 trim、不复制或丢字。按两侧 Unicode 码点数比例分配原时长，四舍五入到 10ms；分割点落到端点时拒绝，不夹紧或自动拉长。常见组合字符/表情内部位置保护性拒绝。
-- 第一版只接受普通文本。整条含 ASS 内联标签、花括号或反斜杠转义（包括 \\N/\\n/\\h）时明确拒绝，不猜测格式标签作用域。非 BMP 字符不能在 UTF-16 代理对内部拆分。
-- 两条结果各有新的 `new-<UUIDv4>` 身份，替换原行并选中第一条；文本拆分成功后恢复第一条文本焦点和末尾光标。其他字幕内容和时间、视频播放位置均保持。
-- 所有新快捷键遵守工作区可见/会话/媒体校验/只读/导入保护；文本区只特许已配置的文本拆分动作，其他输入框继续保留原生行为。IME、keyCode 229、重复和已处理事件不触发命令；未绑定的 Enter 继续普通换行。
+旧动作的语义、键位和选择习惯保留：
 
-## 保存与明确的协作边界
+- 设置入点/出点为播放头：默认未绑定，读取实时视频时间，按已应用另一端校验，仅更新当前端点，不换行。
+- 播放头拆分：默认未绑定，只接受严格空文本，使用视频时间，成功选第一条。
+- 文本光标拆分：默认未绑定，要求正文输入聚焦且光标两侧有非空白文字，只支持无标签/转义的普通文本；时间按 Unicode 码点数比例舍入到 10ms，成功选第一条并把文本光标放到末尾。
+- 帧前/帧后分割：沿用真实帧时间、批量目标、保留两份正文及选副本规则，见[字幕行操作](subtitle-line-operations.md)。
 
-按用户确认，本次只使用当前整文档快照与项目 revision，不补建字幕锁、审核状态、修改历史或实时推送。因此没有可继承的审核结论，也不虚构审核重置或事件广播。
+所有命令沿用会话、权限、媒体校验、可见性、忙碌、弹窗与填轴门禁。只有本工作区正文输入特许文本/智能拆分，其他输入框保留原生行为。IME、keyCode 229、长按和已处理事件不触发。
 
-`ass_format.split_document` 是纯变换，统一验证输入/结果大小、时间与 ASS 格式。`POST /api/ass/split` 用于无持久化本地工作区，不能读取/写入项目；结果仍需导出才保留。项目通过受保护 `POST /api/organizations/:org/projects/:project/split` 调用 `projects.split_cue` → 原 `save_document` 业务入口：User → Organization → Project 锁、重新鉴权、活动状态、revision CAS、固定模板检查，原子保存一次完整快照并增加一次 revision。
+## 保存、历史和协作边界
 
-项目拆分会一并保存当前已编辑文档和当前行显示的时间草稿（原手动保存方式下无法单独保存一行）。请求期间禁止继续修改和重复拆分；成功响应后才替换工作区文档及 savedRevision。校验、权限、版本冲突或数据库写入失败都不插入本地结果、不清除输入，文本拆分失败还恢复原光标位置；业务失败不改数据库原快照。其他窗口重新加载后看到新快照；已打开窗口继续保留自己的稿件和旧 revision，不能自动覆盖远端结果。
+文本、播放头、智能与帧分割都只修改本地工作区。项目与本地复用 `POST /api/ass/split → ass_format.splitting → codec` 的纯转换；它不能访问项目、会话或数据库。前端已移除 onSplit、app-workspace.split 和 projectApi.split 保存链。拆分不写项目、不推进 revision、不接纳保存基准，也不会连带保存其他编辑。转换失败、响应丢失、权限/可见性/快照失效均保留原稿、时间草稿、选区、历史及保存状态，无自动重试。
 
-并发拆分、删除快照、编辑保存或归档只有符合 revision 的一个写入成功，其余得到 409。没有通用离线队列或自动重试。网络丢失响应可能发生在数据库提交之后，此时本地仍保留原稿；需要显式重载确认服务端结果，旧 revision 重试不会重复插入。
+一次成功拆分只记录一步完整 EditState 历史，包括文档、活动行、多选/锚点和原始时间草稿；重做复用相同结果 UUID。草稿恢复、未保存提示、预览、QC 失效及离页保护消费同一文档。项目仍须点击「保存项目」，经既有权限、归档、revision CAS、固定 source/styles/script 校验后保存一次完整快照。冲突保护本机稿；样式兼容重试仍仅用于已确认的纯样式变化。普通本地工作区通过文件导出保留结果。
 
-原始 ASS 行 ID 是模板锚点，无法兼作两条新的 UUID。因此 `Cue` 增加可选 `source_id`，仅允许 new 行引用原模板中的 Dialogue。序列化保留该锚点的 Layer/Name/Margins/Effect，并使用结果行的时间、文字和样式。重复拆分沿用同一锚点；Comment/原模板不变。2026-11-07 起，ASS Dialogue 按 document.cues 顺序输出；拆分结果保持原 cue 的文档位置，source_id 只绑定元数据。Comment/其他模板记录保留，工作区仍按时间排序。详见 [字幕行操作](subtitle-line-operations.md)。
+两条结果有新的稳定 `new-<UUIDv4>` ID。保留 style_id、可选 ass_fields、原始 source_id 锚点及 Layer/Name/Margins/受支持 Effect、原事件位置、模板和 Comment。Dialogue 导出顺序由 document.cues 决定；表格仍按时间排序。
 
-## 升级与验证
+**旧 API 兼容边界：**后端 `POST /api/organizations/:org/projects/:project/split` 仍为旧客户端保留 text/playhead 的立即保存语义，调用 projects.split_cue → save_document，继续锁 User → Organization → Project 并鉴权/CAS。它不接受 smart 的 split_at 字段，当前前端从不调用。仅旧客户端调用这个接口时仍可能在响应丢失前已提交；需显式重读确认。没有 AI 断句、离线解析器、多人实时同步、版本历史或行备注。
 
-执行 `python backend/manage.py migrate` 应用 accounts.0005，再同步部署前后端；旧账号默认开启，现有偏好/字幕不变。无新增依赖。
+## 验证与升级
 
-- 前端：`cd frontend && npm run test -- --run && npm run build`。
-- 后端（加载 .env）：`.venv/bin/python backend/manage.py test accounts ass_format http_api organizations projects --noinput`，真实 PostgreSQL 测试库验证原子性和竞争。
-- Chrome：在 frontend 启动 Vite 后运行 `EDITING_URL=http://127.0.0.1:5189/workspace/local npm run test:editing-operations`。需要 Chrome、FFmpeg、仓库 .venv；HTTP 使用隔离夹具，拆分格式规则调用真实 Python 实现，鉴权与数据库事务由 Django 测试验证，不写开发库。
+后端安装 backend/requirements.txt（新增固定版本 regex，以 Unicode `\X` 检查完整字素边界）；无需数据库迁移，同步升级前后端。
 
-结果记录见 [执行计划](plans/editing-operations.md)。合成浏览器/数据库测试不替代真实用户试用或实时协作验收。
+- 单元/构建：`cd frontend && npm test -- --run && npm run build`。
+- 纯格式：`PYTHONPATH=backend .venv/bin/python -m unittest ass_format.test_splitting`。
+- HTTP/偏好：`.venv/bin/python backend/manage.py test http_api.test_smart_split accounts.test_shortcuts --settings=application.test_settings`。
+- 真实 Chromium：隔离 Vite 上运行 `EDITING_URL=http://127.0.0.1:5189/workspace/local npm --prefix frontend run test:editing-operations`，包含 smart-split-checks、project-split-checks，使用 FFmpeg 合成媒体和真实 Python codec。
+- 真实项目落库：`scripts/run_isolated_regression.py --suite targeted --entry test_smart_split_manual_save --pg-bin /absolute/postgres/bin`；统一入口负责一次性 PostgreSQL、HTTP、独立 Vite 缓存和清理，见[测试手册](testing.md)。
 
-## 本实例撤销 / 重做
-
-工作区完整编辑状态与历史由 workspace-ui 拥有，见 [模块契约](../frontend/src/workspace-ui/README.md)。播放头裁剪是一条原子历史；拆分成功是一条原子历史，恢复提交前原文档、选行和原始时间草稿，重做复用响应中的 ID。项目拆分仍立即保存完整快照，savedRevision/savedDocument 留在编辑历史外。撤销恢复本地拆分前状态但不发反向请求；下一次手动保存使用拆分后的最新 revision。拆分失败不写历史或本地内容；成功导入建立新基线。
+实际结果与未验证范围见[实施记录](plans/smart-subtitle-split.md)。

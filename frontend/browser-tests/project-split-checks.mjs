@@ -16,16 +16,21 @@ export async function checkProjectSplits(browser, file, emptyDocument, splitOnBa
     ] },
   };
   const commands = [], errors = [], unexpected = [];
+  let hold = false, release;
   await context.route('**/api/**', async route => {
     if (await unavailableAssPreview(route)) return;
     const request = route.request(), path = new URL(request.url()).pathname;
-    if (request.method() === 'POST' && path.endsWith('/split')) {
-      const { revision, ...split } = request.postDataJSON(); commands.push({ revision, ...split });
-      if (revision !== project.revision) return route.fulfill({ status: 409, json: { error: { code: 'project_conflict', message: '项目已被其他操作更新，请刷新后重试；当前输入已保留。' } } });
+    if (request.method() === 'POST' && path === '/api/ass/split') {
+      const split = request.postDataJSON(); commands.push(split);
       const result = splitOnBackend(split);
-      if (result.status !== 200) return route.fulfill({ status: result.status, json: { error: { code: 'invalid_ass', message: result.body.issues[0].message } } });
-      project = { ...project, revision: project.revision + 1, document: result.body.document };
-      return route.fulfill({ json: { ...result.body, project } });
+      if (hold) { hold = false; await new Promise(resolve => { release = resolve; }); }
+      return route.fulfill({ status: result.status, json: result.body });
+    }
+    if (request.method() === 'PUT' && path.endsWith('/document')) {
+      const data = request.postDataJSON();
+      if (data.revision !== project.revision) return route.fulfill({ status: 409, json: { error: { code: 'project_conflict', message: '项目已被其他操作更新，请刷新后重试；当前输入已保留。' } } });
+      project = { ...project, revision: project.revision + 1, document: data.document };
+      return route.fulfill({ json: { project } });
     }
     const fixtures = {
       '/api/auth/session': { user: { id: 1, username: 'member', is_dev: false } },
@@ -47,41 +52,57 @@ export async function checkProjectSplits(browser, file, emptyDocument, splitOnBa
     await page.locator('video').evaluate(video => { video.currentTime = 13; });
     await page.locator('.audio-stage').focus(); await page.keyboard.press('Control+b');
     await page.waitForFunction(() => document.querySelectorAll('.cue-list tbody tr').length === 3);
-    assert.equal(project.revision, 2);
-    assert.equal(commands.length, 1); assert.equal(commands[0].revision, 1);
-    assert.equal(await page.getByRole('button', { name: '保存项目', exact: true }).isDisabled(), true);
-    assert.equal(project.document.cues[2].text, '后续保留');
+    assert.equal(project.revision, 1);
+    assert.equal(commands.length, 1); assert.equal('revision' in commands[0], false);
+    const save = page.getByRole('button', { name: '保存项目', exact: true });
+    assert.equal(await save.isEnabled(), true);
+    assert.equal(project.document.cues.length, 2);
     const remote = await context.newPage();
     await remote.goto(page.url());
-    await remote.waitForFunction(() => document.querySelectorAll('.cue-list tbody tr').length === 3);
+    await remote.waitForFunction(() => document.querySelectorAll('.cue-list tbody tr').length === 2);
     assert((await remote.locator('.cue-list').innerText()).includes('后续保留'));
     await remote.close();
-    // The next structural write must use the new revision, and includes local
-    // text/timing drafts in one snapshot; it does not require a prior save click.
     const text = page.getByLabel('字幕中文文本');
     await text.fill('甲乙'); await text.evaluate(el => el.setSelectionRange(1, 1)); await text.press('Control+t');
     await page.waitForFunction(() => document.querySelectorAll('.cue-list tbody tr').length === 4);
-    assert.equal(project.revision, 3); assert.equal(commands.at(-1).revision, 2);
+    assert.equal(project.revision, 1); assert.equal(project.document.cues.length, 2);
+    assert.equal(await text.inputValue(), '甲'); // Old split retains first-row selection.
+    await save.click();
+    await page.waitForFunction(() => document.querySelector('.file-actions button.primary')?.disabled);
+    assert.equal(project.revision, 2);
     assert.deepEqual(project.document.cues.slice(0, 2).map(cue => cue.text), ['甲', '乙']);
-    assert.equal(await page.getByRole('button', { name: '保存项目', exact: true }).isDisabled(), true);
-    const before = await page.locator('.cue-list').innerText();
-    // A later remote save invalidates this window's revision; no speculative
-    // insertion or replacement of the local working copy may happen on 409.
-    project = { ...project, revision: 4, document: { ...project.document, cues: project.document.cues.map((cue, i) => i === 3 ? { ...cue, text: '别人编辑' } : cue) } };
-    await text.focus(); await text.evaluate(el => el.setSelectionRange(0, 0));
-    // Use empty playhead split, avoiding a format rejection before the CAS check.
+    assert.equal(project.document.cues[3].text, '后续保留');
+    // A remote write does not prevent local splits; the manual save protects CAS.
+    project = { ...project, revision: 3, document: { ...project.document, cues: project.document.cues.map((cue, i) => i === 3 ? { ...cue, text: '别人编辑' } : cue) } };
     await text.fill('');
-    const localBefore = await page.locator('.cue-list').innerText();
     await page.locator('video').evaluate(video => { video.currentTime = 10.5; });
     await page.locator('.audio-stage').focus(); await page.keyboard.press('Control+b');
+    await page.waitForFunction(() => document.querySelectorAll('.cue-list tbody tr').length === 5);
+    assert.equal(project.revision, 3); assert.equal(project.document.cues.length, 4);
+    const localBefore = await page.locator('.cue-list').innerText();
+    await save.click();
     await page.getByRole('alert').filter({ hasText: '项目已被其他操作更新' }).waitFor();
     assert.equal(await page.locator('.cue-list').innerText(), localBefore);
     assert.equal(await text.inputValue(), '');
-    assert.equal(commands.at(-1).revision, 3); assert.equal(project.revision, 4);
-    assert.equal(project.document.cues.length, 4);
-    assert.equal(project.document.cues[3].text, '别人编辑');
-    assert.notEqual(before, localBefore);
+    assert.equal(project.revision, 3); assert.equal(project.document.cues[3].text, '别人编辑');
+    // Revocation during a held conversion invalidates its response, even if the
+    // original document and row would otherwise still match.
+    hold = true;
+    await page.locator('video').evaluate(video => { video.currentTime = 10.2; });
+    await page.locator('.audio-stage').focus(); await page.keyboard.press('Control+b');
+    await page.waitForFunction(() => document.querySelector('textarea').matches(':disabled'));
+    project = { ...project, effective_permissions: { edit_subtitles: false } };
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.waitForFunction(() => !document.querySelector('.file-actions button.primary'));
+    release();
+    project = { ...project, effective_permissions: { edit_subtitles: true } };
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.waitForFunction(() => !document.querySelector('.cue-editor fieldset')?.disabled);
+    assert.equal(await page.locator('.cue-list').innerText(), localBefore);
+    assert.equal(project.revision, 3);
+    await page.locator('main.editor-workbench').focus(); await page.keyboard.press('Control+z');
+    await page.waitForFunction(() => document.querySelectorAll('.cue-list tbody tr').length === 4);
     assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
-    console.log('PASS project snapshot split: atomic response adoption, revision chaining, other-window reload and conflict preserves local draft');
+    console.log('PASS project snapshot split: local transformations, unchanged remote snapshots, manual save and conflict preserves local draft');
   } finally { await context.close(); }
 }

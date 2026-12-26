@@ -65,3 +65,14 @@ class LineShortcutTests(SimpleTestCase):
         self.assertEqual(effective_bindings('split-frame-before', legacy), ['Meta+KeyD'])
         with self.assertRaises(ValidationError):
             validate_overrides({**legacy, 'split-frame-before': ['Ctrl+KeyD']})
+
+
+class SmartSplitShortcutTests(SimpleTestCase):
+    def test_smart_split_defaults_respect_old_explicit_bindings(self):
+        legacy = {'split-text': ['Ctrl+Enter']}
+        self.assertEqual(validate_overrides(legacy), legacy)
+        self.assertEqual(effective_bindings('smart-split', legacy), ['Meta+Enter'])
+        self.assertEqual(validate_overrides({'smart-split': []}), {'smart-split': []})
+        self.assertEqual(validate_overrides({'smart-split': ['Alt+KeyJ']}), {'smart-split': ['Alt+KeyJ']})
+        with self.assertRaises(ValidationError):
+            validate_overrides({**legacy, 'smart-split': ['Ctrl+Enter']})

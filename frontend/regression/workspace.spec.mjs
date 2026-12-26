@@ -97,35 +97,40 @@ test('save refresh and history', async ({ page }) => {
   await expect(rows(page)).toHaveCount(2);
   expect((await savedProject(page)).document).toEqual(created.document);
 
-  // Text split is a real atomic HTTP write. Its undo changes only local content.
+  // Text split is a pure HTTP transform. Undo and redo leave the saved baseline unchanged.
   await text(page).focus();
   await text(page).evaluate(element => element.setSelectionRange(1, 1));
   const splitResponse = page.waitForResponse(response =>
-    new URL(response.url()).pathname === `${fixtures.projectPath}/split`
+    new URL(response.url()).pathname === '/api/ass/split'
       && response.request().method() === 'POST');
   await text(page).press('Control+t');
   expect((await splitResponse).status()).toBe(200);
   await expect(rows(page)).toHaveCount(3);
-  const split = await savedProject(page);
-  expect(split.revision).toBe(3);
-  expect(split.document.cues.map(({ start_ms, end_ms, text }) => [start_ms, end_ms, text]))
+  expect(await savedProject(page)).toEqual(created);
+  const splitDocument = (await (await splitResponse).json()).document;
+  expect(splitDocument.cues.map(({ start_ms, end_ms, text }) => [start_ms, end_ms, text]))
     .toEqual([[0, 1000, '甲'], [1000, 2000, '乙'], [2000, 4000, '新建字幕']]);
+  const splitIds = splitDocument.cues.map(cue => cue.id);
   await history(page);
   await expect(rows(page)).toHaveCount(2);
   await expect(text(page)).toHaveValue('甲乙');
-  expect(await savedProject(page)).toEqual(split);
+  expect(await savedProject(page)).toEqual(created);
+  await expect(button(page, '保存项目')).toBeDisabled();
+  await history(page, true);
+  await save(page, 2);
+  const split = await savedProject(page);
+  expect(split.revision).toBe(3);
+  expect(split.document.cues.map(cue => cue.id)).toEqual(splitIds);
+  await history(page);
   await save(page, 3);
   const undone = await savedProject(page);
   expect(undone.revision).toBe(4);
   expect(undone.document).toEqual(created.document);
-
   await history(page, true);
-  await expect(rows(page)).toHaveCount(3);
-  expect(await savedProject(page)).toEqual(undone);
-  await save(page, 4); // Redo must not restore the stale server revision.
+  await save(page, 4);
   const redone = await savedProject(page);
   expect(redone.revision).toBe(5);
-  expect(redone.document).toEqual(split.document); // Including the original generated UUIDs.
+  expect(redone.document).toEqual(split.document);
   await page.reload();
   await verifyVideo(page);
   await history(page);

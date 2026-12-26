@@ -1,7 +1,7 @@
 """Pure, all-or-nothing splits of the bounded ASS document DTO."""
 from message_contracts import localized
 from uuid import uuid4
-import unicodedata
+import regex
 from .codec import AssError, serialize_ass
 
 
@@ -9,30 +9,51 @@ def _fail(message):
     raise AssError(message)
 
 
-def _cursor_index(text, position):
+def _grapheme_boundary(text, index):
+    if index not in {match.end() for match in regex.finditer(r'\X', text)}:
+        _fail(localized('server.cannotSplitInsideACombiningCharacterOrEmoji', '不能在组合字符或表情内部拆分。', {}))
+
+
+def _cursor_index(text, position, check_grapheme=True):
     # Browser textarea offsets count UTF-16 code units, Python indexes code points.
     if type(position) is not int or position <= 0:
         _fail(localized('server.placeTheCursorStrictlyInsideTheTextWithText', '光标必须严格位于文本内部，且两侧均有文字。', {}))
     units = 0
     for index, char in enumerate(text):
         if units == position:
-            previous = text[index - 1]
-            # Reject boundaries inside combining/emoji sequences rather than
-            # separating a visible character across independent subtitles.
-            if (unicodedata.category(char).startswith('M') or char in '\u200d\ufe0e\ufe0f'
-                    or previous == '\u200d' or 0x1F3FB <= ord(char) <= 0x1F3FF
-                    or 0x1F1E6 <= ord(previous) <= 0x1F1FF and 0x1F1E6 <= ord(char) <= 0x1F1FF):
-                _fail(localized('server.cannotSplitInsideACombiningCharacterOrEmoji', '不能在组合字符或表情内部拆分。', {}))
+            if check_grapheme:
+                _grapheme_boundary(text, index)
             return index
         units += 2 if ord(char) > 0xFFFF else 1
     _fail(localized('server.placeTheCursorStrictlyInsideTheTextWithoutSplitting', '光标必须严格位于文本内部，不能拆开 Unicode 字符。', {}))
 
 
-def split_document(document, cue_id, mode, position):
+def _smart_text(text, position):
+    # Offsets address raw ASS UTF-16, not a lossy display-text projection.
+    if regex.search(r'[{}]|\\(?![Nn])', text):
+        _fail(localized('server.smartSplitPlainTextOnly', '智能拆分仅支持普通文本和显式换行，不支持 ASS 格式块或其他转义。', {}))
+    cursor = _cursor_index(text, position, check_grapheme=False)
+    if text[cursor - 1] == '\\':
+        _fail(localized('server.smartSplitInsideLineBreak', '不能在 ASS 换行转义内部拆分。', {}))
+    left, right = text[:cursor], text[cursor:]
+    _grapheme_boundary(regex.sub(r'\\[Nn]', '\n', text), len(regex.sub(r'\\[Nn]', '\n', left)))
+    # Remove exactly one separator adjacent to the caret, preferring the left.
+    if left.endswith(('\\N', '\\n')):
+        left = left[:-2]
+    elif right.startswith(('\\N', '\\n')):
+        right = right[2:]
+    if not regex.sub(r'\\[Nn]', '\n', left).strip() or not regex.sub(r'\\[Nn]', '\n', right).strip():
+        _fail(localized('server.bothHalvesMustContainTextNotJustWhitespace', '拆分后两侧均须有文字，不能只有空白。', {}))
+    return left, right
+
+
+def split_document(document, cue_id, mode, position, split_at=None):
     """Return a new snapshot and two UUID identities; never mutate the input.
 
     mode=playhead: position is integer milliseconds on the 10ms grid, empty only.
     mode=text: position is the collapsed textarea cursor's UTF-16 offset.
+    mode=smart: split_at is explicit 10ms-grid time; position is raw ASS UTF-16
+      offset for nonempty text, null for strictly empty text. No timing fallback.
     """
     serialize_ass(document)
     if not isinstance(cue_id, str):
@@ -41,7 +62,16 @@ def split_document(document, cue_id, mode, position):
     if index is None:
         _fail(localized('server.selectASubtitleLineFirstTheLineMayHave', '请先选择一条字幕；该行可能已被删除。', {}))
     cue = document['cues'][index]
-    if mode == 'playhead':
+    if mode == 'smart':
+        if type(split_at) is not int or split_at % 10:
+            _fail(localized('server.theSplitPositionMustBeIntegerMillisecondsAlignedTo', '拆分位置须为对齐 10ms 的整数毫秒。', {}))
+        if cue['text']:
+            left_text, right_text = _smart_text(cue['text'], position)
+        else:
+            if position is not None:
+                _fail(localized('server.smartSplitEmptyCursor', '空轴智能拆分不接受文本光标。', {}))
+            left_text = right_text = ''
+    elif mode == 'playhead':
         if cue['text']:
             _fail(localized('server.useTheTextCursorToSplitALineWith', '含有文本的字幕请使用文本光标拆分，不能按播放头复制或丢弃文本。', {}))
         if type(position) is not int or position % 10:

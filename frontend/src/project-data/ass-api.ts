@@ -66,10 +66,10 @@ export function downloadFile(blob: Blob, filename: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** Same backend split rules as persisted projects; local mode has no storage. */
-export async function splitAss(request: SplitRequest): Promise<SplitResult> {
+/** Pure conversion for both project and local workspaces; never persists. */
+export async function splitAss(request: SplitRequest, signal?: AbortSignal): Promise<SplitResult> {
   const response = await checked(await diagnosticFetch('/api/ass/split', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request),
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request), signal,
   }));
   return response.json();
 }

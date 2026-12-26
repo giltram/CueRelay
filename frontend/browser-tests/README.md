@@ -33,7 +33,7 @@ TXT 审查回归：运行隔离 Vite 后，`TXT_FILLING_URL=http://127.0.0.1:529
 
 ## 项目资源响应竞态
 
-启动默认 5173 Vite 后运行 `npm run test:resource-response-races`（`RESOURCE_RACES_URL` 可覆盖）。真实 Chromium、8 秒 FFmpeg 合成视频、Python ASS codec、IndexedDB 与可控 HTTP，不写应用数据库。十六组可单独传 `workspace` / `authentication` / `completion` / `pagination` / `reload` / `reentry` / `archive` / `settled` / `recovery` / `isolation` / `denial` / `attempt` / `reselect` / `feedback` / `cancellation` / `search`：验证轮询/重返/底层重载的旧成功不能解除较新 403/404 只读、较新成功可恢复且编辑器/内存及持久草稿保留；迟到 401 静默且首次工作区/项目列表取消后自动重读；已恢复路由迟到取消不增加请求、不隐藏原编辑器/内存及持久草稿，并保留后续撤权状态；组织持续 503 时当前列表独立恢复/直接重试；旧总数不提前回退有效第二页，所有读取结束后采用有效总数校正，覆盖较新 503 先/后返回且保留其反馈；相同新 revision 的焦点成功不取消显式重载，底层成功替换不自行清理草稿；旧路由拒绝不隐藏新成功确认的编辑器，当前路由错误可由新检查恢复；双 503 保留路由错误及直接重试，隐藏期间旧轮询成功不能恢复新路由，原编辑节点/内存及 IndexedDB 草稿保留；用户切换状态/搜索/页码隔离旧错误与在途重试，同查询重试仍保留反馈；已恢复路由在后续撤权时保持只读编辑器，旧路由 404 不重现；路由重试建立新恢复门槛；重选任一当前状态标签回首页清除旧页错误；搜索在防抖期间改回已生效的空/非空查询时，保留第 2 页、错误、重试入口和请求数，真正改变查询仍回首页并隔离旧反馈；成功项目检查只清除项目反馈，保留组织错误和用户导出失败；保存和拆分确认归档后旧 active 不解除只读，真正较新恢复仍生效。脚本结束关闭浏览器并删除合成媒体临时目录。
+启动默认 5173 Vite 后运行 `npm run test:resource-response-races`（`RESOURCE_RACES_URL` 可覆盖）。真实 Chromium、8 秒 FFmpeg 合成视频、Python ASS codec、IndexedDB 与可控 HTTP，不写应用数据库。十六组可单独传 `workspace` / `authentication` / `completion` / `pagination` / `reload` / `reentry` / `archive` / `settled` / `recovery` / `isolation` / `denial` / `attempt` / `reselect` / `feedback` / `cancellation` / `search`：验证轮询/重返/底层重载的旧成功不能解除较新 403/404 只读、较新成功可恢复且编辑器/内存及持久草稿保留；迟到 401 静默且首次工作区/项目列表取消后自动重读；已恢复路由迟到取消不增加请求、不隐藏原编辑器/内存及持久草稿，并保留后续撤权状态；组织持续 503 时当前列表独立恢复/直接重试；旧总数不提前回退有效第二页，所有读取结束后采用有效总数校正，覆盖较新 503 先/后返回且保留其反馈；相同新 revision 的焦点成功不取消显式重载，底层成功替换不自行清理草稿；旧路由拒绝不隐藏新成功确认的编辑器，当前路由错误可由新检查恢复；双 503 保留路由错误及直接重试，隐藏期间旧轮询成功不能恢复新路由，原编辑节点/内存及 IndexedDB 草稿保留；用户切换状态/搜索/页码隔离旧错误与在途重试，同查询重试仍保留反馈；已恢复路由在后续撤权时保持只读编辑器，旧路由 404 不重现；路由重试建立新恢复门槛；重选任一当前状态标签回首页清除旧页错误；搜索在防抖期间改回已生效的空/非空查询时，保留第 2 页、错误、重试入口和请求数，真正改变查询仍回首页并隔离旧反馈；成功项目检查只清除项目反馈，保留组织错误和用户导出失败；手动保存（包括拆分稿）确认归档后旧 active 不解除只读，真正较新恢复仍生效。脚本结束关闭浏览器并删除合成媒体临时目录。
 
 ## ASS 独立引擎兼容性
 
@@ -196,3 +196,7 @@ G 安全替换专项仍归同一 `test:txt-filling`：本稿重选、缩短/扩�
 ## 统一专项入口（2026-12-25）
 
 `scripts/browser-regression/feature-specialists.json`维护23项已接入的脚本（原12项+近期11项）。清单声明脚本路径、工作目录和可选共享Vite地址，`platform-tests/features.spec.mjs`逐项保留退出码/耗时/日志；不把脚本内部检查点或fixture写入视为真库E2E。近期接入项目设置、设置竞态/等待/重挂载、联动边界、时间轴/循环试听/垂直缩放、自动打轴/实验偏好及离线报告。使用`--suite feature-specialists --feature-specialist <script>`可独立选择，`all`另含Benchmark单元/类型检查。官方人声通过`--vad-human-wav`传给auto-timing；自行启动的偏好专项仍从仓库根目录运行，其余路径按清单，不依赖调用者cwd。命令、覆盖边界和本轮结果见[测试手册](../../docs/testing.md)、[本轮记录](../../docs/plans/current-regression-integration.md)。
+
+## 智能拆分与统一手动保存
+
+`npm run test:editing-operations`（EDITING_URL，默认 http://127.0.0.1:5189/workspace/local）组合 `smart-split-checks.mjs` 和 `project-split-checks.mjs`，使用配套 Chromium、合成 MP4 和真实 Python codec。覆盖双向定位顺序、跨焦点/红线拖动、连续拆分、实时视频与单次/循环试听（含循环重启）、空轴、换行、Unicode、IME/229/长按/原生输入、时间草稿、防重入、失败恢复和撤权后迟到结果。所有项目写入均只在显式保存，fixture 不构成数据库落库证据。真实落库/草稿恢复/冲突由统一 `test_smart_split_manual_save` 验证，见 [编辑操作](../../docs/editing-operations.md)。

@@ -12,6 +12,55 @@ def document_with(text='', start=10000, end=16000):
 
 
 class SplitTests(TestCase):
+    def test_smart_uses_both_explicit_positions_and_never_text_proportion(self):
+        doc = document_with('你知道吗，我昨天在学校碰到了一个老朋友', 10000, 15000)
+        before = deepcopy(doc)
+        result = split_document(doc, 'new-original', 'smart', 5, 11200)
+        self.assertEqual([(c['start_ms'], c['end_ms'], c['text']) for c in result['document']['cues']], [
+            (10000, 11200, '你知道吗，'), (11200, 15000, '我昨天在学校碰到了一个老朋友')])
+        self.assertEqual(doc, before)
+        # Shorter than QC's threshold is valid and receives no automatic extension.
+        result = split_document(doc, 'new-original', 'smart', 5, 10010)
+        self.assertEqual(result['document']['cues'][0]['end_ms'], 10010)
+        empty = split_document(document_with(), 'new-original', 'smart', None, 13000)
+        self.assertEqual([c['text'] for c in empty['document']['cues']], ['', ''])
+
+    def test_smart_line_breaks_remove_only_one_adjacent_separator(self):
+        for text, position, expected in [
+            (r'甲\N乙', 1, ['甲', '乙']), (r'甲\N乙', 3, ['甲', '乙']),
+            (r'甲\n乙', 3, ['甲', '乙']), (r'甲\N\n乙', 3, ['甲', r'\n乙']),
+            (r' 甲，\N乙 丙！ ', 6, [r' 甲，\N乙', ' 丙！ ']),
+            (r'甲\N乙\N丙', 4, [r'甲\N乙', '丙']),
+        ]:
+            with self.subTest(text=text, position=position):
+                cues = split_document(document_with(text), 'new-original', 'smart', position, 11200)['document']['cues']
+                self.assertEqual([c['text'] for c in cues], expected)
+
+    def test_smart_rejects_all_grapheme_interiors_and_accepts_complete_clusters(self):
+        # UTF-16 offsets: surrogate pairs, Extend, ZWJ, RI pairs, keycaps,
+        # Hangul syllables, Indic conjuncts, emoji tags and skin-tone modifiers.
+        for cluster in ['😀', 'a\u0301', '👩\u200d💻', '🇨🇳', '1\ufe0f\u20e3',
+                        '\u1100\u1161\u11a8', 'क्\u200dष', '👍🏽', '🏴\U000e0067\U000e0062\U000e007f']:
+            text = cluster + '乙'
+            length = len(cluster.encode('utf-16-le')) // 2
+            for position in range(1, length):
+                with self.subTest(cluster=cluster, position=position), self.assertRaises(AssError):
+                    split_document(document_with(text), 'new-original', 'smart', position, 11200)
+            cues = split_document(document_with(text), 'new-original', 'smart', length, 11200)['document']['cues']
+            self.assertEqual([c['text'] for c in cues], [cluster, '乙'])
+
+    def test_smart_failures_preserve_input_and_require_both_valid_positions(self):
+        cases = [('甲乙', p, t) for p in [None, True, 0, 2, 3, -1] for t in [11200]]
+        cases += [('甲乙', 1, t) for t in [None, True, 10000, 16000, 11201, '11200']]
+        cases += [(t, p, 11200) for t, p in [(' ', 1), (' 甲', 1), ('甲 ', 1),
+            (r'甲\N乙', 2), (r'甲\N ', 1), (r'\N甲', 2), (r'{\b1}甲乙', 6), (r'甲\h乙', 1)]]
+        cases += [('', 0, 11200)]
+        for text, position, time in cases:
+            doc = document_with(text); before = deepcopy(doc)
+            with self.subTest(text=text, position=position, time=time), self.assertRaises(AssError):
+                split_document(doc, 'new-original', 'smart', position, time)
+            self.assertEqual(doc, before)
+
     def test_playhead_split_replaces_identity_and_changes_no_other_cues(self):
         doc = document_with()
         doc['cues'].append({**doc['cues'][0], 'id': 'new-next', 'start_ms': 16000, 'end_ms': 18000, 'text': '保留'})

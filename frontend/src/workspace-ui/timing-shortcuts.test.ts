@@ -27,6 +27,8 @@ describe('default timing shortcuts', () => {
       for (const property of ['ctrlKey', 'metaKey', 'altKey', 'shiftKey', 'repeat', 'isComposing', 'defaultPrevented']) {
         if (code === 'KeyD' && ['ctrlKey', 'metaKey'].includes(property)) {
           expect(timingShortcut({ ...base, code, [property]: true }, false)).toBe('split-frame-before');
+        } else if (code === 'Enter' && ['ctrlKey', 'metaKey'].includes(property)) {
+          expect(timingShortcut({ ...base, code, [property]: true }, false)).toBe('smart-split');
         } else if (code === 'Space' && property === 'shiftKey') {
           expect(timingShortcut({ ...base, code, shiftKey: true }, false)).toBe('loop-selection');
         } else expect(timingShortcut({ ...base, code, [property]: true }, false)).toBeUndefined();
@@ -218,4 +220,23 @@ describe('line commands', () => {
     expect(legacyMessage(validateOverrides({ ...legacy, 'split-frame-before': ['Ctrl+KeyD'] }))).toMatch(/冲突/);
     expect(validateOverrides({ 'insert-before': ['Alt+KeyI'], 'paste-lines': [] })).toBeUndefined();
   });
+});
+
+it('scopes smart split to the subtitle textarea and preserves legacy explicit bindings', () => {
+  const input = { closest: () => ({}) } as unknown as EventTarget;
+  const event = { ...base, code: 'Enter', ctrlKey: true, target: input };
+  expect(timingShortcut(event, false, {}, input)).toBe('smart-split');
+  expect(timingShortcut(event, false, {}, new EventTarget())).toBeUndefined();
+  for (const guard of ['repeat', 'isComposing', 'defaultPrevented']) {
+    expect(timingShortcut({ ...event, [guard]: true }, false, {}, input)).toBeUndefined();
+  }
+  expect(timingShortcut({ ...event, keyCode: 229 }, false, {}, input)).toBeUndefined();
+  expect(timingShortcut(event, true, {}, input)).toBeUndefined();
+  expect(timingShortcut({ ...event, ctrlKey: false }, false, {}, input)).toBeUndefined();
+  const legacy = { 'split-text': ['Ctrl+Enter'] };
+  expect(effectiveBindings('smart-split', legacy)).toEqual(['Meta+Enter']);
+  expect(timingShortcut(event, false, legacy, input)).toBe('split-text');
+  expect(validateOverrides(legacy)).toBeUndefined();
+  expect(validateOverrides({ ...legacy, 'smart-split': ['Ctrl+Enter'] })).toBeDefined();
+  expect(timingShortcut(event, false, { 'smart-split': [] }, input)).toBeUndefined();
 });

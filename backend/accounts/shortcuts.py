@@ -15,7 +15,7 @@ LINE_ACTIONS = {'insert-before', 'insert-after', 'insert-video-before', 'insert-
                 'duplicate-lines', 'split-frame-before', 'split-frame-after',
                 'cut-lines', 'copy-lines', 'paste-lines', 'paste-lines-over'}
 
-EDITING_ACTIONS = {'set-start-playhead', 'set-end-playhead', 'split-playhead', 'split-text', 'undo', 'redo'} | LINE_ACTIONS
+EDITING_ACTIONS = {'set-start-playhead', 'set-end-playhead', 'split-playhead', 'split-text', 'smart-split', 'undo', 'redo'} | LINE_ACTIONS
 EDITING_BINDING = re.compile(r'^(Ctrl\+)?(Meta\+)?(Alt\+)?(Shift\+)?(Key[A-Z]|Digit[0-9]|Enter|NumpadEnter|Space)$')
 
 
@@ -47,7 +47,7 @@ def validate_overrides(value):
 def effective_bindings(action, overrides, explicit=None):
     """Old explicit bindings take precedence over new command defaults."""
     bindings = overrides.get(action, DEFAULTS[action]['bindings'])
-    if action in {'loop-selection', 'undo', 'redo'} | LINE_ACTIONS and action not in overrides:
+    if action in {'smart-split', 'loop-selection', 'undo', 'redo'} | LINE_ACTIONS and action not in overrides:
         explicit = explicit if explicit is not None else {binding for values in overrides.values() for binding in values}
         return [binding for binding in bindings if binding not in explicit]
     return bindings

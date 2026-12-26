@@ -189,5 +189,8 @@
   "invalidPermissionsRevision": "权限版本须为正整数。",
   "permissionsChanged": "权限配置已变化。当前选择已保留，请重新加载配置后检查并保存。",
   "keyframeSettingMustBeBoolean": "关键帧显示设置必须是布尔值。",
-  "autoTimingSettingMustBeBoolean": "自动打空轴显示设置必须是布尔值。"
+  "autoTimingSettingMustBeBoolean": "自动打空轴显示设置必须是布尔值。",
+  "smartSplitPlainTextOnly": "智能拆分仅支持普通文本和显式换行，不支持 ASS 格式块或其他转义。",
+  "smartSplitInsideLineBreak": "不能在 ASS 换行转义内部拆分。",
+  "smartSplitEmptyCursor": "空轴智能拆分不接受文本光标。"
 }

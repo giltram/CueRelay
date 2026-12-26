@@ -80,7 +80,10 @@ def split_ass(request):
     """Stateless local-workspace transform; does not read or write projects."""
     try:
         data = _payload(request)
-        if not isinstance(data, dict) or set(data) != {"document", "cue_id", "mode", "position"}:
+        fields = {"document", "cue_id", "mode", "position"}
+        if isinstance(data, dict) and data.get('mode') == 'smart':
+            fields.add('split_at')
+        if not isinstance(data, dict) or set(data) != fields:
             return Response({"issues": [{"code": "invalid_request", "message": localized('server.splitRequestFieldsDoNotMatchTheContract', '拆分请求字段不符合契约', {})}]}, status=400)
         return Response(split_document(**data))
     except AssError as error:

@@ -61,6 +61,7 @@ The table lists default bindings. `Ctrl` is for Windows/Linux, `Cmd` for macOS; 
 | Set end to video position: use the current video position as end <!-- shortcut:set-end-playhead --> | Unbound by default |
 | Split empty line at video position <!-- shortcut:split-playhead --> | Unbound by default |
 | Split at cursor (estimate times): divide time in proportion to text length; requires text on both sides and no ASS tags or escapes <!-- shortcut:split-text --> | Unbound by default |
+| Smart split subtitle: split text at the caret and time at the visible playhead; empty lines need only the playhead <!-- shortcut:smart-split --> | `Ctrl+Enter` / `Cmd+Enter` |
 | Insert (before) <!-- shortcut:insert-before --> | `Ctrl+Alt+I` / `Cmd+Alt+I` |
 | Insert (after) <!-- shortcut:insert-after --> | `Ctrl+Alt+Shift+I` / `Cmd+Alt+Shift+I` |
 | Insert at video time (before) <!-- shortcut:insert-video-before --> | `Ctrl+Alt+V` / `Cmd+Alt+V` |
@@ -213,7 +214,9 @@ After editing, wait for “Local draft saved.” Open the same workspace with th
 
 **QC and saving:** QC checks applied subtitle times, not unapplied time inputs. Editing invalidates a previous report; run the check again. Errors block export; warnings remain reviewable. With unapplied times, ASS export opens the QC panel even if the check finds no issues. Export and Save project use only applied times. If another operation changed the project, your local input is kept. Export a backup before discarding or reloading. A safe merge of remote style definitions can happen on explicit Save when subtitles on the server have not changed; it does not replace your video or history.
 
-**Split-and-save exception:** Text-cursor and empty-line playhead splitting inside a project immediately save the full current subtitle snapshot, using the current valid time inputs. Undo restores local edits; it does not reverse that server save. The line menu's frame-before/frame-after splits remain local edits and require Save project. In a local workspace, choosing .ass from the Export dropdown downloads a standalone subtitle file and keeps the local recovery copy. Use Save project to submit project subtitles to the server.
+**Splitting and saving:** Smart, text-cursor, empty-line playhead and frame splits are local edits. Click Save project to persist them. Splitting neither submits other unsaved edits nor advances the saved revision. Undo/redo changes the working copy. Export files from a local workspace; downloading keeps the local recovery copy.
+
+**Smart split:** Place the text caret and locate the playhead in either order, then press Ctrl+Enter (Cmd+Enter on macOS). Rebind or clear it in personal settings. Strictly empty text needs only an interior playhead; nonempty text requires both a valid collapsed caret and an interior playhead, without estimated-time fallback. Audio audition uses its independent red-line position; video uses its live time. The command uses valid displayed time inputs on the 10ms grid and keeps invalid drafts intact. Success selects the second line, restores a nonempty text caret to its beginning and leaves the playhead at the cut for continued splitting. Plain text and explicit line breaks are supported; exactly one adjacent separator is removed, preserving other text and whitespace. Both sides must contain non-whitespace text. Selections, grapheme interiors, ASS override blocks and other escapes are rejected. The old cursor split still estimates time by text length; the old playhead split still accepts empty lines only. Both keep the first line selected.
 
 ## Acknowledgements {#acknowledgement}
 

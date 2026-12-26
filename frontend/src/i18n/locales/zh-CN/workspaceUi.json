@@ -33,7 +33,6 @@
   "loadAPlayableVideoFirst": "请先加载可播放的视频",
   "placeTheCursorInsideTheSubtitleText": "请将光标放在字幕文本内部。",
   "placeATextCursorWithoutSelectingTextTo": "请选择一个文本光标位置，不能拆分选中文字。",
-  "projectSplitAndSaveIsNotReady": "项目拆分保存尚未就绪。",
   "editableImportRejectedCurrentSubtitlesWereKeptValue": "拒绝可编辑导入；当前字幕未被替换。{{v0}}",
   "projectSaved": "项目已保存。",
   "localStylesCannotBeEditedRightNow": "当前无法编辑本地样式。",
